@@ -9,8 +9,8 @@
 - **Total Python Modules**: `283`
 - **Total Classes**: `658`
 - **Total Top-Level Functions**: `612`
-- **Total Class Methods**: `3570`
-- **Total Source Lines**: `76778`
+- **Total Class Methods**: `3577`
+- **Total Source Lines**: `76929`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -87,7 +87,7 @@
 ### [`tests/test_agent_play.py`](tests/test_agent_play.py)
 > *The headless AI captain must be able to reach and exercise the game without a human.*
 
-**Size**: `3400` lines
+**Size**: `3434` lines
 
 **Classes:**
 - `class AgentApiCatalogTest`
@@ -428,6 +428,8 @@
   - Method `.test_the_current_eligible_body_is_built_first()`
   - Method `.test_an_ineligible_body_is_orbited_next()`
   - Method `.test_the_second_body_is_orbited_after_the_first_build()`
+  - Method `.test_an_orbited_candidate_is_not_orbited_again()`
+  - Method `.test_an_orbited_candidate_can_still_be_built_on()`
   - Method `.test_two_unlinked_outposts_are_linked()`
   - Method `.test_the_link_is_one_shot()`
   - Method `.test_it_needs_the_campaign_credits_and_mastery()`
@@ -4126,7 +4128,7 @@
 ### [`tests/test_quantum_freight.py`](tests/test_quantum_freight.py)
 > *The post-story captain runs automated quantum freight (ADR-429).*
 
-**Size**: `162` lines
+**Size**: `228` lines
 
 **Classes:**
 - `class QuantumFreightPolicyTest`
@@ -4134,6 +4136,11 @@
   - Method `.test_an_empty_hold_buys_the_cheapest_lot()`
   - Method `.test_a_loaded_hold_with_room_buys_a_fresh_lot()`
   - Method `.test_a_full_hold_advances_the_freight_clock()`
+  - Method `.test_a_jammed_hold_sells_cargo_to_fund_the_next_lot()`
+  - Method `.test_the_relief_bag_is_not_sold_to_fund_a_lot()`
+  - Method `.test_without_a_qualifying_lot_nothing_is_sold()`
+  - Method `.test_the_sell_budget_runs_out()`
+  - Method `.test_a_sold_out_dock_retires_only_that_port()`
   - Method `.test_a_full_slot_queue_waits()`
   - Method `.test_the_target_is_met_disarms_and_the_policy_stops()`
   - Method `.test_the_run_continues_past_the_broker_target_for_the_freight_milestone()`
@@ -4141,7 +4148,7 @@
   - Method `.test_a_legacy_save_completes_the_missing_broker_target()`
   - Method `.test_nothing_runs_before_the_campaign()`
   - Method `.test_a_landed_captain_does_not_run_freight()`
-  - Method `.test_an_unprofitable_hold_gives_up_after_the_idle_limit()`
+  - Method `.test_an_unprofitable_hold_retires_the_port_not_the_lane()`
   - Method `.test_a_delivered_order_resets_the_idle_count()`
   - Method `.test_the_target_mirrors_the_codex_entry()`
   - Method `.test_the_freight_target_mirrors_the_codex_entry()`
@@ -6001,7 +6008,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4467` lines
+**Size**: `4518` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*

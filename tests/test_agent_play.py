@@ -2785,6 +2785,40 @@ class OutpostSupplyLinkPolicyTest(unittest.TestCase):
             ("/api/orbit", {"target": "ashen_body_1"}, "orbit"),
         )
 
+    def test_an_orbited_candidate_is_not_orbited_again(self):
+        # Seed 11's survey and this errand orbited each other's bodies every
+        # step for 45 steps because the candidate was never recorded, which
+        # burned the survey's whole per-system budget (ADR-460 follow-up).
+        captain = self._captain(
+            outpost_body_occupied=True,
+            outposts=[{"id": "o1", "system_id": "ashen", "body_id": "ashen_body_5",
+                       "supply_hub_id": ""}],
+        )
+        self.assertEqual(
+            captain._outpost_link_action(),
+            ("/api/orbit", {"target": "ashen_body_1"}, "orbit"),
+        )
+        self.assertEqual(
+            captain._outpost_link_action(),
+            ("/api/orbit", {"target": "ashen_body_2"}, "orbit"),
+            "a moved ship must fall through to the next candidate, not repeat one",
+        )
+        self.assertIsNone(captain._outpost_link_action())
+
+    def test_an_orbited_candidate_can_still_be_built_on(self):
+        captain = self._captain(
+            outpost_body_occupied=False,
+            outposts=[{"id": "o1", "system_id": "ashen", "body_id": "ashen_body_1",
+                       "supply_hub_id": ""}],
+        )
+        captain.outpost_probed.add("ashen_body_5")
+        self.assertEqual(
+            captain._outpost_link_action(),
+            ("/api/outpost/build",
+             {"body_id": "ashen_body_5", "outpost_type": "research"}, "outpost_build"),
+            "recording the probe must not stop the build on arrival",
+        )
+
     def test_two_unlinked_outposts_are_linked(self):
         captain = self._captain(outposts=[
             {"id": "o1", "system_id": "ashen", "body_id": "ashen_body_5",

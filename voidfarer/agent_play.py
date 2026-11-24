@@ -266,8 +266,12 @@ class AiCaptain:
     # Four freight slots exist; buying four units gives every order a full lot.
     QUANTUM_BUY_QUANTITY = 4
     # Six cooldown ticks per order plus transit waits; eight idle steps means the
-    # current hold has no profitable lane and the run should stop.
+    # current port has no lot to serve and retires until the next one (ADR-461).
     QUANTUM_IDLE_LIMIT = 8
+    # A hold jammed by other cargo cannot fit a four-unit lot. Twelve bounded sales
+    # cover the worst measured jam with margin while a market that refuses them
+    # still reaches the idle stop (ADR-461).
+    QUANTUM_SELL_LIMIT = 12
 
     # A full-system survey pays 300 cr + 120 XP and unlocks two milestones, but the
     # tour only ever scans the body it happens to orbit; the post-story captain sweeps
@@ -512,6 +516,11 @@ class AiCaptain:
         self.quantum_done = False
         self.quantum_idle = 0
         self.quantum_last_orders = 0
+        # Units sold out of a jammed hold so a fresh freight lot fits (ADR-461).
+        self.quantum_sells = 0
+        # Systems whose dock served no freight lot, so the lane waits for the next
+        # port instead of latching itself off (ADR-461).
+        self.quantum_dry: set[str] = set()
         # Relief stocking: how many purchase actions have tried to fill the bags (ADR-425).
         self.relief_stock_attempts = 0
         # One smuggling run per campaign: the contraband lot bought and the jumps
@@ -2377,16 +2386,23 @@ class AiCaptain:
 
         The rotating tour arms and disarms the broker, so the automation never ships a
         load and the engine's ``_run_quantum_automation`` path stays unexercised. This
-        run arms it for good, buys a full lot when the hold is empty, and advances the
+        run arms it for good, buys a full lot when the hold has room, and advances the
         clock so the cooldown places one order per call; eight idle steps without a new
-        order means the hold has no profitable lane and the run stops. The run passes
-        the broker target (five automated orders) and continues to the freight-baron
-        milestone (ten deliveries), so one run banks both; a hard order cap covers a
-        lane whose deliveries lag its orders.
+        order retire the current port and the lane waits for the next one. A jammed
+        hold sells one quoted unit to fit a fresh lot. The run passes the broker target
+        (five automated orders) and continues to the freight-baron milestone (ten
+        deliveries), so one run banks both; a hard order cap covers a lane whose
+        deliveries lag its orders.
         """
         if not (self.state.get("story_status") or {}).get("completed"):
             return None
         if self.quantum_done:
+            return None
+        # A dock that served no lot once stays dry for this campaign visit, but the
+        # lane must stay open for the next port: seed 11 latched the whole lane off
+        # at one sold-out dock and ended freight baron at seven deliveries (ADR-461).
+        system_id = str((self.state.get("current_system") or {}).get("id") or "")
+        if system_id and system_id in self.quantum_dry:
             return None
         automation = self.state.get("quantum_automation") or {}
         orders = int(automation.get("orders") or 0)
@@ -2417,31 +2433,60 @@ class AiCaptain:
         trade_orders = ship.get("trade_orders") or []
         free = ship.get("cargo_free_volume")
         free = int(ship.get("cargo_capacity") or 0) if free is None else int(free)
+        credits = int(ship.get("credits") or 0)
+        quotes = [
+            quote
+            for quote in self.state.get("market_quotes") or []
+            if isinstance(quote, dict)
+            and int(quote.get("max_buy") or 0) >= self.QUANTUM_BUY_QUANTITY
+            and credits >= int(quote.get("buy_price") or 0) * self.QUANTUM_BUY_QUANTITY
+        ]
         # A profitable stack already in the hold ships itself; a fresh lot keeps the
         # lane working, so buy whenever the hold has room instead of only when empty.
         # The hold starts full of salvage, and waiting for it to empty stopped the run
         # at the broker target with no lane left (ADR-434). Buying waits for every
         # slot to clear, so one lot ships per delivery cycle instead of piling up.
-        if not trade_orders and free >= self.QUANTUM_BUY_QUANTITY:
-            credits = int(ship.get("credits") or 0)
-            quotes = [
-                quote
-                for quote in self.state.get("market_quotes") or []
-                if isinstance(quote, dict)
-                and int(quote.get("max_buy") or 0) >= self.QUANTUM_BUY_QUANTITY
-                and credits >= int(quote.get("buy_price") or 0) * self.QUANTUM_BUY_QUANTITY
-            ]
-            if quotes:
-                row = min(quotes, key=lambda quote: int(quote.get("buy_price") or 0))
-                return (
-                    "/api/trade",
-                    {"commodity_id": str(row["commodity_id"]),
-                     "quantity": self.QUANTUM_BUY_QUANTITY, "is_buy": True},
-                    "trade",
-                )
+        if not trade_orders and free >= self.QUANTUM_BUY_QUANTITY and quotes:
+            row = min(quotes, key=lambda quote: int(quote.get("buy_price") or 0))
+            return (
+                "/api/trade",
+                {"commodity_id": str(row["commodity_id"]),
+                 "quantity": self.QUANTUM_BUY_QUANTITY, "is_buy": True},
+                "trade",
+            )
+        # Relief bags and other errand cargo can jam the hold below one lot's volume
+        # while the dock still sells one, and waiting only counts down the idle
+        # limit: seed 11 held at two free units for the rest of the campaign and
+        # ended freight baron at seven deliveries (ADR-461). Sell one quoted unit
+        # the relief sweep is not holding back so the next step can buy a lot.
+        if (not trade_orders and quotes and free < self.QUANTUM_BUY_QUANTITY
+                and self.quantum_sells < self.QUANTUM_SELL_LIMIT):
+            quote_ids = {
+                str(row.get("commodity_id") or row.get("id") or "")
+                for row in self.state.get("market_quotes") or []
+                if isinstance(row, dict)
+            }
+            cargo = ship.get("cargo") or {}
+            item = next(
+                (name for name, count in cargo.items()
+                 if int(count) > 0 and name in quote_ids
+                 and not self._relief_reserved(name)),
+                None,
+            )
+            if item:
+                self.quantum_sells += 1
+                self.quantum_idle = 0
+                return ("/api/trade",
+                        {"commodity_id": item, "quantity": 1, "is_buy": False},
+                        "trade")
         self.quantum_idle += 1
         if self.quantum_idle >= self.QUANTUM_IDLE_LIMIT:
-            self.quantum_done = True
+            # A sold-out dock cannot serve a lot today, but this is a property of the
+            # port, not of the milestone: remember it and try the next one instead
+            # of latching the lane off for the rest of the campaign (ADR-461).
+            if system_id:
+                self.quantum_dry.add(system_id)
+            self.quantum_idle = 0
             return None
         return "/api/time/step", {"ticks": 6}, "time"
 
@@ -3090,6 +3135,12 @@ class AiCaptain:
                 continue
             if any(str(outpost.get("body_id") or "") == candidate_id for outpost in local):
                 continue
+            # Record the candidate before orbiting it, like the megastructure and
+            # salvage probes do. Another errand (the survey) can orbit the ship away
+            # between this orbit and its arrival; without the record this builder
+            # re-orbited the same body every step and the two livelocked, burning
+            # the survey's per-system budget (seed 11, ADR-460 follow-up).
+            self.outpost_probed.add(candidate_id)
             return "/api/orbit", {"target": candidate_id}, "orbit"
         return None
 

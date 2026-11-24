@@ -71,6 +71,66 @@ class QuantumFreightPolicyTest(unittest.TestCase):
         self.assertEqual(captain._quantum_freight_action(),
                          ("/api/time/step", {"ticks": 6}, "time"))
 
+    def test_a_jammed_hold_sells_cargo_to_fund_the_next_lot(self):
+        # Seed 11 banked three orders and then sat at two free units for the rest
+        # of the campaign, ending freight baron at seven deliveries: the relief
+        # bags jammed the hold and a lot needs four units (ADR-461).
+        captain = _captain(cargo={"microchips": 30}, free=2)
+        captain.state["market_quotes"].append(
+            {"commodity_id": "microchips", "buy_price": 40, "max_buy": 1}
+        )
+        self.assertEqual(
+            captain._quantum_freight_action(),
+            ("/api/trade",
+             {"commodity_id": "microchips", "quantity": 1, "is_buy": False}, "trade"),
+        )
+
+    def test_the_relief_bag_is_not_sold_to_fund_a_lot(self):
+        captain = _captain(cargo={"medicines": 4}, free=2)
+        self.assertEqual(captain._quantum_freight_action(),
+                         ("/api/time/step", {"ticks": 6}, "time"))
+
+    def test_without_a_qualifying_lot_nothing_is_sold(self):
+        captain = _captain(cargo={"microchips": 30}, free=2)
+        captain.state["market_quotes"] = [
+            {"commodity_id": "microchips", "buy_price": 40, "max_buy": 2},
+        ]
+        self.assertEqual(captain._quantum_freight_action(),
+                         ("/api/time/step", {"ticks": 6}, "time"))
+
+    def test_the_sell_budget_runs_out(self):
+        captain = _captain(cargo={"microchips": 30}, free=2)
+        captain.quantum_sells = AiCaptain.QUANTUM_SELL_LIMIT
+        self.assertEqual(captain._quantum_freight_action(),
+                         ("/api/time/step", {"ticks": 6}, "time"))
+
+    def test_a_sold_out_dock_retires_only_that_port(self):
+        # Seed 11's dock quoted max_buy 0 on every commodity, so no lot existed;
+        # the lane latched itself off there and never tried another port (ADR-461).
+        captain = _captain(cargo={"fuel_cells": 6}, free=2, idle=AiCaptain.QUANTUM_IDLE_LIMIT - 1)
+        captain.state["current_system"] = {"id": "ashen"}
+        captain.state["market_quotes"] = [
+            {"commodity_id": "fuel_cells", "buy_price": 52, "max_buy": 0},
+        ]
+        self.assertIsNone(captain._quantum_freight_action())
+        self.assertFalse(captain.quantum_done, "a dry dock must not end the milestone run")
+        self.assertIn("ashen", captain.quantum_dry)
+        self.assertEqual(captain.quantum_idle, 0)
+        captain.state["current_system"] = {"id": "sol"}
+        captain.state["market_quotes"] = [
+            {"commodity_id": "microchips", "buy_price": 52, "max_buy": 9},
+        ]
+        captain.state["ship"]["cargo_free_volume"] = 10
+        self.assertEqual(
+            captain._quantum_freight_action(),
+            ("/api/trade",
+             {"commodity_id": "microchips", "quantity": 4, "is_buy": True}, "trade"),
+            "another port must still be able to run the lane",
+        )
+        captain.state["current_system"] = {"id": "ashen"}
+        self.assertIsNone(captain._quantum_freight_action(),
+                          "the retired port stays retired on a revisit")
+
     def test_a_full_slot_queue_waits(self):
         captain = _captain(cargo={"fuel_cells": 6}, trade_orders=[
             {"id": "freight_1_1"}, {"id": "freight_2_1"},
@@ -133,14 +193,20 @@ class QuantumFreightPolicyTest(unittest.TestCase):
     def test_a_landed_captain_does_not_run_freight(self):
         self.assertIsNone(_captain(docked=False)._quantum_freight_action())
 
-    def test_an_unprofitable_hold_gives_up_after_the_idle_limit(self):
+    def test_an_unprofitable_hold_retires_the_port_not_the_lane(self):
+        # ADR-434 latched the whole lane off here; seed 11 then never resumed at a
+        # stocked port and ended freight baron at seven deliveries (ADR-461).
         captain = _captain(
             cargo={"fuel_cells": 6},
             idle=AiCaptain.QUANTUM_IDLE_LIMIT - 1,
             free=0,
         )
+        captain.state["current_system"] = {"id": "sol"}
         self.assertIsNone(captain._quantum_freight_action())
-        self.assertTrue(captain.quantum_done)
+        self.assertFalse(captain.quantum_done,
+                         "a quiet dock must not end the milestone run")
+        self.assertIn("sol", captain.quantum_dry)
+        self.assertEqual(captain.quantum_idle, 0)
 
     def test_a_delivered_order_resets_the_idle_count(self):
         captain = _captain(
