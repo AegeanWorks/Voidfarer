@@ -56,6 +56,21 @@ class AgentApiCatalogTest(unittest.TestCase):
         self.assertIn("delta_time", by_path["/api/step"].get("fields", []))
         self.assertIn("ticks", by_path["/api/time/step"].get("fields", []))
 
+    def test_the_exemption_list_matches_its_pinned_digest(self):
+        # Growing the exemption list must be a visible change, not a silent one: any
+        # edit has to update this pin (ADR-462). The digest covers the whole mapping,
+        # reasons included, so a rewritten reason is visible too.
+        import hashlib
+        import json
+        from voidfarer.agent_play import CONTEXT_ACTIONS
+        payload = json.dumps(CONTEXT_ACTIONS, sort_keys=True, ensure_ascii=True)
+        digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+        self.assertEqual(
+            digest,
+            "7a011066c9860811cc9a6bf214fc3905ca7cc8072aafb8624ffd431c427b0a4f",
+            "CONTEXT_ACTIONS changed; re-pin the digest in this test and say why in an ADR",
+        )
+
     def test_observations_include_state(self):
         paths = {entry["path"] for entry in self.catalog["observations"]}
         self.assertIn("/api/state", paths)

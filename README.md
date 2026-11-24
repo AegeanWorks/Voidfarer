@@ -150,7 +150,8 @@ voidfarer/
 │   ├── ai_play.py        <- headless AI campaign with mechanic coverage
 │   ├── chaos_fuzz.py     <- random-action engine fuzz with invariant checks
 │   ├── endurance_check.py<- segmented long-run campaign with reload checks
-│   ├── mechanics_gate.py <- Phase 4 proof: coverage + invariant fuzz
+│   ├── mechanics_gate.py <- Phase 4 proof: coverage vs baseline + invariant fuzz
+│   ├── mechanics_baseline.json <- pinned 180-step families, successes and refusal budget
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
 └── tests/                <- unit & integration test suite (217 suites)
 ```
@@ -411,6 +412,7 @@ families. `tools/endurance_check.py` reproduces it with any seed and segment siz
 ```bash
 python tools/ai_play.py --steps 180           # human-readable mechanic coverage
 python tools/ai_play.py --steps 180 --json    # machine-readable report
+python tools/mechanics_gate.py                # both proofs vs the committed baseline
 python tools/chaos_fuzz.py --seed 3 --seed 7 --actions 2000   # invariant fuzz
 python tools/endurance_check.py --seed 3 --segment 500 --segments 20
 python tools/ui_browser.py --click-map --viewports desktop --out ui-review/clickmap
@@ -419,7 +421,12 @@ python tools/ui_browser.py --click-map --viewports desktop --out ui-review/click
 The captain exercises the full mechanic surface through the same HTTP API. A 180-step run reaches 58
 mechanic families, succeeds on 59 endpoints, attempts 69 and reports **zero coverage
 gaps**: every POST route in `/api/agent/actions` is either exercised or listed in
-`CONTEXT_ACTIONS` with a reason (lifecycle, prompt-driven or content the run cannot build). `tests/test_agent_play.py` fails if a new endpoint appears with neither. Story chapters are flown on the
+`CONTEXT_ACTIONS` with a reason (lifecycle, prompt-driven or content the run cannot build). `tests/test_agent_play.py` fails if a new endpoint appears with neither, and pins a digest of the
+whole exemption list so growing it is a visible change. The run is deterministic, so the gate
+compares it against the committed `tools/mechanics_baseline.json`: a family that disappears or
+thins, a previously successful endpoint that starts being refused, or a refusal spike beyond the
+pinned allowance fails `python tools/mechanics_gate.py` even though the route was still attempted
+(ADR-462). Refresh the baseline with `--write-baseline` after an intentional route change. Story chapters are flown on the
 route published in the `/api/state` snapshot, and a chapter standing in its target system is
 resolved before any dock trip can carry the ship away. In the 2,000-step campaign the Act IV
 void beat also dives into the Hollow Between at the Cygnus horizon and surfaces again, which
@@ -698,4 +705,6 @@ Free for personal play under the Aegean Game License 1.1 (AGL-1.1); see [LICENSE
 <!-- aegean:screenshots:end -->
 The project declares that contract in `.aikit/project.json` as `mechanics.core` and
 `mechanics.test`, so `python aikit.py check voidfarer` runs the 180-step captain as a
-gate and fails when a mechanic becomes unreachable.
+gate and fails when a mechanic becomes unreachable, when a family or success in
+`tools/mechanics_baseline.json` regresses, or when refusals exceed the baseline budget
+(ADR-462).

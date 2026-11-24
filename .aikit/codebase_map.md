@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `283`
-- **Total Classes**: `658`
-- **Total Top-Level Functions**: `612`
-- **Total Class Methods**: `3577`
-- **Total Source Lines**: `76929`
+- **Total Classes**: `659`
+- **Total Top-Level Functions**: `617`
+- **Total Class Methods**: `3588`
+- **Total Source Lines**: `77204`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -87,7 +87,7 @@
 ### [`tests/test_agent_play.py`](tests/test_agent_play.py)
 > *The headless AI captain must be able to reach and exercise the game without a human.*
 
-**Size**: `3434` lines
+**Size**: `3449` lines
 
 **Classes:**
 - `class AgentApiCatalogTest`
@@ -96,6 +96,7 @@
   - Method `.test_catalog_fields_match_the_endpoint_contract()`
   - Method `.test_save_family_catalog_includes_slot()`
   - Method `.test_step_is_documented_as_orbit_only()`
+  - Method `.test_the_exemption_list_matches_its_pinned_digest()`
   - Method `.test_observations_include_state()`
 - `class AgentPlayTest`
   - Method `.setUpClass()`
@@ -3489,9 +3490,9 @@
 ---
 
 ### [`tests/test_mechanics_gate.py`](tests/test_mechanics_gate.py)
-> *The mechanics gate must run both proofs and fail if either does (ADR-422).*
+> *The mechanics gate runs both proofs and enforces a success baseline (ADR-422, ADR-462).*
 
-**Size**: `78` lines
+**Size**: `229` lines
 
 **Classes:**
 - `class _Completed`
@@ -3503,6 +3504,21 @@
   - Method `.test_a_timeout_is_a_failure_with_a_reason()`
   - Method `.test_the_fuzz_seed_and_action_count_are_forwarded()`
   - Method `.test_misuse_is_refused()`
+- `class MechanicsGateBaselineTest` - *A mechanic that stops working must fail the gate even though it was attempted.*
+  - Method `._run(report, baseline, extra)`
+  - Method `.test_a_matching_report_passes()`
+  - Method `.test_a_lost_family_fails_the_gate()`
+  - Method `.test_a_thinner_family_fails_the_gate()`
+  - Method `.test_a_lost_successful_endpoint_fails_the_gate()`
+  - Method `.test_a_refusal_spike_fails_the_gate()`
+  - Method `.test_an_attempted_refusal_is_not_a_success()`
+  - Method `.test_a_nonstandard_run_skips_the_comparison()`
+  - Method `.test_a_missing_baseline_fails_with_a_fix()`
+  - Method `.test_write_baseline_captures_the_report()`
+
+**Functions:**
+- `def _report(**overrides)`
+- `def _baseline(**overrides)`
 
 ---
 
@@ -5911,10 +5927,13 @@
 ### [`tools/mechanics_gate.py`](tools/mechanics_gate.py)
 > *The project's Phase 4 mechanics proof: campaign coverage plus invariant fuzz.*
 
-**Size**: `90` lines
+**Size**: `198` lines
 
 **Functions:**
-- `def run_step(label, command, timeout)` - *Run one proof command and return whether it passed plus a one-line summary.*
+- `def run_capture(label, command, timeout)` - *Run one proof command; return passed, a one-line summary and raw stdout.*
+- `def load_baseline(path)` - *Read a committed baseline, or None when it is absent or unreadable.*
+- `def compare_baseline(report, baseline)` - *Return every way the campaign report falls short of the pinned baseline.*
+- `def build_baseline(report)` - *Normalise a campaign report into the committed baseline shape.*
 - `def main(argv)`
 
 ---
@@ -6008,7 +6027,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4518` lines
+**Size**: `4519` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*

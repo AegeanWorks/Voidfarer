@@ -4495,6 +4495,7 @@ class AiCaptain:
         return {
             "ok": not self.errors and len(self.families) >= 4,
             "steps": self.steps_taken,
+            "seed": self.seed,
             "steps_requested": self.steps_requested,
             "steps_capped": self.steps_requested > self.MAX_STEPS,
             "families": dict(sorted(self.families.items())),
