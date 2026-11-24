@@ -23,24 +23,6 @@
   "checkpoints": [
     {
       "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "[1/1] Rust test_shard runner shards 216 modules across 8 processes: 40,491 ms versus 144,900 ms sequential (3.6x) and the aikit test gate 50,500 ms versus about 150,000 ms. All shards passed with exit 0, 3 Rust unit tests pass, 6/6 project gates pass, fallback preserved. checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "perf-rust-shards",
-      "timestamp": 1795479030.8872175,
-      "timestamp_str": "2026-11-24 03:10:30",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
       "delivery": {
         "forced": false,
         "roots": [
@@ -409,6 +391,17 @@
       "task_id": "seed11-gaps",
       "timestamp": 1795550350.905116,
       "timestamp_str": "2026-11-24 22:59:10"
+    },
+    {
+      "agent": "kilo:goal",
+      "chore": true,
+      "description": "record the six-seed codex completion pass",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795552282",
+      "timestamp": 1795552282.3020976,
+      "timestamp_str": "2026-11-24 23:31:22"
     }
   ]
 }

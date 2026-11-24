@@ -1211,3 +1211,7 @@ Step 2 of Character Creation had never worked: the +/- buttons were not wired (A
 ### Sixty-eighth pass — tutorial walkthrough: the trade dead end
 
 Played milestones 1 to 3 with real clicks; milestone 4 stranded a player parked at a wilderness body behind an empty, unexplained Commerce tab (ADR-275). Hint fixed first; the empty-state message follows.
+
+### Sixty-ninth pass — codex completion on all six benchmark seeds
+
+The six-seed sweep at the 6,000-step guard now closes every codex entry on every seed. Three measured defects stood in the way, each fixed with failing-first tests and then re-measured: the capture chain stopped at a fixed six strikes (seed 8's 86-hull fight sat one strike above the boarding window, ADR-460), the outpost errand re-orbited an unrecorded candidate and livelocked with the survey, and the freight lane latched itself off at a sold-out dock instead of trying the next port (ADR-461). Proof: seeds 1, 2, 6, 8, 11 and 42 each end at 62 of 62 with 0 errors at 6,000 steps, the 180-step mechanics gate is unchanged at 58 families / 59 succeeded / 69 attempted with 0 gaps, and the segmented endurance runs for seeds 11 and 42 (12 x 500 steps) report 0 errors and 0 save/reload drifts.
