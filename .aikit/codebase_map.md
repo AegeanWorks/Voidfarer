@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `283`
-- **Total Classes**: `659`
+- **Total Classes**: `660`
 - **Total Top-Level Functions**: `617`
-- **Total Class Methods**: `3588`
-- **Total Source Lines**: `77204`
+- **Total Class Methods**: `3592`
+- **Total Source Lines**: `77290`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -1737,7 +1737,7 @@
 ### [`tests/test_combat_tactics.py`](tests/test_combat_tactics.py)
 > *Comprehensive unit tests for Tactical Subsystem Targeting, Combat Heat, and Field Munition Fabrication.*
 
-**Size**: `283` lines
+**Size**: `350` lines
 
 **Classes:**
 - `class WeatherTestEngine`
@@ -1756,6 +1756,11 @@
   - Method `.test_fabricate_fuel_cell_success_and_guards()`
   - Method `.test_solar_weather_telemetry_and_hazard()`
   - Method `.test_solar_weather_jump_deflection_and_surge()`
+- `class ShieldAbsorbRechargeTest` - *Absorb is a burst save, not an indefinite tank (ADR-463).*
+  - Method `._engine(enemy_damage)`
+  - Method `.test_absorb_opens_a_recharge_and_refuses_until_it_expires()`
+  - Method `.test_absorb_cannot_sustain_the_fight_forever()`
+  - Method `.test_legacy_combat_payload_defaults_absorb_ready()`
 
 ---
 
@@ -6503,7 +6508,7 @@
 ### [`voidfarer/enemies.py`](voidfarer/enemies.py)
 > *Hostile Enemy Archetypes, Tactical Combat AI, and Procedural Intercept Generation.*
 
-**Size**: `287` lines
+**Size**: `291` lines
 
 **Classes:**
 - `class EnemyArchetype` - *Blueprint for procedural hostile intercepts across galactic territories.*
@@ -6518,7 +6523,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11391` lines
+**Size**: `11404` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7119,7 +7124,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2519` lines
+**Size**: `2521` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*

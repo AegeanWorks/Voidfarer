@@ -526,6 +526,7 @@ class CombatEncounter:
     captain_evasion_bonus: float = 0.0
     near_miss_awarded: bool = False
     enemy_engines_disabled: bool = False
+    absorb_cooldown: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -556,6 +557,7 @@ class CombatEncounter:
             ),
             near_miss_awarded=bool(data.get("near_miss_awarded", False)),
             enemy_engines_disabled=bool(data.get("enemy_engines_disabled", False)),
+            absorb_cooldown=max(0, int(data.get("absorb_cooldown", 0))),
         )
 
 

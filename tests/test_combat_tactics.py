@@ -4,6 +4,7 @@ from dataclasses import replace
 import unittest
 
 from voidfarer.engine import SimulationEngine
+from voidfarer.enemies import SHIELD_ABSORB_COOLDOWN
 from voidfarer.models import CombatEncounter, ShipPower, StarSystem
 
 
@@ -277,6 +278,72 @@ class CombatTacticsAndMunitionsTest(unittest.TestCase):
         self.assertEqual(engine_vulnerable.state.ship.shield, 15)
         # Reactor heated by +8.0
         self.assertAlmostEqual(engine_vulnerable.state.ship.reactor.heat, 8.0, places=1)
+
+
+class ShieldAbsorbRechargeTest(unittest.TestCase):
+    """Absorb is a burst save, not an indefinite tank (ADR-463)."""
+
+    def _engine(self, enemy_damage: int = 6) -> SimulationEngine:
+        engine = SimulationEngine(seed=42)
+        combat = CombatEncounter(
+            id="absorb_test",
+            enemy_name="Corsair Skiff",
+            enemy_class="Shuttle",
+            enemy_hull=300,
+            enemy_max_hull=300,
+            enemy_damage=enemy_damage,
+            bounty_credits=100,
+            enemy_shield=0,
+            enemy_max_shield=0,
+            enemy_intent="fire",
+        )
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(
+                hull=100, max_hull=100, shield=20, max_shield=100,
+                fuel=30, max_fuel=60,
+            ),
+            active_combat=combat,
+        )
+        return engine
+
+    def test_absorb_opens_a_recharge_and_refuses_until_it_expires(self):
+        engine = self._engine()
+        ok, msg = engine.combat_action("shield_absorb")
+        self.assertTrue(ok, msg)
+        self.assertEqual(engine.state.active_combat.absorb_cooldown, SHIELD_ABSORB_COOLDOWN)
+        shield_before = engine.state.ship.shield
+        ok, msg = engine.combat_action("shield_absorb")
+        self.assertFalse(ok, "a second absorb must wait for the recharge")
+        self.assertIn("recharging", msg)
+        self.assertEqual(engine.state.active_combat.absorb_cooldown, SHIELD_ABSORB_COOLDOWN,
+                         "a refused absorb must not spend a round")
+        self.assertEqual(engine.state.ship.shield, shield_before)
+        for _ in range(SHIELD_ABSORB_COOLDOWN):
+            ok, _ = engine.combat_action("fire_lasers")
+            self.assertTrue(ok)
+        self.assertEqual(engine.state.active_combat.absorb_cooldown, 0)
+        ok, msg = engine.combat_action("shield_absorb")
+        self.assertTrue(ok, "the capacitors must recharge after three other actions")
+
+    def test_absorb_cannot_sustain_the_fight_forever(self):
+        engine = self._engine()
+        enemy_hull = engine.state.active_combat.enemy_hull
+        for _ in range(9):
+            if engine.state.active_combat is None:
+                break
+            action = ("shield_absorb"
+                      if engine.state.active_combat.absorb_cooldown == 0 else "fire_lasers")
+            ok, _ = engine.combat_action(action)
+            self.assertTrue(ok)
+        self.assertIsNotNone(engine.state.active_combat)
+        self.assertLess(engine.state.active_combat.enemy_hull, enemy_hull,
+                        "a greedy absorb rotation must still damage the enemy")
+
+    def test_legacy_combat_payload_defaults_absorb_ready(self):
+        engine = self._engine()
+        payload = engine.state.active_combat.to_dict()
+        payload.pop("absorb_cooldown")
+        self.assertEqual(CombatEncounter.from_dict(payload).absorb_cooldown, 0)
 
 
 if __name__ == "__main__":

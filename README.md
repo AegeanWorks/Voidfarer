@@ -150,8 +150,8 @@ voidfarer/
 │   ├── ai_play.py        <- headless AI campaign with mechanic coverage
 │   ├── chaos_fuzz.py     <- random-action engine fuzz with invariant checks
 │   ├── endurance_check.py<- segmented long-run campaign with reload checks
-│   ├── mechanics_gate.py <- Phase 4 proof: coverage vs baseline + invariant fuzz
-│   ├── mechanics_baseline.json <- pinned 180-step families, successes and refusal budget
+│   ├── mechanics_gate.py <- Phase 4 proof vs committed baseline + invariant fuzz
+│   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
 └── tests/                <- unit & integration test suite (217 suites)
 ```
@@ -405,9 +405,9 @@ ship mods and research) and checks every state against its declared bounds. With
 twenty seeds with 400 round trips produced zero crashes, zero breaches and zero
 save drift.
 
-A 10,000-step endurance run plays twenty 500-step segments and saves, reloads and
-field-compares the universe between every one: 0 errors, 0 save drift, 104 mechanic
-families. `tools/endurance_check.py` reproduces it with any seed and segment size.
+A 10,000-step endurance run plays twenty 500-step segments, saving, reloading and
+comparing the universe between each: 0 errors, 0 drift, 104 families.
+`tools/endurance_check.py` reproduces it.
 
 ```bash
 python tools/ai_play.py --steps 180           # human-readable mechanic coverage
@@ -423,16 +423,16 @@ mechanic families, succeeds on 59 endpoints, attempts 69 and reports **zero cove
 gaps**: every POST route in `/api/agent/actions` is either exercised or listed in
 `CONTEXT_ACTIONS` with a reason (lifecycle, prompt-driven or content the run cannot build). `tests/test_agent_play.py` fails if a new endpoint appears with neither, and pins a digest of the
 whole exemption list so growing it is a visible change. The run is deterministic, so the gate
-compares it against the committed `tools/mechanics_baseline.json`: a family that disappears or
-thins, a previously successful endpoint that starts being refused, or a refusal spike beyond the
-pinned allowance fails `python tools/mechanics_gate.py` even though the route was still attempted
-(ADR-462). Refresh the baseline with `--write-baseline` after an intentional route change. Story chapters are flown on the
+compares it with `tools/mechanics_baseline.json`: a lost or thinner family,
+a previously successful endpoint that starts refusing, or a refusal spike beyond the pinned
+allowance fails `python tools/mechanics_gate.py` even though the route was still attempted
+(ADR-462); refresh it with `--write-baseline` after an intentional change. Story chapters are flown on the
 route published in the `/api/state` snapshot, and a chapter standing in its target system is
 resolved before any dock trip can carry the ship away. In the 2,000-step campaign the Act IV
 void beat also dives into the Hollow Between at the Cygnus horizon and surfaces again, which
-exercises the void lanes without losing the chapter orbit. The captain also buys a repair paste
-and an ECM decoy at station terminals, uses the paste when the hull is hurt, and deploys the decoy
-as a guaranteed escape when the tank is too low for a flee or after an evasive burn is spent.
+exercises the void lanes without losing the chapter orbit. It buys a repair paste
+and an ECM decoy at terminals, uses the paste when hurt, and spends the decoy as a
+guaranteed escape when the tank cannot pay for a flee or the burn is gone.
 It also hires a marine, so a crippled, shieldless enemy can be boarded and taken as a prize.
 
 After Act VI the same captain keeps playing: it rebuilds a devastated world (credits or
@@ -562,6 +562,8 @@ Heat above 70% derates subsystem power; critical heat damages hull and core inte
 Sector modifiers (`ion_storm`, `nebula_drift`, `quantum_tide`, etc.) alter jump fuel,
 scan yield, encounter risk, trade margins and reactor cooling. Structural refits use five
 slots (`frame`, `reactor_core`, `thermal`, `drive`, `ops`) and apply explicit trade-offs.
+`combat absorb` overcharges the deflector capacitors for a burst save, then needs three
+other action rounds to recharge, so it can blunt a barrage but cannot tank a fight forever.
 
 ### 18. Commander, Empire, Diplomacy & Fleet Manager
 ```bash

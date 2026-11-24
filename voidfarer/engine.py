@@ -16,6 +16,7 @@ from typing import Any, Callable, Sequence
 from voidfarer.enemies import (
     ENEMY_ARCHETYPES,
     EXECUTE_DAMAGE_MULTIPLIER,
+    SHIELD_ABSORB_COOLDOWN,
     TACHYON_LANCE_HULL_DAMAGE,
     choose_enemy_intent,
     generate_system_enemy,
@@ -6702,6 +6703,14 @@ class SimulationEngine:
                 strike_desc = f"Tactical Coolant Vent: {purge_msg}"
 
             elif action == "shield_absorb":
+                # The capacitor burst is a save, not a stance: three other action rounds
+                # must pass between overcharges, so a low-damage enemy cannot be tanked
+                # forever while the fight stands still (ADR-463).
+                if combat.absorb_cooldown > 0:
+                    return False, (
+                        "Shield capacitors still recharging "
+                        f"({combat.absorb_cooldown} more action(s) before the next absorb)."
+                    )
                 boost = 30 + (25 if "dreadnought_tactics" in self.state.ship.mastery.specializations else 0)
                 new_shield = min(self.state.ship.max_shield, new_shield + boost)
                 mitigated = max(1, int(combat.enemy_damage * 0.35 * (EXECUTE_DAMAGE_MULTIPLIER if intent == "execute" else 1.0)))
@@ -6750,6 +6759,7 @@ class SimulationEngine:
                     captain_gambit_used=combat.captain_gambit_used,
                     captain_evasion_bonus=combat.captain_evasion_bonus,
                     enemy_engines_disabled=enemy_engines_disabled,
+                    absorb_cooldown=SHIELD_ABSORB_COOLDOWN,
                 )
                 new_log = list(self.state.ship.flight_log[-19:]) + [msg]
                 new_ship = self._clone_ship(hull=new_hull, shield=new_shield, reactor=combat_reactor, tactical_combo=new_combo, streak=new_streak, flight_log=tuple(new_log[-20:]))
@@ -6776,7 +6786,9 @@ class SimulationEngine:
                         new_hull = max(0, new_hull - (dmg - new_shield))
                         new_shield = 0
                     msg = f"Evasive burn failed! Suffered {dmg} damage during high-G maneuver."
-                    new_combat = combat
+                    new_combat = replace(
+                        combat, absorb_cooldown=max(0, combat.absorb_cooldown - 1)
+                    )
                 if new_hull <= 0:
                     return self._combat_defeat(combat, note=msg, fuel=new_fuel)
                 new_log = list(self.state.ship.flight_log[-19:]) + [msg]
@@ -7154,6 +7166,7 @@ class SimulationEngine:
                 captain_gambit_used=combat.captain_gambit_used,
                 captain_evasion_bonus=combat.captain_evasion_bonus,
                 enemy_engines_disabled=enemy_engines_disabled,
+                absorb_cooldown=max(0, combat.absorb_cooldown - 1),
             )
 
             new_log = list(self.state.ship.flight_log[-19:]) + [msg]
