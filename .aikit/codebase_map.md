@@ -9,8 +9,8 @@
 - **Total Python Modules**: `283`
 - **Total Classes**: `658`
 - **Total Top-Level Functions**: `612`
-- **Total Class Methods**: `3566`
-- **Total Source Lines**: `76716`
+- **Total Class Methods**: `3570`
+- **Total Source Lines**: `76778`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -876,7 +876,7 @@
 ### [`tests/test_capture_window.py`](tests/test_capture_window.py)
 > *A healthy marine holds fire to open a boarding window (ADR-450).*
 
-**Size**: `100` lines
+**Size**: `145` lines
 
 **Classes:**
 - `class CaptureWindowTest`
@@ -886,7 +886,11 @@
   - Method `.test_no_marine_means_no_holding_fire()`
   - Method `.test_an_injured_marine_means_no_holding_fire()`
   - Method `.test_live_shields_still_get_the_ion_pulse()`
-  - Method `.test_the_chip_budget_runs_out()`
+  - Method `.test_the_chip_chain_ends_at_the_boarding_window()`
+  - Method `.test_a_large_hull_keeps_chipping_past_the_old_six_strike_budget()`
+  - Method `.test_the_chip_chain_reaches_the_window_within_the_hard_cap()`
+  - Method `.test_a_hull_too_large_for_the_cap_falls_back_to_lasers()`
+  - Method `.test_a_banked_privateer_stops_holding_fire()`
   - Method `.test_a_crippled_enemy_is_boarded_not_chipped()`
   - Method `.test_survival_outranks_capture()`
   - Method `.test_the_capture_milestones_are_unchanged()`
@@ -5997,7 +6001,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4450` lines
+**Size**: `4467` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*

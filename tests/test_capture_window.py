@@ -46,7 +46,7 @@ class CaptureWindowTest(unittest.TestCase):
         self.assertEqual(_captain()._choose(7)[1]["action"], "target_weapons")
 
     def test_the_chip_is_repeatable_after_the_weapon_cut(self):
-        captain = _captain()
+        captain = _captain(enemy_hull=80)
         actions = [captain._choose(7)[1]["action"] for _ in range(3)]
         self.assertEqual(
             actions,
@@ -74,14 +74,59 @@ class CaptureWindowTest(unittest.TestCase):
         captain = _captain(enemy_shield=40, enemy_hull=32)
         self.assertEqual(captain._choose(7)[1]["action"], "target_shields")
 
-    def test_the_chip_budget_runs_out(self):
+    def test_the_chip_chain_ends_at_the_boarding_window(self):
+        # 32 of 100 hull sits two points above the 30-hull window: one braced
+        # strike is enough, so the captain must board instead of firing.
         captain = _captain()
-        for _ in range(AiCaptain.CAPTURE_CHIP_LIMIT):
+        self.assertIn(
+            captain._choose(7)[1]["action"],
+            ("target_weapons", "target_subsystem"),
+        )
+        captain.state["active_combat"]["enemy_hull"] = 24
+        self.assertEqual(captain._choose(7)[1]["action"], "board_enemy")
+
+    def test_a_large_hull_keeps_chipping_past_the_old_six_strike_budget(self):
+        # Seed 8's traced fight: six strikes leave an 86-hull enemy at 31, one
+        # braced strike above the 25-hull window, and six was the whole budget.
+        captain = _captain(enemy_hull=31, enemy_max_hull=86)
+        captain.capture_chips["c1"] = 6
+        self.assertIn(
+            captain._choose(7)[1]["action"],
+            ("target_weapons", "target_subsystem"),
+        )
+
+    def test_the_chip_chain_reaches_the_window_within_the_hard_cap(self):
+        window = int(86 * 0.30)
+        captain = _captain(enemy_hull=86, enemy_max_hull=86)
+        hull = 86
+        chips = 0
+        while hull > window:
+            action = captain._choose(7)[1]["action"]
             self.assertIn(
-                captain._choose(7)[1]["action"],
+                action,
                 ("target_weapons", "target_subsystem"),
+                f"hull {hull} of 86 still above the {window} window",
             )
+            chips += 1
+            self.assertLessEqual(chips, AiCaptain.CAPTURE_CHIP_MAX)
+            hull -= AiCaptain.CAPTURE_CHIP_WORST_DAMAGE
+            captain.state["active_combat"]["enemy_hull"] = hull
+        self.assertEqual(captain._choose(7)[1]["action"], "board_enemy")
+
+    def test_a_hull_too_large_for_the_cap_falls_back_to_lasers(self):
+        captain = _captain(enemy_hull=1000, enemy_max_hull=1000)
+        captain.capture_chips["c1"] = AiCaptain.CAPTURE_CHIP_MAX
         self.assertEqual(captain._choose(7)[1]["action"], "fire_lasers")
+
+    def test_a_banked_privateer_stops_holding_fire(self):
+        # Seed 8 banked privateer and then spent the campaign clock on ten
+        # captures, losing freight baron; one prize is the whole target.
+        captain = _captain(enemy_hull=31, enemy_max_hull=86)
+        captain.state["stats"] = {"ships_captured": 1}
+        self.assertEqual(captain._choose(7)[1]["action"], "fire_lasers")
+        crippled = _captain(enemy_hull=20)
+        crippled.state["stats"] = {"ships_captured": 1}
+        self.assertNotEqual(crippled._choose(7)[1]["action"], "board_enemy")
 
     def test_a_crippled_enemy_is_boarded_not_chipped(self):
         captain = _captain(enemy_hull=20)

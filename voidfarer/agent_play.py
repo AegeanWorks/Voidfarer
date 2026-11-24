@@ -154,8 +154,9 @@ class AiCaptain:
     # A runaway guard, not a comfort limit: the CLI honours any request up to this bound
     # and reports when it has to clamp (ADR-341). The last codex entries are step-bound,
     # so the ceiling sits above the campaign length they need rather than at it
-    # (ADR-453).
-    MAX_STEPS = 5000
+    # (ADR-453). The capture thread added a little campaign length at the tail, and seed
+    # 8 banks its last entry at 6,000 steps, so the guard clears that (ADR-460).
+    MAX_STEPS = 6000
     # Affordability gates can pass later (contracts pay out), so a refused action is
     # retried after a cooldown instead of being written off for the whole run (ADR-345).
     REFUSAL_RETRY_STEPS = 40
@@ -323,10 +324,16 @@ class AiCaptain:
     # victories. Boarding is the only capture path, so a marine aboard holds fire and
     # chips the hull into the 30% boarding window (ADR-450). Warlord needs more fights
     # than a peaceful tour ever meets, so the post-story captain hunts the riskiest
-    # lane (ADR-451).
+    # lane (ADR-451). The chain keeps striking while the hull is above the window
+    # instead of stopping at a fixed count: seed 8's 86-hull fight stopped at 31
+    # after six strikes, one braced strike above the 25-hull window, and the next
+    # laser killed the prize (ADR-460). The hard cap still ends a chain on a hull
+    # too large to cripple; at the engine's worst braced strike of 8 (15 times the
+    # 0.55 brace guard, floored) it reaches every hull up to about 274.
     CAPTURE_TARGET = 1
     WARLORD_TARGET = 15
-    CAPTURE_CHIP_LIMIT = 6
+    CAPTURE_CHIP_WORST_DAMAGE = 8
+    CAPTURE_CHIP_MAX = 24
     WARLORD_JUMP_LIMIT = 30
     # A hop that empties the tank can strand the hunt in a system with no volatile body
     # and no dock, where it can never refuel or leave (measured on seed 42) (ADR-452).
@@ -1093,18 +1100,28 @@ class AiCaptain:
             and str(member.get("status")) == "active"
             and int(member.get("injury_ticks") or 0) == 0
         ]
-        if enemy_shield <= 0 and enemy_hull * 10 <= enemy_max_hull * 3 and "board_enemy" not in used:
+        # Mirror the engine's own boarding-window arithmetic exactly, so the agent
+        # never strikes an enemy the engine would already let it board. The privateer
+        # milestone wants one prize: once it is banked, holding fire only spends the
+        # campaign clock (seed 8 lost freight baron to ten captures), so later fights
+        # keep the fast laser path (ADR-460).
+        crippled_at = max(1, int(enemy_max_hull * 0.30))
+        captured = int((self.state.get("stats") or {}).get("ships_captured") or 0)
+        holding = captured < self.CAPTURE_TARGET
+        if (holding and enemy_shield <= 0 and enemy_hull <= crippled_at
+                and "board_enemy" not in used):
             if marines:
                 return pick("board_enemy")
         # A capture needs the hull intact below 30%, and a laser aimed from any hull
         # above that can kill the prize outright: measured fights ended the moment the
         # shields fell, with no hull damage ever recorded (ADR-450). With a marine
-        # aboard, hold fire and chip the hull with low-damage strikes instead, bounded
-        # by CAPTURE_CHIP_LIMIT; the first chip also cuts enemy firepower 40%.
-        if marines and enemy_shield <= 0 and enemy_hull * 10 > enemy_max_hull * 3:
+        # aboard, hold fire and chip the hull with low-damage strikes until the
+        # window opens or the hard cap ends the chain; the first chip also cuts
+        # enemy firepower 40% (ADR-460).
+        if holding and marines and enemy_shield <= 0 and enemy_hull > crippled_at:
             combat_id = str(combat.get("id") or "combat")
             chips = self.capture_chips.get(combat_id, 0)
-            if chips < self.CAPTURE_CHIP_LIMIT:
+            if chips < self.CAPTURE_CHIP_MAX:
                 self.capture_chips[combat_id] = chips + 1
                 if "target_weapons" not in used:
                     return pick("target_weapons")
