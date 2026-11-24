@@ -1,11 +1,13 @@
 """Unit and integration tests for Cadet Flight Academy and The Precursor Cipher story campaign."""
 
 import http.client
+import io
 import json
 import os
 import tempfile
 import threading
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -447,6 +449,32 @@ class TestStoryAndTutorial(unittest.TestCase):
         self.assertGreaterEqual(passives["max_hull"], 15.0)
         self.assertGreater(passives["trade_margin"], 1.0)
         self.assertGreaterEqual(passives["shield_cap"], 35.0)
+
+    def test_an_unresolved_choice_does_not_preview_its_outcome(self):
+        # The dilemma stayed a menu because the static catalog published each
+        # choice's outcome_text and follow-up transmission before the decision
+        # (ADR-465). The result must arrive only after the choice is made.
+        snapshot = self.engine.get_status_snapshot()
+        chapter = snapshot["story_chapters_map"]["act1_ghost_signal"]
+        self.assertTrue(chapter["choices"])
+        for choice in chapter["choices"]:
+            self.assertNotIn("outcome_text", choice)
+            self.assertNotIn("consequence_summary", choice)
+            self.assertNotIn("follow_up", choice)
+        status = self.engine.story_status()
+        self.assertTrue(all("locked" in c and "lock_reason" in c for c in status["choices"]),
+                        "lock reasons stay a documented feature")
+
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            self.assertEqual(cmd_story(self.engine, self.storage, ["story"]), 0)
+        self.assertNotIn("Coalition patrol corvettes bolster", buffer.getvalue(),
+                         "the CLI must not print the outcome before the decision")
+
+        ok, msg = self.engine.make_story_choice("choice_vance_telemetry")
+        self.assertTrue(ok, msg)
+        self.assertIn("Coalition patrol corvettes bolster", msg,
+                      "the resolved outcome must still reach the player")
 
     def test_cli_tutorial_and_story_commands(self):
         # cmd_tutorial status

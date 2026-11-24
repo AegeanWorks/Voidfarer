@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `283`
 - **Total Classes**: `661`
-- **Total Top-Level Functions**: `618`
-- **Total Class Methods**: `3597`
-- **Total Source Lines**: `77362`
+- **Total Top-Level Functions**: `619`
+- **Total Class Methods**: `3598`
+- **Total Source Lines**: `77405`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -5138,7 +5138,7 @@
 ### [`tests/test_story.py`](tests/test_story.py)
 > *Unit and integration tests for Cadet Flight Academy and The Precursor Cipher story campaign.*
 
-**Size**: `893` lines
+**Size**: `921` lines
 
 **Classes:**
 - `class TestStoryAndTutorial`
@@ -5157,6 +5157,7 @@
   - Method `.test_story_serialization_roundtrip()`
   - Method `.test_story_target_system_enforcement_and_full_campaign()`
   - Method `.test_relic_passive_multipliers_integration()`
+  - Method `.test_an_unresolved_choice_does_not_preview_its_outcome()`
   - Method `.test_cli_tutorial_and_story_commands()`
   - Method `.test_cli_main_entrypoint()`
 - `class TestServerStoryAndTutorial`
@@ -6267,7 +6268,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `4957` lines
+**Size**: `4956` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6529,7 +6530,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11401` lines
+**Size**: `11417` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -6787,6 +6788,7 @@
 
 **Functions:**
 - `def static_catalogs()` - *Build the code-constant catalogs once per process; callers must treat them as read-only.*
+- `def _public_story_chapter(chapter)` - *A chapter as an undecided client may see it (ADR-465).*
 - `def _positive_quantity(value)` - *Accept only a positive int; bool is not a count and floats/strings never truncate.*
 - `def _cargo_cost_after(previous_cargo, previous_cost, cargo)` - *Carry the paid basis of held cargo through any mutation outside a market trade.*
 

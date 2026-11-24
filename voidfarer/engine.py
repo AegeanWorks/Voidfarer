@@ -419,10 +419,26 @@ def static_catalogs() -> dict[str, Any]:
         "outpost_catalog": [t.to_dict() for t in OUTPOST_TYPES],
         "outpost_modules": OUTPOST_MODULE_CATALOG,
         "outpost_specializations": OUTPOST_SPECIALIZATIONS,
-        "story_chapters": [c.to_dict() for c in CAMPAIGN_CHAPTERS],
-        "story_chapters_map": {c.id: c.to_dict() for c in CAMPAIGN_CHAPTERS},
+        "story_chapters": [_public_story_chapter(c) for c in CAMPAIGN_CHAPTERS],
+        "story_chapters_map": {c.id: _public_story_chapter(c) for c in CAMPAIGN_CHAPTERS},
         "weapons": weapon_catalog(),
     }
+
+
+def _public_story_chapter(chapter: StoryChapter) -> dict[str, Any]:
+    """A chapter as an undecided client may see it (ADR-465).
+
+    outcome_text, consequence_summary and the follow-up transmission are the
+    resolved results. They stay in the engine's chapter data and reach the player
+    through the choice message and flight log after the decision; publishing them
+    in the snapshot turned a dilemma into a menu of known payoffs.
+    """
+    data = chapter.to_dict()
+    for choice in data.get("choices") or []:
+        choice.pop("outcome_text", None)
+        choice.pop("consequence_summary", None)
+        choice.pop("follow_up", None)
+    return data
 
 
 def _positive_quantity(value: Any) -> int | None:

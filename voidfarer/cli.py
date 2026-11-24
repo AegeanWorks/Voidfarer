@@ -2642,7 +2642,6 @@ def cmd_story(engine: SimulationEngine, storage: StorageManager, parts: list[str
                 print(f"    {RED}🔒 LOCKED - {reason}{RESET}")
             else:
                 print(f"  • {BOLD}{c.id}{RESET}{cost_str}: {c.label}")
-                print(f"    {DIM}{c.consequence_summary}{RESET}")
         print(f"\n{CYAN}Type: story choose <choice_id>{RESET} to resolve this encounter.")
     elif chap.completed:
         print(f"\n{GREEN}Chapter completed.{RESET} Follow navigational beacons to advance.")
