@@ -4,23 +4,6 @@
   "checkpoints": [
     {
       "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'six-seed-verify' completed successfully.",
-      "head": "eba018b53a6a8e4c53540ba9ce64339d10e1ed0c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "six-seed-verify",
-      "timestamp": 1795483029.901006,
-      "timestamp_str": "2026-11-24 04:17:09"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
       "description": "[1/2] Make survey revisits use fresh scan state and stop the seed 11 churn",
       "files_affected": [],
       "impact_assessment": {
@@ -369,6 +352,17 @@
       "task_id": "chore-1795555806",
       "timestamp": 1795555806.9032705,
       "timestamp_str": "2026-11-25 00:30:06"
+    },
+    {
+      "agent": "kilo:goal",
+      "chore": true,
+      "description": "record the guard-viewport audit sweep",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795556656",
+      "timestamp": 1795556656.9951062,
+      "timestamp_str": "2026-11-25 00:44:16"
     }
   ]
 }
