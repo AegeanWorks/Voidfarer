@@ -1,85 +1,7 @@
 {
   "version": 1,
-  "active_task": {
-    "task_id": "seed11-gaps",
-    "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795550077.3642728,
-    "owner": "kilo:goal",
-    "lease_until": 1795557277.3642728,
-    "started_by": "kilo:goal",
-    "continuations": [],
-    "workspaces": [
-      {
-        "name": "voidfarer",
-        "path": "projects/voidfarer"
-      }
-    ],
-    "completed_at": 1795550350.8367767,
-    "completed_head": "f98f2697cf1a8a89e8b065385bd8a13cc351710e",
-    "completed_tree": "7ac5dc35ff0c717ce599d7ac535c8060a4478bae"
-  },
+  "active_task": null,
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'perf-rust-shards' completed successfully.",
-      "head": "de29d1186ece74f6de27d0ec25334fdb1f164d77",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "perf-rust-shards",
-      "timestamp": 1795479031.7607546,
-      "timestamp_str": "2026-11-24 03:10:31"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/2] Verify all six benchmark seeds still reach a complete codex",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Confirms the campaign-wide codex completion the project's ADRs claim, or finds the next concrete gap",
-        "mitigation": "six 5,000-step runs through the same engine-state probe, 0-error assertion per seed, and the unchanged 180-step gate",
-        "risks": "contract: read-only measurement through the existing probe; dependency: none; concurrency: six sequential campaigns share the host; state: none",
-        "why": "ADR-454..456 were measured on seeds 1 and 42 only; the survey revisit and full-hold sale changes shift the step clock and could regress the other four benchmark seeds"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c7dc1e4349d443ff55bdf717ea82f95203fd3eb57c1cc0f7d54bfe581a6b1198",
-      "status": "in_progress",
-      "task_id": "six-seed-verify",
-      "timestamp": 1795479409.7773938,
-      "timestamp_str": "2026-11-24 03:16:49",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "[1/1] Six 5,000-step seeds measured with the engine-state probe: 1/2/6/11? seeds 1, 2, 6, 11 measured before the new ADR-456 change: 1=62, 2=62, 6=62, 42=62; after ADR-456 seeds 2/6=62, 8=61 (privateer), 11=57 (survey, freight, relic lost). Diagnosis: seed 11's sweep burned 16 jumps across 17 systems with 0 surveys because revisits used a stale galaxy cache and immediately re-jumped from already-scanned systems. Verification found a real regression; the fix task follows. checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "six-seed-verify",
-      "timestamp": 1795483025.5900257,
-      "timestamp_str": "2026-11-24 04:17:05",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "delivery": {
@@ -402,6 +324,51 @@
       "task_id": "chore-1795552282",
       "timestamp": 1795552282.3020976,
       "timestamp_str": "2026-11-24 23:31:22"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] The Commerce tab explains an absent market instead of rendering a blank table: at a non-dockable body the market table shows a dock-your-ship hint, and at a dock whose terminal quotes nothing it says the terminal is empty. Failing-first test plus a real-Edge before/after pair captured by one harness at 1280x720.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A player parked at a wilderness body learns why Commerce is empty and what to do next; the fix is two lines of render logic and cannot change any trade action",
+        "mitigation": "failing-first DOM contract test for both variants, the existing category empty-state case kept separate, real-Edge before/after pair from one harness, ui verify, full suite, mechanics gate and aikit check",
+        "risks": "contract: cockpit rendering only, no engine or API change; dependency: none; concurrency: none; state: none (reads market_quotes and orbiting_body.station_dockable); the existing category-filter empty row must keep its own message",
+        "why": "A real-Edge capture at Sol Debris Field (sol_body_2, station_dockable false) shows the Commerce tab with 0 rows and no text at all: the table silently renders empty whenever market_quotes is empty, which is exactly the unexplained Commerce dead end ADR-275 recorded and left open"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "8b16a37c385687bc65f069cadc03ac644de67f545fe9def1d3b123276bc60641",
+      "status": "in_progress",
+      "task_id": "market-empty-state",
+      "timestamp": 1795554496.075858,
+      "timestamp_str": "2026-11-25 00:08:16",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "Task 'market-empty-state' abandoned: Reset by user/agent",
+      "phase": "abandoned",
+      "phase_num": 2,
+      "status": "abandoned",
+      "task_id": "market-empty-state",
+      "timestamp": 1795555350.1809225,
+      "timestamp_str": "2026-11-25 00:22:30"
+    },
+    {
+      "agent": "kilo:goal",
+      "chore": true,
+      "description": "record the Commerce dead-end false positive",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795555806",
+      "timestamp": 1795555806.9032705,
+      "timestamp_str": "2026-11-25 00:30:06"
     }
   ]
 }
