@@ -105,6 +105,7 @@ from voidfarer.exploration import (
 from voidfarer.economy import (
     MAX_STOCK,
     MIN_STOCK,
+    TRADE_SALE_MARGIN_CAP,
     calculate_dynamic_market_quote,
     faction_standing_price_factor,
     generate_initial_economy,
@@ -5287,9 +5288,18 @@ class SimulationEngine:
         return max(0.25, margin_mult), corp_mult
 
     def net_sell_price(self, commodity_id: str, quoted: int) -> int:
-        """What one unit of a normal sale pays after the margin and specialty multipliers."""
+        """What one unit of a normal sale pays after the capped margin and specialty factor."""
+        return int(quoted * self._sale_factor(commodity_id))
+
+    def _sale_factor(self, commodity_id: str) -> float:
+        """The combined sale factor shared by both sale paths and the display (ADR-464).
+
+        Trade-margin and corporate-specialty bonuses multiplied on the gross quote ran
+        to ~1.63x at a maxed Trade skill, so the product is capped here; the market
+        sale, the depot sale and ``net_sell_price`` all read this one value.
+        """
         margin_mult, corp_mult = self._sale_multipliers(commodity_id)
-        return int(quoted * margin_mult * corp_mult)
+        return min(TRADE_SALE_MARGIN_CAP, margin_mult * corp_mult)
 
     def trade(self, commodity_id: str, quantity: int, is_buy: bool) -> tuple[bool, str]:
         """Execute buy or sell commodity order at orbiting market."""
@@ -5372,13 +5382,19 @@ class SimulationEngine:
                 if owned < quantity:
                     return False, f"Insufficient inventory: you have {owned} units, tried to sell {quantity}."
 
+                sale_factor = self._sale_factor(commodity_id)
                 margin_mult, corp_mult = self._sale_multipliers(commodity_id)
                 corp_note = ""
+                if sale_factor < margin_mult * corp_mult - 1e-9:
+                    corp_note = f" [combined bonus capped at x{TRADE_SALE_MARGIN_CAP:.2f}]"
                 dom_corp_id = self.current_system.dominant_corp
                 if dom_corp_id:
                     corp = get_corporation(dom_corp_id)
                     if corp and corp.specialty_commodity == commodity_id:
-                        corp_note = f" [{corp.name} specialty: +{int(corp.bonus_trade_margin*100)}%]"
+                        corp_note = (
+                            f" [{corp.name} specialty: +{int(corp.bonus_trade_margin*100)}%]"
+                            f"{corp_note}"
+                        )
                         new_corp_standings[dom_corp_id] = min(100, new_corp_standings.get(dom_corp_id, 0) + 2)
 
                 # Lawful commerce slightly boosts local faction relations
@@ -5418,7 +5434,7 @@ class SimulationEngine:
                     avg_base_sell = base_revenue / quantity
                 else:
                     avg_base_sell = quote.sell_price
-                bonus_sell = int(avg_base_sell * margin_mult * corp_mult)
+                bonus_sell = int(avg_base_sell * self._sale_factor(commodity_id))
                 if local_bought > 0:
                     resold_local = min(quantity, local_bought)
                     resold_import = quantity - resold_local
@@ -9327,26 +9343,7 @@ class SimulationEngine:
                 faction_standing=standing,
                 trade_pact=self.trade_pact_active(sys_faction_id),
             )
-            passives = calculate_passive_multipliers(self.state.ship)
-            equipment = self._combined_equipment()
-            map_trade_bonus = float(self._map_effects()["trade_margin"])
-            faction_perks = get_faction_service_perks(sys_faction_id, standing)
-            margin_mult = passives.get("trade_margin", 1.0) * (
-                1.0
-                + equipment["trade_margin"]
-                + map_trade_bonus
-                + len(self.state.ship.allies) * 0.05
-                + self._skill("trade")
-                + float(faction_perks["trade_margin"])
-            )
-            margin_mult = max(0.25, margin_mult)
-            corp_mult = 1.0
-            dom_corp_id = self.current_system.dominant_corp
-            if dom_corp_id:
-                corp = get_corporation(dom_corp_id)
-                if corp and corp.specialty_commodity == item_id:
-                    corp_mult = 1.0 + corp.bonus_trade_margin
-            unit_sell = min(max(1, quote.buy_price - 1), int(quote.sell_price * margin_mult * corp_mult))
+            unit_sell = min(max(1, quote.buy_price - 1), int(quote.sell_price * self._sale_factor(item_id)))
             revenue = unit_sell * quantity
             # Update local system stockpile in economy
             econ_markets = dict(self.state.economy.markets)

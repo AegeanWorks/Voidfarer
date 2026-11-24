@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `283`
-- **Total Classes**: `660`
-- **Total Top-Level Functions**: `617`
-- **Total Class Methods**: `3592`
-- **Total Source Lines**: `77290`
+- **Total Classes**: `661`
+- **Total Top-Level Functions**: `618`
+- **Total Class Methods**: `3597`
+- **Total Source Lines**: `77362`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -2490,7 +2490,7 @@
 ### [`tests/test_equipment_bonuses.py`](tests/test_equipment_bonuses.py)
 > *Regression tests for hardware module stat bonuses and chassis specialty perks.*
 
-**Size**: `175` lines
+**Size**: `179` lines
 
 **Classes:**
 - `class TestEquipmentBonusAggregation` - *Verify the pure aggregation rules without touching engine state.*
@@ -4739,17 +4739,23 @@
 ---
 
 ### [`tests/test_sell_price_net.py`](tests/test_sell_price_net.py)
-> *The Commerce quote reports what a sale actually pays (ADR-282).*
+> *The Commerce quote reports what a sale actually pays (ADR-282, ADR-464).*
 
-**Size**: `53` lines
+**Size**: `119` lines
 
 **Classes:**
 - `class SellPriceNetTests`
   - Method `.test_net_price_matches_a_one_unit_sale_for_every_commodity()`
   - Method `.test_cli_market_prints_the_net_price()`
+- `class TradeMarginCapTests` - *A maxed margin and a corporate specialty cannot stack past the cap (ADR-464).*
+  - Method `.test_the_fixture_really_exceeds_the_cap()`
+  - Method `.test_the_snapshot_net_price_is_capped()`
+  - Method `.test_a_capped_sale_pays_the_displayed_net()`
+  - Method `.test_a_depot_sale_obeys_the_cap()`
 
 **Functions:**
 - `def _docked_engine(cargo)`
+- `def _maxed_specialty_engine()` - *A maxed Trade skill at the dominant corporation's specialty commodity.*
 
 ---
 
@@ -6461,7 +6467,7 @@
 ### [`voidfarer/economy.py`](voidfarer/economy.py)
 > *Dynamic Global Economy, supply/demand simulation, economic events, and galactic trade network.*
 
-**Size**: `504` lines
+**Size**: `509` lines
 
 **Functions:**
 - `def generate_initial_economy(systems, rng)` - *Construct baseline economy state with localized stockpiles and initial macroeconomic conditions.*
@@ -6523,7 +6529,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11404` lines
+**Size**: `11401` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -6674,7 +6680,8 @@
   - Method `.get_quantum_automation_report()`
   - Method `._run_quantum_automation()` - *Ship surplus cargo along the best qualifying route on a cooldown.*
   - Method `._sale_multipliers(commodity_id)` - *The trade-margin and corporate-specialty multipliers a sale of this commodity here earns.*
-  - Method `.net_sell_price(commodity_id, quoted)` - *What one unit of a normal sale pays after the margin and specialty multipliers.*
+  - Method `.net_sell_price(commodity_id, quoted)` - *What one unit of a normal sale pays after the capped margin and specialty factor.*
+  - Method `._sale_factor(commodity_id)` - *The combined sale factor shared by both sale paths and the display (ADR-464).*
   - Method `.trade(commodity_id, quantity, is_buy)` - *Execute buy or sell commodity order at orbiting market.*
   - Method `._destination_market_body(system)`
   - Method `._quantum_fee(commodity, quantity, jumps)`

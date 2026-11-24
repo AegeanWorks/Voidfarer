@@ -104,11 +104,15 @@ class TestEngineEquipmentIntegration(unittest.TestCase):
     def _sell_revenue(self, ship_class):
         engine = SimulationEngine(seed=42)
         engine.orbit("sol_body_1")
+        # Medicines are not Hyperion Dynamics' Sol specialty, so this measures the
+        # chassis margin alone; the combined margin and specialty factor is capped at
+        # 1.30x (ADR-464) and would mask a 15% chassis step on titanium. A higher unit
+        # price keeps the integer sale rounding inside the 1% delta.
         engine.state = engine._clone_state(
-            ship=engine._clone_ship(ship_class=ship_class, cargo={"titanium": 5})
+            ship=engine._clone_ship(ship_class=ship_class, cargo={"medicines": 5})
         )
         before = engine.state.ship.credits
-        ok, _ = engine.trade("titanium", 1, is_buy=False)
+        ok, _ = engine.trade("medicines", 1, is_buy=False)
         self.assertTrue(ok)
         return engine.state.ship.credits - before
 

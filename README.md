@@ -680,11 +680,11 @@ Tests are the fast proof; `tools/ui_inventory.py`, `tools/ui_audit.py` and `tool
 
 ## 🛡️ Architecture & Resilience Guarantees
 
-1. **Zero External Dependencies**: Built entirely on standard Python modules.
-2. **Power-Loss Recovery (PRINCIPLE-013)**: State saves use atomic replacement with file descriptor `fsync`, shadow `.bak` backups, and automatic quarantine of corrupt payloads.
+1. **Zero External Dependencies**: standard Python modules only.
+2. **Power-Loss Recovery (PRINCIPLE-013)**: atomic replacement with `fsync`, `.bak` shadows and corrupt-payload quarantine.
 3. **Fast Test Verification**: The full suite runs in about a minute (`python -m unittest discover`).
-4. **Windows Only**: Windows 10/11, batch launchers, PowerShell-aware console UTF-8, and Windows paths; no Linux/macOS branches or OS-independent claims.
-5. **Realistic Mechanics & Economic Integrity**: anti-arbitrage guards, faction tariffs, cargo-volume refit gates, fuel efficiency and cockpit parity.
+4. **Windows Only**: Windows 10/11, batch launchers, UTF-8 console and Windows paths; no Linux/macOS branches or OS-independent claims.
+5. **Realistic Mechanics & Economic Integrity**: anti-arbitrage guards, faction tariffs, cargo-volume refit gates, fuel efficiency and cockpit parity. Trade and specialty bonuses cap at 1.30x so the hull ladder matters.
 
 <!-- aegean:brand-assets:start -->
 ## 🎨 Brand Assets

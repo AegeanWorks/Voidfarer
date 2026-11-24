@@ -194,6 +194,11 @@ MAX_STOCK = 300
 ARCHETYPE_SWING = 0.55
 STOCK_FACTOR_MIN = 0.85
 STOCK_FACTOR_MAX = 1.20
+# A sale's combined trade-margin and corporate-specialty factor is capped here. The
+# two bonuses multiplied on the gross quote ran to ~1.63x at a maxed Trade skill,
+# letting a trader skip the hull ladder in a few trips; the cap keeps the ladder
+# meaningful while leaving normal sales untouched (ADR-464).
+TRADE_SALE_MARGIN_CAP = 1.30
 
 
 def _swing(multiplier: float) -> float:
