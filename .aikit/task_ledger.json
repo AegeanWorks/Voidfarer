@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "adaptive-capture",
+    "task_id": "seed11-gaps",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795540729.868501,
+    "updated_at": 1795550077.3642728,
     "owner": "kilo:goal",
-    "lease_until": 1795547929.868501,
+    "lease_until": 1795557277.3642728,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795540779.2114663,
-    "completed_head": "22c55a58036ed50ef9dd82ba46050420441c02c1",
-    "completed_tree": "72d48345d231e85485e656cd3aafa512c5a46103"
+    "completed_at": 1795550350.8367767,
+    "completed_head": "f98f2697cf1a8a89e8b065385bd8a13cc351710e",
+    "completed_tree": "7ac5dc35ff0c717ce599d7ac535c8060a4478bae"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "[1/1] The survey sweep no longer quits when fresh hyperlanes run out: it revisits the connected neighbour with the most unscanned bodies from the cached galaxy, bounded by a separate revisit counter, with a larger jump budget. Both benchmark seeds reach a complete 62 of 62 codex with 0 errors at 5000 steps; seed 1 rises from 1 to 3 system surveys (11 jumps, 12 scans in the last system) and seed 42 stays complete. Seven failing-first cases in tests/test_survey_revisit.py; 180-step gate unchanged at 58 families / 59 succeeded / 69 attempted with 0 gaps; suite Ran 2493 OK with README tree at 216 suites; all 6 delivery gates pass; ADR-456 recorded; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "sector-survey",
-      "timestamp": 1795473589.4420004,
-      "timestamp_str": "2026-11-24 01:39:49",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'sector-survey' completed successfully.",
-      "head": "f20a6fd46ca968bb121b854c490e04ff9af2c5b3",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "sector-survey",
-      "timestamp": 1795473622.644457,
-      "timestamp_str": "2026-11-24 01:40:22"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/2] Run the project unit suite through the Rust shard runner",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Test gate falls to about 50 s with the same tests and assertions; threefold faster feedback",
-        "mitigation": "verified all 216 modules pass in 8 shards with exit 0, kept the original unittest path as fallback, added three Rust unit tests, and ran aikit check with 6/6 gates",
-        "risks": "contract: a new test_command and shim with automatic fallback; dependency: the Rust binary is optional and absent on machines without a build; concurrency: eight interpreter processes share the host and temp paths; state: none",
-        "why": "A 2,493-test sequential unittest discover takes about 145 s and dominated every Phase 4 check"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "16402a6ac871c680fd7eaa627133f915f1e3348db102a0c85a363f796c418e26",
-      "status": "in_progress",
-      "task_id": "perf-rust-shards",
-      "timestamp": 1795479029.925281,
-      "timestamp_str": "2026-11-24 03:10:29",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -409,6 +350,65 @@
       "task_id": "adaptive-capture",
       "timestamp": 1795540779.2775323,
       "timestamp_str": "2026-11-24 20:19:39"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] An outpost candidate is recorded when it is orbited, so the survey and the outpost errand cannot orbit the ship away from each other every step. Measured: seed 11 (6000 steps) ends 59/62 with sector cartographer 1/3; a traced run shows _outpost_link_action orbiting ashen_body_5 and the survey orbiting ashen_body_1 alternately for 45 steps, burning the survey's 24-action per-system budget without a single further scan, and the sweep then jumps, ends at its 8-jump budget and marks done.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The survey keeps its per-system budget on seed 11 and the outpost errand cannot livelock; the fix is the same one-shot probe discipline the megastructure and salvage builders already use",
+        "mitigation": "failing-first tests for the repeated candidate, the next-candidate fall-through and the build still landing on an orbited body; re-measure all six seeds at 6000 steps against ADR-460 baselines; unchanged 180-step mechanics gate; full sharded suite and aikit check voidfarer",
+        "risks": "contract: the agent outpost policy only, no engine or REST change; dependency: none; concurrency: none; state: in-memory outpost_probed set only; deterministic scheduling shifts on every seed, so codex totals must be re-measured",
+        "why": "Seed 11 is the only benchmark seed below a complete codex at 6000 steps (59 of 62: sector cartographer 1 of 3, freight baron 6 of 10, quantum broker 4 of 5), and the traced ashen step 409..459 ping-pong explains the survey gap directly: the outpost builder never records the candidate it orbits (ADR-390), so when another errand moves the ship it orbits the same body again forever"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "bf06643df7a7ef5a34fead643734dc7b8621a5b49c79c6992b133d051c26474b",
+      "status": "in_progress",
+      "task_id": "seed11-gaps",
+      "timestamp": 1795543304.8626518,
+      "timestamp_str": "2026-11-24 21:01:44",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Both seed 11 livelocks fixed. Outpost candidates are recorded before orbiting, so the survey keeps its per-system budget; the freight idle stop retires only the port (quantum_dry) and a jammed hold sells one quoted non-reserved unit to fit a lot. Six-seed verification at 6000 steps: seeds 1, 2, 6, 8, 11 and 42 all complete 62/62 with 0 errors (369/372 before, seed 11 59). 180-step gate unchanged 58/59/69 with 0 gaps; 217 modules in 8 shards; 6/6 delivery gates pass; ADR-461 recorded; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "seed11-gaps",
+      "timestamp": 1795550077.3642728,
+      "timestamp_str": "2026-11-24 22:54:37",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'seed11-gaps' completed successfully.",
+      "head": "f98f2697cf1a8a89e8b065385bd8a13cc351710e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "seed11-gaps",
+      "timestamp": 1795550350.905116,
+      "timestamp_str": "2026-11-24 22:59:10"
     }
   ]
 }
