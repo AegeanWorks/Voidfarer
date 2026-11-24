@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "gate-baseline",
+    "task_id": "absorb-recharge",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795558307.4949107,
+    "updated_at": 1795560524.0601826,
     "owner": "kilo:goal",
-    "lease_until": 1795565507.4949107,
+    "lease_until": 1795567724.0601826,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795558376.9019816,
-    "completed_head": "587d7ada0e03ea711b2502c80637fffd3800cd12",
-    "completed_tree": "1a3b90e5db0d19373bdc1b1350c249667e0cfe15"
+    "completed_at": 1795560556.1655455,
+    "completed_head": "ef9e1b2f9c9dd2f2c2c270e5b1b5f93ecac4fd8e",
+    "completed_tree": "8d85d33b88c2bb7c1e10491279595553fbdefce1"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/3] Triage three subagent reports (fun, mechanics, story) and implement the highest-leverage verified finding",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Player-facing improvements chosen from evidence rather than guesswork, with failing-first tests and the project's normal gates",
-        "mitigation": "cross-check every report claim against the current tree, record verified findings in reports/combined/voidfarer.md, pick one bounded improvement, and gate it with the full suite and 180-step mechanics proof",
-        "risks": "contract: report findings may overlap or conflict; dependency: subagent reports in reports/voidfarer-analysis/; concurrency: three analysis agents are read-only; state: normal in-memory agent state only",
-        "why": "The owner asked for independent fun, mechanics and story analyses of Voidfarer and for work to start from those reports; this task tracks turning verified findings into shipped changes"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "15c0f2b229691a1c3e547b85aee1af64017f069ca91fee0500d01bf2b24d3a57",
-      "status": "in_progress",
-      "task_id": "report-driven-improvements",
-      "timestamp": 1795499849.0198536,
-      "timestamp_str": "2026-11-24 08:57:29",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "[1/3] Triaged three subagent reports into reports/combined/voidfarer.md and shipped three verified quick wins: real fuzz combat verbs, XP proportional to drone haul, and a real research payoff for Negotiate harder; plus the six-act README fix. Failing-first tests observed for each, 45 targeted tests pass, full suite and all six gates pass, ADR-458 recorded. checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "report-driven-improvements",
-      "timestamp": 1795504627.6297486,
-      "timestamp_str": "2026-11-24 10:17:07",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'report-driven-improvements' completed successfully.",
-      "head": "cba75ff7031ff0276556e614690571d6f204bb29",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "report-driven-improvements",
-      "timestamp": 1795504705.773239,
-      "timestamp_str": "2026-11-24 10:18:25"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/2] Surface the active campaign objective after graduation without unhiding the condensed rail",
@@ -382,6 +323,65 @@
       "task_id": "gate-baseline",
       "timestamp": 1795558377.6455142,
       "timestamp_str": "2026-11-25 01:12:57"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] shield_absorb opens a three-action recharge on the encounter and refuses while it is recharging; the cooldown is an additive CombatEncounter field with a legacy default, decremented by every other action round and serialized with the encounter.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The defensive tactic stays strong as a burst save but can no longer remove encounter risk; every other action still pays full counter-battery, so the fight always progresses",
+        "mitigation": "failing-first tests for the recharge, the refusal while recharging, the return after the recharge, the no-sustain property and the legacy default; save-parity test already exercises absorb across a reload; re-measure the 180-step baseline and refresh it explicitly only if the intentional balance change moves refusals; full suite, mechanics gate, aikit check",
+        "risks": "contract: combat balance and the additive CombatEncounter save field (legacy saves default to ready); dependency: stdlib dataclass only; concurrency: engine lock unchanged; state: cooldown travels inside active_combat and is serialized, preserving save/load and RNG parity",
+        "why": "The consolidated analysis (mechanics F5) measured that absorb adds a flat +30 shield (or +55) against only 35% of enemy damage and returns before the standard counter-battery, so against low-damage hostiles repeated absorb is net shield-positive forever: a player can tank indefinitely without the enemy taking hull damage. The agent policy already refuses to repeat it (ADR-362), so only the engine rule is broken"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e893c6ae9a787e82826aad19f3d1c0e6281978815efb0eb5d32d964bbfed3e11",
+      "status": "in_progress",
+      "task_id": "absorb-recharge",
+      "timestamp": 1795558828.8613498,
+      "timestamp_str": "2026-11-25 01:20:28",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] shield_absorb now opens a 3-action recharge on CombatEncounter (additive field, legacy default 0), refuses while recharging without spending a round, and every other action round decrements it. Failing-first: tests failed on the missing constant/attribute. Verified: combat tactics + parity + agent suites 326 tests, full 8/8 shards, 180-step campaign byte-identical (58/59/10, baseline ok), fuzz 188/212/4 (one absorb refused by design), seeds 42 and 11 at 62/62 with 0 errors; ADR-463 recorded; README documents the recharge; 6/6 gates pass",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "absorb-recharge",
+      "timestamp": 1795560524.0601826,
+      "timestamp_str": "2026-11-25 01:48:44",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'absorb-recharge' completed successfully.",
+      "head": "ef9e1b2f9c9dd2f2c2c270e5b1b5f93ecac4fd8e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "absorb-recharge",
+      "timestamp": 1795560556.8130877,
+      "timestamp_str": "2026-11-25 01:49:16"
     }
   ]
 }
