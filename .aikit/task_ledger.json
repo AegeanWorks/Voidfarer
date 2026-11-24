@@ -1,66 +1,26 @@
 {
   "version": 1,
-  "active_task": null,
+  "active_task": {
+    "task_id": "gate-baseline",
+    "last_phase": "phase 4",
+    "active_phase": 5,
+    "status": "completed",
+    "updated_at": 1795558307.4949107,
+    "owner": "kilo:goal",
+    "lease_until": 1795565507.4949107,
+    "started_by": "kilo:goal",
+    "continuations": [],
+    "workspaces": [
+      {
+        "name": "voidfarer",
+        "path": "projects/voidfarer"
+      }
+    ],
+    "completed_at": 1795558376.9019816,
+    "completed_head": "587d7ada0e03ea711b2502c80637fffd3800cd12",
+    "completed_tree": "1a3b90e5db0d19373bdc1b1350c249667e0cfe15"
+  },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/2] Make survey revisits use fresh scan state and stop the seed 11 churn",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Restores seed 8 and 11 codex completion while keeping the seed 1 survey recovery",
-        "mitigation": "failing-first tests for stale-cache revisits, re-measure seeds 1, 8 and 11 at 5,000 steps against the regression baselines, and the unchanged 180-step gate",
-        "risks": "contract: the existing survey action and galaxy endpoint; dependency: /api/galaxy refresh on revisit only; concurrency: none; state: in-memory counters only; extra HTTP reads are bounded by the revisit budget",
-        "why": "ADR-456 revisited neighbours using the once-fetched galaxy cache, whose scan flags were stale, so seed 11 jumped through 17 systems completing no survey and displaced freight, relic and capture milestones"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "39a5952ae5620f778f0059c64f6be1eccefa3126273214b22833a03dcb27f2fa",
-      "status": "in_progress",
-      "task_id": "survey-revisit-fix",
-      "timestamp": 1795483050.5889163,
-      "timestamp_str": "2026-11-24 04:17:30",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "[1/1] Survey revisits refresh the galaxy catalogue before choosing a target, keep the eight-jump budget and skip while landed or in transit. Seed 1 stays 62 of 62 with surveys done in seven jumps; seed 11 rises 57 to 58 but its survey and freight milestones remain open; seed 8 unchanged at 61 with privateer. Five failing-first tests, 180-step gate unchanged, all six delivery gates pass, ADR-457 recorded. checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "survey-revisit-fix",
-      "timestamp": 1795489720.7373571,
-      "timestamp_str": "2026-11-24 06:08:40",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'survey-revisit-fix' completed successfully.",
-      "head": "8e3ffb2a61bd87a8af813a9d023051516aee90b5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "survey-revisit-fix",
-      "timestamp": 1795489777.292026,
-      "timestamp_str": "2026-11-24 06:09:37"
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "description": "[1/3] Triage three subagent reports (fun, mechanics, story) and implement the highest-leverage verified finding",
@@ -363,6 +323,65 @@
       "task_id": "chore-1795556656",
       "timestamp": 1795556656.9951062,
       "timestamp_str": "2026-11-25 00:44:16"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] The Phase 4 mechanics gate compares the 180-step captain report against a committed baseline of mechanic families, succeeded endpoints and refusal budget, instead of only checking that every route was attempted once. Regenerating the baseline is an explicit --write-baseline action, and the CONTEXT_ACTIONS exemption list gains a pinned digest so editing it is visible.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Regression detection on the mechanics proof itself; the exemption list can no longer grow silently; CI keeps its current 180-step result because the baseline is captured from it",
+        "mitigation": "failing-first gate tests for a lost family, a lost success and a refusal spike; capture the baseline from two identical runs to prove determinism; --write-baseline documented in --help and README; full suite, mechanics gate, aikit check",
+        "risks": "contract: tools/ + tests/ only, no engine, REST, CLI or save change; dependency: none (stdlib json/hashlib); concurrency: none; state: one committed tools/mechanics_baseline.json; a policy change that intentionally alters the 180-step route now needs an explicit baseline refresh",
+        "why": "The consolidated analysis (mechanics F1) shows the gate passes with refusals and counts a route as covered even when it always fails: a mechanic can break permanently and still show 0 gaps, and 73 exempted routes are unverified. A committed baseline turns any lost family, lost success or refusal spike into a failure without changing what the engine accepts today"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "5a6fe8102702cdba393bfb918f35683f8424997d0ba9f81f7c3952c457a2c9d0",
+      "status": "in_progress",
+      "task_id": "gate-baseline",
+      "timestamp": 1795557225.741628,
+      "timestamp_str": "2026-11-25 00:53:45",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] The mechanics gate now fails on a lost family, a lost success, a refusal spike or a coverage gap against tools/mechanics_baseline.json (58 families, 59 successes, 10 refusals, allowance 8), with --write-baseline for intentional refreshes and a skipped comparison for non-standard step counts. The CONTEXT_ACTIONS digest pin (73 entries) makes exemption edits visible. Failing-first: new gate tests failed on unknown --baseline before the tool changed. Verified: two identical 180-step runs (58/59/69/10/0), gate passes with baseline ok, fuzz unchanged 189/211/4, 322 targeted tests, 8/8 shards, 6/6 project gates; ADR-462 recorded; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "gate-baseline",
+      "timestamp": 1795558307.4949107,
+      "timestamp_str": "2026-11-25 01:11:47",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'gate-baseline' completed successfully.",
+      "head": "587d7ada0e03ea711b2502c80637fffd3800cd12",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "gate-baseline",
+      "timestamp": 1795558377.6455142,
+      "timestamp_str": "2026-11-25 01:12:57"
     }
   ]
 }
