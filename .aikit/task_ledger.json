@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "absorb-recharge",
+    "task_id": "margin-cap",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795560524.0601826,
+    "updated_at": 1795562622.8391044,
     "owner": "kilo:goal",
-    "lease_until": 1795567724.0601826,
+    "lease_until": 1795569822.8391044,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795560556.1655455,
-    "completed_head": "ef9e1b2f9c9dd2f2c2c270e5b1b5f93ecac4fd8e",
-    "completed_tree": "8d85d33b88c2bb7c1e10491279595553fbdefce1"
+    "completed_at": 1795562665.8816645,
+    "completed_head": "e523cde2de1784b0e168ce340dff025c8db516bd",
+    "completed_tree": "f00e9a47180042ed6c0d676b837cf7a0c63e0e41"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/2] Surface the active campaign objective after graduation without unhiding the condensed rail",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A visible NEXT OBJECTIVE strip and COMMS badge turn existing state into a reason to keep playing; no new mechanic or save field",
-        "mitigation": "failing-first static/DOM tests, real Edge screenshots through tools/ui_browser.py before and after, a vision subagent review under G-015, and the full suite plus 180-step gate",
-        "risks": "contract: additive DOM plus render wiring in the cockpit; dependency: story_status_with_route data already in /api/state; concurrency: none; state: one local one-shot flag; must preserve the five-tab rail, 56px headers and accessibility floors",
-        "why": "Both the fun and story reports independently found that after the six-step academy the next objective lives in an advanced tab and a collapsed comms stream, so the game stops telling the player what to play for"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "5ebeb3afd439dd69409074cbdbe78a463430fc41befd31eaac57609207c16bcb",
-      "status": "in_progress",
-      "task_id": "objective-handoff",
-      "timestamp": 1795506391.6149158,
-      "timestamp_str": "2026-11-24 10:46:31",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "[1/2] NEXT OBJECTIVE strip and COMMS pill shipped with real Edge proof at 1280x720: strip text and COMMS 4 quoted, rect 1226x28, 0 errors, 0 hscroll; five failing-first DOM/CSS tests, UI task verified and finished, all six gates pass, ADR-459 recorded. checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "objective-handoff",
-      "timestamp": 1795518320.6230707,
-      "timestamp_str": "2026-11-24 14:05:20",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'objective-handoff' completed successfully.",
-      "head": "ae22987675510e29eae40d8818820d2e9aef50b2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "objective-handoff",
-      "timestamp": 1795518367.6126003,
-      "timestamp_str": "2026-11-24 14:06:07"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/3] Failing-first tests: an 86-hull fight's six-chip budget stops one strike above the 30% boarding window, so seed 8 never boards and ends privateer 0/1. Pin an adaptive chip budget that keeps striking until the window opens, plus a hard cap.",
@@ -382,6 +323,65 @@
       "task_id": "absorb-recharge",
       "timestamp": 1795560556.8130877,
       "timestamp_str": "2026-11-25 01:49:16"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] One capped sale factor (trade margin \u00d7 corporate specialty, capped at TRADE_SALE_MARGIN_CAP = 1.30) becomes the single source for the displayed net price, the market sale and the depot sale, replacing the stacked gross-price multipliers measured in mechanics F4.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Late-game progression keeps its ship ladder meaningful, the Commerce net price stays exactly what a sale pays in all three paths, and the duplicated depot-sale multiplier block collapses into the one helper",
+        "mitigation": "failing-first tests with a maxed-trade character at Hyperion Dynamics' titanium specialty proving the raw product exceeds the cap, the snapshot net equals the capped price, a live sale pays it, and a depot sale stays at or below it; existing display-matches-sale test over every commodity; re-measure the 180-step baseline and six-seed codex only if refusals shift; full suite and aikit check",
+        "risks": "contract: economy balance and the displayed net price (tests/test_sell_price_net.py already asserts display == sale); dependency: none (economy constant imported by engine); concurrency: engine lock unchanged; state: no schema change",
+        "why": "The consolidated analysis (mechanics F4) measured that a maxed Trade skill and the dominant corporation's specialty multiply on the gross quote (margin up to ~1.36 x specialty +20% = ~1.63), letting an experienced trader skip the hull ladder within a few trips and making the market-impact machinery cosmetic; the owner's Proposals.txt #4 asks for exactly this cap"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ceb0e370307283b09bc365e54a5273f2c90aa9f87d16b5521a0150781d9faea4",
+      "status": "in_progress",
+      "task_id": "margin-cap",
+      "timestamp": 1795561011.4109712,
+      "timestamp_str": "2026-11-25 01:56:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] One capped sale factor (TRADE_SALE_MARGIN_CAP = 1.30) now drives net_sell_price, the market sale and the depot sale; the depot duplicate block is gone. Failing-first: the new tests failed on the missing constant. Verified: 6 margin/sale tests (raw product 1.632, snapshot 1.30x, live sale pays it, depot <= cap), equipment chassis test isolated on medicines, 333 related tests, all 8 shards, 180-step baseline unchanged (58/59/10), seed 42 62/62 at 6000, 6/6 gates; ADR-464 recorded; README economy bullet updated with 32 chars headroom",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "margin-cap",
+      "timestamp": 1795562622.8391044,
+      "timestamp_str": "2026-11-25 02:23:42",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'margin-cap' completed successfully.",
+      "head": "e523cde2de1784b0e168ce340dff025c8db516bd",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "margin-cap",
+      "timestamp": 1795562665.949375,
+      "timestamp_str": "2026-11-25 02:24:25"
     }
   ]
 }
