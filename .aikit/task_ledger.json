@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "docs-act-count",
+    "task_id": "codex-sweep-tool",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795599007.3966753,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795600390.2825077,
     "owner": "kilo:goal",
-    "lease_until": 1795606207.3966753,
+    "lease_until": 1795607590.2825077,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -15,47 +15,9 @@
         "name": "voidfarer",
         "path": "projects/voidfarer"
       }
-    ],
-    "completed_at": 1795599009.3078492,
-    "completed_head": "8e8f962c147bbff36ad5bc4ccc1a3f200bdbe542",
-    "completed_tree": "30f556052431ba15be8b692d64bf8f70448fdfb1"
+    ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: failing-first retry tests (1 != 2 call count) then 3 retry tests + 311 agent/catalog tests pass; HTTPError never retried; 180-step gate unchanged (58/59/10, fuzz 180/220/4); full 8/8 shards after bumping the README suite count to 218; 6/6 gates; ADR-473. Endurance re-check still running in the background",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "transport-retry",
-      "timestamp": 1795588961.0244656,
-      "timestamp_str": "2026-11-25 09:42:41",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'transport-retry' completed successfully.",
-      "head": "4839f51e7af5fc5b578c2c56181969219f29e4f6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "transport-retry",
-      "timestamp": 1795588996.4807577,
-      "timestamp_str": "2026-11-25 09:43:16"
-    },
     {
       "agent": "kilo:goal",
       "chore": true,
@@ -383,6 +345,48 @@
       "task_id": "docs-act-count",
       "timestamp": 1795599009.377784,
       "timestamp_str": "2026-11-25 12:30:09"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] tools/codex_sweep.py plays galaxy seeds headlessly through the cockpit API and grades all 62 codex entries per seed, failing on an open entry or an engine error, so the six-seed claim in the campaign log is reproducible with one command.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One-command proof of the headline claim, usable for any seed list; --json for machine checks",
+        "mitigation": "unit tests for pass/fail/error/misuse/JSON paths, then a real six-seed sweep; README tree entry; full suite and gates",
+        "risks": "contract: tools/ + tests/ only, no engine or agent change; dependency: stdlib; concurrency: one in-process server per seed, sequential; state: temporary save dirs only",
+        "why": "The 'every benchmark seed closes 62/62 at 6,000 steps' claim has so far rested on ad-hoc probe scripts in a temp folder; a project tool makes it reproducible and lets a future change be measured with one command"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "0de8a76cfa8e2bf1024c943ff8ac911110dfe18623062d91b931d78e5baf510f",
+      "status": "in_progress",
+      "task_id": "codex-sweep-tool",
+      "timestamp": 1795600365.3273077,
+      "timestamp_str": "2026-11-25 12:52:45",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/2] Tool + tests landed: 6 unit tests pass (complete sweep, open entry, engine error, default seed list, misuse, JSON verdict); smoke run on seed 42 at 60 steps reports 11/62 with cartographer and surveyor open as expected; README tree entry added and its suite count bumped to 219; 6/6 gates pass; the real six-seed sweep runs next and will be recorded before the task completes",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "codex-sweep-tool",
+      "timestamp": 1795600390.2825077,
+      "timestamp_str": "2026-11-25 12:53:10",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ]
 }
