@@ -125,6 +125,44 @@ class TestStorage(unittest.TestCase):
         self.assertIn("RECOVERED", text)
         self.assertIn("quarantined", text)
 
+    def test_an_unreadable_slot_stays_listed_as_corrupt(self):
+        # ADR-470 reported recovery at load time, but a slot with two bad copies
+        # vanished from the list entirely (ADR-481).
+        self.storage.save(self.engine.state, slot="bad")
+        primary = self.storage.data_dir / "voidfarer_save_bad.json"
+        primary.write_text("{ INVALID", encoding="utf-8")
+        primary.with_suffix(".bak").unlink(missing_ok=True)
+        rows = {row["slot"]: row for row in self.storage.list_saves()}
+        self.assertIn("bad", rows, "a corrupt slot must not disappear")
+        self.assertEqual(rows["bad"]["health"], "corrupt")
+        self.assertEqual(rows["bad"]["filename"], primary.name)
+
+    def test_a_backup_served_slot_is_marked_backup(self):
+        self.storage.save(self.engine.state, slot="safe")
+        self.storage.save(self.engine.state, slot="safe")
+        primary = self.storage.data_dir / "voidfarer_save_safe.json"
+        primary.write_text("{ INVALID", encoding="utf-8")
+        rows = {row["slot"]: row for row in self.storage.list_saves()}
+        self.assertEqual(rows["safe"]["health"], "backup")
+
+    def test_a_healthy_slot_is_marked_ok(self):
+        self.storage.save(self.engine.state, slot="good")
+        rows = {row["slot"]: row for row in self.storage.list_saves()}
+        self.assertEqual(rows["good"]["health"], "ok")
+
+    def test_the_cli_marks_an_unreadable_slot(self):
+        self.storage.save(self.engine.state, slot="bad")
+        primary = self.storage.data_dir / "voidfarer_save_bad.json"
+        primary.write_text("{ INVALID", encoding="utf-8")
+        primary.with_suffix(".bak").unlink(missing_ok=True)
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            code = cmd_saves(self.engine, self.storage, ["saves"])
+        self.assertEqual(code, 0)
+        text = re.sub("\x1b\\[[0-9;]*m", "", buffer.getvalue())
+        self.assertIn("UNREADABLE", text)
+        self.assertIn("bad", text)
+
     def test_failed_atomic_replace_raises_and_preserves_previous_save(self):
         self.storage.save(self.engine.state)
         original = self.storage.save_file.read_bytes()

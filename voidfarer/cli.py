@@ -1902,9 +1902,16 @@ def cmd_saves(engine: SimulationEngine, storage: StorageManager, parts: list[str
             print(f"{DIM}No save slots found.{RESET}")
             return 0
         for s in saves:
+            if s.get("health") == "corrupt":
+                print(
+                    f"  [{BOLD}{s['slot']:<14}{RESET}] {RED}UNREADABLE{RESET} - primary and backup "
+                    f"are not valid saves; SAVE overwrites the slot, DEL removes it"
+                )
+                continue
+            suffix = "" if s.get("health") == "ok" else f" {YELLOW}(backup copy){RESET}"
             print(
                 f"  [{BOLD}{s['slot']:<14}{RESET}] {s['commander_name']} ({s['ship_class']}) | "
-                f"System: {s['current_system_id']} | Date: {s['stardate']} (Tick #{s['tick']}) | {YELLOW}{s['credits']} cr{RESET}"
+                f"System: {s['current_system_id']} | Date: {s['stardate']} (Tick #{s['tick']}) | {YELLOW}{s['credits']} cr{RESET}{suffix}"
             )
         return 0
     try:

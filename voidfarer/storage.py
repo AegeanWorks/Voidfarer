@@ -217,11 +217,15 @@ class StorageManager:
         summaries: list[dict[str, Any]] = []
         for slot_name, path in candidates:
             data = self._read_json_file(path)
-            if data is None:
-                data = self._read_json_file(path.with_suffix(".bak"))
+            health = "ok"
             if not isinstance(data, dict):
-                continue
-            summaries.append(_extract_save_summary(slot_name, path, data))
+                data = self._read_json_file(path.with_suffix(".bak"))
+                health = "backup" if isinstance(data, dict) else "corrupt"
+            if not isinstance(data, dict):
+                # Keep an unreadable slot visible so a player can overwrite or delete it
+                # instead of seeing it vanish (ADR-481).
+                data = {}
+            summaries.append(_extract_save_summary(slot_name, path, data, health))
         return summaries
 
 
@@ -242,18 +246,26 @@ def resolve_slot_name(slot: str | None = None) -> str:
     return cleaned
 
 
-def _extract_save_summary(slot_name: str, path: Path, data: dict[str, Any]) -> dict[str, Any]:
-    """Build a compact metadata dictionary for a save slot."""
+def _extract_save_summary(
+    slot_name: str, path: Path, data: dict[str, Any], health: str = "ok"
+) -> dict[str, Any]:
+    """Build a compact metadata dictionary for a save slot.
+
+    ``health`` is ``ok`` for a readable primary, ``backup`` when only the shadow copy
+    served the summary, and ``corrupt`` when neither copy parsed (ADR-481).
+    """
     ship = data.get("ship") if isinstance(data.get("ship"), dict) else {}
     time_data = data.get("time") if isinstance(data.get("time"), dict) else {}
     ticks = int(time_data.get("tick", time_data.get("ticks", 0)) or 0)
     date_str = str(time_data.get("date") or "01.01.3042")
+    stat_path = path if path.exists() else path.with_suffix(".bak")
     try:
-        mtime = int(path.stat().st_mtime)
+        mtime = int(stat_path.stat().st_mtime)
     except OSError:
         mtime = 0
     return {
         "slot": slot_name,
+        "health": health,
         "filename": path.name,
         "commander_name": str(ship.get("commander_name", "Astraea")),
         "callsign": str(ship.get("callsign", "VF-01")),

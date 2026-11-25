@@ -9,8 +9,8 @@
 - **Total Python Modules**: `289`
 - **Total Classes**: `668`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3653`
-- **Total Source Lines**: `78583`
+- **Total Class Methods**: `3657`
+- **Total Source Lines**: `78640`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`289` module(s))
@@ -5214,7 +5214,7 @@
 ### [`tests/test_storage.py`](tests/test_storage.py)
 > *Unit tests for atomic persistence, crash safety, and shadow backup recovery.*
 
-**Size**: `196` lines
+**Size**: `234` lines
 
 **Classes:**
 - `class TestStorage`
@@ -5225,6 +5225,10 @@
   - Method `.test_a_clean_load_reports_the_primary_source()`
   - Method `.test_a_backup_recovery_is_reported_and_quarantined()`
   - Method `.test_a_recovered_load_is_reported_in_the_cli()`
+  - Method `.test_an_unreadable_slot_stays_listed_as_corrupt()`
+  - Method `.test_a_backup_served_slot_is_marked_backup()`
+  - Method `.test_a_healthy_slot_is_marked_ok()`
+  - Method `.test_the_cli_marks_an_unreadable_slot()`
   - Method `.test_failed_atomic_replace_raises_and_preserves_previous_save()`
   - Method `.test_schema_invalid_primary_falls_back_to_backup()`
   - Method `.test_invalid_utf8_does_not_crash_loading()`
@@ -6399,7 +6403,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `4980` lines
+**Size**: `4987` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7702,7 +7706,7 @@
 ### [`voidfarer/storage.py`](voidfarer/storage.py)
 > *Crash-resilient storage engine and atomic persistence for VoidFarer.*
 
-**Size**: `266` lines
+**Size**: `278` lines
 
 **Classes:**
 - `class StorageManager` - *Manages power-loss safe atomic persistence and shadow backups.*
@@ -7720,7 +7724,7 @@
 
 **Functions:**
 - `def resolve_slot_name(slot)` - *Validate and normalize a save slot identifier.*
-- `def _extract_save_summary(slot_name, path, data)` - *Build a compact metadata dictionary for a save slot.*
+- `def _extract_save_summary(slot_name, path, data, health)` - *Build a compact metadata dictionary for a save slot.*
 
 ---
 
