@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795616125.59505,
-    "completed_head": "336e9561c011094a2160e8d6b2cafc6cde05adbf",
-    "completed_tree": "a0a1a428557079687ad7c79a09653de022640492",
+    "completed_at": 1795619986.77874,
+    "completed_head": "88482c9b736fe6472691eeca50ddbad35925ae51",
+    "completed_tree": "b9c04fd52c01807278eb17b6acc4310419f06eed",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795623324.67751,
+    "lease_until": 1795627185.08576,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-78",
-    "updated_at": 1795616124.67751,
+    "task_id": "api-type-sweep",
+    "updated_at": 1795619985.08576,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] tools/codex_sweep.py committed with 6 unit tests, README tree entry and 219-suite pin; ADR-476 recorded; 6/6 gates green and the tree clean. The temp-probe evidence this claim rested on was re-run for three non-benchmark seeds (3, 7, 13) at 6,000 steps: each 62/62 codex with 0 errors, so completion generalizes beyond the six benchmark seeds; the shipped tool's own run is scheduled next",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "codex-sweep-tool",
-      "timestamp": 1795609121.14841,
-      "timestamp_str": "2026-11-25 15:18:41",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'codex-sweep-tool' completed successfully.",
-      "head": "43ca00a121cd3fe4276b50a2fe2a40bb81e2935b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "codex-sweep-tool",
-      "timestamp": 1795609152.03739,
-      "timestamp_str": "2026-11-25 15:19:12"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] The fleet and crew surface parsers accept every alias their handlers implement (crew roster/report/status/hire/fire/drill/leave/rest/post/assign/expeditions/auto-staff; fleet report/escorts/manager/recruit_escort/train_escort/assign_captain/recall/squadron/repair_ships/decommission/sell/collect), and a source-level test keeps the two layers from drifting apart.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The aliases the code implements are actually reachable; the help text's promise ('drones, escorts, mercenaries and alliances') stops being false for escorts; a source-level test prevents new drift on both surfaces",
-        "mitigation": "failing-first alias tests (fleet 12, crew 12 rejected before the fix), live replay of the five commands, CLI/fleet/crew suites, full shards and gates",
-        "risks": "contract: CLI accepted arguments only (no REST, engine, save or agent change); dependency: none; concurrency: none; state: none; previously-erroring invocations now succeed, so any script that relied on the usage error would change behaviour (none found in the suite)",
-        "why": "A CLI smoke sweep of every read-only surface found five documented-looking commands that argparse rejected with 'usage: voidfarer crew [-h]' before the dispatcher ever ran: crew roster, crew report, fleet escorts, fleet manager and fleet report. cmd_crew and cmd_fleet already implement those names, so the parser's choices list was a stale copy of the handler's alias table"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "98b1a379eb410fcbbdd485b58e48f4421a4bebe4f2f44822b97f396d480e34a6",
-      "status": "in_progress",
-      "task_id": "cli-alias-coverage",
-      "timestamp": 1795611447.86751,
-      "timestamp_str": "2026-11-25 15:57:27",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-78",
       "timestamp": 1795616125.59505,
       "timestamp_str": "2026-11-25 17:15:25"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] tools/api_type_sweep.py sends six adversarial payload shapes to every POST route in /api/agent/actions and fails on any 5xx; mechanics_gate --full runs it as a fourth stage while the commit gate is unchanged.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One command proves the whole POST surface refuses strings, booleans, floats, huge ints, negatives and nulls without a server error; the release check gains that proof at ~26s",
+        "mitigation": "unit tests for payload builders, 5xx detection, catalog failure, JSON verdict; real tool run; a real --full run with the fourth stage; full suite and gates",
+        "risks": "contract: tools/ + tests/ only; the default commit gate keeps its timing; dependency: stdlib; concurrency: one in-process server; state: temp saves only",
+        "why": "A manual sweep of 124 routes x 6 shapes found 0 server errors, which is good news but unguarded: a future guard omission would surface as a 500 only in play. Turning the sweep into a tool plus a release stage keeps the API boundary proven"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3a58a7e2caa371ea10c24ac37aee9f8f706d2a9cce0c4da296b8a22e6a36bd2b",
+      "status": "in_progress",
+      "task_id": "api-type-sweep",
+      "timestamp": 1795619707.73876,
+      "timestamp_str": "2026-11-25 18:15:07",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] Verified: 6 tool tests pass; real sweep 600 requests across 124 routes with 0 server errors; four-stage --full passes (campaign 58/59/10; lifecycle 103/99/22; fuzz 2 seeds x 1,000 actions 805/1,195/20; api 600 requests 0 errors); default gate unchanged; 24 gate tests; full 8/8 shards; README at 39,996 chars with suite count 221; 6/6 gates; ADR-480",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "api-type-sweep",
+      "timestamp": 1795619985.08576,
+      "timestamp_str": "2026-11-25 18:19:45",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'api-type-sweep' completed successfully.",
+      "head": "88482c9b736fe6472691eeca50ddbad35925ae51",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "api-type-sweep",
+      "timestamp": 1795619986.77874,
+      "timestamp_str": "2026-11-25 18:19:46"
     }
   ],
   "version": 1
