@@ -2445,6 +2445,50 @@ body.cockpit-theme {
 #scoreSyndicate { color: var(--neon-amber); }
 #scorePrecursor { color: var(--neon-purple); }
 
+.story-recap-card {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(127, 231, 255, 0.45);
+    border-radius: 6px;
+    background: rgba(127, 231, 255, 0.06);
+}
+
+.story-recap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #7fe7ff;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+}
+
+.story-recap-dismiss {
+    background: transparent;
+    border: 1px solid rgba(127, 231, 255, 0.45);
+    border-radius: 3px;
+    color: #cfe9f2;
+    font-family: var(--console-ui, inherit);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+
+.story-recap-line {
+    margin: 0 0 4px;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: var(--text-primary, #e6eef2);
+}
+
+.story-recap-meta {
+    margin: 2px 0 0;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: #ffd98a;
+}
+
 .story-synopsis-box {
     background: rgba(169, 139, 189, 0.06);
     border-left: 3px solid var(--neon-purple);

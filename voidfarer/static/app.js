@@ -1331,6 +1331,18 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         });
         this.btnCadetGuide?.addEventListener("click", () => this.handleGuideCadet());
         this.btnSkipCadet.addEventListener("click", () => this.handleSkipCadet());
+        document.getElementById("btnDismissStoryRecap")?.addEventListener("click", () => {
+            const recap = this.state ? this.state.story_recap : null;
+            if (recap && typeof recap.chapter_index === "number") {
+                try {
+                    localStorage.setItem("vfRecapDismissed", String(recap.chapter_index));
+                } catch (e) {
+                    // Storage may be blocked; the card simply returns next session.
+                }
+            }
+            const card = document.getElementById("storyRecapCard");
+            if (card) card.hidden = true;
+        });
         if (this.btnResetCadetAcademy) {
             this.btnResetCadetAcademy.addEventListener("click", () => this.handleResetCadet());
         }
@@ -3241,9 +3253,49 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
     }
 
+    renderStoryRecap() {
+        const card = document.getElementById("storyRecapCard");
+        if (!card) return;
+        const recap = this.state ? this.state.story_recap : null;
+        if (!recap || typeof recap.chapter_index !== "number") {
+            card.hidden = true;
+            return;
+        }
+        // Dismissal is browser-local and keyed by chapter index, so a reload does not
+        // resurrect a recap the player has read (ADR-485).
+        let dismissed = -1;
+        try {
+            dismissed = parseInt(localStorage.getItem("vfRecapDismissed") || "-1", 10);
+        } catch (e) {
+            dismissed = -1;
+        }
+        if (!Number.isFinite(dismissed)) dismissed = -1;
+        if (recap.chapter_index <= dismissed) {
+            card.hidden = true;
+            return;
+        }
+        const choice = document.getElementById("storyRecapChoice");
+        const outcome = document.getElementById("storyRecapOutcome");
+        const meta = document.getElementById("storyRecapMeta");
+        if (choice) choice.textContent = `${recap.chapter_title}: ${recap.choice_text}`;
+        if (outcome) outcome.textContent = recap.outcome_text || "";
+        const parts = [];
+        if (recap.faction_alignment) parts.push(`${recap.faction_alignment.toUpperCase()} +25 STANDING`);
+        if (recap.reward_credits) parts.push(`+${recap.reward_credits} CR`);
+        if (recap.relic_name) parts.push(`RELIC: ${recap.relic_name}`);
+        if (recap.campaign_completed && recap.ending_title) {
+            parts.push(`ENDING: ${recap.ending_title}`);
+        } else if (recap.next_chapter_title) {
+            parts.push(`NEXT: ${recap.next_chapter_title}`);
+        }
+        if (meta) meta.textContent = parts.join("  //  ");
+        card.hidden = false;
+    }
+
     renderStory() {
         if (!this.state || !this.state.ship || !this.state.ship.story) return;
         this.drawCommsOscilloscope();
+        this.renderStoryRecap();
         const story = this.state.ship.story;
         const status = this.state.story_status || null;
 

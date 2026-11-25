@@ -1228,10 +1228,12 @@ class TestStoryAndVoidCockpit(unittest.TestCase):
 
     def test_unresolved_choices_do_not_preview_their_outcome(self):
         # The outcome fields are stripped from the client catalog (ADR-465), so the
-        # renderer must not read them; the post-choice message carries the result.
-        self.assertNotIn("consequence_summary", self.js)
-        self.assertNotIn("outcome_text", self.js)
+        # card must not read them; only the resolved recap may show an outcome
+        # (ADR-484/485).
+        self.assertNotIn("c.consequence_summary", self.js)
+        self.assertNotIn("c.outcome_text", self.js)
         self.assertIn("choice-consequence-preview", self.js)
+        self.assertIn("recap.outcome_text", self.js)
 
     def test_the_cockpit_reads_the_commander_name_from_state(self):
         # A custom commander must never be addressed as someone else (ADR-466).
@@ -1259,6 +1261,16 @@ class TestStoryAndVoidCockpit(unittest.TestCase):
         self.assertIn("save-slot-corrupt", self.js)
         self.assertIn(".save-slot-item.corrupt", self.css)
         self.assertIn("BACKUP", self.js)
+
+    def test_the_act_recap_card_is_local_and_dismissible(self):
+        # The recap names the resolved decision and its payoff, and dismissal is a
+        # browser-local key per chapter so it never returns on reload (ADR-485).
+        self.assertIn('id="storyRecapCard"', self.html)
+        self.assertIn("ACT RECAP", self.html)
+        self.assertIn("btnDismissStoryRecap", self.html)
+        self.assertIn("renderStoryRecap", self.js)
+        self.assertIn("vfRecapDismissed", self.js)
+        self.assertIn(".story-recap-card", self.css)
 
     def test_the_hud_keeps_the_mission_pins_live(self):
         # The pins and the NEXT OBJECTIVE strip exist in the markup, but they only

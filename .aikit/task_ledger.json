@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795626690.69797,
-    "completed_head": "04469bbb0b3ab64471b9c3d425838f6842f59106",
-    "completed_tree": "d950ac79ae05171aa1c8905e8e35c39a8d568f77",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795633889.9558,
+    "lease_until": 1795644486.24853,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "readme-save-health",
-    "updated_at": 1795626689.9558,
+    "status": "in_progress",
+    "task_id": "act-recap",
+    "updated_at": 1795637286.24853,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,47 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-78' completed successfully.",
-      "head": "336e9561c011094a2160e8d6b2cafc6cde05adbf",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-78",
-      "timestamp": 1795616125.59505,
-      "timestamp_str": "2026-11-25 17:15:25"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/3] tools/api_type_sweep.py sends six adversarial payload shapes to every POST route in /api/agent/actions and fails on any 5xx; mechanics_gate --full runs it as a fourth stage while the commit gate is unchanged.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One command proves the whole POST surface refuses strings, booleans, floats, huge ints, negatives and nulls without a server error; the release check gains that proof at ~26s",
-        "mitigation": "unit tests for payload builders, 5xx detection, catalog failure, JSON verdict; real tool run; a real --full run with the fourth stage; full suite and gates",
-        "risks": "contract: tools/ + tests/ only; the default commit gate keeps its timing; dependency: stdlib; concurrency: one in-process server; state: temp saves only",
-        "why": "A manual sweep of 124 routes x 6 shapes found 0 server errors, which is good news but unguarded: a future guard omission would surface as a 500 only in play. Turning the sweep into a tool plus a release stage keeps the API boundary proven"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3a58a7e2caa371ea10c24ac37aee9f8f706d2a9cce0c4da296b8a22e6a36bd2b",
-      "status": "in_progress",
-      "task_id": "api-type-sweep",
-      "timestamp": 1795619707.73876,
-      "timestamp_str": "2026-11-25 18:15:07",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -401,6 +357,48 @@
       "task_id": "readme-save-health",
       "timestamp": 1795626690.69797,
       "timestamp_str": "2026-11-25 20:11:30"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/4] After a chapter resolves, the engine exposes a story_recap payload (act title, choice, outcome, alignment, credits, relic, next act and target) that the CLI prints as LAST DECISION and the cockpit shows as a dismissible ACT RECAP card; unresolved choices are never summarised.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The decision and its consequences are reflected back before the next objective; pure presentation over persisted state, no gameplay change",
+        "mitigation": "failing-first engine, CLI and cockpit tests; real-Edge review at 390/768/1440 with dismissal and reload; full suite and gates",
+        "risks": "contract: additive snapshot key story_recap, CLI text and cockpit markup; dependency: none; concurrency: none; state: dismissal is a browser-local key per chapter index, no save-schema change",
+        "why": "Story F8 in the consolidated analysis: each act swaps in the next objective with no beat that names what the player chose and what it cost, so the emotional payoff is one log line"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "19df9d6ff6b420bc5412f4e2a967e9a23c9c7ff65e1cf40dfcba8b28d362a8fb",
+      "status": "in_progress",
+      "task_id": "act-recap",
+      "timestamp": 1795635572.54655,
+      "timestamp_str": "2026-11-25 22:39:32",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[4/4] Verified: engine recap payload + CLI LAST DECISION (failing-first then 117 story/CLI tests); cockpit card with local dismissal (341 cockpit tests); real Edge 768/1280/1440 shows the card, DISMISS hides it, reload keeps it hidden, no horizontal overflow; 390 is out of the desktop-only cockpit scope (pre-existing off-screen column); full 8/8 shards; 6/6 gates; ADR-484 backend, ADR-485 cockpit",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "act-recap",
+      "timestamp": 1795637286.24853,
+      "timestamp_str": "2026-11-25 23:08:06",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

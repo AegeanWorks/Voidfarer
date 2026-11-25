@@ -3552,5 +3552,51 @@
     "surface": "cockpit",
     "surface_digest": "cc8dbac5aed6aa5ca0fe03c55821d5fb6f3869cbc88268cb395e5f07186200a0",
     "visual_change": false
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "pins the act recap card and narrows the spoiler pin to the choice card"
+      }
+    ],
+    "baseline_commit": "a0654933d2e6e07105af5c3095feb9c8b9b7741f",
+    "baseline_digest": "cc8dbac5aed6aa5ca0fe03c55821d5fb6f3869cbc88268cb395e5f07186200a0",
+    "changed_paths": [
+      "tests/test_cockpit_layout.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "27de666ed82bf3e597c787253c37344f88c7aba12d11365fcdf18dfd473e1752",
+    "final_snapshot_entries": 1404,
+    "finished_at": 1795637246.1122,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795637246.10637,
+      "reviewer": "kilo:goal (real Edge 768/1280/1440)",
+      "scoped_digest": "f75e37debbae6a06724cdd8b49a7f754696848751e64f8cee2d7aeefe37d52f4",
+      "scoped_paths": [
+        "tests/test_cockpit_layout.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "27de666ed82bf3e597c787253c37344f88c7aba12d11365fcdf18dfd473e1752",
+      "snapshot_entries": 1404,
+      "surface": "cockpit",
+      "surface_digest": "d63ed8ebf495660910128063772b1977ef1477794988cc797283f96fe7f940e3",
+      "visual": true
+    },
+    "reviewer": "kilo:goal (real Edge 768/1280/1440)",
+    "schema": 1,
+    "started_at": 1795636386.59662,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "d63ed8ebf495660910128063772b1977ef1477794988cc797283f96fe7f940e3",
+    "visual_change": true
   }
 ]
