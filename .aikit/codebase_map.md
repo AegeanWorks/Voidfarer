@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `287`
-- **Total Classes**: `667`
-- **Total Top-Level Functions**: `629`
-- **Total Class Methods**: `3646`
-- **Total Source Lines**: `78354`
+- **Total Python Modules**: `289`
+- **Total Classes**: `668`
+- **Total Top-Level Functions**: `632`
+- **Total Class Methods**: `3653`
+- **Total Source Lines**: `78583`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`287` module(s))
+- **Indexed**: python (`289` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -576,6 +576,22 @@
   - Method `.test_a_single_timeout_is_retried()`
   - Method `.test_two_failures_still_report_the_transport_error()`
   - Method `.test_an_http_error_is_not_retried()`
+
+---
+
+### [`tests/test_api_type_sweep.py`](tests/test_api_type_sweep.py)
+> *The API type sweep fills every field and fails on a 5xx answer (ADR-480).*
+
+**Size**: `69` lines
+
+**Classes:**
+- `class ApiTypeSweepTest`
+  - Method `.test_every_mode_fills_every_declared_field()`
+  - Method `.test_the_modes_include_types_guards_exist_for()`
+  - Method `.test_sweep_reports_500s()`
+  - Method `.test_sweep_passes_when_every_route_refuses()`
+  - Method `.test_an_unreadable_catalog_fails_the_sweep()`
+  - Method `.test_json_mode_reports_the_verdict()`
 
 ---
 
@@ -3558,7 +3574,7 @@
 ### [`tests/test_mechanics_gate.py`](tests/test_mechanics_gate.py)
 > *The mechanics gate runs both proofs and enforces a success baseline (ADR-422, ADR-462).*
 
-**Size**: `418` lines
+**Size**: `448` lines
 
 **Classes:**
 - `class _Completed`
@@ -3571,6 +3587,7 @@
   - Method `.test_the_fuzz_seed_and_action_count_are_forwarded()`
   - Method `.test_the_default_fuzz_stays_shallow()`
   - Method `.test_full_deepens_the_fuzz_by_default()`
+  - Method `.test_a_failing_api_sweep_fails_the_full_gate()`
   - Method `.test_explicit_fuzz_flags_still_win_in_full_mode()`
   - Method `.test_misuse_is_refused()`
 - `class MechanicsGateBaselineTest` - *A mechanic that stops working must fail the gate even though it was attempted.*
@@ -5977,6 +5994,18 @@
 
 ---
 
+### [`tools/api_type_sweep.py`](tools/api_type_sweep.py)
+> *Adversarial type sweep: every POST action must refuse bad types without a 5xx.*
+
+**Size**: `120` lines
+
+**Functions:**
+- `def adversarial_payloads(fields)` - *One payload per adversarial mode, filling every declared field.*
+- `def sweep(port)` - *Send every adversarial payload to every advertised route; collect 5xx answers.*
+- `def main(argv)`
+
+---
+
 ### [`tools/chaos_fuzz.py`](tools/chaos_fuzz.py)
 > *Chaos-fuzz the engine with random valid actions and check state invariants.*
 
@@ -6039,7 +6068,7 @@
 ### [`tools/mechanics_gate.py`](tools/mechanics_gate.py)
 > *The project's Phase 4 mechanics proof: campaign coverage plus invariant fuzz.*
 
-**Size**: `244` lines
+**Size**: `254` lines
 
 **Functions:**
 - `def run_capture(label, command, timeout)` - *Run one proof command; return passed, a one-line summary and raw stdout.*

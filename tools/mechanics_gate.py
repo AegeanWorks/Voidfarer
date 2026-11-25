@@ -225,6 +225,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
         results.append({"label": "fuzz", "ok": passed, "message": message})
         ok = ok and passed
+    if ok and args.full:
+        # The release check also proves the API boundary refuses bad types without a
+        # 5xx; the commit gate keeps its fixed time budget (ADR-480).
+        passed, message, _ = run_capture(
+            "api",
+            [sys.executable, "tools/api_type_sweep.py"],
+            300,
+        )
+        results.append({"label": "api", "ok": passed, "message": message})
+        ok = ok and passed
 
     if args.json:
         print(json.dumps({"ok": ok, "results": results}, indent=2))

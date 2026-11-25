@@ -170,10 +170,39 @@ class MechanicsGateTest(unittest.TestCase):
                 mechanics_gate.main(["--baseline", str(path), "--full",
                                      "--lifecycle-baseline", str(lifecycle)])
 
-        fuzz = calls[-1]
+        fuzz = calls[2]
         self.assertEqual(fuzz[fuzz.index("--actions") + 1], "1000")
         seeds = [fuzz[i + 1] for i, part in enumerate(fuzz) if part == "--seed"]
         self.assertEqual(seeds, ["3", "11"])
+        self.assertEqual(len(calls), 4, "full mode adds the API type sweep as a fourth stage")
+        self.assertIn("tools/api_type_sweep.py", calls[3][1])
+
+    def test_a_failing_api_sweep_fails_the_full_gate(self):
+        def fake_run(command, **kwargs):
+            if "ai_play" in command[1]:
+                steps = command[command.index("--steps") + 1]
+                if steps == "2000":
+                    return _Completed(stdout=json.dumps(_report(
+                        steps=2000, families={"combat": 12}, family_count=1,
+                        attempted=["/api/combat"], attempted_count=1,
+                        succeeded=["/api/combat"], succeeded_count=1,
+                        refusal_count=40)))
+                return _Completed(stdout=json.dumps(_report()))
+            if "api_type_sweep" in command[1]:
+                return _Completed(returncode=1, stdout="5xx on /api/trade")
+            return _Completed(stdout="ok")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            path.write_text(json.dumps(_baseline()), encoding="utf-8")
+            lifecycle = Path(temp_dir) / "lifecycle.json"
+            lifecycle.write_text(json.dumps(_baseline(
+                steps=2000, families={"combat": 12}, succeeded=["/api/combat"],
+                attempted_count=1, refusal_count=40)), encoding="utf-8")
+            with mock.patch.object(mechanics_gate.subprocess, "run", side_effect=fake_run):
+                self.assertEqual(mechanics_gate.main(
+                    ["--baseline", str(path), "--full",
+                     "--lifecycle-baseline", str(lifecycle)]), 1)
 
     def test_explicit_fuzz_flags_still_win_in_full_mode(self):
         calls = []
@@ -355,9 +384,10 @@ class MechanicsGateLifecycleTest(unittest.TestCase):
                 self.assertEqual(mechanics_gate.main(
                     ["--baseline", str(path), "--full",
                      "--lifecycle-baseline", str(lifecycle)]), 0)
-        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(calls), 4)
         steps = [call[call.index("--steps") + 1] for call in calls if "ai_play" in call[1]]
         self.assertEqual(steps, ["180", "2000"])
+        self.assertIn("tools/api_type_sweep.py", calls[3][1])
 
     def test_a_lost_lifecycle_family_fails_the_full_gate(self):
         calls = []
