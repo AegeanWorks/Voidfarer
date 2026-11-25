@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "story-spoilers",
+    "task_id": "commander-name",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795565127.2704465,
+    "updated_at": 1795567169.153346,
     "owner": "kilo:goal",
-    "lease_until": 1795572327.2704465,
+    "lease_until": 1795574369.153346,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,81 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795565168.5901778,
-    "completed_head": "044b3f37527efaa08d09a9a4e02ea442f4e2e547",
-    "completed_tree": "170cfdf93fe3363841b2cdb33d6e1d5d62c56e02"
+    "completed_at": 1795567199.550161,
+    "completed_head": "e245f74445a6d06defd9e029250f3107e413a3f5",
+    "completed_tree": "d4c39319d576ce5ca7cf1ae58488b71e99e5d224"
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] An outpost candidate is recorded when it is orbited, so the survey and the outpost errand cannot orbit the ship away from each other every step. Measured: seed 11 (6000 steps) ends 59/62 with sector cartographer 1/3; a traced run shows _outpost_link_action orbiting ashen_body_5 and the survey orbiting ashen_body_1 alternately for 45 steps, burning the survey's 24-action per-system budget without a single further scan, and the sweep then jumps, ends at its 8-jump budget and marks done.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The survey keeps its per-system budget on seed 11 and the outpost errand cannot livelock; the fix is the same one-shot probe discipline the megastructure and salvage builders already use",
-        "mitigation": "failing-first tests for the repeated candidate, the next-candidate fall-through and the build still landing on an orbited body; re-measure all six seeds at 6000 steps against ADR-460 baselines; unchanged 180-step mechanics gate; full sharded suite and aikit check voidfarer",
-        "risks": "contract: the agent outpost policy only, no engine or REST change; dependency: none; concurrency: none; state: in-memory outpost_probed set only; deterministic scheduling shifts on every seed, so codex totals must be re-measured",
-        "why": "Seed 11 is the only benchmark seed below a complete codex at 6000 steps (59 of 62: sector cartographer 1 of 3, freight baron 6 of 10, quantum broker 4 of 5), and the traced ashen step 409..459 ping-pong explains the survey gap directly: the outpost builder never records the candidate it orbits (ADR-390), so when another errand moves the ship it orbits the same body again forever"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "bf06643df7a7ef5a34fead643734dc7b8621a5b49c79c6992b133d051c26474b",
-      "status": "in_progress",
-      "task_id": "seed11-gaps",
-      "timestamp": 1795543304.8626518,
-      "timestamp_str": "2026-11-24 21:01:44",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Both seed 11 livelocks fixed. Outpost candidates are recorded before orbiting, so the survey keeps its per-system budget; the freight idle stop retires only the port (quantum_dry) and a jammed hold sells one quoted non-reserved unit to fit a lot. Six-seed verification at 6000 steps: seeds 1, 2, 6, 8, 11 and 42 all complete 62/62 with 0 errors (369/372 before, seed 11 59). 180-step gate unchanged 58/59/69 with 0 gaps; 217 modules in 8 shards; 6/6 delivery gates pass; ADR-461 recorded; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "seed11-gaps",
-      "timestamp": 1795550077.3642728,
-      "timestamp_str": "2026-11-24 22:54:37",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'seed11-gaps' completed successfully.",
-      "head": "f98f2697cf1a8a89e8b065385bd8a13cc351710e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "seed11-gaps",
-      "timestamp": 1795550350.905116,
-      "timestamp_str": "2026-11-24 22:59:10"
-    },
-    {
-      "agent": "kilo:goal",
-      "chore": true,
-      "description": "record the six-seed codex completion pass",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1795552282",
-      "timestamp": 1795552282.3020976,
-      "timestamp_str": "2026-11-24 23:31:22"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] The Commerce tab explains an absent market instead of rendering a blank table: at a non-dockable body the market table shows a dock-your-ship hint, and at a dock whose terminal quotes nothing it says the terminal is empty. Failing-first test plus a real-Edge before/after pair captured by one harness at 1280x720.",
@@ -382,6 +312,83 @@
       "task_id": "story-spoilers",
       "timestamp": 1795565168.657566,
       "timestamp_str": "2026-11-25 03:06:08"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] The Act I broadcast and the academy graduation address the commander by the chosen name instead of the hard-coded 'Astraea': the campaign chapters keep a {commander} template, generate_initial_story resolves it from the ship, profile application rebuilds the untouched opening with the new name, and the cockpit menu and graduation banner read the live name.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Custom commanders are addressed correctly at the two emotional anchors; default-name saves are unchanged; old saves keep their recorded broadcasts",
+        "mitigation": "failing-first tests for the template, the fresh-story resolution, the profile-reset snapshot and the graduation log; static cockpit test forbidding the literal; UI workflow with a real-Edge menu/banner review; full suite, mechanics baseline, aikit check",
+        "risks": "contract: campaign copy becomes a template resolved at state creation; dependency: dataclasses.replace; concurrency: none; state: fresh states store the resolved text, old saves keep historical transmissions",
+        "why": "Story F4 in the consolidated analysis: the first transmission and the graduation peak address 'Commander Astraea' even when the player created a different commander, breaking the parasocial identification the narrative depends on"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e3a923fabb3fd330d8ec3cf4dd6ca6edddd24463715d52ffd2d7d01b6a09c325",
+      "status": "in_progress",
+      "task_id": "commander-name",
+      "timestamp": 1795565960.0961533,
+      "timestamp_str": "2026-11-25 03:19:20",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/3] Engine and story half verified: the catalog keeps {commander}, generate_initial_story resolves it, migration personalizes appended acts, profile reset rebuilds the untouched opening, and the graduation log uses the live name. Failing-first: the three new tests failed (TypeError, default-name greeting, default-name graduation) and now pass; story/archetype/catalog/empire/CLI suites 168 tests; full 8/8 shards; 6/6 gates after map refresh. UI half follows under the cockpit workflow; ADR-466 recorded",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "commander-name",
+      "timestamp": 1795566754.1813848,
+      "timestamp_str": "2026-11-25 03:32:34",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] Cockpit half verified under the UI workflow: the graduation banner interpolates the live commander and the main-menu vista names the live commander and hull. Real Edge at 390x844 and 1280x720 shows 'Congratulations Commander Nova!' and 'Corvette Scout // Commander Nova', 0 page errors, screenshots in ui-review/commander-name; the layout test forbids the literal in static files; test path allowed with reason; ui verify/finish recorded; full 8/8 shards; 6/6 gates; ADR-466",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "commander-name",
+      "timestamp": 1795567169.153346,
+      "timestamp_str": "2026-11-25 03:39:29",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'commander-name' completed successfully.",
+      "head": "e245f74445a6d06defd9e029250f3107e413a3f5",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "commander-name",
+      "timestamp": 1795567199.621019,
+      "timestamp_str": "2026-11-25 03:39:59"
     }
   ]
 }
