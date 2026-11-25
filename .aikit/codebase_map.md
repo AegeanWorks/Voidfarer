@@ -9,8 +9,8 @@
 - **Total Python Modules**: `284`
 - **Total Classes**: `665`
 - **Total Top-Level Functions**: `624`
-- **Total Class Methods**: `3633`
-- **Total Source Lines**: `77983`
+- **Total Class Methods**: `3634`
+- **Total Source Lines**: `77993`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`284` module(s))
@@ -5181,7 +5181,7 @@
 ### [`tests/test_story.py`](tests/test_story.py)
 > *Unit and integration tests for Cadet Flight Academy and The Precursor Cipher story campaign.*
 
-**Size**: `993` lines
+**Size**: `1003` lines
 
 **Classes:**
 - `class TestStoryAndTutorial`
@@ -5239,6 +5239,7 @@
   - Method `.test_migrate_empty_chapters_rebuilds_campaign()`
 - `class CampaignDocumentationTest`
   - Method `.test_readme_advertises_the_implemented_act_count()`
+  - Method `.test_the_cockpit_doc_matches_the_act_count_too()`
 
 ---
 

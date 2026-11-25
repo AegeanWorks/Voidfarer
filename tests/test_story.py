@@ -988,6 +988,16 @@ class CampaignDocumentationTest(unittest.TestCase):
         self.assertIn("six-act", readme, "README must not advertise the old five-act campaign")
         self.assertEqual(len(CAMPAIGN_CHAPTERS), 6)
 
+    def test_the_cockpit_doc_matches_the_act_count_too(self):
+        # Story F3 fixed the README but the same five-act claim survived here (ADR-475).
+        from pathlib import Path
+
+        cockpit = (Path(__file__).resolve().parent.parent / "docs" / "COCKPIT.md").read_text(
+            encoding="utf-8")
+        self.assertNotIn("five acts", cockpit,
+                         "docs/COCKPIT.md must not advertise the old five-act campaign")
+        self.assertIn("six acts", cockpit)
+
 
 if __name__ == "__main__":
     unittest.main()

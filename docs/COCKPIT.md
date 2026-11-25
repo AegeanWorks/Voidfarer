@@ -8,7 +8,7 @@ python -m voidfarer.cli serve --port 8080
 Open **`http://127.0.0.1:8080`** in Edge or Chrome on Windows to access:
 - **Top Status Bar & Chronometer (`G-007`, `G-011`)**: Vitals plus the chrono deck, sized for 1280x720 through 4K.
 - **Background Radar HUD (`G-004`, `G-005`, `G-013`)**: Map, left terminal, and a two-column bottom strip: one combined reactor+abilities panel beside radar settings above the log. The imperial outliner ends with its sections instead of stretching to the footer.
-- **Menu, Settings & Saves (`ESC`)**: volume, auto-pause on intercepts/events, auto-claim, order lot, key list, reset; saves.
+- **Menu, Settings & Saves (`ESC`)**: volume, auto-pause on intercepts/events, auto-claim, order lot, key list, reset; saves. A GUIDE section defines the cockpit's vocabulary, quoting the engine's own numbers.
 - **Left Terminal & Commerce**: `[`/`]` cycle tabs, `\` hides the drawer; order lots, cost and margins.
 - **Progressive Terminal Rail**: the Cadet Academy shows only PLAYER, SHIP, COMMERCE, FLEET and CONTRACTS. SKILLS and CREW open at Pilot Mastery 2, the remaining advanced tabs at graduation, and EMPIRE, CAPTAINS and DEPOT at Pilot Mastery 3. MORE SYSTEMS counts only the tabs currently available, [ and ] skip the locked ones, and SETTINGS offers "Unlock all terminal tabs (veteran)" for an immediate full rail (ADR-336, ADR-337, ADR-338).
 - **Planet Inspector**: Gravity, atmosphere, habitability, orbit, moons, resources, colony tiers.
@@ -16,7 +16,7 @@ Open **`http://127.0.0.1:8080`** in Edge or Chrome on Windows to access:
 - **Living Galaxy**: Procedural worlds, AI traders, dynamic markets and reputation.
 - **Strategic Map**: faction territories, borders, war fronts and powers legend.
 - **Mission Panels**: Quests, contracts, diplomacy, depots, messages, COMMS, factions and combat.
-- **Space-Opera Campaign**: five acts, live objectives, three endings.
+- **Space-Opera Campaign**: six acts, live objectives, three endings.
 - **Hollow Between**: readiness, lane dives, stability, emergency emerge.
 - **REPL Server Lifecycle**: `serve` runs the HTTP server and ticker; `serve stop` saves and shuts down.
 - **Reactor Matrix**: four sliders, presets, `Q/W/E/R`, heat, modes and VENT.
@@ -74,5 +74,4 @@ Open **`http://127.0.0.1:8080`** in Edge or Chrome on Windows to access:
 - **Faction Diplomacy**: each Empire-tab faction row shows IMPROVE, GIFT 300, PACT, ALLY and, during your own war, PETITION 500. PACT enables at standing 40, improves buy and sell prices by 6%, and is suspended by war. ALLY enables at standing 70 and is refused once already allied; the row marks `ALLIED`, `PACT` and `WAR`, and allied territory reduces pirate risk by 28%.
 - **NPC Traffic on the Map**: AI captains render as coloured hull glyphs on the system radar and as orbiting cluster markers on the galaxy map; select one to see trust, standing, hull, damage and hold, then HAIL SHIP.
 - **Decision Cadence**: Settings -> GAMEPLAY -> Quick-time decision cadence (relaxed / normal / frequent) mirrors the server cadence; relaxed is the default and evaluates at most once per 36 ticks, normal once per 18, frequent once per 6. A failed roll still consumes its window. settings decisions and POST /api/settings/decisions do the same from CLI/API.
-- **AIKit Link & Agent Surface**: the header shows AIKIT LINK // AGENT API; GET /api/agent/actions lists every POST action with its fields, window.voidfarerClickMap() enumerates every control with a stable data-testid, and python tools/ai_play.py plays headlessly.
-- **AIKit Link & Agent Surface**: the header shows `AIKIT LINK // AGENT API`; `GET /api/agent/actions` lists every POST action with its fields, `window.voidfarerClickMap()` enumerates every control with a stable `data-testid`, and `python tools/ai_play.py --steps 180` plays headlessly with zero coverage gaps (44 mechanic families, 43 endpoints succeeded).
+- **AIKit Link & Agent Surface**: the header shows `AIKIT LINK // AGENT API`; `GET /api/agent/actions` lists every POST action with its fields, `window.voidfarerClickMap()` enumerates every control with a stable `data-testid`, and `python tools/ai_play.py --steps 180` plays headlessly with zero coverage gaps (58 mechanic families, 59 endpoints succeeded of 69 attempted).
