@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795615264.47006,
-    "completed_head": "b9cead6053d588000025008366fb191cf5548c1a",
-    "completed_tree": "a2fa4056ccc0039d7c9ed0779fb7100dad68e297",
+    "completed_at": 1795615520.40077,
+    "completed_head": "494e86e4084d974fa79bc0570f8a5bc96fc65359",
+    "completed_tree": "beabe39245814c44cd82e7826906bb073b69b265",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795622462.32564,
+    "lease_until": 1795622719.706,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "full-fuzz-depth",
-    "updated_at": 1795615262.32564,
+    "task_id": "campaign-log-77",
+    "updated_at": 1795615519.706,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'campaign-log-75' completed successfully.",
-      "head": "7e357c3e0bfc1c836a6da19a90e24447c05f60ef",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-75",
-      "timestamp": 1795597314.726719,
-      "timestamp_str": "2026-11-25 12:01:54"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B/C: docs/COCKPIT.md stops advertising a five-act campaign (the code ships six) and its settings line mentions the GUIDE section; CampaignDocumentationTest extends to pin the cockpit doc, so the stale claim cannot return.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One campaign doc matches the code; the test now covers both documents",
-        "mitigation": "failing-first by construction (the doc currently says five acts); run the story suite and full shards; strict check",
-        "risks": "contract: docs plus a strengthening test edit only; dependency: none; concurrency: none; state: none",
-        "why": "Story F3 in the consolidated report fixed the README but the same stale claim survived in docs/COCKPIT.md, and the existing test only read README, so the documented act count disagreed with CAMPAIGN_CHAPTERS"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "54a814f15e9ae39c906177412778c77f65031ece3ef3afe064f744e419bbf6e3",
-      "status": "in_progress",
-      "task_id": "docs-act-count",
-      "timestamp": 1795598465.1722813,
-      "timestamp_str": "2026-11-25 12:21:05",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] docs/COCKPIT.md now says six acts, mentions the GUIDE section, and carries one AIKit bullet with the measured 58/59-of-69 counts; CampaignDocumentationTest gained a COCKPIT.md case (failing-first on 'five acts'); story doc tests and full 8/8 shards pass; ADR-475; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "docs-act-count",
-      "timestamp": 1795599007.396675,
-      "timestamp_str": "2026-11-25 12:30:07",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -408,6 +349,65 @@
       "task_id": "full-fuzz-depth",
       "timestamp": 1795615264.47006,
       "timestamp_str": "2026-11-25 17:01:04"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 77 in the improvement campaign log (the shipped sweep reproduces the six-seed claim, 9 of 9 seeds complete, the second CLI alias tranche, and the deepened --full fuzz).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The next session can re-run one command for the claim and knows --full now widens the fuzz",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity: the log must carry the reproducible six-seed result and the deepened release proof"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "99944fb871c4dc4b0ff14e0fc4f167488bd51489100d637bb6ece41df4ddb0f8",
+      "status": "in_progress",
+      "task_id": "campaign-log-77",
+      "timestamp": 1795615518.04483,
+      "timestamp_str": "2026-11-25 17:05:18",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 77; docs committed as the preceding commit; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-77",
+      "timestamp": 1795615519.706,
+      "timestamp_str": "2026-11-25 17:05:19",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-77' completed successfully.",
+      "head": "494e86e4084d974fa79bc0570f8a5bc96fc65359",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-77",
+      "timestamp": 1795615520.40077,
+      "timestamp_str": "2026-11-25 17:05:20"
     }
   ],
   "version": 1
