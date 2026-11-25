@@ -9,8 +9,8 @@
 - **Total Python Modules**: `283`
 - **Total Classes**: `661`
 - **Total Top-Level Functions**: `620`
-- **Total Class Methods**: `3602`
-- **Total Source Lines**: `77486`
+- **Total Class Methods**: `3603`
+- **Total Source Lines**: `77494`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -1088,7 +1088,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3520` lines
+**Size**: `3528` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1290,6 +1290,7 @@
   - Method `.test_app_wires_void_endpoints_and_renders()`
   - Method `.test_locked_story_choices_render_disabled_with_reasons()`
   - Method `.test_unresolved_choices_do_not_preview_their_outcome()`
+  - Method `.test_the_cockpit_reads_the_commander_name_from_state()`
   - Method `.test_void_and_locked_choice_styles_exist()`
 - `class TestCrewSimulationCockpit` - *Living crew telemetry: morale bars, shore leave, and cash-flow readouts.*
   - Method `.setUpClass()`

@@ -2976,7 +2976,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         } else if (tut && tut.completed && !this.cadetGraduationDismissed) {
             this.cadetBanner.style.display = "flex";
             this.cadetMilestoneTitle.textContent = "△ ACADEMY GRADUATION: Flight Wings Conferred!";
-            this.cadetMilestoneDesc.textContent = "Congratulations Commander Astraea! Full flight credentials unlocked. Cadet Honor Wings active.";
+            this.cadetMilestoneDesc.textContent = `Congratulations Commander ${(this.state && this.state.ship && this.state.ship.commander_name) || "Astraea"}! Full flight credentials unlocked. Cadet Honor Wings active.`;
             this.cadetMilestoneHint.textContent = "+1,500 CR, +400 XP, and Cadet Honor Wings Precursor Relic awarded.";
             this.cadetMilestoneReward.textContent = "GRADUATED";
             if (this.btnCadetGuide) this.btnCadetGuide.style.display = "none";
@@ -9895,6 +9895,14 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
     openMainMenu() {
         const overlay = document.getElementById("mainMenuOverlay");
         if (overlay) overlay.classList.remove("hidden");
+        // The vista names the live commander and hull, never a fixed identity (ADR-466).
+        const vista = document.getElementById("vistaShip");
+        if (vista) {
+            const ship = (this.state && this.state.ship) || null;
+            const name = (ship && ship.commander_name) || "Astraea";
+            const klass = (ship && ship.ship_class) || "Corvette Scout";
+            vista.textContent = `${klass} // Commander ${name}`;
+        }
         this.fetchSaves();
         this.sound.playBeep(760, 0.04);
     }

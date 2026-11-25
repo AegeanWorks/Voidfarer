@@ -1233,6 +1233,14 @@ class TestStoryAndVoidCockpit(unittest.TestCase):
         self.assertNotIn("outcome_text", self.js)
         self.assertIn("choice-consequence-preview", self.js)
 
+    def test_the_cockpit_reads_the_commander_name_from_state(self):
+        # A custom commander must never be addressed as someone else (ADR-466).
+        self.assertNotIn("Commander Astraea", self.js)
+        self.assertNotIn("Commander Astraea", self.html)
+        self.assertIn("vistaShip", self.js)
+        self.assertIn("commander_name", self.js)
+        self.assertIn('id="vistaShip"', self.html)
+
     def test_void_and_locked_choice_styles_exist(self):
         for selector in (".void-traverse-panel", ".story-objectives-box", ".story-choice-locked", "body.void-transit"):
             self.assertIn(selector, self.css, f"missing CSS rule for {selector}")
