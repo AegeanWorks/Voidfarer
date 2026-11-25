@@ -3380,5 +3380,47 @@
     "final_snapshot_entries": 1396,
     "surface_digest": "da173d3d332d22753dd5200ddb857ce92df98d14537a509f947a62ba4e984aeb",
     "baseline_digest": "fab864509c674763223eb42cfc669cc2dfc2111035557825f11d39be2a0eaea4"
+  },
+  {
+    "schema": 1,
+    "surface": "cockpit",
+    "mode": "visual",
+    "visual_change": true,
+    "changed_paths": [
+      "tests/test_cockpit_layout.py",
+      "voidfarer/static/app.js"
+    ],
+    "no_visual_reason": "",
+    "baseline_commit": "HEAD",
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "started_at": 1795583142.5082157,
+    "finished_at": 1795583232.6986141,
+    "strikes": 0,
+    "reviewer": "kilo:goal (real Edge 390/1280)",
+    "review": {
+      "reviewer": "kilo:goal (real Edge 390/1280)",
+      "surface": "cockpit",
+      "surface_digest": "d66e267495339b7dd9fe8b9bd057c6bb77fecdcbd6234ef375f6b66f58a88fe8",
+      "snapshot_digest": "0e735b2fe0461faf4fe1b935281dd54fbe87b86e37272ac0c9b970d428ec1dfe",
+      "snapshot_entries": 1396,
+      "visual": true,
+      "reviewed_at": 1795583232.698616,
+      "scoped_paths": [
+        "tests/test_cockpit_layout.py",
+        "voidfarer/static/app.js"
+      ],
+      "scoped_digest": "7e940acc37131fb2abdcbe15c4848aba0fcfb6343f68c71ecc972df98662eb64"
+    },
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "pins the HUD mission-pin refresh this task adds"
+      }
+    ],
+    "final_snapshot_digest": "0e735b2fe0461faf4fe1b935281dd54fbe87b86e37272ac0c9b970d428ec1dfe",
+    "final_snapshot_entries": 1396,
+    "surface_digest": "d66e267495339b7dd9fe8b9bd057c6bb77fecdcbd6234ef375f6b66f58a88fe8",
+    "baseline_digest": "da173d3d332d22753dd5200ddb857ce92df98d14537a509f947a62ba4e984aeb"
   }
 ]

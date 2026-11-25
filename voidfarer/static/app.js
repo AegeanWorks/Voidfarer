@@ -3095,6 +3095,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         this.renderEventPopups();
         this.updateTargetCard();
         this.renderSurfaceOps();
+        // The pins and the NEXT OBJECTIVE strip are cross-cutting: refresh them on every
+        // HUD sync so the current goal is on screen without opening CONTRACTS (ADR-471).
+        this.renderMissionPins();
 
         // Void transit state: radar overlay + live panel refresh
         document.body.classList.toggle("void-transit", !!(ship && ship.void_traversal));

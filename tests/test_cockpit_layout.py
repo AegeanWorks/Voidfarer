@@ -1251,6 +1251,19 @@ class TestStoryAndVoidCockpit(unittest.TestCase):
         self.assertIn("vfCombatHintSeen", self.js)
         self.assertIn(".combat-first-hint", self.css)
 
+    def test_the_hud_keeps_the_mission_pins_live(self):
+        # The pins and the NEXT OBJECTIVE strip exist in the markup, but they only
+        # refreshed when CONTRACTS rendered, so the "always visible" objective was
+        # hidden until the player opened the tab (ADR-471).
+        start = self.js.index("    renderHUD() {")
+        rest = self.js[start + len("    renderHUD() {"):]
+        boundary = re.search(r"\n    (?:async )?[a-zA-Z_]\w*\(", rest)
+        hud = rest[:boundary.start()] if boundary else rest
+        self.assertIn("renderMissionPins()", hud,
+                      "every HUD refresh must update the pins and the objective strip")
+        self.assertIn('id="objectiveStrip"', self.html)
+        self.assertIn('data-testid="objective-strip"', self.html)
+
     def test_void_and_locked_choice_styles_exist(self):
         for selector in (".void-traverse-panel", ".story-objectives-box", ".story-choice-locked", "body.void-transit"):
             self.assertIn(selector, self.css, f"missing CSS rule for {selector}")
