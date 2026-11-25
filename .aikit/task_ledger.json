@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795624048.80987,
-    "completed_head": "65887817835a2836d1046fb26d4bc710f2a05062",
-    "completed_tree": "12088f636d3de19ecdf7880e5f09c5ad62095620",
+    "completed_at": 1795624269.5347,
+    "completed_head": "8f615f25181ca7574a3820097607e3bb99ae38fc",
+    "completed_tree": "9b4432b5da642780d172bef2173dcce93fb3e0de",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795631051.23202,
+    "lease_until": 1795631468.77472,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "save-slot-health",
-    "updated_at": 1795623851.23202,
+    "task_id": "campaign-log-80",
+    "updated_at": 1795624268.77472,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: both alias tests pass across five surfaces; surface status/ops, void map/chart and saves newgame exit 0 live; 77 CLI tests; full 8/8 shards; 6/6 gates; ADR-478",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "cli-alias-tranche2",
-      "timestamp": 1795612987.6185,
-      "timestamp_str": "2026-11-25 16:23:07",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'cli-alias-tranche2' completed successfully.",
-      "head": "cdfc56b0272fee3d3ecdda818449bc21be0c25fe",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "cli-alias-tranche2",
-      "timestamp": 1795612990.31791,
-      "timestamp_str": "2026-11-25 16:23:10"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/3] --full raises the invariant-fuzz depth it runs: the default gate keeps seed 3 with 400 actions, while --full runs seeds 3 and 11 with 1,000 actions each unless the flags are given explicitly.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A release check exercises the invariant shield across two galaxies and 2,000 random actions instead of one galaxy and 400; explicit flags still win",
-        "mitigation": "tests for the default and full fuzz argument vectors, explicit overrides, then a real --full run; full suite and gates",
-        "risks": "contract: tools/ + tests/ only, default gate timing unchanged; dependency: stdlib; concurrency: none; state: none",
-        "why": "The opt-in release proof currently reuses the same 400-action, single-seed fuzz as the commit gate, so 'full' adds the lifecycle campaign but not fuzz breadth. Deep fuzz runs on two fresh seeds (4,000 actions, 20 save/load round trips) just found 0 crashes and 0 invariant breaches, showing the deeper sweep is meaningful and cheap enough for a release check"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e4255e9cc944d81c2086f4994c1c733fa790a64388d383684ed9bebc17d5553d",
-      "status": "in_progress",
-      "task_id": "full-fuzz-depth",
-      "timestamp": 1795614346.61627,
-      "timestamp_str": "2026-11-25 16:45:46",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "save-slot-health",
       "timestamp": 1795624048.80987,
       "timestamp_str": "2026-11-25 19:27:28"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 80 (unreadable and backup save slots stay visible, and the list fits three rows at 720p).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One entry covers the backend, CLI and cockpit behaviour plus the measured viewport result",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity for the save-health work and the layout fix"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "774cf6d3362f4880c1489765664eee9d29f0427cf576b841b4001b305dde84be",
+      "status": "in_progress",
+      "task_id": "campaign-log-80",
+      "timestamp": 1795624265.41805,
+      "timestamp_str": "2026-11-25 19:31:05",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 80; docs committed as the preceding commit; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-80",
+      "timestamp": 1795624268.77472,
+      "timestamp_str": "2026-11-25 19:31:08",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-80' completed successfully.",
+      "head": "8f615f25181ca7574a3820097607e3bb99ae38fc",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-80",
+      "timestamp": 1795624269.5347,
+      "timestamp_str": "2026-11-25 19:31:09"
     }
   ],
   "version": 1
