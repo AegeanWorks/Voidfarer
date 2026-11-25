@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "campaign-log-pass",
+    "task_id": "hud-mission-pins",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795582208.8043137,
+    "updated_at": 1795583460.970988,
     "owner": "kilo:goal",
-    "lease_until": 1795589408.8043137,
+    "lease_until": 1795590660.970988,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795582222.5250034,
-    "completed_head": "dcfd872002e50493a6a83323b008ba698e2fd4ff",
-    "completed_tree": "f2d40379722e74d2ee365ef4b94c8fce7075e58c"
+    "completed_at": 1795583500.919722,
+    "completed_head": "a1aeff69ceaafa137ebea4b7d04cc92a96a32a53",
+    "completed_tree": "70fe579a7ed24f15a8bce3e8edc6a71215ae2ce2"
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: failing-first snapshot/CLI tests then passed; cockpit contract test added under the UI task (test path allowed with reason); full 8/8 shards; story/catalog/server/agent suites; 180-step baseline unchanged (58/59/10); stock floors verified; real-Edge review at 390/768/1280 shows both Act I cards with no preview text and 0 page errors, screenshots in ui-review/story-choices-outcome-strip; ui verify/finish recorded; ADR-465; 6/6 gates",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "story-spoilers",
-      "timestamp": 1795565127.2704463,
-      "timestamp_str": "2026-11-25 03:05:27",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'story-spoilers' completed successfully.",
-      "head": "044b3f37527efaa08d09a9a4e02ea442f4e2e547",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "story-spoilers",
-      "timestamp": 1795565168.657566,
-      "timestamp_str": "2026-11-25 03:06:08"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/3] The Act I broadcast and the academy graduation address the commander by the chosen name instead of the hard-coded 'Astraea': the campaign chapters keep a {commander} template, generate_initial_story resolves it from the ship, profile application rebuilds the untouched opening with the new name, and the cockpit menu and graduation banner read the live name.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Custom commanders are addressed correctly at the two emotional anchors; default-name saves are unchanged; old saves keep their recorded broadcasts",
-        "mitigation": "failing-first tests for the template, the fresh-story resolution, the profile-reset snapshot and the graduation log; static cockpit test forbidding the literal; UI workflow with a real-Edge menu/banner review; full suite, mechanics baseline, aikit check",
-        "risks": "contract: campaign copy becomes a template resolved at state creation; dependency: dataclasses.replace; concurrency: none; state: fresh states store the resolved text, old saves keep historical transmissions",
-        "why": "Story F4 in the consolidated analysis: the first transmission and the graduation peak address 'Commander Astraea' even when the player created a different commander, breaking the parasocial identification the narrative depends on"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e3a923fabb3fd330d8ec3cf4dd6ca6edddd24463715d52ffd2d7d01b6a09c325",
-      "status": "in_progress",
-      "task_id": "commander-name",
-      "timestamp": 1795565960.0961533,
-      "timestamp_str": "2026-11-25 03:19:20",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -397,6 +338,65 @@
       "task_id": "campaign-log-pass",
       "timestamp": 1795582223.9576256,
       "timestamp_str": "2026-11-25 07:50:23"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] renderHUD now refreshes the mission pins and NEXT OBJECTIVE strip on every state sync, so the pinned campaign beat is visible without opening CONTRACTS. Real-Edge before evidence: post-academy Act I, missionPins and objectiveStrip both hidden at 1280 and 390 until the tab rendered.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One glance answers what am I working toward on every screen; no new endpoint, no save change",
+        "mitigation": "static cockpit test for the renderHUD call, real-Edge before/after at 390 and 1280, ui verify/finish, full suite and gates",
+        "risks": "contract: cockpit render path and HUD refresh frequency; dependency: none; concurrency: none; state: none (reads existing snapshot)",
+        "why": "Fun F1/F6 asked for an always-visible next-objective strip; the strip and mission pins exist but renderMissionPins was only called from renderContracts and the skip-tutorial path, so the item stayed effectively deferred even though the markup was shipped"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7d71ee69b7c43e9ece0bd30508588c66a13748c4cc37a45d08c4683c2e1f4b32",
+      "status": "in_progress",
+      "task_id": "hud-mission-pins",
+      "timestamp": 1795582606.837321,
+      "timestamp_str": "2026-11-25 07:56:46",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: failing-first cockpit test failed on the missing renderHUD call; now 339 cockpit tests pass; real-Edge post-academy shows the CAMPAIGN pin, NEXT OBJECTIVE strip and story badge at 1280 and 390 with 0 page errors (ui-review/onboarding-rail), cadet shows the ACADEMY pin; ui verify/finish recorded; full 8/8 shards; 180-step baseline 58/59/10 and fuzz 180/220/4 unchanged; 6/6 gates; ADR-471",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "hud-mission-pins",
+      "timestamp": 1795583460.970988,
+      "timestamp_str": "2026-11-25 08:11:00",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'hud-mission-pins' completed successfully.",
+      "head": "a1aeff69ceaafa137ebea4b7d04cc92a96a32a53",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "hud-mission-pins",
+      "timestamp": 1795583501.016951,
+      "timestamp_str": "2026-11-25 08:11:41"
     }
   ]
 }
