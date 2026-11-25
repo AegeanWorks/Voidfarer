@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795619986.77874,
-    "completed_head": "88482c9b736fe6472691eeca50ddbad35925ae51",
-    "completed_tree": "b9c04fd52c01807278eb17b6acc4310419f06eed",
+    "completed_at": 1795620213.8952,
+    "completed_head": "79f4f88d1e90d13d2a1675dc90eb49100f7cdc2d",
+    "completed_tree": "3bdc0240785369e67ef14624ef14467ab2be4f83",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795627185.08576,
+    "lease_until": 1795627412.63773,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "api-type-sweep",
-    "updated_at": 1795619985.08576,
+    "task_id": "campaign-log-79",
+    "updated_at": 1795620212.63773,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: 3 alias tests passed after extending both parsers (fleet 34 choices, crew 22); live replay of crew roster/report and fleet escorts/manager/report exits 0 with the report; 98 CLI/fleet/crew tests; full 8/8 shards with README at 220 suites; 6/6 gates; ADR-477",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "cli-alias-coverage",
-      "timestamp": 1795611576.29795,
-      "timestamp_str": "2026-11-25 15:59:36",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'cli-alias-coverage' completed successfully.",
-      "head": "efcca656b496249f315994cb88989a0ec21a937e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "cli-alias-coverage",
-      "timestamp": 1795611578.61301,
-      "timestamp_str": "2026-11-25 15:59:38"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 76 in the improvement campaign log (the codex sweep tool and its 9-of-9 seed evidence, and the CLI alias-coverage fix).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Next session sees the sweep command and the widened evidence",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity: the log must record the reproducible claim tool and the new generalization evidence"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "eef52e24c2451bb506d2083f3fb3b951bc162a90168e6a2fd69faecac36cf2be",
-      "status": "in_progress",
-      "task_id": "campaign-log-76",
-      "timestamp": 1795611930.28192,
-      "timestamp_str": "2026-11-25 16:05:30",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "api-type-sweep",
       "timestamp": 1795619986.77874,
       "timestamp_str": "2026-11-25 18:19:46"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 79 in the improvement campaign log (the API type sweep and the four-stage --full release proof).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One command and one entry describe the extended release proof",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity: the log records the new release stage and its measured result"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e2fdeed0372d97bad21006f5ba5e5ec94e6b5f581ca6d275f82e6f29a8e4d304",
+      "status": "in_progress",
+      "task_id": "campaign-log-79",
+      "timestamp": 1795620210.71929,
+      "timestamp_str": "2026-11-25 18:23:30",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 79; docs committed as the preceding commit; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-79",
+      "timestamp": 1795620212.63773,
+      "timestamp_str": "2026-11-25 18:23:32",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-79' completed successfully.",
+      "head": "79f4f88d1e90d13d2a1675dc90eb49100f7cdc2d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-79",
+      "timestamp": 1795620213.8952,
+      "timestamp_str": "2026-11-25 18:23:33"
     }
   ],
   "version": 1
