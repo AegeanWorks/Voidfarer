@@ -370,7 +370,7 @@
     {
       "agent": "kilo:goal",
       "checklists": "passed",
-      "description": "[2/2] Verified: full-screen COMS/CREW cockpit cards unified on the console theme; latest-transmission line shows callsign/speaker/message while the archive keeps its collapsed default; the Act I badge placeholder is TARGET: SOL; 342 cockpit tests; real Edge at 768/1280/1440 shows the block, 0 page errors, no overflow (ui-review/latest-transmission); 6/6 gates; ADR-486",
+      "description": "[2/2] Verified: latest-transmission line shows callsign/speaker/message while the archive keeps its collapsed default; the Act I badge placeholder is TARGET: SOL; 342 cockpit tests; real Edge at 768/1280/1440 shows the block, 0 page errors, no overflow (ui-review/latest-transmission); 6/6 gates; ADR-486",
       "files_affected": [],
       "phase": "phase 4",
       "phase_num": 4,
