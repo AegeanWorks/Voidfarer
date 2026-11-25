@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795637288.29592,
-    "completed_head": "8be7703bc59ccff88abf85574e3b6b0b7d7babef",
-    "completed_tree": "3d9e9e8ade421ae37657fc051d287e21596d7943",
+    "completed_at": 1795637417.11182,
+    "completed_head": "ec06afd4c1dc1be0799583ab4e844da7545164a6",
+    "completed_tree": "3c66b4afe52f8dcde5a16332523cf35e566ba669",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795644486.24853,
+    "lease_until": 1795644616.44664,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "act-recap",
-    "updated_at": 1795637286.24853,
+    "task_id": "campaign-log-81",
+    "updated_at": 1795637416.44664,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'api-type-sweep' completed successfully.",
-      "head": "88482c9b736fe6472691eeca50ddbad35925ae51",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "api-type-sweep",
-      "timestamp": 1795619986.77874,
-      "timestamp_str": "2026-11-25 18:19:46"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 79 in the improvement campaign log (the API type sweep and the four-stage --full release proof).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One command and one entry describe the extended release proof",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity: the log records the new release stage and its measured result"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e2fdeed0372d97bad21006f5ba5e5ec94e6b5f581ca6d275f82e6f29a8e4d304",
-      "status": "in_progress",
-      "task_id": "campaign-log-79",
-      "timestamp": 1795620210.71929,
-      "timestamp_str": "2026-11-25 18:23:30",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records pass 79; docs committed as the preceding commit; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-79",
-      "timestamp": 1795620212.63773,
-      "timestamp_str": "2026-11-25 18:23:32",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -401,6 +342,65 @@
       "task_id": "act-recap",
       "timestamp": 1795637288.29592,
       "timestamp_str": "2026-11-25 23:08:08"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 81 (the act recap and the corrupt-slot load message).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One entry covers both the recap payload/card and the CORRUPT load answer",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity for the story-flow beats and the save-diagnostic wording"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "552bd96ab54dd47e7a721e5b6d82235d91a39eda62e2b6aa17be6c62c171be31",
+      "status": "in_progress",
+      "task_id": "campaign-log-81",
+      "timestamp": 1795637414.16838,
+      "timestamp_str": "2026-11-25 23:10:14",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 81; docs committed as the preceding commit; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-81",
+      "timestamp": 1795637416.44664,
+      "timestamp_str": "2026-11-25 23:10:16",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-81' completed successfully.",
+      "head": "ec06afd4c1dc1be0799583ab4e844da7545164a6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-81",
+      "timestamp": 1795637417.11182,
+      "timestamp_str": "2026-11-25 23:10:17"
     }
   ],
   "version": 1
