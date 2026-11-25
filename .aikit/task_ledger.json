@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795611991.63311,
-    "completed_head": "6862804a9f779183c0d57a3aea6ef9404d3b3dfd",
-    "completed_tree": "b692b4be8bd7f38ff4cf4cda5720067149af51b2",
+    "completed_at": 1795612990.31791,
+    "completed_head": "cdfc56b0272fee3d3ecdda818449bc21be0c25fe",
+    "completed_tree": "46eca8e0d1e3f5431a7d94183a3d159275432b45",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795619190.97846,
+    "lease_until": 1795620187.6185,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-76",
-    "updated_at": 1795611990.97846,
+    "task_id": "cli-alias-tranche2",
+    "updated_at": 1795612987.6185,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] SETTINGS gains a GUIDE section listing the core terms (flight, combat, trade, progression, campaign) in plain language, reachable from a GUIDE nav item, with static tests pinning every term and a real-Edge review at 390/768/1280.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One in-game reference for every core term, no new overlay or save state; players who skipped the academy get the same explanations",
-        "mitigation": "static cockpit test pinning the nav item, section id and every term; real-Edge review of the settings GUIDE at three widths with 0 page errors; full suite, mechanics baseline, aikit check",
-        "risks": "contract: static cockpit markup/CSS only, no engine/REST/save change; dependency: none; concurrency: none; state: none",
-        "why": "Proposal #47 (a 'What Is This?' glossary) is the last verified onboarding proposal still open; the rating language elsewhere (absorb, net price, streak, mastery gates) is jargon a new captain has no way to decode"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "37974637dcdfae6e2de5a127e58396379c2ec996cb4fd2fb0fb5d6d071b5018a",
-      "status": "in_progress",
-      "task_id": "settings-guide",
-      "timestamp": 1795590918.9591537,
-      "timestamp_str": "2026-11-25 10:15:18",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: SETTINGS GUIDE with 21 terms in 5 groups, quoting the engine's 1.30x cap, 35%/3-action absorb, 8-fuel flee, 30% boarding window, x2.50 streak and mastery gates; mobile <=640px stacks the rail and collapses both lists. Failing pins absent at HEAD; 346 cockpit+settings tests; real Edge 390/768/1280 sees 21 terms, 5 groups, 0 page errors, no overflow (ui-review/settings-guide); mobile content pane 159px -> 325px; full 8/8 shards; 180-step baseline unchanged; 6/6 gates; UI begin/allow-test/verify/finish recorded; ADR-474",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "settings-guide",
-      "timestamp": 1795596529.8975067,
-      "timestamp_str": "2026-11-25 11:48:49",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'settings-guide' completed successfully.",
-      "head": "416af9b0d73b567274319ddea35152b11655496a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "settings-guide",
-      "timestamp": 1795596555.9118562,
-      "timestamp_str": "2026-11-25 11:49:15"
-    },
     {
       "agent": "kilo:goal",
       "chore": true,
@@ -402,6 +343,65 @@
       "task_id": "campaign-log-76",
       "timestamp": 1795611991.63311,
       "timestamp_str": "2026-11-25 16:06:31"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] The surface, void and saves parsers also accept every alias their handlers implement (surface status/ops/run, void map/chart/enter, saves new/newgame); tests/test_cli_aliases.py now covers five surfaces and the 13 documented alias examples.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The five commands run; the guard now covers every parser that restricts actions with choices",
+        "mitigation": "failing-first subtests per surface, live replay of the five commands, full shards and gates",
+        "risks": "contract: CLI accepted arguments only; dependency: none; concurrency: none; state: none",
+        "why": "Extending the alias-coverage test to the remaining choices-restricted parsers found a second tranche of the same defect: surface status, surface ops, void map, void chart and saves newgame all exited 2 with argparse usage before reaching handlers that implement them"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a66010f8d536daa68c986bdbfd7ca75f54d94ad0289a1296b9d121945e11c3c8",
+      "status": "in_progress",
+      "task_id": "cli-alias-tranche2",
+      "timestamp": 1795612905.6543,
+      "timestamp_str": "2026-11-25 16:21:45",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: both alias tests pass across five surfaces; surface status/ops, void map/chart and saves newgame exit 0 live; 77 CLI tests; full 8/8 shards; 6/6 gates; ADR-478",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "cli-alias-tranche2",
+      "timestamp": 1795612987.6185,
+      "timestamp_str": "2026-11-25 16:23:07",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'cli-alias-tranche2' completed successfully.",
+      "head": "cdfc56b0272fee3d3ecdda818449bc21be0c25fe",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "cli-alias-tranche2",
+      "timestamp": 1795612990.31791,
+      "timestamp_str": "2026-11-25 16:23:10"
     }
   ],
   "version": 1
