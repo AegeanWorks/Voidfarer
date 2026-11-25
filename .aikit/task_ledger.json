@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795615520.40077,
-    "completed_head": "494e86e4084d974fa79bc0570f8a5bc96fc65359",
-    "completed_tree": "beabe39245814c44cd82e7826906bb073b69b265",
+    "completed_at": 1795616125.59505,
+    "completed_head": "336e9561c011094a2160e8d6b2cafc6cde05adbf",
+    "completed_tree": "a0a1a428557079687ad7c79a09653de022640492",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795622719.706,
+    "lease_until": 1795623324.67751,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-77",
-    "updated_at": 1795615519.706,
+    "task_id": "campaign-log-78",
+    "updated_at": 1795616124.67751,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'docs-act-count' completed successfully.",
-      "head": "8e8f962c147bbff36ad5bc4ccc1a3f200bdbe542",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "docs-act-count",
-      "timestamp": 1795599009.377784,
-      "timestamp_str": "2026-11-25 12:30:09"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] tools/codex_sweep.py plays galaxy seeds headlessly through the cockpit API and grades all 62 codex entries per seed, failing on an open entry or an engine error, so the six-seed claim in the campaign log is reproducible with one command.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One-command proof of the headline claim, usable for any seed list; --json for machine checks",
-        "mitigation": "unit tests for pass/fail/error/misuse/JSON paths, then a real six-seed sweep; README tree entry; full suite and gates",
-        "risks": "contract: tools/ + tests/ only, no engine or agent change; dependency: stdlib; concurrency: one in-process server per seed, sequential; state: temporary save dirs only",
-        "why": "The 'every benchmark seed closes 62/62 at 6,000 steps' claim has so far rested on ad-hoc probe scripts in a temp folder; a project tool makes it reproducible and lets a future change be measured with one command"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0de8a76cfa8e2bf1024c943ff8ac911110dfe18623062d91b931d78e5baf510f",
-      "status": "in_progress",
-      "task_id": "codex-sweep-tool",
-      "timestamp": 1795600365.3273077,
-      "timestamp_str": "2026-11-25 12:52:45",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/2] Tool + tests landed: 6 unit tests pass (complete sweep, open entry, engine error, default seed list, misuse, JSON verdict); smoke run on seed 42 at 60 steps reports 11/62 with cartographer and surveyor open as expected; README tree entry added and its suite count bumped to 219; 6/6 gates pass; the real six-seed sweep runs next and will be recorded before the task completes",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "codex-sweep-tool",
-      "timestamp": 1795600390.2825077,
-      "timestamp_str": "2026-11-25 12:53:10",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-77",
       "timestamp": 1795615520.40077,
       "timestamp_str": "2026-11-25 17:05:20"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 78 in the improvement campaign log - every terminal tab audited clean at 1280x720, the cockpit clean at 4K/ultrawide/laptop/short, and the GUIDE clean at the G-007 widths 390/768/1440.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One entry covers 16 tab audits, five viewport presets and the G-007 GUIDE check",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "The prescribed audits ran and found nothing, which is worth recording so the next session does not repeat them and the evidence trail stays complete"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "41e2cd4035e9943ccc92f9511adbb28d9d9041a69b0196bce6f93864b13b94b0",
+      "status": "in_progress",
+      "task_id": "campaign-log-78",
+      "timestamp": 1795616047.94619,
+      "timestamp_str": "2026-11-25 17:14:07",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 78; docs committed as the preceding commit; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-78",
+      "timestamp": 1795616124.67751,
+      "timestamp_str": "2026-11-25 17:15:24",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-78' completed successfully.",
+      "head": "336e9561c011094a2160e8d6b2cafc6cde05adbf",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-78",
+      "timestamp": 1795616125.59505,
+      "timestamp_str": "2026-11-25 17:15:25"
     }
   ],
   "version": 1
