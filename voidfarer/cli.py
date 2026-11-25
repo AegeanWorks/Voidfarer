@@ -4197,6 +4197,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         "buy_escort", "assign", "train", "role", "captain", "recall_captain",
         "repair_escorts", "dismiss_escort", "sell_escort",
         "mercs", "allies", "hire", "dismiss", "refit", "refit_damaged", "ally",
+        # Long-form and short aliases the handler already accepts; listing them here
+        # keeps argparse from rejecting a command the dispatcher would run (ADR-477).
+        "report", "escorts", "manager", "recruit_escort", "train_escort",
+        "assign_captain", "recall", "squadron", "repair_ships", "decommission",
+        "sell", "collect",
     ])
     fleet_p.add_argument("arg1", nargs="?", help="Drone type or drone ID")
     fleet_p.add_argument("arg2", nargs="?", help="Target star system ID")
@@ -4344,6 +4349,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         choices=[
             "list", "overview", "away", "recruit", "train", "shore",
             "dismiss", "station", "autostaff", "away_launch", "away_recall",
+            # Aliases the handler already accepts (ADR-477).
+            "status", "roster", "report", "expeditions", "hire", "drill",
+            "leave", "rest", "fire", "post", "assign", "auto-staff",
         ],
     )
     crew_p.add_argument("value", nargs="?", help="Role, crew id, or crew id for station assignment")

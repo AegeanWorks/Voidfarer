@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `286`
-- **Total Classes**: `666`
-- **Total Top-Level Functions**: `627`
-- **Total Class Methods**: `3641`
-- **Total Source Lines**: `78186`
+- **Total Python Modules**: `287`
+- **Total Classes**: `667`
+- **Total Top-Level Functions**: `629`
+- **Total Class Methods**: `3644`
+- **Total Source Lines**: `78246`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`286` module(s))
+- **Indexed**: python (`287` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1091,6 +1091,23 @@
 - `class TestCLIReplGuardHatches` - *Every command the blocking-encounter guard lets through must actually run (ADR-364).*
   - Method `._pending_repl(lines)`
   - Method `.test_the_blocked_guard_hatches_all_run()`
+
+---
+
+### [`tests/test_cli_aliases.py`](tests/test_cli_aliases.py)
+> *Every alias a CLI surface handler accepts must also pass its argparse choices (ADR-477).*
+
+**Size**: `52` lines
+
+**Classes:**
+- `class CliAliasCoverageTest`
+  - Method `.test_fleet_aliases_are_accepted_by_argparse()`
+  - Method `.test_crew_aliases_are_accepted_by_argparse()`
+  - Method `.test_the_documented_alias_examples_are_accepted()`
+
+**Functions:**
+- `def parser_choices(surface)`
+- `def handler_aliases(function)`
 
 ---
 
@@ -6351,7 +6368,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `4963` lines
+**Size**: `4971` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
