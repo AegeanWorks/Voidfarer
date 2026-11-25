@@ -332,6 +332,7 @@ from voidfarer.story import (
     INITIAL_TUTORIAL_STEPS,
     STORY_FLAG_GLOSSARY,
     STORY_RELICS,
+    ending_epilogue,
     ending_transmission,
     generate_initial_story,
     generate_initial_tutorial,
@@ -8189,7 +8190,12 @@ class SimulationEngine:
                 return {
                     "campaign_title": story.campaign_title,
                     "completed": True,
-                    "ending": {"id": story.ending_id, "title": ending["title"], "epilogue": ending["epilogue"]},
+                    "ending": {
+                        "id": story.ending_id,
+                        "title": ending["title"],
+                        "tone": ending.get("tone", "TRIUMPHANT VICTORY"),
+                        "epilogue": ending_epilogue(story.ending_id, story.flags),
+                    },
                     "flags": dict(story.flags),
                     "reputation": dict(story.reputation),
                     "transmissions": len(story.transmission_log),

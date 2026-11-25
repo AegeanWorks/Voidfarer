@@ -474,23 +474,51 @@ STORY_FLAG_GLOSSARY: dict[str, str] = {
 ENDING_VARIANTS: dict[str, dict[str, str]] = {
     "ending_first_voidfarer": {
         "title": "First VoidFarer of the Hollow Between",
+        "tone": "TRIUMPHANT VICTORY",
         "epilogue": "With the Crown of Echoes upon your brow, the void lanes steady at your approach. Where the Precursors vanished, you now sail — and the chorus follows your wake like a tide.",
         "speaker": "Echo of the First VoidFarers",
         "message": "The title passes. The Hollow has a new navigator. Sail far, VoidFarer, and sing us home.",
     },
     "ending_sentinel": {
         "title": "Sentinel of the Charted Stars",
+        "tone": "VIGILANT VICTORY",
         "epilogue": "The echo chorus rests in encrypted silence within the Coalition deep-vaults. The charted stars sleep safer for it, and your name is spoken in every harbor of the realm.",
         "speaker": "Admiral Vance",
         "message": "The void will always call, Commander. Tonight, the realm sleeps because you did not answer alone.",
     },
     "ending_shadow_broker": {
         "title": "Shadow Broker of the Lanes",
+        "tone": "PROFITABLE ASCENSION",
         "epilogue": "The song of the dead sells for a fortune in the dark markets of the rift. Somewhere beyond the horizons, Cipher's brokers raise a glass to your name — and keep a file on it.",
         "speaker": "Cipher",
         "message": "The echo recordings were pristine, Commander. The Syndicate's appreciation is... substantial. And permanent.",
     },
 }
+
+
+# The Act VI charter choice names the colony's polity; its stanza is appended to
+# whichever base ending the Act V decision chose, so the last decision has weight
+# without overwriting the title (ADR-467).
+ENDING_CHARTER_STANZAS: dict[str, str] = {
+    "charter_signed_coalition": (
+        "The charter bears the Coalition seal. Protectorate fleet yards rise over "
+        "your colony, and patrol corvettes salute as they pass."
+    ),
+    "charter_free": (
+        "The charter bears no seal but your own. Your colony opens as a free port, "
+        "and every independent hull in the frontier knows it can dock without asking leave."
+    ),
+}
+
+
+def ending_epilogue(ending_id: str | None, flags: dict[str, bool]) -> str:
+    """The base epilogue plus the stanza of the charter the captain signed (ADR-467)."""
+    variant = ENDING_VARIANTS.get(ending_id or "", ENDING_VARIANTS["ending_sentinel"])
+    epilogue = variant["epilogue"]
+    for flag, stanza in ENDING_CHARTER_STANZAS.items():
+        if flags.get(flag):
+            return f"{epilogue} {stanza}"
+    return epilogue
 
 
 def resolve_story_ending(story: StoryState) -> str:

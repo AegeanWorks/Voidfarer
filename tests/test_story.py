@@ -28,6 +28,7 @@ from voidfarer.server import ThreadedHTTPServer, VoidFarerHandler
 from voidfarer.storage import StorageManager
 from voidfarer.story import (
     CAMPAIGN_CHAPTERS,
+    ENDING_VARIANTS,
     INITIAL_TUTORIAL_STEPS,
     STORY_RELICS,
     create_initial_story_state,
@@ -743,6 +744,42 @@ class TestStoryBranchingMechanics(unittest.TestCase):
         self.assertTrue(story.completed)
         self.assertEqual(story.ending_id, "ending_shadow_broker")
         self.assertEqual(story.flags.get("echoes_sold"), True)
+
+    def _charter_ending(self, choice_id):
+        engine = self._engine_at_finale(reputation={"coalition": 25})
+        story = replace(engine.state.ship.story, flags={"title_claimed": True})
+        engine.state = engine._clone_state(ship=engine._clone_ship(story=story))
+        ok, msg = engine.make_story_choice(choice_id)
+        self.assertTrue(ok, msg)
+        return engine
+
+    def test_the_charter_choice_changes_the_finale_epilogue(self):
+        # Act VI was inert: resolve_story_ending read only Act V flags and the
+        # epilogue was static (ADR-467). The charter now adds its stanza.
+        signed = self._charter_ending("choice_sign_charter")
+        free = self._charter_ending("choice_free_charter")
+        signed_ending = signed.story_status()["ending"]
+        free_ending = free.story_status()["ending"]
+        self.assertEqual(signed_ending["id"], free_ending["id"],
+                         "the Act V title still names the ending")
+        self.assertNotEqual(signed_ending["epilogue"], free_ending["epilogue"])
+        self.assertIn("protectorate", signed_ending["epilogue"].lower())
+        self.assertIn("free port", free_ending["epilogue"].lower())
+        self.assertIn("Crown of Echoes", signed_ending["epilogue"],
+                      "the base epilogue is kept; the charter adds a stanza")
+
+    def test_the_cli_ending_label_matches_the_variant(self):
+        engine = self._engine_at_finale()
+        story = replace(engine.state.ship.story, flags={"echoes_sold": True})
+        engine.state = engine._clone_state(ship=engine._clone_ship(story=story))
+        ok, msg = engine.make_story_choice("choice_free_charter")
+        self.assertTrue(ok, msg)
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            self.assertEqual(cmd_story(engine, self.storage, ["story"]), 0)
+        text = buffer.getvalue()
+        self.assertIn(ENDING_VARIANTS["ending_shadow_broker"]["tone"], text)
+        self.assertNotIn("TRIUMPHANT VICTORY", text)
 
     def test_follow_up_transmissions_persist(self):
         self.engine.make_story_choice("choice_cipher_leak")

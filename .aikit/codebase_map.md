@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `283`
 - **Total Classes**: `661`
-- **Total Top-Level Functions**: `620`
-- **Total Class Methods**: `3603`
-- **Total Source Lines**: `77494`
+- **Total Top-Level Functions**: `621`
+- **Total Class Methods**: `3606`
+- **Total Source Lines**: `77565`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -5140,7 +5140,7 @@
 ### [`tests/test_story.py`](tests/test_story.py)
 > *Unit and integration tests for Cadet Flight Academy and The Precursor Cipher story campaign.*
 
-**Size**: `956` lines
+**Size**: `993` lines
 
 **Classes:**
 - `class TestStoryAndTutorial`
@@ -5181,6 +5181,9 @@
   - Method `.test_act_iv_requires_black_hole_orbit()`
   - Method `.test_locked_choices_report_branch_resolvable_reasons()`
   - Method `.test_persistent_flags_drive_distinct_endings()`
+  - Method `._charter_ending(choice_id)`
+  - Method `.test_the_charter_choice_changes_the_finale_epilogue()`
+  - Method `.test_the_cli_ending_label_matches_the_variant()`
   - Method `.test_follow_up_transmissions_persist()`
   - Method `.test_campaign_ends_in_charter_finale()`
   - Method `._engine_at_finale(reputation)`
@@ -6535,7 +6538,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11428` lines
+**Size**: `11434` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7601,12 +7604,13 @@
 ### [`voidfarer/story.py`](voidfarer/story.py)
 > *Interactive Cadet Flight Academy tutorial and branching narrative campaign systems.*
 
-**Size**: `569` lines
+**Size**: `597` lines
 
 **Functions:**
 - `def generate_initial_tutorial()` - *Construct a fresh Cadet Flight Academy tutorial state.*
 - `def _personalize_chapter(chapter, commander_name)` - *Resolve the {commander} template in a chapter's transmissions (ADR-466).*
 - `def generate_initial_story(commander_name)` - *Construct fresh narrative campaign state addressed to the chosen commander.*
+- `def ending_epilogue(ending_id, flags)` - *The base epilogue plus the stanza of the charter the captain signed (ADR-467).*
 - `def resolve_story_ending(story)` - *Deterministically resolve which ending variant the campaign resolves to.*
 - `def ending_transmission(ending_id, timestamp_system)` - *Build the final campaign transmission for a resolved ending.*
 - `def migrate_story_state(story, commander_name)` - *Extend a legacy campaign save into the current chapter list, preserving all resolved state.*

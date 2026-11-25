@@ -2586,16 +2586,16 @@ def cmd_story(engine: SimulationEngine, storage: StorageManager, parts: list[str
     if story.completed:
         print(f"\n{BOLD}{MAGENTA}╔════ THE PRECURSOR CIPHER: NARRATIVE CAMPAIGN ════════════════════════╗{RESET}")
         ending = story.ending_id or "ending_sentinel"
-        from voidfarer.story import ENDING_VARIANTS
+        from voidfarer.story import ENDING_VARIANTS, ending_epilogue
 
         variant = ENDING_VARIANTS.get(ending, ENDING_VARIANTS["ending_sentinel"])
         print(f"║ {BOLD}{YELLOW}⭐ CAMPAIGN CONCLUDED: {variant['title'].upper()} ⭐{RESET}")
-        print(f"║ Status: {GREEN}{'TRIUMPHANT VICTORY':<18}{RESET} Final Acts: {f'{len(story.chapters)} / {len(story.chapters)} COMPLETED':<26} ║")
+        print(f"║ Status: {GREEN}{variant.get('tone', 'TRIUMPHANT VICTORY'):<18}{RESET} Final Acts: {f'{len(story.chapters)} / {len(story.chapters)} COMPLETED':<26} ║")
         print(f"╠════ FACTION ALIGNMENT & REPUTATION ══════════════════════════════════╣{RESET}")
         rep = story.faction_reputation
         print(f"║ Sol Coalition: {CYAN}{rep.get('coalition', 0):>+4}{RESET}  │  Free Spacers Syndicate: {YELLOW}{rep.get('syndicate', 0):>+4}{RESET}  │  Precursor Watch: {MAGENTA}{rep.get('precursor', 0):>+4}{RESET} ║")
         print(f"╠════ EPILOGUE ════════════════════════════════════════════════════════╣{RESET}")
-        print(f"  {variant['epilogue']}")
+        print(f"  {ending_epilogue(ending, story.flags)}")
         print(f"\n{BOLD}Archived Subspace Transmissions ({len(story.transmission_log)} total):{RESET}")
         for tx in story.transmission_log[-3:]:
             speaker_color = CYAN if "Vance" in tx.speaker else (YELLOW if "Cipher" in tx.speaker else MAGENTA)

@@ -338,7 +338,7 @@ python -m voidfarer.cli story
 # Resolve an episodic narrative dilemma
 python -m voidfarer.cli story choose choice_vance_telemetry
 ```
-The six-act campaign (Ghost Transmission to First Charter) keeps flags: later choices can need earlier ones, locked choices show why, outcomes stay hidden until you decide, and the finale resolves First VoidFarer, Sentinel or Shadow Broker.
+The six-act campaign (Ghost Transmission to First Charter) keeps flags: later choices need earlier ones, locks show why, outcomes stay hidden until you decide, and the finale resolves First VoidFarer, Sentinel or Shadow Broker, shaped by your charter.
 
 ### 13b. The Hollow Between (Void Lane Traversal)
 ```bash
