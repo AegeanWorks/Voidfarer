@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795611578.61301,
-    "completed_head": "efcca656b496249f315994cb88989a0ec21a937e",
-    "completed_tree": "753af3b9ac500f9967a38b7fc9092273c734cff4",
+    "completed_at": 1795611991.63311,
+    "completed_head": "6862804a9f779183c0d57a3aea6ef9404d3b3dfd",
+    "completed_tree": "b692b4be8bd7f38ff4cf4cda5720067149af51b2",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795618776.29795,
+    "lease_until": 1795619190.97846,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "cli-alias-coverage",
-    "updated_at": 1795611576.29795,
+    "task_id": "campaign-log-76",
+    "updated_at": 1795611990.97846,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,52 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] docs/state_machines.md now records F7 as implemented with last_load_report, the CLI RECOVERED warning and the /api/load fields; P6 marked implemented; the deferred list renumbered to two items; 22 state-machine tests pass; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "docs-storage-f8",
-      "timestamp": 1795590165.5855465,
-      "timestamp_str": "2026-11-25 10:02:45",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'docs-storage-f8' completed successfully.",
-      "head": "095e86ee57477a54d5cf0ca8c7e222fd56d8b3af",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "docs-storage-f8",
-      "timestamp": 1795590169.879474,
-      "timestamp_str": "2026-11-25 10:02:49"
-    },
-    {
-      "agent": "kilo:goal",
-      "chore": true,
-      "description": "record the post-fix endurance result: 0 errors, 0 drifts",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1795590280",
-      "timestamp": 1795590280.160086,
-      "timestamp_str": "2026-11-25 10:04:40"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] SETTINGS gains a GUIDE section listing the core terms (flight, combat, trade, progression, campaign) in plain language, reachable from a GUIDE nav item, with static tests pinning every term and a real-Edge review at 390/768/1280.",
@@ -389,6 +343,65 @@
       "task_id": "cli-alias-coverage",
       "timestamp": 1795611578.61301,
       "timestamp_str": "2026-11-25 15:59:38"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 76 in the improvement campaign log (the codex sweep tool and its 9-of-9 seed evidence, and the CLI alias-coverage fix).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Next session sees the sweep command and the widened evidence",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity: the log must record the reproducible claim tool and the new generalization evidence"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "eef52e24c2451bb506d2083f3fb3b951bc162a90168e6a2fd69faecac36cf2be",
+      "status": "in_progress",
+      "task_id": "campaign-log-76",
+      "timestamp": 1795611930.28192,
+      "timestamp_str": "2026-11-25 16:05:30",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 76; docs committed as the preceding commit; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-76",
+      "timestamp": 1795611990.97846,
+      "timestamp_str": "2026-11-25 16:06:30",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-76' completed successfully.",
+      "head": "6862804a9f779183c0d57a3aea6ef9404d3b3dfd",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-76",
+      "timestamp": 1795611991.63311,
+      "timestamp_str": "2026-11-25 16:06:31"
     }
   ],
   "version": 1
