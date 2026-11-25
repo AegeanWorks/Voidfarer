@@ -152,6 +152,7 @@ voidfarer/
 │   ├── endurance_check.py<- segmented long-run campaign with reload checks
 │   ├── mechanics_gate.py <- Phase 4 proof vs committed baseline + invariant fuzz
 │   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
+│   ├── mechanics_lifecycle_baseline.json <- the same pins for the 2,000-step run
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
 └── tests/                <- unit & integration test suite (217 suites)
 ```
@@ -402,12 +403,10 @@ does the opposite: it fires random legal actions (jumps, orbits, trades, salvos,
 encounter resolutions, crew changes, power routing, reactor modes, outposts, escorts,
 ship mods and research) and checks every state against its declared bounds. With
 `--save-every` it also saves and reloads mid-stream: 40,000 random actions across
-twenty seeds with 400 round trips produced zero crashes, zero breaches and zero
-save drift.
+twenty seeds with 400 round trips produced no crashes, breaches or save drift.
 
-A 10,000-step endurance run plays twenty 500-step segments, saving, reloading and
-comparing the universe between each: 0 errors, 0 drift, 104 families.
-`tools/endurance_check.py` reproduces it.
+A 10,000-step run plays twenty 500-step segments with a save, reload and compare
+between each: 0 errors, 0 drift, 104 families (`tools/endurance_check.py`).
 
 ```bash
 python tools/ai_play.py --steps 180           # human-readable mechanic coverage
@@ -415,7 +414,6 @@ python tools/ai_play.py --steps 180 --json    # machine-readable report
 python tools/mechanics_gate.py                # both proofs vs the committed baseline
 python tools/chaos_fuzz.py --seed 3 --seed 7 --actions 2000   # invariant fuzz
 python tools/endurance_check.py --seed 3 --segment 500 --segments 20
-python tools/ui_browser.py --click-map --viewports desktop --out ui-review/clickmap
 ```
 
 The captain exercises the full mechanic surface through the same HTTP API. A 180-step run reaches 58
@@ -426,7 +424,8 @@ whole exemption list so growing it is a visible change. The run is deterministic
 compares it with `tools/mechanics_baseline.json`: a lost or thinner family,
 a previously successful endpoint that starts refusing, or a refusal spike beyond the pinned
 allowance fails `python tools/mechanics_gate.py` even though the route was still attempted
-(ADR-462); refresh it with `--write-baseline` after an intentional change. Story chapters are flown on the
+(ADR-462); refresh it with `--write-baseline`. The opt-in `--full` adds the 2,000-step
+lifecycle run against its own baseline. Story chapters are flown on the
 route published in the `/api/state` snapshot, and a chapter standing in its target system is
 resolved before any dock trip can carry the ship away. In the 2,000-step campaign the Act IV
 void beat also dives into the Hollow Between at the Cygnus horizon and surfaces again, which

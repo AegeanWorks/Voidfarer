@@ -17,6 +17,8 @@ from typing import Optional, Sequence
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 BASELINE_PATH = PROJECT_DIR / "tools" / "mechanics_baseline.json"
+LIFECYCLE_BASELINE_PATH = PROJECT_DIR / "tools" / "mechanics_lifecycle_baseline.json"
+LIFECYCLE_STEPS = 2000
 BASELINE_SCHEMA = 1
 # A policy change may legitimately add a few refusals; a spike means a route regressed.
 REFUSAL_ALLOWANCE = 8
@@ -91,92 +93,121 @@ def build_baseline(report: dict) -> dict:
     }
 
 
+def run_campaign(steps: int, timeout: int = 300) -> tuple[bool, str, dict | None]:
+    """Run the AI captain for ``steps`` steps; return passed, summary and report."""
+    passed, message, raw = run_capture(
+        "campaign",
+        [sys.executable, "tools/ai_play.py", "--steps", str(steps), "--json"],
+        timeout,
+    )
+    if not passed:
+        return False, message, None
+    try:
+        report = json.loads(raw)
+    except ValueError:
+        return False, "campaign: unreadable JSON report", None
+    if not isinstance(report, dict):
+        return False, "campaign: unexpected JSON report", None
+    label = "lifecycle" if steps != 180 else "campaign"
+    summary = (f"{label}: AI captain: {report.get('steps')} steps, "
+               f"{report.get('family_count')} mechanic families")
+    return True, summary, report
+
+
+def evaluate_campaign(label: str, steps: int, baseline_path: Path, write: bool) -> dict:
+    """Run one campaign and either pin or compare it; return one result row."""
+    passed, message, report = run_campaign(steps)
+    if not passed or report is None:
+        return {"label": label, "ok": False, "message": message}
+    if write:
+        captured = build_baseline(report)
+        baseline_path.write_text(json.dumps(captured, indent=2) + "\n", encoding="utf-8")
+        message = (f"{label}: baseline written to {baseline_path} "
+                   f"({captured['steps']} steps, {len(captured['families'])} families, "
+                   f"{len(captured['succeeded'])} successes, {captured['refusal_count']} refusals)")
+        return {"label": label, "ok": True, "message": message}
+    baseline = load_baseline(baseline_path)
+    if baseline is None:
+        return {"label": label, "ok": False,
+                "message": (f"{label}: no usable baseline at {baseline_path}; "
+                            "capture one with --write-baseline")}
+    if int(report.get("steps") or 0) != int(baseline.get("steps") or 0):
+        message += (f" (baseline skipped: {report.get('steps')} steps vs the pinned "
+                    f"{baseline.get('steps')})")
+        return {"label": label, "ok": True, "message": message}
+    problems = compare_baseline(report, baseline)
+    if problems:
+        return {"label": label, "ok": False,
+                "message": f"{label}: baseline regressions: " + "; ".join(problems[:4])}
+    message += (f", baseline ok ({len(baseline.get('families') or {})} families, "
+                f"{len(baseline.get('succeeded') or [])} successes, "
+                f"{report.get('refusal_count')} refusals)")
+    return {"label": label, "ok": True, "message": message}
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Run the mechanics proof: the 180-step campaign compared against its "
-            "committed baseline, and a save-interleaved chaos fuzz; both must pass."
+            "committed baseline, and a save-interleaved chaos fuzz; both must pass. "
+            "Pass --full to add the 2,000-step lifecycle campaign and its own baseline."
         ),
     )
     parser.add_argument("--steps", type=int, default=180,
                         help="Campaign coverage steps (default: 180)")
+    parser.add_argument("--full", action="store_true",
+                        help="Also run the 2,000-step lifecycle campaign (slower release check)")
+    parser.add_argument("--lifecycle-steps", type=int, default=LIFECYCLE_STEPS,
+                        help=f"Lifecycle campaign steps for --full (default: {LIFECYCLE_STEPS})")
     parser.add_argument("--fuzz-actions", type=int, default=400,
                         help="Random actions in the invariant fuzz (default: 400)")
     parser.add_argument("--fuzz-seed", type=int, default=3,
                         help="Galaxy seed for the invariant fuzz (default: 3)")
     parser.add_argument("--baseline", default=str(BASELINE_PATH),
                         help="Committed baseline path (default: tools/mechanics_baseline.json)")
+    parser.add_argument("--lifecycle-baseline", default=str(LIFECYCLE_BASELINE_PATH),
+                        help=("Lifecycle baseline path for --full "
+                              "(default: tools/mechanics_lifecycle_baseline.json)"))
     parser.add_argument("--write-baseline", action="store_true",
-                        help="Capture the current campaign as the new committed baseline")
+                        help="Capture the current campaign as the new committed baseline "
+                             "(with --full, captures both baselines)")
     parser.add_argument("--json", action="store_true", help="Print the report as JSON")
     args = parser.parse_args(argv)
-    if args.steps < 1 or args.fuzz_actions < 1:
-        parser.error("--steps and --fuzz-actions must be >= 1")
+    if args.steps < 1 or args.fuzz_actions < 1 or args.lifecycle_steps < 1:
+        parser.error("--steps, --fuzz-actions and --lifecycle-steps must be >= 1")
 
-    python = sys.executable
     baseline_path = Path(args.baseline)
-    campaign = (
-        "campaign",
-        [python, "tools/ai_play.py", "--steps", str(args.steps), "--json"],
-        300,
-    )
-    fuzz = (
-        "fuzz",
-        [
-            python, "tools/chaos_fuzz.py",
-            "--seed", str(args.fuzz_seed),
-            "--actions", str(args.fuzz_actions),
-            "--save-every", "100",
-        ],
-        300,
-    )
+    lifecycle_path = Path(args.lifecycle_baseline)
 
-    results = []
-    ok = True
-    passed, message, raw = run_capture(*campaign)
-    report = None
-    if passed:
-        try:
-            report = json.loads(raw)
-        except ValueError:
-            passed, message = False, "campaign: unreadable JSON report"
-    if passed and isinstance(report, dict):
-        message = (f"campaign: AI captain: {report.get('steps')} steps, "
-                   f"{report.get('family_count')} mechanic families")
-        if args.write_baseline:
-            captured = build_baseline(report)
-            baseline_path.write_text(json.dumps(captured, indent=2) + "\n", encoding="utf-8")
-            message = (f"campaign: baseline written to {baseline_path} "
-                       f"({captured['steps']} steps, {len(captured['families'])} families, "
-                       f"{len(captured['succeeded'])} successes, {captured['refusal_count']} refusals)")
-            results.append({"label": "campaign", "ok": True, "message": message})
-            if args.json:
-                print(json.dumps({"ok": True, "results": results}, indent=2))
-            else:
-                print("PASS " + message)
-            return 0
-        baseline = load_baseline(baseline_path)
-        if baseline is None:
-            passed = False
-            message = (f"campaign: no usable baseline at {baseline_path}; "
-                       "capture one with --write-baseline")
-        elif int(report.get("steps") or 0) != int(baseline.get("steps") or 0):
-            message += (f" (baseline skipped: {report.get('steps')} steps vs the pinned "
-                        f"{baseline.get('steps')})")
-        else:
-            problems = compare_baseline(report, baseline)
-            if problems:
-                passed = False
-                message = "campaign: baseline regressions: " + "; ".join(problems[:4])
-            else:
-                message += (f", baseline ok ({len(baseline.get('families') or {})} families, "
-                            f"{len(baseline.get('succeeded') or [])} successes, "
-                            f"{report.get('refusal_count')} refusals)")
-    results.append({"label": "campaign", "ok": passed, "message": message})
-    ok = ok and passed
+    if args.write_baseline:
+        results = [evaluate_campaign("campaign", args.steps, baseline_path, True)]
+        ok = results[0]["ok"]
+        if args.full:
+            results.append(evaluate_campaign("lifecycle", args.lifecycle_steps,
+                                             lifecycle_path, True))
+            ok = ok and results[-1]["ok"]
+        print(json.dumps({"ok": ok, "results": results}, indent=2) if args.json else
+              "\n".join(("PASS " if row["ok"] else "FAIL ") + row["message"]
+                         for row in results))
+        return 0 if ok else 1
 
+    results = [evaluate_campaign("campaign", args.steps, baseline_path, False)]
+    ok = results[0]["ok"]
+    if ok and args.full:
+        results.append(evaluate_campaign("lifecycle", args.lifecycle_steps,
+                                         lifecycle_path, False))
+        ok = ok and results[-1]["ok"]
     if ok:
-        passed, message, _ = run_capture(*fuzz)
+        passed, message, _ = run_capture(
+            "fuzz",
+            [
+                sys.executable, "tools/chaos_fuzz.py",
+                "--seed", str(args.fuzz_seed),
+                "--actions", str(args.fuzz_actions),
+                "--save-every", "100",
+            ],
+            300,
+        )
         results.append({"label": "fuzz", "ok": passed, "message": message})
         ok = ok and passed
 

@@ -225,5 +225,122 @@ class MechanicsGateBaselineTest(unittest.TestCase):
         self.assertEqual(mechanics_gate.compare_baseline(_report(), written), [])
 
 
+class MechanicsGateLifecycleTest(unittest.TestCase):
+    """--full adds the 2,000-step lifecycle campaign with its own baseline (ADR-472)."""
+
+    def _lifecycle_report(self):
+        return _report(
+            steps=2000,
+            families={"combat": 12, "trade": 9},
+            family_count=2,
+            attempted=["/api/combat", "/api/trade", "/api/story"],
+            attempted_count=3,
+            succeeded=["/api/combat", "/api/trade", "/api/story"],
+            succeeded_count=3,
+            refusal_count=40,
+        )
+
+    def _lifecycle_baseline(self):
+        return _baseline(
+            steps=2000,
+            families={"combat": 12, "trade": 9},
+            succeeded=["/api/combat", "/api/trade", "/api/story"],
+            attempted_count=3,
+            refusal_count=40,
+        )
+
+    def _dispatch(self, calls):
+        def fake_run(command, **kwargs):
+            calls.append(command)
+            if "ai_play" in command[1]:
+                steps = command[command.index("--steps") + 1]
+                if steps == "2000":
+                    return _Completed(stdout=json.dumps(self._lifecycle_report()))
+                return _Completed(stdout=json.dumps(_report()))
+            return _Completed(stdout="fuzz ok")
+
+        return fake_run
+
+    def test_the_default_run_does_not_start_the_lifecycle_campaign(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            path.write_text(json.dumps(_baseline()), encoding="utf-8")
+            with mock.patch.object(mechanics_gate.subprocess, "run",
+                                   side_effect=self._dispatch(calls)):
+                self.assertEqual(mechanics_gate.main(["--baseline", str(path)]), 0)
+        self.assertEqual(len(calls), 2, "default gate stays campaign + fuzz")
+
+    def test_full_runs_the_lifecycle_campaign_against_its_own_baseline(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            path.write_text(json.dumps(_baseline()), encoding="utf-8")
+            lifecycle = Path(temp_dir) / "lifecycle.json"
+            lifecycle.write_text(json.dumps(self._lifecycle_baseline()), encoding="utf-8")
+            with mock.patch.object(mechanics_gate.subprocess, "run",
+                                   side_effect=self._dispatch(calls)):
+                self.assertEqual(mechanics_gate.main(
+                    ["--baseline", str(path), "--full",
+                     "--lifecycle-baseline", str(lifecycle)]), 0)
+        self.assertEqual(len(calls), 3)
+        steps = [call[call.index("--steps") + 1] for call in calls if "ai_play" in call[1]]
+        self.assertEqual(steps, ["180", "2000"])
+
+    def test_a_lost_lifecycle_family_fails_the_full_gate(self):
+        calls = []
+
+        def fake_run(command, **kwargs):
+            calls.append(command)
+            if "ai_play" in command[1]:
+                steps = command[command.index("--steps") + 1]
+                if steps == "2000":
+                    return _Completed(stdout=json.dumps(_report(
+                        steps=2000, families={"combat": 1}, family_count=1,
+                        attempted=["/api/combat"], attempted_count=1,
+                        succeeded=["/api/combat"], succeeded_count=1,
+                        refusal_count=40)))
+                return _Completed(stdout=json.dumps(_report()))
+            return _Completed(stdout="fuzz ok")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            path.write_text(json.dumps(_baseline()), encoding="utf-8")
+            lifecycle = Path(temp_dir) / "lifecycle.json"
+            lifecycle.write_text(json.dumps(self._lifecycle_baseline()), encoding="utf-8")
+            with mock.patch.object(mechanics_gate.subprocess, "run", side_effect=fake_run):
+                self.assertEqual(mechanics_gate.main(
+                    ["--baseline", str(path), "--full",
+                     "--lifecycle-baseline", str(lifecycle)]), 1)
+
+    def test_a_missing_lifecycle_baseline_fails_with_a_fix(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            path.write_text(json.dumps(_baseline()), encoding="utf-8")
+            missing = Path(temp_dir) / "absent.json"
+            with mock.patch.object(mechanics_gate.subprocess, "run",
+                                   side_effect=self._dispatch(calls)):
+                self.assertEqual(mechanics_gate.main(
+                    ["--baseline", str(path), "--full",
+                     "--lifecycle-baseline", str(missing)]), 1)
+
+    def test_write_baseline_full_captures_both_baselines(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            lifecycle = Path(temp_dir) / "lifecycle.json"
+            with mock.patch.object(mechanics_gate.subprocess, "run",
+                                   side_effect=self._dispatch(calls)):
+                self.assertEqual(mechanics_gate.main(
+                    ["--baseline", str(path), "--lifecycle-baseline", str(lifecycle),
+                     "--write-baseline", "--full"]), 0)
+            self.assertTrue(path.exists())
+            self.assertTrue(lifecycle.exists())
+            captured = json.loads(lifecycle.read_text(encoding="utf-8"))
+        self.assertEqual(captured["steps"], 2000)
+        self.assertEqual(captured["schema"], mechanics_gate.BASELINE_SCHEMA)
+
+
 if __name__ == "__main__":
     unittest.main()

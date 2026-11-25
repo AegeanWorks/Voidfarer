@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `283`
-- **Total Classes**: `661`
-- **Total Top-Level Functions**: `622`
-- **Total Class Methods**: `3614`
-- **Total Source Lines**: `77716`
+- **Total Classes**: `662`
+- **Total Top-Level Functions**: `624`
+- **Total Class Methods**: `3622`
+- **Total Source Lines**: `77864`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -3505,7 +3505,7 @@
 ### [`tests/test_mechanics_gate.py`](tests/test_mechanics_gate.py)
 > *The mechanics gate runs both proofs and enforces a success baseline (ADR-422, ADR-462).*
 
-**Size**: `229` lines
+**Size**: `346` lines
 
 **Classes:**
 - `class _Completed`
@@ -3528,6 +3528,15 @@
   - Method `.test_a_nonstandard_run_skips_the_comparison()`
   - Method `.test_a_missing_baseline_fails_with_a_fix()`
   - Method `.test_write_baseline_captures_the_report()`
+- `class MechanicsGateLifecycleTest` - *--full adds the 2,000-step lifecycle campaign with its own baseline (ADR-472).*
+  - Method `._lifecycle_report()`
+  - Method `._lifecycle_baseline()`
+  - Method `._dispatch(calls)`
+  - Method `.test_the_default_run_does_not_start_the_lifecycle_campaign()`
+  - Method `.test_full_runs_the_lifecycle_campaign_against_its_own_baseline()`
+  - Method `.test_a_lost_lifecycle_family_fails_the_full_gate()`
+  - Method `.test_a_missing_lifecycle_baseline_fails_with_a_fix()`
+  - Method `.test_write_baseline_full_captures_both_baselines()`
 
 **Functions:**
 - `def _report(**overrides)`
@@ -5956,13 +5965,15 @@
 ### [`tools/mechanics_gate.py`](tools/mechanics_gate.py)
 > *The project's Phase 4 mechanics proof: campaign coverage plus invariant fuzz.*
 
-**Size**: `198` lines
+**Size**: `229` lines
 
 **Functions:**
 - `def run_capture(label, command, timeout)` - *Run one proof command; return passed, a one-line summary and raw stdout.*
 - `def load_baseline(path)` - *Read a committed baseline, or None when it is absent or unreadable.*
 - `def compare_baseline(report, baseline)` - *Return every way the campaign report falls short of the pinned baseline.*
 - `def build_baseline(report)` - *Normalise a campaign report into the committed baseline shape.*
+- `def run_campaign(steps, timeout)` - *Run the AI captain for ``steps`` steps; return passed, summary and report.*
+- `def evaluate_campaign(label, steps, baseline_path, write)` - *Run one campaign and either pin or compare it; return one result row.*
 - `def main(argv)`
 
 ---
