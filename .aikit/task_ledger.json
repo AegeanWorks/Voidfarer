@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "settings-guide",
+    "task_id": "campaign-log-75",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795596529.8975067,
+    "updated_at": 1795597313.345011,
     "owner": "kilo:goal",
-    "lease_until": 1795603729.8975067,
+    "lease_until": 1795604513.345011,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795596555.8373263,
-    "completed_head": "416af9b0d73b567274319ddea35152b11655496a",
-    "completed_tree": "fb2e345307ddc994ca517a3738bfe71a14c5112f"
+    "completed_at": 1795597314.4052932,
+    "completed_head": "7e357c3e0bfc1c836a6da19a90e24447c05f60ef",
+    "completed_tree": "5ef0fc88e5bb1f6532bd46da67c64c4e75090d5d"
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'hud-mission-pins' completed successfully.",
-      "head": "a1aeff69ceaafa137ebea4b7d04cc92a96a32a53",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "hud-mission-pins",
-      "timestamp": 1795583501.016951,
-      "timestamp_str": "2026-11-25 08:11:41"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] mechanics_gate gains an opt-in --full mode that also runs the 2,000-step lifecycle campaign against its own committed baseline (tools/mechanics_lifecycle_baseline.json), leaving the default 180-step gate and its time budget unchanged.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A release check can prove the longer campaign too, with the same regression rules (families, successes, refusal budget, gaps)",
-        "mitigation": "failing-first tests for the flag ordering and baseline selection; capture the lifecycle baseline deterministically; document the flag in --help and README; full suite and gates",
-        "risks": "contract: tools/ + tests/ only, default gate untouched; dependency: stdlib; concurrency: none; state: one new committed baseline",
-        "why": "ADR-462 deferred the 2,000-step lifecycle run because it roughly triples gate time; a separate baseline and flag capture the value for pre-release checks without slowing every commit gate"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "e8e3da420c5c5d1dc53f26ef8b4c8d504cb53980a07180697d37a90ac9794c98",
-      "status": "in_progress",
-      "task_id": "lifecycle-gate",
-      "timestamp": 1795583719.1313417,
-      "timestamp_str": "2026-11-25 08:15:19",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: failing-first gate tests (unrecognized --full) then 20 gate tests pass; default gate unchanged (58/59/10 + fuzz 180/220/4); --write-baseline --full captured both baselines (lifecycle: 2000 steps, 103 families, 99 successes, 22 refusals) and the full gate passes against them; README documents --full at 39,993 chars with the lifecycle baseline in the tree; full 8/8 shards; 6/6 gates; ADR-472",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "lifecycle-gate",
-      "timestamp": 1795586246.4719174,
-      "timestamp_str": "2026-11-25 08:57:26",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -376,6 +317,65 @@
       "task_id": "chore-1795597038",
       "timestamp": 1795597038.2045295,
       "timestamp_str": "2026-11-25 11:57:18"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 75 (the settings GUIDE, proposal 47) in the improvement campaign log.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Next session sees the last onboarding proposal closed",
+        "mitigation": "docs-only commit dd1cf08 already made; ledger commit closes the freshness rule",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity: the campaign log must list the shipped glossary and the settings mobile fix"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a23db9537d24716b8b52199ff882ffc989704ced139d80431d7f8fe487e1e94b",
+      "status": "in_progress",
+      "task_id": "campaign-log-75",
+      "timestamp": 1795597312.2078605,
+      "timestamp_str": "2026-11-25 12:01:52",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Docs committed as dd1cf08; strict check otherwise green; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-75",
+      "timestamp": 1795597313.345011,
+      "timestamp_str": "2026-11-25 12:01:53",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'campaign-log-75' completed successfully.",
+      "head": "7e357c3e0bfc1c836a6da19a90e24447c05f60ef",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-75",
+      "timestamp": 1795597314.726719,
+      "timestamp_str": "2026-11-25 12:01:54"
     }
   ]
 }
