@@ -31,6 +31,11 @@ class StorageManager:
         # The slot the player is currently in: an unslotted save (autosave, ticker,
         # checkpoint-free flows) follows it instead of always clobbering "default" (ADR-413).
         self.active_slot = "default"
+        # Caller-visible outcome of the last load (ADR-470): which source served the
+        # state, whether the primary was corrupt, and where the quarantine went.
+        self.last_load_report: dict[str, Any] = {
+            "slot": "", "source": "primary", "recovered": False, "quarantine": None,
+        }
 
     def _write_atomic(self, target_path: Path, data: dict[str, Any]) -> Path:
         """Write JSON payload atomically using a unique temporary file, fsync, and shadow backup."""
@@ -91,14 +96,16 @@ class StorageManager:
         except (json.JSONDecodeError, OSError, UnicodeDecodeError):
             return None
 
-    def _quarantine(self, target_path: Path) -> None:
+    def _quarantine(self, target_path: Path) -> str | None:
         if not target_path.exists():
-            return
+            return None
         corrupt_path = self.data_dir / f"{target_path.name}.corrupt_{int(time.time())}"
         try:
             shutil.move(target_path, corrupt_path)
         except OSError:
             target_path.unlink(missing_ok=True)
+            return None
+        return corrupt_path.name
 
     def _slot_path(self, slot: str | None = None) -> tuple[str, Path]:
         normalized = resolve_slot_name(slot)
@@ -126,30 +133,47 @@ class StorageManager:
         return lambda state: self.save(state, CHECKPOINT_SLOT, activate=False)
 
     def load(self, slot: str | None = None) -> GameState | None:
-        """Load state for the requested or active slot, quarantining corrupt primary data and trying the backup."""
+        """Load the requested or active slot, quarantining corrupt data and recording a report.
+
+        The report in ``last_load_report`` tells the caller whether the primary served
+        the state, whether a corrupt primary was quarantined, and whether the backup
+        was used (ADR-470). It stores no save-schema data and does not change the
+        returned state.
+        """
         normalized = resolve_slot_name(slot) if slot is not None else self.active_slot
+        report: dict[str, Any] = {
+            "slot": normalized, "source": "primary", "recovered": False, "quarantine": None,
+        }
         _, primary = self._slot_path(normalized)
         data = self._read_json_file(primary)
         if data is None:
             if primary.exists():
-                self._quarantine(primary)
+                report["quarantine"] = self._quarantine(primary)
         else:
             try:
                 state = GameState.from_dict(data)
             except (KeyError, TypeError, ValueError, AttributeError):
-                self._quarantine(primary)
+                report["quarantine"] = self._quarantine(primary)
             else:
                 self.active_slot = normalized
+                self.last_load_report = report
                 return state
 
         backup_data = self._read_json_file(primary.with_suffix(".bak"))
         if backup_data is None:
+            report["source"] = "none"
+            self.last_load_report = report
             return None
         try:
             state = GameState.from_dict(backup_data)
         except (KeyError, TypeError, ValueError, AttributeError):
+            report["source"] = "none"
+            self.last_load_report = report
             return None
         self.active_slot = normalized
+        report["source"] = "backup"
+        report["recovered"] = True
+        self.last_load_report = report
         return state
 
     def clear(self, slot: str | None = None) -> bool:

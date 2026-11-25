@@ -1,10 +1,14 @@
 """Unit tests for atomic persistence, crash safety, and shadow backup recovery."""
 
+import io
+import re
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
+from voidfarer.cli import cmd_saves
 from voidfarer.engine import SimulationEngine
 from voidfarer.storage import StorageManager
 
@@ -90,6 +94,36 @@ class TestStorage(unittest.TestCase):
         corrupt_files = list(Path(self.temp_dir.name).glob("*.corrupt_*"))
         self.assertEqual(len(corrupt_files), 1)
 
+
+    def test_a_clean_load_reports_the_primary_source(self):
+        self.storage.save(self.engine.state)
+        self.assertIsNotNone(self.storage.load())
+        report = self.storage.last_load_report
+        self.assertEqual(report["source"], "primary")
+        self.assertFalse(report["recovered"])
+        self.assertIsNone(report["quarantine"])
+
+    def test_a_backup_recovery_is_reported_and_quarantined(self):
+        self.storage.save(self.engine.state)
+        self.storage.save(self.engine.state)
+        self.storage.save_file.write_text("{ INVALID", encoding="utf-8")
+        self.assertIsNotNone(self.storage.load())
+        report = self.storage.last_load_report
+        self.assertEqual(report["source"], "backup")
+        self.assertTrue(report["recovered"])
+        self.assertIn("corrupt", str(report["quarantine"]))
+
+    def test_a_recovered_load_is_reported_in_the_cli(self):
+        self.storage.save(self.engine.state)
+        self.storage.save(self.engine.state)
+        self.storage.save_file.write_text("{ INVALID", encoding="utf-8")
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            code = cmd_saves(self.engine, self.storage, ["saves", "load", "default"])
+        self.assertEqual(code, 0)
+        text = re.sub("\x1b\\[[0-9;]*m", "", buffer.getvalue())
+        self.assertIn("RECOVERED", text)
+        self.assertIn("quarantined", text)
 
     def test_failed_atomic_replace_raises_and_preserves_previous_save(self):
         self.storage.save(self.engine.state)

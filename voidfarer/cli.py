@@ -1919,7 +1919,14 @@ def cmd_saves(engine: SimulationEngine, storage: StorageManager, parts: list[str
                 return 1
             ok, msg = engine.load_state(loaded)
             storage.save(engine.state)
-            print((GREEN if ok else RED) + f"{msg} [{slot}]" + RESET)
+            report = storage.last_load_report
+            note = ""
+            if report.get("recovered"):
+                note = (
+                    f" {YELLOW}RECOVERED: primary save was corrupt; restored from backup "
+                    f"(quarantined as {report.get('quarantine')}).{RESET}"
+                )
+            print((GREEN if ok else RED) + f"{msg} [{slot}]" + RESET + note)
             return 0 if ok else 1
         if action == "delete":
             deleted = storage.delete_save(slot=slot)

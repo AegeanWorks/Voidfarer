@@ -9,8 +9,8 @@
 - **Total Python Modules**: `283`
 - **Total Classes**: `661`
 - **Total Top-Level Functions**: `622`
-- **Total Class Methods**: `3610`
-- **Total Source Lines**: `77629`
+- **Total Class Methods**: `3613`
+- **Total Source Lines**: `77703`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -5125,7 +5125,7 @@
 ### [`tests/test_storage.py`](tests/test_storage.py)
 > *Unit tests for atomic persistence, crash safety, and shadow backup recovery.*
 
-**Size**: `162` lines
+**Size**: `196` lines
 
 **Classes:**
 - `class TestStorage`
@@ -5133,6 +5133,9 @@
   - Method `.test_save_and_load()`
   - Method `.test_dock_purchase_cost_basis_round_trips()`
   - Method `.test_corrupt_file_quarantine_and_backup_recovery()`
+  - Method `.test_a_clean_load_reports_the_primary_source()`
+  - Method `.test_a_backup_recovery_is_reported_and_quarantined()`
+  - Method `.test_a_recovered_load_is_reported_in_the_cli()`
   - Method `.test_failed_atomic_replace_raises_and_preserves_previous_save()`
   - Method `.test_schema_invalid_primary_falls_back_to_backup()`
   - Method `.test_invalid_utf8_does_not_crash_loading()`
@@ -6281,7 +6284,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `4956` lines
+**Size**: `4963` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7477,7 +7480,7 @@
 ### [`voidfarer/server.py`](voidfarer/server.py)
 > *Zero-dependency embedded HTTP server and REST API for the VoidFarer Web Cockpit.*
 
-**Size**: `1789` lines
+**Size**: `1798` lines
 
 **Classes:**
 - `class ThreadedHTTPServer` - *Multi-threaded HTTP server handling concurrent HUD telemetry requests.*
@@ -7584,7 +7587,7 @@
 ### [`voidfarer/storage.py`](voidfarer/storage.py)
 > *Crash-resilient storage engine and atomic persistence for VoidFarer.*
 
-**Size**: `242` lines
+**Size**: `266` lines
 
 **Classes:**
 - `class StorageManager` - *Manages power-loss safe atomic persistence and shadow backups.*
@@ -7595,7 +7598,7 @@
   - Method `._slot_path(slot)`
   - Method `.save(state, slot, *, activate)` - *Atomically persist state into the requested or active save slot.*
   - Method `.checkpoint_writer()` - *A hook that rolls the 'checkpoint' slot, for an engine to call before a risky move.*
-  - Method `.load(slot)` - *Load state for the requested or active slot, quarantining corrupt primary data and trying the backup.*
+  - Method `.load(slot)` - *Load the requested or active slot, quarantining corrupt data and recording a report.*
   - Method `.clear(slot)` - *Remove save file and shadow backup for the given or active slot.*
   - Method `.delete_save(slot)` - *Delete a save slot and its shadow backup.*
   - Method `.list_saves()` - *List all available save slots with summary metadata.*
