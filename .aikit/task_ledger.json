@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795638485.23979,
+    "completed_head": "9925996bff5a9b4da2d90857b59065472fc8e672",
+    "completed_tree": "a08bbddf4587ae5b2ebc0e5aad2363e963bb2443",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795645683.26274,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "story-visible-comms",
     "updated_at": 1795638483.26274,
     "workspaces": [
@@ -17,24 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[3/3] Verified: 16 storage tests (4 failing-first) and 90 storage+CLI tests pass; cockpit 340 tests; real Edge shows the UNREADABLE row with LOAD disabled and SAVE/DEL enabled, a BACKUP badge row with LOAD enabled, three rows unclipped at 720p/768/1440 and only ordinary scroll overflow at 390; 0 page errors, no horizontal overflow (ui-review/save-slot-health); ui begin/allow-test/verify/finish recorded; full 8/8 shards; 6/6 gates; ADR-481 backend, ADR-482 layout",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "save-slot-health",
-      "timestamp": 1795623851.23202,
-      "timestamp_str": "2026-11-25 19:24:11",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +384,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'story-visible-comms' completed successfully.",
+      "head": "9925996bff5a9b4da2d90857b59065472fc8e672",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "story-visible-comms",
+      "timestamp": 1795638485.23979,
+      "timestamp_str": "2026-11-25 23:28:05"
     }
   ],
   "version": 1
