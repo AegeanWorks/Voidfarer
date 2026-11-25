@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795620213.8952,
-    "completed_head": "79f4f88d1e90d13d2a1675dc90eb49100f7cdc2d",
-    "completed_tree": "3bdc0240785369e67ef14624ef14467ab2be4f83",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795627412.63773,
+    "lease_until": 1795631051.23202,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "campaign-log-79",
-    "updated_at": 1795620212.63773,
+    "status": "in_progress",
+    "task_id": "save-slot-health",
+    "updated_at": 1795623851.23202,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records pass 76; docs committed as the preceding commit; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-76",
-      "timestamp": 1795611990.97846,
-      "timestamp_str": "2026-11-25 16:06:30",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-76' completed successfully.",
-      "head": "6862804a9f779183c0d57a3aea6ef9404d3b3dfd",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-76",
-      "timestamp": 1795611991.63311,
-      "timestamp_str": "2026-11-25 16:06:31"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] The surface, void and saves parsers also accept every alias their handlers implement (surface status/ops/run, void map/chart/enter, saves new/newgame); tests/test_cli_aliases.py now covers five surfaces and the 13 documented alias examples.",
@@ -408,6 +370,48 @@
       "task_id": "campaign-log-79",
       "timestamp": 1795620213.8952,
       "timestamp_str": "2026-11-25 18:23:33"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] list_saves keeps a slot whose primary and backup are unreadable, marks it health=corrupt, marks a backup-served slot health=backup, and the CLI and cockpit show the state (cockpit disables LOAD); healthy slots keep health=ok.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A corrupt slot stays visible and deletable/overwritable; a backup-served slot is labelled; healthy slots are unchanged",
+        "mitigation": "failing-first storage and CLI tests, a cockpit static test, a real-Edge review with a deliberately corrupt slot, full suite and gates",
+        "risks": "contract: additive health field on the save summary (REST consumers ignore it), CLI rendering, cockpit row rendering; dependency: none; concurrency: list_saves is read-only; state: no save-schema change",
+        "why": "ADR-470 made a load report its recovery, but a slot whose two copies are both corrupt vanishes from list_saves entirely: the player sees no slot, the CLI says only 'No save found', and the cockpit cannot even offer DEL. F8's 'surface it' stops at load time instead of the save list"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "945cf5d960bf93e3e108c917c5d98bce47818db4a5069594a7ade32f30e9cc22",
+      "status": "in_progress",
+      "task_id": "save-slot-health",
+      "timestamp": 1795620725.93268,
+      "timestamp_str": "2026-11-25 18:32:05",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] Verified: 16 storage tests (4 failing-first) and 90 storage+CLI tests pass; cockpit 340 tests; real Edge shows the UNREADABLE row with LOAD disabled and SAVE/DEL enabled, a BACKUP badge row with LOAD enabled, three rows unclipped at 720p/768/1440 and only ordinary scroll overflow at 390; 0 page errors, no horizontal overflow (ui-review/save-slot-health); ui begin/allow-test/verify/finish recorded; full 8/8 shards; 6/6 gates; ADR-481 backend, ADR-482 layout",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "save-slot-health",
+      "timestamp": 1795623851.23202,
+      "timestamp_str": "2026-11-25 19:24:11",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

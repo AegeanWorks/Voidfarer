@@ -1251,6 +1251,15 @@ class TestStoryAndVoidCockpit(unittest.TestCase):
         self.assertIn("vfCombatHintSeen", self.js)
         self.assertIn(".combat-first-hint", self.css)
 
+    def test_an_unreadable_save_slot_is_visible_and_not_loadable(self):
+        # A slot with two bad copies must stay deletable/overwritable instead of
+        # vanishing from the list (ADR-481).
+        self.assertIn('s.health === "corrupt"', self.js)
+        self.assertIn("UNREADABLE", self.js)
+        self.assertIn("save-slot-corrupt", self.js)
+        self.assertIn(".save-slot-item.corrupt", self.css)
+        self.assertIn("BACKUP", self.js)
+
     def test_the_hud_keeps_the_mission_pins_live(self):
         # The pins and the NEXT OBJECTIVE strip exist in the markup, but they only
         # refreshed when CONTRACTS rendered, so the "always visible" objective was

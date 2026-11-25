@@ -3136,10 +3136,34 @@ body.void-transit::after {
 }
 .save-slots-list {
     display: grid;
-    gap: 6px;
-    max-height: 140px;
+    gap: 4px;
+    /* Three compact rows must fit at 720p: 140px cut the unreadable row mid-sentence
+       and hid the slot below (ADR-481). 34vh keeps 241px of rows visible there. */
+    max-height: min(260px, 34vh);
     overflow-y: auto;
+    scrollbar-width: thin;
 }
+.save-slot-item.corrupt {
+    border-color: rgba(255, 122, 122, 0.55);
+}
+
+.save-slot-corrupt,
+.save-slot-backup {
+    color: #ff8a8a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.save-slot-backup {
+    color: #ffcc66;
+}
+
+.save-slot-item .btn-slot-act:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
 .save-slot-empty {
     font-family: var(--font-mono);
     font-size: 0.66rem;
@@ -3151,7 +3175,7 @@ body.void-transit::after {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 6px 8px;
+    padding: 5px 8px;
     border: 1px solid rgba(127, 183, 201, 0.18);
     border-radius: 4px;
     background: rgba(0, 0, 0, 0.45);

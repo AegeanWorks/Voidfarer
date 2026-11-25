@@ -10112,14 +10112,21 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         listEl.innerHTML = "";
         this.savesList.forEach(s => {
             const row = document.createElement("div");
-            row.className = `save-slot-item${s.slot === active ? " active" : ""}`;
+            const corrupt = s.health === "corrupt";
+            row.className = `save-slot-item${s.slot === active ? " active" : ""}${corrupt ? " corrupt" : ""}`;
+            // A slot whose primary and backup both failed to parse stays visible so the
+            // player can overwrite or delete it instead of seeing it vanish (ADR-481).
+            const info = corrupt
+                ? `<strong>[${this.escapeHtml(s.slot)}]</strong> <span class="save-slot-corrupt">UNREADABLE</span>
+                   <small>Corrupt primary and backup. SAVE overwrites; DEL removes.</small>`
+                : `<strong>[${this.escapeHtml(s.slot)}]</strong> ${s.health === "backup" ? '<span class="save-slot-backup">BACKUP</span> ' : ""}${this.escapeHtml(s.commander_name)} // ${this.escapeHtml(s.ship_class)}
+                   <small>${this.escapeHtml(this.systemDisplayName(s.current_system_id).toUpperCase())} | DATE ${this.escapeHtml(s.stardate)} (TICK #${Number(s.tick || 0)}) | ${Number(s.credits || 0).toLocaleString()} CR</small>`;
             row.innerHTML = `
                 <div class="save-slot-info">
-                    <strong>[${this.escapeHtml(s.slot)}]</strong> ${this.escapeHtml(s.commander_name)} // ${this.escapeHtml(s.ship_class)}
-                    <small>${this.escapeHtml(this.systemDisplayName(s.current_system_id).toUpperCase())} | DATE ${this.escapeHtml(s.stardate)} (TICK #${Number(s.tick || 0)}) | ${Number(s.credits || 0).toLocaleString()} CR</small>
+                    ${info}
                 </div>
                 <div class="save-slot-actions">
-                    <button type="button" class="btn-slot-act" data-act="load">LOAD</button>
+                    <button type="button" class="btn-slot-act" data-act="load"${corrupt ? " disabled" : ""}>LOAD</button>
                     <button type="button" class="btn-slot-act" data-act="save">SAVE</button>
                     <button type="button" class="btn-slot-act danger" data-act="delete">DEL</button>
                 </div>
@@ -10128,6 +10135,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 this.setSelectedSaveSlot(s.slot, true);
             });
             row.querySelector('[data-act="load"]')?.addEventListener("click", () => {
+                if (s.health === "corrupt") return;
                 this.setSelectedSaveSlot(s.slot, true);
                 this.menuAction("/api/load", "Game loaded.", s.slot);
             });
