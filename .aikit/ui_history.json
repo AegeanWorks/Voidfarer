@@ -3510,5 +3510,47 @@
     "surface": "cockpit",
     "surface_digest": "ccceae51c4a0a7e06e5b9f126fe114bf16e8339ed6f92e17ca12010d0bebbcea",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_server.py",
+        "reason": "pins the corrupt-slot load message this task adds"
+      }
+    ],
+    "baseline_commit": "HEAD",
+    "baseline_digest": "ccceae51c4a0a7e06e5b9f126fe114bf16e8339ed6f92e17ca12010d0bebbcea",
+    "changed_paths": [
+      "tests/test_server.py",
+      "voidfarer/server.py"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "21097eb541d37d2ae7ca2373be38ff0ead7ad955e9adc8aa6836809495e37a0a",
+    "final_snapshot_entries": 1397,
+    "finished_at": 1795625382.70976,
+    "mode": "backend",
+    "no_visual_reason": "API load error message only; no visual path changed",
+    "review": {
+      "reviewed_at": 1795625382.70899,
+      "reviewer": "",
+      "scoped_digest": "5c46f5efb458b69f154d2a942eb8445ae9627c41de9cab851bd0c46a787c22cc",
+      "scoped_paths": [
+        "tests/test_server.py",
+        "voidfarer/server.py"
+      ],
+      "snapshot_digest": "21097eb541d37d2ae7ca2373be38ff0ead7ad955e9adc8aa6836809495e37a0a",
+      "snapshot_entries": 1397,
+      "surface": "cockpit",
+      "surface_digest": "cc8dbac5aed6aa5ca0fe03c55821d5fb6f3869cbc88268cb395e5f07186200a0",
+      "visual": false
+    },
+    "reviewer": "",
+    "schema": 1,
+    "started_at": 1795625330.07111,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "cc8dbac5aed6aa5ca0fe03c55821d5fb6f3869cbc88268cb395e5f07186200a0",
+    "visual_change": false
   }
 ]

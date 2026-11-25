@@ -165,6 +165,18 @@ class TestServer(unittest.TestCase):
         self.assertTrue(payload["ok"], payload.get("message"))
         self.assertIsNone(VoidFarerHandler.engine.state.pending_decision)
 
+    def test_loading_a_double_corrupt_slot_says_corrupt(self):
+        self.assertEqual(self._post("/api/save", {"slot": "bad"})[0], 200)
+        primary = self.storage.data_dir / "voidfarer_save_bad.json"
+        primary.write_text("{ INVALID", encoding="utf-8")
+        primary.with_suffix(".bak").unlink(missing_ok=True)
+        status, data = self._post("/api/load", {"slot": "bad"})
+        self.assertEqual(status, 404)
+        payload = json.loads(data.decode("utf-8"))
+        message = str(payload.get("message") or "").lower()
+        self.assertIn("corrupt", message)
+        self.assertIn("quarantined", message)
+
     def test_invalid_save_slot_returns_400(self):
         status, data = self._post("/api/save", {"slot": "bad slot!"})
         self.assertEqual(status, 400)

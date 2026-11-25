@@ -619,10 +619,17 @@ class VoidFarerHandler(BaseHTTPRequestHandler):
             if slot is None:
                 return
             loaded = self.storage.load(slot=slot)
-            if loaded is None:
-                self._send_error_json(f"No save file is available for slot '{slot}'.", status=HTTPStatus.NOT_FOUND)
-                return
             report = self.storage.last_load_report
+            if loaded is None:
+                if report.get("quarantine"):
+                    message = (
+                        f"Slot '{slot}' is corrupt: neither the primary nor the backup "
+                        f"could be read (quarantined as {report.get('quarantine')})."
+                    )
+                else:
+                    message = f"No save file is available for slot '{slot}'."
+                self._send_error_json(message, status=HTTPStatus.NOT_FOUND)
+                return
             note = ""
             if report.get("recovered"):
                 note = (
