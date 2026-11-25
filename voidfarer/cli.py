@@ -4284,7 +4284,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     story_p.add_argument("choice_id", nargs="?", help="Choice ID to select")
 
     void_p = subparsers.add_parser("void", help="The Hollow Between void lane traversal")
-    void_p.add_argument("action", nargs="?", default="status", choices=["status", "lanes", "dive", "emerge"])
+    void_p.add_argument("action", nargs="?", default="status", choices=[
+        "status", "lanes", "dive", "emerge",
+        "map", "chart", "enter",
+    ])
     void_p.add_argument("system_id", nargs="?", help="Destination system ID for dive")
 
     jump_p = subparsers.add_parser("jump", help="Jump to adjacent star system")
@@ -4302,7 +4305,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     events_p.add_argument("event_id", nargs="?", help="Event ID to dismiss")
 
     saves_p = subparsers.add_parser("saves", help="List, save, load, or delete save slots")
-    saves_p.add_argument("action", nargs="?", default="list", choices=["list", "save", "load", "delete", "new-game", "reset"])
+    saves_p.add_argument("action", nargs="?", default="list", choices=[
+        "list", "save", "load", "delete", "new-game", "reset",
+        "newgame", "new",
+    ])
     saves_p.add_argument("slot", nargs="?", default=None, help="Save slot name (seed for 'saves new-game/reset')")
     saves_p.add_argument("extra", nargs="?", default=None, help="Save slot for 'saves new-game <seed> <slot>'")
 
@@ -4389,7 +4395,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     surface_p = subparsers.add_parser("surface", help="Inspect or run landing-party surface operations")
     surface_p.add_argument(
         "action", nargs="?", default="list",
-        choices=["list", "op", "land", "reconstruct"],
+        choices=[
+            "list", "op", "land", "reconstruct",
+            "status", "ops", "run",
+        ],
     )
     surface_p.add_argument("operation_id", nargs="?", help="Surface operation id or body id")
     surface_p.add_argument("mode", nargs="?", help="credits or relief for reconstruction")

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `287`
 - **Total Classes**: `667`
 - **Total Top-Level Functions**: `629`
-- **Total Class Methods**: `3644`
-- **Total Source Lines**: `78246`
+- **Total Class Methods**: `3643`
+- **Total Source Lines**: `78267`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`287` module(s))
@@ -1097,12 +1097,11 @@
 ### [`tests/test_cli_aliases.py`](tests/test_cli_aliases.py)
 > *Every alias a CLI surface handler accepts must also pass its argparse choices (ADR-477).*
 
-**Size**: `52` lines
+**Size**: `64` lines
 
 **Classes:**
 - `class CliAliasCoverageTest`
-  - Method `.test_fleet_aliases_are_accepted_by_argparse()`
-  - Method `.test_crew_aliases_are_accepted_by_argparse()`
+  - Method `.test_every_surface_accepts_the_aliases_its_handler_implements()`
   - Method `.test_the_documented_alias_examples_are_accepted()`
 
 **Functions:**
@@ -6368,7 +6367,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `4971` lines
+**Size**: `4980` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
