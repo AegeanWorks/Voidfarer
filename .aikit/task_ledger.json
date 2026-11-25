@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795637288.29592,
+    "completed_head": "8be7703bc59ccff88abf85574e3b6b0b7d7babef",
+    "completed_tree": "3d9e9e8ade421ae37657fc051d287e21596d7943",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795644486.24853,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "act-recap",
     "updated_at": 1795637286.24853,
     "workspaces": [
@@ -17,24 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[3/3] Verified: 6 tool tests pass; real sweep 600 requests across 124 routes with 0 server errors; four-stage --full passes (campaign 58/59/10; lifecycle 103/99/22; fuzz 2 seeds x 1,000 actions 805/1,195/20; api 600 requests 0 errors); default gate unchanged; 24 gate tests; full 8/8 shards; README at 39,996 chars with suite count 221; 6/6 gates; ADR-480",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "api-type-sweep",
-      "timestamp": 1795619985.08576,
-      "timestamp_str": "2026-11-25 18:19:45",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +384,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'act-recap' completed successfully.",
+      "head": "8be7703bc59ccff88abf85574e3b6b0b7d7babef",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "act-recap",
+      "timestamp": 1795637288.29592,
+      "timestamp_str": "2026-11-25 23:08:08"
     }
   ],
   "version": 1
