@@ -24,24 +24,6 @@
     {
       "agent": "kilo:goal",
       "checklists": "passed",
-      "description": "[2/3] Engine half verified: cadet_safe now spans the academy plus the first three jumps in secure systems, gates the hostile-territory interception, and consumes the hostile roll under grace so the jump stream is unchanged. Failing-first: the first post-academy jump produced a pirate and the academy hostile interception produced an Enforcer; both pass now. 5 cadet tests, full 8/8 shards, 180-step baseline 58/59/10 and fuzz 180/220/4 unchanged, seeds 42 and 11 at 62/62; 6/6 gates; ADR-468. UI hint follows under the cockpit workflow",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "early-grace",
-      "timestamp": 1795570110.6626227,
-      "timestamp_str": "2026-11-25 04:28:30",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
       "description": "[3/3] UI half verified under the cockpit workflow: the FIRST ENGAGEMENT hint names the four core actions, shows on the first intercept, hides on the first action and sets vfCombatHintSeen (browser-local, no save change). Real Edge at 390x844 and 1280x720: first-load visible, after-FIRE hidden with flag 1, still hidden after reload, 0 page errors, screenshots in ui-review/combat-first-hint; test path allowed with reason; ui verify/finish recorded; ADR-469; full 8/8 shards; 6/6 gates",
       "files_affected": [],
       "phase": "phase 4",
@@ -390,6 +372,17 @@
       "task_id": "transport-retry",
       "timestamp": 1795588996.4807577,
       "timestamp_str": "2026-11-25 09:43:16"
+    },
+    {
+      "agent": "kilo:goal",
+      "chore": true,
+      "description": "record pass 74: the endurance error was not reproducible, client retry landed",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795589357",
+      "timestamp": 1795589357.4177172,
+      "timestamp_str": "2026-11-25 09:49:17"
     }
   ]
 }
