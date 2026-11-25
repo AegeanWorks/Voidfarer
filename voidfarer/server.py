@@ -622,11 +622,20 @@ class VoidFarerHandler(BaseHTTPRequestHandler):
             if loaded is None:
                 self._send_error_json(f"No save file is available for slot '{slot}'.", status=HTTPStatus.NOT_FOUND)
                 return
+            report = self.storage.last_load_report
+            note = ""
+            if report.get("recovered"):
+                note = (
+                    " RECOVERED: primary save was corrupt; restored from backup "
+                    f"(quarantined as {report.get('quarantine')})."
+                )
             ok, msg = self.engine.load_state(loaded)
             self._send_json({
                 "ok": ok,
                 "slot": slot,
-                "message": f"{msg} [{slot}]",
+                "message": f"{msg} [{slot}]{note}",
+                "recovered": bool(report.get("recovered")),
+                "quarantine": report.get("quarantine"),
                 "state": self.engine.get_status_snapshot(),
                 "saves": self.storage.list_saves(),
             })

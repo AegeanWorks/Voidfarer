@@ -3345,5 +3345,40 @@
     "final_snapshot_entries": 1396,
     "surface_digest": "fab864509c674763223eb42cfc669cc2dfc2111035557825f11d39be2a0eaea4",
     "baseline_digest": "0fb81a790d80f2cc82e7ff70304ce53083d81958c0668139d409d2323f10d8da"
+  },
+  {
+    "schema": 1,
+    "surface": "cockpit",
+    "mode": "backend",
+    "visual_change": false,
+    "changed_paths": [
+      "voidfarer/server.py"
+    ],
+    "no_visual_reason": "API load-recovery fields and message only; no visual path changed",
+    "baseline_commit": "HEAD",
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "started_at": 1795572780.1494944,
+    "finished_at": 1795572903.2065806,
+    "strikes": 0,
+    "reviewer": "",
+    "review": {
+      "reviewer": "",
+      "surface": "cockpit",
+      "surface_digest": "da173d3d332d22753dd5200ddb857ce92df98d14537a509f947a62ba4e984aeb",
+      "snapshot_digest": "0e735b2fe0461faf4fe1b935281dd54fbe87b86e37272ac0c9b970d428ec1dfe",
+      "snapshot_entries": 1396,
+      "visual": false,
+      "reviewed_at": 1795572903.2065852,
+      "scoped_paths": [
+        "voidfarer/server.py"
+      ],
+      "scoped_digest": "766899091e3bc846a9f4e8fa94be9f218ad84362e8adbdcf7b2c36d92830bbd9"
+    },
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "final_snapshot_digest": "0e735b2fe0461faf4fe1b935281dd54fbe87b86e37272ac0c9b970d428ec1dfe",
+    "final_snapshot_entries": 1396,
+    "surface_digest": "da173d3d332d22753dd5200ddb857ce92df98d14537a509f947a62ba4e984aeb",
+    "baseline_digest": "fab864509c674763223eb42cfc669cc2dfc2111035557825f11d39be2a0eaea4"
   }
 ]
