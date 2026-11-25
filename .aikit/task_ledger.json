@@ -23,30 +23,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "description": "[1/1] Track B: record the consolidated-report pass in the improvement campaign log, after the six-seed codex verification finished (seeds 1, 2, 6, 8, 11 and 42 each 62/62 with 0 errors at 6000 steps).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Continuity for the next cycle; the ADR-462..470 set is summarized in one place",
-        "mitigation": "docs-only change, no code paths touched; strict check after commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "The pass that cleared reports/combined/voidfarer.md's deferred list needs a campaign-log entry so the next session sees what landed and what was deferred"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "709c8eb67bfec4398df96a45d9b54a4ed5529ce1b548462729cb2f02fde31cb9",
-      "status": "in_progress",
-      "task_id": "campaign-log-pass",
-      "timestamp": 1795582200.2784266,
-      "timestamp_str": "2026-11-25 07:50:00",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "checklists": "passed",
       "description": "[1/1] Docs committed (4dd1a42); six-seed verification complete (1, 2, 6, 8, 11, 42 all 62/62, 0 errors at 6000); 180-step baseline unchanged; sharded suite and 6/6 gates green; checklists: passed",
       "files_affected": [],
@@ -396,6 +372,17 @@
       "task_id": "docs-storage-f8",
       "timestamp": 1795590169.879474,
       "timestamp_str": "2026-11-25 10:02:49"
+    },
+    {
+      "agent": "kilo:goal",
+      "chore": true,
+      "description": "record the post-fix endurance result: 0 errors, 0 drifts",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795590280",
+      "timestamp": 1795590280.160086,
+      "timestamp_str": "2026-11-25 10:04:40"
     }
   ]
 }
