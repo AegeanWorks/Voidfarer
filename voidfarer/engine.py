@@ -8244,6 +8244,50 @@ class SimulationEngine:
                 "transmissions": len(story.transmission_log),
             }
 
+    def story_recap(self) -> dict[str, Any] | None:
+        """Summarise the last resolved chapter for the end-of-act recap (report F8).
+
+        Presentation over persisted state: the player sees the choice they made and
+        what it paid before the next objective replaces the synopsis. Only resolved
+        chapters are summarised, so no unresolved outcome can leak (ADR-484).
+        """
+        story = self.state.ship.story
+        if not story.chapters:
+            return None
+        resolved = [
+            (index, chapter)
+            for index, chapter in enumerate(story.chapters)
+            if chapter.completed
+        ]
+        if not resolved:
+            return None
+        index, chapter = resolved[-1]
+        choice = next(
+            (candidate for candidate in chapter.choices if candidate.id == chapter.chosen_id),
+            None,
+        )
+        next_chapter = (
+            story.chapters[index + 1] if index + 1 < len(story.chapters) else None
+        )
+        ending = ENDING_VARIANTS.get(story.ending_id or "") if story.completed else None
+        relic_name = ""
+        if choice and choice.reward_relic_id in STORY_RELICS:
+            relic_name = STORY_RELICS[choice.reward_relic_id].name
+        return {
+            "chapter_index": int(index),
+            "chapter_title": chapter.title,
+            "choice_id": str(chapter.chosen_id or ""),
+            "choice_text": choice.text if choice else "",
+            "outcome_text": choice.outcome_text if choice else "",
+            "faction_alignment": choice.faction_alignment if choice else "",
+            "reward_credits": int(choice.reward_credits) if choice else 0,
+            "relic_name": relic_name,
+            "campaign_completed": bool(story.completed),
+            "next_chapter_title": next_chapter.title if next_chapter else "",
+            "next_target_system_id": next_chapter.target_system_id if next_chapter else "",
+            "ending_title": ending["title"] if ending else "",
+        }
+
     def story_status_with_route(self) -> dict[str, Any]:
         """Story status plus the real course and fuel estimate to its target system.
 
@@ -8894,6 +8938,7 @@ class SimulationEngine:
                     "decision_cadences": sorted(self.DECISION_CADENCE),
                 },
                 "story_status": self.story_status_with_route(),
+                "story_recap": self.story_recap(),
                 "state_machines": state_machine_situation(self.state),
                 "encounter": self.encounter_report(),
                 "fitting": fitting_summary(self.state),

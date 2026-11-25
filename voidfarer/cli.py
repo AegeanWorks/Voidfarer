@@ -2626,6 +2626,22 @@ def cmd_story(engine: SimulationEngine, storage: StorageManager, parts: list[str
         return 0
 
     chap = story.current_chapter
+    recap = engine.story_recap()
+    if recap:
+        meta = []
+        if recap["faction_alignment"]:
+            meta.append(f"{recap['faction_alignment']} +25 standing")
+        if recap["reward_credits"]:
+            meta.append(f"+{recap['reward_credits']} cr")
+        if recap["relic_name"]:
+            meta.append(f"relic: {recap['relic_name']}")
+        print(f"\n{BOLD}{CYAN}=== LAST DECISION ==={RESET}")
+        print(f"  {recap['chapter_title']}")
+        print(f"  -> {recap['choice_text']}")
+        if recap["outcome_text"]:
+            print(f"  {recap['outcome_text']}")
+        if meta:
+            print(f"  {DIM}{'; '.join(meta)}{RESET}")
     chap_title = chap.title.split(": ", 1)[-1] if chap.title.startswith("Act ") else chap.title
     print(f"\n{BOLD}{MAGENTA}╔════ THE PRECURSOR CIPHER: NARRATIVE CAMPAIGN ════════════════════════╗{RESET}")
     print(f"║ {BOLD}Act {story.active_act}: {chap_title:<58}{RESET} ║")

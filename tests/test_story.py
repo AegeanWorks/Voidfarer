@@ -486,6 +486,37 @@ class TestStoryAndTutorial(unittest.TestCase):
         _, _, _, _, logs = self.engine._progress_tutorial("jump")
         self.assertTrue(any("Commander Nova has graduated" in line for line in logs))
 
+    def test_a_resolved_choice_is_summarised_as_a_recap(self):
+        self.assertIsNone(self.engine.get_status_snapshot().get("story_recap"))
+        ok, msg = self.engine.make_story_choice("choice_vance_telemetry")
+        self.assertTrue(ok, msg)
+        recap = self.engine.get_status_snapshot().get("story_recap")
+        self.assertIsNotNone(recap)
+        self.assertEqual(recap["chapter_title"], "Act I: The Ghost Transmission")
+        self.assertEqual(recap["choice_id"], "choice_vance_telemetry")
+        self.assertIn("Coalition patrol corvettes", recap["outcome_text"])
+        self.assertEqual(recap["faction_alignment"], "coalition")
+        self.assertEqual(recap["reward_credits"], 800)
+        self.assertEqual(recap["relic_name"], "")
+        self.assertEqual(recap["next_chapter_title"], "Act II: The Sirius Fabrication Reliquary")
+        self.assertEqual(recap["next_target_system_id"], "sirius")
+        self.assertFalse(recap["campaign_completed"])
+
+    def test_the_cli_prints_the_last_decision_after_a_resolved_act(self):
+        before = io.StringIO()
+        with redirect_stdout(before):
+            self.assertEqual(cmd_story(self.engine, self.storage, ["story"]), 0)
+        self.assertNotIn("LAST DECISION", before.getvalue())
+        ok, msg = self.engine.make_story_choice("choice_vance_telemetry")
+        self.assertTrue(ok, msg)
+        after = io.StringIO()
+        with redirect_stdout(after):
+            self.assertEqual(cmd_story(self.engine, self.storage, ["story"]), 0)
+        printed = after.getvalue()
+        self.assertIn("LAST DECISION", printed)
+        self.assertIn("Transmit decoded telemetry", printed)
+        self.assertIn("Coalition patrol corvettes", printed)
+
     def test_an_unresolved_choice_does_not_preview_its_outcome(self):
         # The dilemma stayed a menu because the static catalog published each
         # choice's outcome_text and follow-up transmission before the decision

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `289`
 - **Total Classes**: `668`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3660`
-- **Total Source Lines**: `78690`
+- **Total Class Methods**: `3663`
+- **Total Source Lines**: `78782`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`289` module(s))
@@ -5244,7 +5244,7 @@
 ### [`tests/test_story.py`](tests/test_story.py)
 > *Unit and integration tests for Cadet Flight Academy and The Precursor Cipher story campaign.*
 
-**Size**: `1003` lines
+**Size**: `1034` lines
 
 **Classes:**
 - `class TestStoryAndTutorial`
@@ -5266,6 +5266,8 @@
   - Method `.test_the_act_one_broadcast_greets_the_chosen_commander()`
   - Method `.test_a_created_commander_is_greeted_by_name_in_the_snapshot()`
   - Method `.test_graduation_uses_the_commander_name()`
+  - Method `.test_a_resolved_choice_is_summarised_as_a_recap()`
+  - Method `.test_the_cli_prints_the_last_decision_after_a_resolved_act()`
   - Method `.test_an_unresolved_choice_does_not_preview_its_outcome()`
   - Method `.test_cli_tutorial_and_story_commands()`
   - Method `.test_cli_main_entrypoint()`
@@ -6406,7 +6408,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `4995` lines
+**Size**: `5011` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6668,7 +6670,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11449` lines
+**Size**: `11494` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -6867,6 +6869,7 @@
   - Method `._system_display_name(system_id)` - *The galaxy-map name of a system, or a readable form of its id.*
   - Method `._story_unmet_requirements(requirements, *, chapter)` - *List human-readable unmet gating conditions for a chapter or choice.*
   - Method `.story_status()` - *Objective snapshot of the narrative campaign for CLI, REST, and cockpit parity.*
+  - Method `.story_recap()` - *Summarise the last resolved chapter for the end-of-act recap (report F8).*
   - Method `.story_status_with_route()` - *Story status plus the real course and fuel estimate to its target system.*
   - Method `.make_story_choice(choice_id)` - *Resolve a branching story dilemma in the active campaign chapter.*
   - Method `.skip_tutorial()` - *Skip Cadet Flight Academy and unlock unrestricted operational status.*
