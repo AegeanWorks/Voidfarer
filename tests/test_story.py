@@ -8,6 +8,7 @@ import tempfile
 import threading
 import unittest
 from contextlib import redirect_stdout
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -31,6 +32,7 @@ from voidfarer.story import (
     STORY_RELICS,
     create_initial_story_state,
     create_initial_tutorial_state,
+    generate_initial_story,
     migrate_story_state,
     resolve_story_ending,
 )
@@ -449,6 +451,39 @@ class TestStoryAndTutorial(unittest.TestCase):
         self.assertGreaterEqual(passives["max_hull"], 15.0)
         self.assertGreater(passives["trade_margin"], 1.0)
         self.assertGreaterEqual(passives["shield_cap"], 35.0)
+
+    def test_the_act_one_broadcast_greets_the_chosen_commander(self):
+        # The campaign copy is a template until a commander exists (ADR-466).
+        state = generate_initial_story("Nova")
+        self.assertIn("Commander Nova.", state.transmission_log[0].message)
+        self.assertNotIn("Astraea", state.transmission_log[0].message)
+        self.assertIn("Commander {commander}.",
+                      CAMPAIGN_CHAPTERS[0].transmission.message,
+                      "the shared catalog keeps the placeholder, not one player's name")
+
+    def test_a_created_commander_is_greeted_by_name_in_the_snapshot(self):
+        ok, msg = self.engine.reset(42, profile={"name": "Nova"})
+        self.assertTrue(ok, msg)
+        self.assertEqual(self.engine.state.ship.commander_name, "Nova")
+        log = self.engine.get_status_snapshot()["ship"]["story"]["transmission_log"]
+        self.assertTrue(any("Commander Nova." in tx["message"] for tx in log))
+        self.assertFalse(any("Astraea" in tx["message"] for tx in log))
+
+    def test_graduation_uses_the_commander_name(self):
+        ok, _ = self.engine.reset(42, profile={"name": "Nova"})
+        self.assertTrue(ok)
+        tut = self.engine.state.ship.tutorial
+        last = len(tut.steps) - 1
+        self.assertEqual(tut.steps[last].id, "step_jump")
+        updated_steps = list(tut.steps)
+        updated_steps[last] = replace(updated_steps[last], completed=False)
+        tut = replace(tut, current_step_index=last, steps=tuple(updated_steps),
+                      active=True, completed=False, skipped=False)
+        self.engine.state = self.engine._clone_state(
+            ship=self.engine._clone_ship(tutorial=tut)
+        )
+        _, _, _, _, logs = self.engine._progress_tutorial("jump")
+        self.assertTrue(any("Commander Nova has graduated" in line for line in logs))
 
     def test_an_unresolved_choice_does_not_preview_its_outcome(self):
         # The dilemma stayed a menu because the static catalog published each

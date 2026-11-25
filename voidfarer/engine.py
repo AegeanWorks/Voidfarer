@@ -567,9 +567,9 @@ class SimulationEngine:
                 tut = generate_initial_tutorial()
             st = ship.story
             if not st.chapters:
-                st = generate_initial_story()
+                st = generate_initial_story(ship.commander_name)
             else:
-                st = migrate_story_state(st)
+                st = migrate_story_state(st, ship.commander_name)
             state = replace(state, character=reconcile_abilities(state.character)[0])
             self.state = state
             new_ship = self._clone_ship(tutorial=tut, story=st) if (tut != ship.tutorial or st != ship.story) else ship
@@ -1133,7 +1133,7 @@ class SimulationEngine:
             cadet_wings = STORY_RELICS.get("relic_cadet_wings")
             if cadet_wings:
                 relics_awarded.append(cadet_wings)
-            logs.append("🎓 ACADEMY GRADUATION: Commander Astraea has graduated from the Cadet Flight Academy! Awarded Cadet Honor Wings (+1,500 cr, +400 XP).")
+            logs.append(f"🎓 ACADEMY GRADUATION: Commander {self.state.ship.commander_name} has graduated from the Cadet Flight Academy! Awarded Cadet Honor Wings (+1,500 cr, +400 XP).")
 
         new_tutorial = TutorialState(
             active=cur.active,
@@ -1274,6 +1274,17 @@ class SimulationEngine:
         updated_character, _ = reconcile_abilities(updated_character)
         updated_ship = self._clone_ship(commander_name=name)
         self.state = self._clone_state(character=updated_character, ship=updated_ship)
+        # The opening campaign was built before the commander existed, so its Act I
+        # broadcast still greets the default; rebuild the untouched opening with the
+        # chosen name (ADR-466). A progressed campaign is never rewritten.
+        story = self.state.ship.story
+        if (not story.flags and not story.completed
+                and story.current_chapter_index == 0):
+            personalized = generate_initial_story(name)
+            if personalized != story:
+                self.state = self._clone_state(
+                    ship=self._clone_ship(story=personalized)
+                )
         self._apply_archetype_loadout(str(profile.get("archetype") or ""))
 
     def _apply_archetype_loadout(self, archetype: str) -> None:
@@ -1309,9 +1320,9 @@ class SimulationEngine:
             self.state = state
             st = state.ship.story
             if not st.chapters:
-                st = generate_initial_story()
+                st = generate_initial_story(state.ship.commander_name)
             else:
-                st = migrate_story_state(st)
+                st = migrate_story_state(st, state.ship.commander_name)
             if st != state.ship.story:
                 self.state = self._clone_state(ship=self._clone_ship(story=st))
             self._local_dock_purchases = dict(state.local_dock_purchases)

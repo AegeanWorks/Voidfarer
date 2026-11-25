@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 from voidfarer.models import (
@@ -92,7 +93,7 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
             speaker="Admiral Vance",
             callsign="SC-HighCommand",
             channel="Encrypted Coalition Command",
-            message="Commander Astraea. Long-range sensor arrays on Mars detected an anomalous signal on 1420 MHz. It matches ancient Precursor mathematical constants. We need an autonomous scout to investigate immediately.",
+            message="Commander {commander}. Long-range sensor arrays on Mars detected an anomalous signal on 1420 MHz. It matches ancient Precursor mathematical constants. We need an autonomous scout to investigate immediately.",
             timestamp_system="sol",
         ),
         choices=(
@@ -329,13 +330,40 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
 )
 
 
-def generate_initial_story() -> StoryState:
-    """Construct fresh narrative campaign state."""
-    first_ch = CAMPAIGN_CHAPTERS[0]
+def _personalize_chapter(chapter: StoryChapter, commander_name: str) -> StoryChapter:
+    """Resolve the {commander} template in a chapter's transmissions (ADR-466).
+
+    The catalog keeps one shared copy with a placeholder; each fresh campaign resolves
+    it to the commander the player actually created.
+    """
+    def personalize(
+        transmission: StoryTransmission | None,
+    ) -> StoryTransmission | None:
+        if transmission is None:
+            return None
+        return replace(
+            transmission,
+            message=transmission.message.replace("{commander}", commander_name),
+        )
+
+    return replace(
+        chapter,
+        transmission=personalize(chapter.transmission),
+        choices=tuple(
+            replace(choice, follow_up=personalize(choice.follow_up))
+            for choice in chapter.choices
+        ),
+    )
+
+
+def generate_initial_story(commander_name: str = "Astraea") -> StoryState:
+    """Construct fresh narrative campaign state addressed to the chosen commander."""
+    chapters = tuple(_personalize_chapter(c, commander_name) for c in CAMPAIGN_CHAPTERS)
+    first_ch = chapters[0]
     return StoryState(
         campaign_title="The Precursor Cipher",
         current_chapter_index=0,
-        chapters=CAMPAIGN_CHAPTERS,
+        chapters=chapters,
         transmission_log=(first_ch.transmission,),
         reputation={"coalition": 0, "syndicate": 0, "precursor": 0},
         completed=False,
@@ -499,12 +527,12 @@ VOID_AWAKENING_TRANSMISSION = StoryTransmission(
 )
 
 
-def migrate_story_state(story: StoryState) -> StoryState:
+def migrate_story_state(story: StoryState, commander_name: str = "Astraea") -> StoryState:
     """Extend a legacy campaign save into the current chapter list, preserving all resolved state.
 
-    Legacy saves carry the first three acts. This appends the newer acts, and reopens a
-    completed legacy campaign so the new acts become playable. Fresh or already-current
-    saves pass through unchanged.
+    Legacy saves carry the first three acts. This appends the newer acts, addressed to the
+    save's commander, and reopens a completed legacy campaign so the new acts become
+    playable. Fresh or already-current saves pass through unchanged.
     """
     if story.campaign_title != "The Precursor Cipher":
         return story
@@ -514,7 +542,7 @@ def migrate_story_state(story: StoryState) -> StoryState:
 
     merged = list(story.chapters)
     for chapter in CAMPAIGN_CHAPTERS[current_length:]:
-        merged.append(chapter)
+        merged.append(_personalize_chapter(chapter, commander_name))
 
     was_completed = story.completed
     new_index = story.current_chapter_index

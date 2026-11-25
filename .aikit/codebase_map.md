@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `283`
 - **Total Classes**: `661`
-- **Total Top-Level Functions**: `619`
-- **Total Class Methods**: `3599`
-- **Total Source Lines**: `77412`
+- **Total Top-Level Functions**: `620`
+- **Total Class Methods**: `3602`
+- **Total Source Lines**: `77486`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -5139,7 +5139,7 @@
 ### [`tests/test_story.py`](tests/test_story.py)
 > *Unit and integration tests for Cadet Flight Academy and The Precursor Cipher story campaign.*
 
-**Size**: `921` lines
+**Size**: `956` lines
 
 **Classes:**
 - `class TestStoryAndTutorial`
@@ -5158,6 +5158,9 @@
   - Method `.test_story_serialization_roundtrip()`
   - Method `.test_story_target_system_enforcement_and_full_campaign()`
   - Method `.test_relic_passive_multipliers_integration()`
+  - Method `.test_the_act_one_broadcast_greets_the_chosen_commander()`
+  - Method `.test_a_created_commander_is_greeted_by_name_in_the_snapshot()`
+  - Method `.test_graduation_uses_the_commander_name()`
   - Method `.test_an_unresolved_choice_does_not_preview_its_outcome()`
   - Method `.test_cli_tutorial_and_story_commands()`
   - Method `.test_cli_main_entrypoint()`
@@ -6531,7 +6534,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11417` lines
+**Size**: `11428` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7597,14 +7600,15 @@
 ### [`voidfarer/story.py`](voidfarer/story.py)
 > *Interactive Cadet Flight Academy tutorial and branching narrative campaign systems.*
 
-**Size**: `541` lines
+**Size**: `569` lines
 
 **Functions:**
 - `def generate_initial_tutorial()` - *Construct a fresh Cadet Flight Academy tutorial state.*
-- `def generate_initial_story()` - *Construct fresh narrative campaign state.*
+- `def _personalize_chapter(chapter, commander_name)` - *Resolve the {commander} template in a chapter's transmissions (ADR-466).*
+- `def generate_initial_story(commander_name)` - *Construct fresh narrative campaign state addressed to the chosen commander.*
 - `def resolve_story_ending(story)` - *Deterministically resolve which ending variant the campaign resolves to.*
 - `def ending_transmission(ending_id, timestamp_system)` - *Build the final campaign transmission for a resolved ending.*
-- `def migrate_story_state(story)` - *Extend a legacy campaign save into the current chapter list, preserving all resolved state.*
+- `def migrate_story_state(story, commander_name)` - *Extend a legacy campaign save into the current chapter list, preserving all resolved state.*
 
 ---
 
