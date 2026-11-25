@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `284`
-- **Total Classes**: `664`
+- **Total Classes**: `665`
 - **Total Top-Level Functions**: `624`
-- **Total Class Methods**: `3628`
-- **Total Source Lines**: `77943`
+- **Total Class Methods**: `3633`
+- **Total Source Lines**: `77983`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`284` module(s))
@@ -4887,13 +4887,19 @@
 ### [`tests/test_settings_controls.py`](tests/test_settings_controls.py)
 > *Settings overlay controls: real checkmarks and themed sliders instead of browser defaults.*
 
-**Size**: `36` lines
+**Size**: `76` lines
 
 **Classes:**
 - `class TestSettingsControls`
   - Method `.test_range_inputs_drop_native_appearance_so_the_theme_applies()`
   - Method `.test_checked_box_draws_a_checkmark_not_crossed_diagonals()`
   - Method `.test_keyboard_focus_is_visible_on_both_controls()`
+- `class TestSettingsGuide` - *A plain-language glossary for the terms the cockpit uses (ADR-474).*
+  - Method `._guide()`
+  - Method `.test_the_guide_is_reachable_from_the_settings_nav()`
+  - Method `.test_every_core_term_is_defined()`
+  - Method `.test_the_guide_states_the_engine_rules_it_describes()`
+  - Method `.test_the_guide_does_not_spoil_a_choice_outcome()`
 
 **Functions:**
 - `def _last_rule(selector)`

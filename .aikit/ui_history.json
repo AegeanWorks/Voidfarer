@@ -3422,5 +3422,49 @@
     "final_snapshot_entries": 1396,
     "surface_digest": "d66e267495339b7dd9fe8b9bd057c6bb77fecdcbd6234ef375f6b66f58a88fe8",
     "baseline_digest": "da173d3d332d22753dd5200ddb857ce92df98d14537a509f947a62ba4e984aeb"
+  },
+  {
+    "schema": 1,
+    "surface": "cockpit",
+    "mode": "visual",
+    "visual_change": true,
+    "changed_paths": [
+      "tests/test_settings_controls.py",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "no_visual_reason": "",
+    "baseline_commit": "47011da051be97682916121d00c2bca064ea38ab",
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "started_at": 1795595122.15645,
+    "finished_at": 1795595571.9424798,
+    "strikes": 0,
+    "reviewer": "kilo:goal (real Edge 390/768/1280)",
+    "review": {
+      "reviewer": "kilo:goal (real Edge 390/768/1280)",
+      "surface": "cockpit",
+      "surface_digest": "3357026bd7e10ec54b050098350c00059edca36b2dbeb667458c6520ad5a7517",
+      "snapshot_digest": "21097eb541d37d2ae7ca2373be38ff0ead7ad955e9adc8aa6836809495e37a0a",
+      "snapshot_entries": 1397,
+      "visual": true,
+      "reviewed_at": 1795595571.9424837,
+      "scoped_paths": [
+        "tests/test_settings_controls.py",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "scoped_digest": "15102eb7bb5a18d091cfdce4e3265f0fd409de03458ff2ef2d6b4d5f1cc99821"
+    },
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_settings_controls.py",
+        "reason": "pins the GUIDE section, its terms and the engine rules it quotes"
+      }
+    ],
+    "final_snapshot_digest": "21097eb541d37d2ae7ca2373be38ff0ead7ad955e9adc8aa6836809495e37a0a",
+    "final_snapshot_entries": 1397,
+    "surface_digest": "3357026bd7e10ec54b050098350c00059edca36b2dbeb667458c6520ad5a7517",
+    "baseline_digest": "d66e267495339b7dd9fe8b9bd057c6bb77fecdcbd6234ef375f6b66f58a88fe8"
   }
 ]
