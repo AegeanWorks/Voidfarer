@@ -9,8 +9,8 @@
 - **Total Python Modules**: `289`
 - **Total Classes**: `668`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3658`
-- **Total Source Lines**: `78649`
+- **Total Class Methods**: `3660`
+- **Total Source Lines**: `78690`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`289` module(s))
@@ -4853,7 +4853,7 @@
 ### [`tests/test_server.py`](tests/test_server.py)
 > *Unit and integration tests for embedded HTTP server REST endpoints.*
 
-**Size**: `1077` lines
+**Size**: `1089` lines
 
 **Classes:**
 - `class TestServer`
@@ -4870,6 +4870,7 @@
   - Method `.test_new_game_applies_commander_profile()`
   - Method `.test_new_game_rejects_over_budget_commander_profile()`
   - Method `.test_load_is_allowed_while_a_decision_is_pending()`
+  - Method `.test_loading_a_double_corrupt_slot_says_corrupt()`
   - Method `.test_invalid_save_slot_returns_400()`
   - Method `.test_character_research_fleet_diplomacy_endpoints()`
   - Method `.test_crew_weapon_and_message_tree_endpoints()`
@@ -5215,7 +5216,7 @@
 ### [`tests/test_storage.py`](tests/test_storage.py)
 > *Unit tests for atomic persistence, crash safety, and shadow backup recovery.*
 
-**Size**: `234` lines
+**Size**: `248` lines
 
 **Classes:**
 - `class TestStorage`
@@ -5230,6 +5231,7 @@
   - Method `.test_a_backup_served_slot_is_marked_backup()`
   - Method `.test_a_healthy_slot_is_marked_ok()`
   - Method `.test_the_cli_marks_an_unreadable_slot()`
+  - Method `.test_a_load_of_a_double_corrupt_slot_says_corrupt_not_missing()`
   - Method `.test_failed_atomic_replace_raises_and_preserves_previous_save()`
   - Method `.test_schema_invalid_primary_falls_back_to_backup()`
   - Method `.test_invalid_utf8_does_not_crash_loading()`
@@ -6404,7 +6406,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `4987` lines
+**Size**: `4995` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7600,7 +7602,7 @@
 ### [`voidfarer/server.py`](voidfarer/server.py)
 > *Zero-dependency embedded HTTP server and REST API for the VoidFarer Web Cockpit.*
 
-**Size**: `1798` lines
+**Size**: `1805` lines
 
 **Classes:**
 - `class ThreadedHTTPServer` - *Multi-threaded HTTP server handling concurrent HUD telemetry requests.*

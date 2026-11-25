@@ -163,6 +163,20 @@ class TestStorage(unittest.TestCase):
         self.assertIn("UNREADABLE", text)
         self.assertIn("bad", text)
 
+    def test_a_load_of_a_double_corrupt_slot_says_corrupt_not_missing(self):
+        self.storage.save(self.engine.state, slot="bad")
+        primary = self.storage.data_dir / "voidfarer_save_bad.json"
+        primary.write_text("{ INVALID", encoding="utf-8")
+        primary.with_suffix(".bak").unlink(missing_ok=True)
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            code = cmd_saves(self.engine, self.storage, ["saves", "load", "bad"])
+        self.assertEqual(code, 1)
+        printed = buffer.getvalue()
+        self.assertIn("CORRUPT", printed)
+        self.assertIn("quarantined", printed)
+        self.assertNotIn("No save found", printed)
+
     def test_failed_atomic_replace_raises_and_preserves_previous_save(self):
         self.storage.save(self.engine.state)
         original = self.storage.save_file.read_bytes()

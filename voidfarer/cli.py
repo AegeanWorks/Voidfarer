@@ -1922,7 +1922,15 @@ def cmd_saves(engine: SimulationEngine, storage: StorageManager, parts: list[str
         if action == "load":
             loaded = storage.load(slot=slot)
             if loaded is None:
-                print(f"{RED}No save found in slot '{slot}'.{RESET}")
+                report = storage.last_load_report
+                if report.get("quarantine"):
+                    print(
+                        f"{RED}CORRUPT: slot '{slot}' has no readable primary or "
+                        f"backup; the bad file was quarantined as "
+                        f"{report.get('quarantine')}. SAVE overwrites the slot.{RESET}"
+                    )
+                else:
+                    print(f"{RED}No save found in slot '{slot}'.{RESET}")
                 return 1
             ok, msg = engine.load_state(loaded)
             storage.save(engine.state)
