@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795624269.5347,
-    "completed_head": "8f615f25181ca7574a3820097607e3bb99ae38fc",
-    "completed_tree": "9b4432b5da642780d172bef2173dcce93fb3e0de",
+    "completed_at": 1795625431.31221,
+    "completed_head": "76f7ceeafdcc96b3f47d65482f6897b40f9ef0ed",
+    "completed_tree": "c91e5f81cf6b2d3ef0f387536d934e7bbd2ad6af",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795631468.77472,
+    "lease_until": 1795632580.38008,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-80",
-    "updated_at": 1795624268.77472,
+    "task_id": "corrupt-load-message",
+    "updated_at": 1795625380.38008,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[3/3] Verified: default gate unchanged (58/59/10; fuzz seed 3, 400 actions, 180/220/4); --full passes all three stages (lifecycle 103 families/99 successes/22 refusals; fuzz 2 seeds x 1,000 actions, 805 succeeded, 1,195 refused, 20 round trips); 23 gate tests; explicit flags win; 6/6 gates; ADR-479",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "full-fuzz-depth",
-      "timestamp": 1795615262.32564,
-      "timestamp_str": "2026-11-25 17:01:02",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'full-fuzz-depth' completed successfully.",
-      "head": "b9cead6053d588000025008366fb191cf5548c1a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "full-fuzz-depth",
-      "timestamp": 1795615264.47006,
-      "timestamp_str": "2026-11-25 17:01:04"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 77 in the improvement campaign log (the shipped sweep reproduces the six-seed claim, 9 of 9 seeds complete, the second CLI alias tranche, and the deepened --full fuzz).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The next session can re-run one command for the claim and knows --full now widens the fuzz",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity: the log must carry the reproducible six-seed result and the deepened release proof"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "99944fb871c4dc4b0ff14e0fc4f167488bd51489100d637bb6ece41df4ddb0f8",
-      "status": "in_progress",
-      "task_id": "campaign-log-77",
-      "timestamp": 1795615518.04483,
-      "timestamp_str": "2026-11-25 17:05:18",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-80",
       "timestamp": 1795624269.5347,
       "timestamp_str": "2026-11-25 19:31:09"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] A load attempt against a slot whose primary and backup are unreadable now reports the slot as corrupt (and names the quarantined file) instead of 'No save found', in the CLI and POST /api/load.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The message matches the list and points at the quarantine evidence; no behaviour change to healthy or backup-served loads",
+        "mitigation": "failing-first CLI and server tests, then the storage/CLI/server suites and gates",
+        "risks": "contract: CLI text and API error message only; dependency: none; concurrency: none; state: storage.last_load_report already exists",
+        "why": "ADR-481 keeps such a slot visible in the list, but a direct load still says 'No save found in slot bad', which reads as user error instead of a corrupt save. Storage already knows: last_load_report carries the quarantine filename"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "4c91fa8b4c22692faad844d10c8e80607dc8403d8b81ee591ebd6d9d7a59c653",
+      "status": "in_progress",
+      "task_id": "corrupt-load-message",
+      "timestamp": 1795624416.42323,
+      "timestamp_str": "2026-11-25 19:33:36",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] Verified: failing-first CLI test (old 'No save found' line) now prints CORRUPT + quarantined; server test pins the 404 corrupt message; 151 storage+server+CLI tests; full 8/8 shards; backend-only UI task with the test allowed, verify passed; 6/6 gates; ADR-483",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "corrupt-load-message",
+      "timestamp": 1795625380.38008,
+      "timestamp_str": "2026-11-25 19:49:40",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'corrupt-load-message' completed successfully.",
+      "head": "76f7ceeafdcc96b3f47d65482f6897b40f9ef0ed",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "corrupt-load-message",
+      "timestamp": 1795625431.31221,
+      "timestamp_str": "2026-11-25 19:50:31"
     }
   ],
   "version": 1
