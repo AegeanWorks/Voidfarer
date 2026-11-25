@@ -1,15 +1,14 @@
 {
-  "version": 1,
   "active_task": {
-    "task_id": "codex-sweep-tool",
-    "last_phase": "phase 4",
     "active_phase": 4,
-    "status": "in_progress",
-    "updated_at": 1795600390.2825077,
-    "owner": "kilo:goal",
-    "lease_until": 1795607590.2825077,
-    "started_by": "kilo:goal",
     "continuations": [],
+    "last_phase": "phase 4",
+    "lease_until": 1795616321.14841,
+    "owner": "kilo:goal",
+    "started_by": "kilo:goal",
+    "status": "in_progress",
+    "task_id": "codex-sweep-tool",
+    "updated_at": 1795609121.14841,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -18,17 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "chore": true,
-      "description": "record pass 74: the endurance error was not reproducible, client retry landed",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1795589357",
-      "timestamp": 1795589357.4177172,
-      "timestamp_str": "2026-11-25 09:49:17"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/1] Track B: record pass 74 in the improvement campaign log (the endurance error was not reproducible; the client retry landed as ADR-473).",
@@ -387,6 +375,25 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] tools/codex_sweep.py committed with 6 unit tests, README tree entry and 219-suite pin; ADR-476 recorded; 6/6 gates green and the tree clean. The temp-probe evidence this claim rested on was re-run for three non-benchmark seeds (3, 7, 13) at 6,000 steps: each 62/62 codex with 0 errors, so completion generalizes beyond the six benchmark seeds; the shipped tool's own run is scheduled next",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "codex-sweep-tool",
+      "timestamp": 1795609121.14841,
+      "timestamp_str": "2026-11-25 15:18:41",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
-  ]
+  ],
+  "version": 1
 }
