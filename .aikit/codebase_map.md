@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `283`
-- **Total Classes**: `662`
+- **Total Python Modules**: `284`
+- **Total Classes**: `664`
 - **Total Top-Level Functions**: `624`
-- **Total Class Methods**: `3622`
-- **Total Source Lines**: `77864`
+- **Total Class Methods**: `3628`
+- **Total Source Lines**: `77943`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`283` module(s))
+- **Indexed**: python (`284` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -559,6 +559,23 @@
   - Method `.setUp()`
   - Method `.test_alliance_requires_standing_and_forms_once()`
   - Method `.test_allied_territory_reduces_pirate_risk()`
+
+---
+
+### [`tests/test_api_client_retry.py`](tests/test_api_client_retry.py)
+> *The agent client survives one transport hiccup without failing the campaign (ADR-473).*
+
+**Size**: `70` lines
+
+**Classes:**
+- `class _Response`
+  - Method `.__init__(payload, status)`
+  - Method `.__enter__()`
+  - Method `.__exit__(*exc_info)`
+- `class ApiClientRetryTest` - *A loaded machine must not read as an engine error (ADR-473).*
+  - Method `.test_a_single_timeout_is_retried()`
+  - Method `.test_two_failures_still_report_the_transport_error()`
+  - Method `.test_an_http_error_is_not_retried()`
 
 ---
 
@@ -6067,7 +6084,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4519` lines
+**Size**: `4528` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*

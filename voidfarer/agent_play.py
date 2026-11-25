@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import time
 import urllib.error
 import urllib.request
 from typing import Any
@@ -131,21 +132,29 @@ class ApiClient:
         return self._open(request)
 
     def _open(self, request: urllib.request.Request) -> tuple[int, dict[str, Any]]:
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                raw = response.read().decode("utf-8", "replace")
-                try:
-                    return response.status, json.loads(raw)
-                except json.JSONDecodeError:
-                    return 0, {"ok": False, "message": f"invalid JSON response: {raw[:200]}"}
-        except urllib.error.HTTPError as exc:
-            raw = exc.read().decode("utf-8", "replace")
+        # One transport retry keeps a loaded machine from failing an otherwise healthy
+        # campaign: the only other status-0 paths are real outages, and a served HTTP
+        # status is never retried because the engine already answered (ADR-473).
+        for attempt in range(2):
             try:
-                return exc.code, json.loads(raw)
-            except json.JSONDecodeError:
-                return exc.code, {"ok": False, "message": raw[:200]}
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            return 0, {"ok": False, "message": f"transport failure: {exc}"}
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    raw = response.read().decode("utf-8", "replace")
+                    try:
+                        return response.status, json.loads(raw)
+                    except json.JSONDecodeError:
+                        return 0, {"ok": False, "message": f"invalid JSON response: {raw[:200]}"}
+            except urllib.error.HTTPError as exc:
+                raw = exc.read().decode("utf-8", "replace")
+                try:
+                    return exc.code, json.loads(raw)
+                except json.JSONDecodeError:
+                    return exc.code, {"ok": False, "message": raw[:200]}
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                if attempt == 0:
+                    time.sleep(0.05)
+                    continue
+                return 0, {"ok": False, "message": f"transport failure: {exc}"}
+        return 0, {"ok": False, "message": "transport failure: exhausted retries"}
 
 
 class AiCaptain:
