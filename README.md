@@ -148,13 +148,14 @@ voidfarer/
 │   ├── ui_browser.py     <- real browser review and click-map proof
 │   ├── ui_inventory.py   <- cockpit inventory proof
 │   ├── ai_play.py        <- headless AI campaign with mechanic coverage
+│   ├── codex_sweep.py    <- plays galaxy seeds and grades every codex entry
 │   ├── chaos_fuzz.py     <- random-action engine fuzz with invariant checks
 │   ├── endurance_check.py<- segmented long-run campaign with reload checks
 │   ├── mechanics_gate.py <- Phase 4 proof vs committed baseline + invariant fuzz
 │   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
 │   ├── mechanics_lifecycle_baseline.json <- the same pins for the 2,000-step run
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
-└── tests/                <- unit & integration test suite (218 suites)
+└── tests/                <- unit & integration test suite (219 suites)
 ```
 
 ---
@@ -399,9 +400,9 @@ Every mechanic is reachable without a human. `GET /api/agent/actions` publishes 
 action catalog scraped from the server's own route table, `window.voidfarerClickMap()`
 enumerates every cockpit control with a stable `data-testid`, and the bundled captain
 plays a full campaign through the same HTTP API the UI uses. `tools/chaos_fuzz.py`
-does the opposite: it fires random legal actions (jumps, orbits, trades, salvos,
-encounter resolutions, crew changes, power routing, reactor modes, outposts, escorts,
-ship mods and research) and checks every state against its declared bounds. With
+does the opposite: random legal actions (jumps, trades, salvos, encounters, crew,
+power, reactor modes, outposts, escorts, mods, research) checked against declared
+bounds. With
 `--save-every` it also saves and reloads mid-stream: 40,000 random actions across
 twenty seeds with 400 round trips produced no crashes, breaches or save drift.
 
@@ -430,8 +431,8 @@ route published in the `/api/state` snapshot, and a chapter standing in its targ
 resolved before any dock trip can carry the ship away. In the 2,000-step campaign the Act IV
 void beat also dives into the Hollow Between at the Cygnus horizon and surfaces again, which
 exercises the void lanes without losing the chapter orbit. It buys a repair paste
-and an ECM decoy at terminals, uses the paste when hurt, and spends the decoy as a
-guaranteed escape when the tank cannot pay for a flee or the burn is gone.
+and an ECM decoy, uses the paste when hurt, and spends the decoy as a guaranteed
+escape when the tank cannot pay for a flee or the burn is gone.
 It also hires a marine, so a crippled, shieldless enemy can be boarded and taken as a prize.
 
 After Act VI the same captain keeps playing: it rebuilds a devastated world (credits or

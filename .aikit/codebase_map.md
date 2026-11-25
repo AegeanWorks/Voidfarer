@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `284`
-- **Total Classes**: `665`
-- **Total Top-Level Functions**: `624`
-- **Total Class Methods**: `3634`
-- **Total Source Lines**: `77993`
+- **Total Python Modules**: `286`
+- **Total Classes**: `666`
+- **Total Top-Level Functions**: `627`
+- **Total Class Methods**: `3641`
+- **Total Source Lines**: `78186`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`284` module(s))
+- **Indexed**: python (`286` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1726,6 +1726,26 @@
   - Method `.test_new_milestones_complete_and_are_listed()`
   - Method `.test_repair_outpost_increments_the_codex_stat()`
   - Method `.test_codex_stats_cover_all_labeled_metrics()`
+
+---
+
+### [`tests/test_codex_sweep.py`](tests/test_codex_sweep.py)
+> *The codex sweep tool grades a run and fails when an entry stays open (ADR-476).*
+
+**Size**: `77` lines
+
+**Classes:**
+- `class CodexSweepTest`
+  - Method `._run(rows, argv)`
+  - Method `.test_a_complete_sweep_passes()`
+  - Method `.test_an_open_entry_fails_the_sweep()`
+  - Method `.test_an_engine_error_fails_the_sweep()`
+  - Method `.test_the_default_seed_list_is_the_benchmark_six()`
+  - Method `.test_misuse_is_refused()`
+  - Method `.test_json_mode_reports_the_same_verdict()`
+
+**Functions:**
+- `def _row(seed, completed, errors)`
 
 ---
 
@@ -5957,6 +5977,17 @@
 - `def choose_structural(engine, rng)` - *Pick one structural action (fleet, outposts, mods, research) (ADR-416).*
 - `def round_trip(engine, temp_dir, findings, action)` - *Save, reload and verify the universe is unchanged; return the resumed engine.*
 - `def run_seed(seed, actions, findings, save_every)`
+- `def main(argv)`
+
+---
+
+### [`tools/codex_sweep.py`](tools/codex_sweep.py)
+> *Prove the codex claim across galaxy seeds: play each seed headlessly and grade it.*
+
+**Size**: `116` lines
+
+**Functions:**
+- `def play_seed(seed, steps, static_dir)` - *Play one seed against an in-process server and grade its codex.*
 - `def main(argv)`
 
 ---
