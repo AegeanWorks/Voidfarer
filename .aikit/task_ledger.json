@@ -23,30 +23,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "description": "[1/3] The Act VI charter choice now changes the finale payoff: the base ending keeps its title, and a charter stanza (Coalition protectorate fleet yards or an independent free port) is appended to the epilogue in the snapshot and the CLI, whose ending status label becomes variant-specific instead of a blanket TRIUMPHANT VICTORY.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The climax reflects the choice the player actually made; Act V still names the title; old saves with either ending and no charter flag display exactly as before",
-        "mitigation": "failing-first tests for the two charter epilogues at the same ending id and for the CLI tone; base-epilogue retention asserted; story/CLI suites, full shards, mechanics baseline, aikit check",
-        "risks": "contract: epilogue composition for completed campaigns (ending_id and save schema unchanged); dependency: none; concurrency: none; state: reads existing flags, stores nothing new",
-        "why": "Story F2 in the consolidated analysis: the last and most deliberate choice sets charter_signed_coalition or charter_free, but resolve_story_ending reads only the Act V flags, the epilogue is static per ending, and the CLI prints TRIUMPHANT VICTORY for every path including Shadow Broker, so the finale has no payoff"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "8a6e06508f284ef5d7cc75b7352c4da8bebda340617ebd95a51b00516461df4e",
-      "status": "in_progress",
-      "task_id": "charter-epilogue",
-      "timestamp": 1795567533.0604153,
-      "timestamp_str": "2026-11-25 03:45:33",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "checklists": "passed",
       "description": "[3/3] Verified: failing-first epilogue-identity and tone KeyError then pass; charter tests pin same ending id, different epilogues, protectorate and free-port stanzas, base retention, and the Shadow Broker tone; story/CLI suites and full 8/8 shards pass; 180-step baseline ok (58/59/10) and fuzz 180/220/4; real-Edge concluded screen at 1280x720 and 390x844 shows the Coalition stanza with 0 page errors (ui-review/charter-epilogue); README updated with 7 chars headroom; 6/6 gates; ADR-467",
       "files_affected": [],
@@ -403,6 +379,17 @@
       "task_id": "lifecycle-gate",
       "timestamp": 1795586310.222271,
       "timestamp_str": "2026-11-25 08:58:30"
+    },
+    {
+      "agent": "kilo:goal",
+      "chore": true,
+      "description": "record pass 73 (HUD pins, lifecycle gate, endurance follow-up) in the campaign log",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795587808",
+      "timestamp": 1795587808.3185208,
+      "timestamp_str": "2026-11-25 09:23:28"
     }
   ]
 }
