@@ -110,11 +110,13 @@ recorded per machine (`blocks_time`) and in `simulation`'s note. Changing it wou
 gameplay pacing and combat cooldown behavior, so it is a product decision, not a bug fix
 in this pass.
 
-### F7 — Save recovery is invisible (documented, deferred)
+### F7 - Save recovery is visible (implemented)
 
-`StorageManager.load()` silently falls back to `.bak` and quarantines corrupt primaries.
-The caller cannot tell which path ran. A `load_report` would help DX/AX but changes the
-storage API; proposed for a later pass.
+`StorageManager.load()` falls back to `.bak`, quarantines a corrupt primary and records
+the outcome in `last_load_report` (slot, source, recovered, quarantine). `load()`'s
+return type is unchanged. The CLI `saves load` prints a `RECOVERED` warning naming the
+quarantined file, and `POST /api/load` returns `recovered` and `quarantine` plus the
+same note (ADR-470).
 
 ## Proposals and decisions
 
@@ -125,7 +127,7 @@ storage API; proposed for a later pass.
 | P3 | Put combat + anomaly in the engine flight gate; make `void_dive` use it | no nonsensical escapes | one gate | predictable allowed actions | medium | **implemented** |
 | P4 | Report discarded research points on switch | no silent loss | honest transition | accurate result | low | **implemented** |
 | P5 | Align `tick` with customs/anomaly/combat | a pause is a pause | one precedence rule | fewer exceptions | high (pacing) | deferred |
-| P6 | `StorageManager.load_report()` | recovery is visible | debuggable saves | can detect fallback | medium (API) | deferred |
+| P6 | `StorageManager.last_load_report` | recovery is visible | debuggable saves | detects fallback | medium (API) | **implemented** |
 | P7 | Cockpit situation chip | always-visible mode | one consumer | same payload | medium (layout) | deferred; snapshot already carries it |
 
 The selected proposals are the ones that remove verified incorrect behavior or add a
@@ -198,7 +200,5 @@ legacy routes and commands remain as compatibility paths.
 
 1. **Tick precedence (P5).** Decide whether customs/anomaly/combat should freeze time.
    If yes, add the blockers to `tick()` and retune combat cooldowns/tests in one change.
-2. **Save diagnostics (P6).** Add `load_report` without changing `load()`'s return type,
-   then surface "backup recovered" in the cockpit and CLI.
-3. **Cockpit chip (P7).** If the snapshot `situation` proves insufficient, render one
+2. **Cockpit chip (P7).** If the snapshot `situation` proves insufficient, render one
    status chip from it; the payload is already stable.
