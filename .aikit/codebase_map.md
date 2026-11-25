@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `289`
-- **Total Classes**: `668`
+- **Total Python Modules**: `290`
+- **Total Classes**: `670`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3665`
-- **Total Source Lines**: `78807`
+- **Total Class Methods**: `3672`
+- **Total Source Lines**: `78894`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`289` module(s))
+- **Indexed**: python (`290` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -4930,6 +4930,23 @@
 
 ---
 
+### [`tests/test_server_bind_retry.py`](tests/test_server_bind_retry.py)
+> *An ephemeral bind survives a transient Windows socket refusal (ADR-487).*
+
+**Size**: `66` lines
+
+**Classes:**
+- `class _FlakyBindSocket` - *A listening socket whose bind refuses the first ``failures`` attempts.*
+  - Method `.bind(address)`
+- `class BindRetryTest`
+  - Method `._server(address)`
+  - Method `.setUp()`
+  - Method `.test_an_ephemeral_bind_retries_a_socket_refusal()`
+  - Method `.test_a_fixed_port_is_not_retried()`
+  - Method `.test_a_persistent_refusal_still_raises()`
+
+---
+
 ### [`tests/test_settings_above_menu.py`](tests/test_settings_above_menu.py)
 > *Settings opens above the main menu that launches it (ADR-284).*
 
@@ -7607,10 +7624,11 @@
 ### [`voidfarer/server.py`](voidfarer/server.py)
 > *Zero-dependency embedded HTTP server and REST API for the VoidFarer Web Cockpit.*
 
-**Size**: `1805` lines
+**Size**: `1826` lines
 
 **Classes:**
 - `class ThreadedHTTPServer` - *Multi-threaded HTTP server handling concurrent HUD telemetry requests.*
+  - Method `.__init__(server_address, RequestHandlerClass, bind_and_activate)`
 - `class VoidFarerHandler` - *Handles REST API actions and serves static cockpit assets.*
   - Method `.log_message(format, *args)` - *Suppress standard access logs for clean terminal output.*
   - Method `._send_json(data, status)`
