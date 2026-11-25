@@ -426,7 +426,7 @@ compares it with `tools/mechanics_baseline.json`: a lost or thinner family,
 a previously successful endpoint that starts refusing, or a refusal spike beyond the pinned
 allowance fails `python tools/mechanics_gate.py` even though the route was still attempted
 (ADR-462); refresh it with `--write-baseline`. The opt-in `--full` adds the 2,000-step
-lifecycle run against its own baseline. Story chapters are flown on the
+lifecycle run and widens the fuzz to seeds 3 and 11. Story chapters are flown on the
 route published in the `/api/state` snapshot, and a chapter standing in its target system is
 resolved before any dock trip can carry the ship away. In the 2,000-step campaign the Act IV
 void beat also dives into the Hollow Between at the Cygnus horizon and surfaces again, which
@@ -682,7 +682,7 @@ Tests are the fast proof; `tools/ui_inventory.py`, `tools/ui_audit.py` and `tool
 
 1. **Zero External Dependencies**: standard Python modules only.
 2. **Power-Loss Recovery (PRINCIPLE-013)**: atomic replacement with `fsync`, `.bak` shadows and corrupt-payload quarantine.
-3. **Fast Test Verification**: The full suite runs in about a minute (`python -m unittest discover`).
+3. **Fast Test Verification**: The full suite runs in a minute (`python -m unittest discover`).
 4. **Windows Only**: Windows 10/11, batch launchers, UTF-8 console and Windows paths; no Linux/macOS branches or OS-independent claims.
 5. **Realistic Mechanics & Economic Integrity**: anti-arbitrage guards, faction tariffs, cargo-volume refit gates, fuel efficiency and cockpit parity. Trade and specialty bonuses cap at 1.30x so the hull ladder matters.
 

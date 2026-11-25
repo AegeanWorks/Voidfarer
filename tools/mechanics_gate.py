@@ -19,6 +19,10 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 BASELINE_PATH = PROJECT_DIR / "tools" / "mechanics_baseline.json"
 LIFECYCLE_BASELINE_PATH = PROJECT_DIR / "tools" / "mechanics_lifecycle_baseline.json"
 LIFECYCLE_STEPS = 2000
+# --full widens the invariant sweep to two galaxies; the commit gate keeps one seed and
+# 400 actions so its time budget is unchanged (ADR-479).
+FULL_FUZZ_SEEDS = (3, 11)
+FULL_FUZZ_ACTIONS = 1000
 BASELINE_SCHEMA = 1
 # A policy change may legitimately add a few refusals; a spike means a route regressed.
 REFUSAL_ALLOWANCE = 8
@@ -159,10 +163,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         help="Also run the 2,000-step lifecycle campaign (slower release check)")
     parser.add_argument("--lifecycle-steps", type=int, default=LIFECYCLE_STEPS,
                         help=f"Lifecycle campaign steps for --full (default: {LIFECYCLE_STEPS})")
-    parser.add_argument("--fuzz-actions", type=int, default=400,
-                        help="Random actions in the invariant fuzz (default: 400)")
-    parser.add_argument("--fuzz-seed", type=int, default=3,
-                        help="Galaxy seed for the invariant fuzz (default: 3)")
+    parser.add_argument("--fuzz-actions", type=int, default=None,
+                        help="Random actions in the invariant fuzz (default: 400, or 1000 with --full)")
+    parser.add_argument("--fuzz-seed", type=int, default=None,
+                        help="Galaxy seed for the invariant fuzz (default: 3, or 3 and 11 with --full)")
     parser.add_argument("--baseline", default=str(BASELINE_PATH),
                         help="Committed baseline path (default: tools/mechanics_baseline.json)")
     parser.add_argument("--lifecycle-baseline", default=str(LIFECYCLE_BASELINE_PATH),
@@ -173,8 +177,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                              "(with --full, captures both baselines)")
     parser.add_argument("--json", action="store_true", help="Print the report as JSON")
     args = parser.parse_args(argv)
-    if args.steps < 1 or args.fuzz_actions < 1 or args.lifecycle_steps < 1:
-        parser.error("--steps, --fuzz-actions and --lifecycle-steps must be >= 1")
+    if args.steps < 1 or args.lifecycle_steps < 1:
+        parser.error("--steps and --lifecycle-steps must be >= 1")
+    if args.fuzz_actions is not None and args.fuzz_actions < 1:
+        parser.error("--fuzz-actions must be >= 1")
+
+    # The release check widens the invariant sweep instead of repeating the commit
+    # gate's single seed; an explicit flag always wins (ADR-479).
+    fuzz_actions = args.fuzz_actions if args.fuzz_actions is not None else (
+        FULL_FUZZ_ACTIONS if args.full else 400
+    )
+    fuzz_seeds = [args.fuzz_seed] if args.fuzz_seed is not None else (
+        list(FULL_FUZZ_SEEDS) if args.full else [3]
+    )
 
     baseline_path = Path(args.baseline)
     lifecycle_path = Path(args.lifecycle_baseline)
@@ -202,8 +217,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "fuzz",
             [
                 sys.executable, "tools/chaos_fuzz.py",
-                "--seed", str(args.fuzz_seed),
-                "--actions", str(args.fuzz_actions),
+                *[part for seed in fuzz_seeds for part in ("--seed", str(seed))],
+                "--actions", str(fuzz_actions),
                 "--save-every", "100",
             ],
             300,

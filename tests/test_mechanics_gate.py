@@ -123,6 +123,78 @@ class MechanicsGateTest(unittest.TestCase):
         self.assertIn("77", calls[1])
         self.assertIn("9", calls[1])
 
+    def test_the_default_fuzz_stays_shallow(self):
+        calls = []
+
+        def fake_run(command, **kwargs):
+            calls.append(command)
+            if "ai_play" in command[1]:
+                return _Completed(stdout=json.dumps(_report()))
+            return _Completed(stdout="ok")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            path.write_text(json.dumps(_baseline()), encoding="utf-8")
+            with mock.patch.object(mechanics_gate.subprocess, "run", side_effect=fake_run):
+                mechanics_gate.main(["--baseline", str(path)])
+
+        fuzz = calls[1]
+        self.assertEqual(fuzz[fuzz.index("--actions") + 1], "400")
+        self.assertEqual(fuzz[fuzz.index("--seed") + 1], "3")
+        self.assertNotIn("11", fuzz, "the default gate keeps its single fuzz seed")
+
+    def test_full_deepens_the_fuzz_by_default(self):
+        calls = []
+
+        def fake_run(command, **kwargs):
+            calls.append(command)
+            if "ai_play" in command[1]:
+                steps = command[command.index("--steps") + 1]
+                if steps == "2000":
+                    return _Completed(stdout=json.dumps(_report(
+                        steps=2000, families={"combat": 12}, family_count=1,
+                        attempted=["/api/combat"], attempted_count=1,
+                        succeeded=["/api/combat"], succeeded_count=1,
+                        refusal_count=40)))
+                return _Completed(stdout=json.dumps(_report()))
+            return _Completed(stdout="ok")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            path.write_text(json.dumps(_baseline()), encoding="utf-8")
+            lifecycle = Path(temp_dir) / "lifecycle.json"
+            lifecycle.write_text(json.dumps(_baseline(
+                steps=2000, families={"combat": 12}, succeeded=["/api/combat"],
+                attempted_count=1, refusal_count=40)), encoding="utf-8")
+            with mock.patch.object(mechanics_gate.subprocess, "run", side_effect=fake_run):
+                mechanics_gate.main(["--baseline", str(path), "--full",
+                                     "--lifecycle-baseline", str(lifecycle)])
+
+        fuzz = calls[-1]
+        self.assertEqual(fuzz[fuzz.index("--actions") + 1], "1000")
+        seeds = [fuzz[i + 1] for i, part in enumerate(fuzz) if part == "--seed"]
+        self.assertEqual(seeds, ["3", "11"])
+
+    def test_explicit_fuzz_flags_still_win_in_full_mode(self):
+        calls = []
+
+        def fake_run(command, **kwargs):
+            calls.append(command)
+            if "ai_play" in command[1]:
+                return _Completed(stdout=json.dumps(_report(steps=42)))
+            return _Completed(stdout="ok")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "baseline.json"
+            path.write_text(json.dumps(_baseline()), encoding="utf-8")
+            with mock.patch.object(mechanics_gate.subprocess, "run", side_effect=fake_run):
+                mechanics_gate.main(["--baseline", str(path), "--fuzz-actions", "55",
+                                     "--fuzz-seed", "7", "--steps", "42"])
+
+        fuzz = calls[-1]
+        self.assertEqual(fuzz[fuzz.index("--actions") + 1], "55")
+        self.assertEqual(fuzz[fuzz.index("--seed") + 1], "7")
+
     def test_misuse_is_refused(self):
         with self.assertRaises(SystemExit):
             mechanics_gate.main(["--steps", "0"])

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `287`
 - **Total Classes**: `667`
 - **Total Top-Level Functions**: `629`
-- **Total Class Methods**: `3643`
-- **Total Source Lines**: `78267`
+- **Total Class Methods**: `3646`
+- **Total Source Lines**: `78354`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`287` module(s))
@@ -3558,7 +3558,7 @@
 ### [`tests/test_mechanics_gate.py`](tests/test_mechanics_gate.py)
 > *The mechanics gate runs both proofs and enforces a success baseline (ADR-422, ADR-462).*
 
-**Size**: `346` lines
+**Size**: `418` lines
 
 **Classes:**
 - `class _Completed`
@@ -3569,6 +3569,9 @@
   - Method `.test_a_failing_fuzz_fails_the_gate()`
   - Method `.test_a_timeout_is_a_failure_with_a_reason()`
   - Method `.test_the_fuzz_seed_and_action_count_are_forwarded()`
+  - Method `.test_the_default_fuzz_stays_shallow()`
+  - Method `.test_full_deepens_the_fuzz_by_default()`
+  - Method `.test_explicit_fuzz_flags_still_win_in_full_mode()`
   - Method `.test_misuse_is_refused()`
 - `class MechanicsGateBaselineTest` - *A mechanic that stops working must fail the gate even though it was attempted.*
   - Method `._run(report, baseline, extra)`
@@ -6036,7 +6039,7 @@
 ### [`tools/mechanics_gate.py`](tools/mechanics_gate.py)
 > *The project's Phase 4 mechanics proof: campaign coverage plus invariant fuzz.*
 
-**Size**: `229` lines
+**Size**: `244` lines
 
 **Functions:**
 - `def run_capture(label, command, timeout)` - *Run one proof command; return passed, a one-line summary and raw stdout.*
