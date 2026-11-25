@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "campaign-log-75",
+    "task_id": "docs-act-count",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795597313.345011,
+    "updated_at": 1795599007.3966753,
     "owner": "kilo:goal",
-    "lease_until": 1795604513.345011,
+    "lease_until": 1795606207.3966753,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,63 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795597314.4052932,
-    "completed_head": "7e357c3e0bfc1c836a6da19a90e24447c05f60ef",
-    "completed_tree": "5ef0fc88e5bb1f6532bd46da67c64c4e75090d5d"
+    "completed_at": 1795599009.3078492,
+    "completed_head": "8e8f962c147bbff36ad5bc4ccc1a3f200bdbe542",
+    "completed_tree": "30f556052431ba15be8b692d64bf8f70448fdfb1"
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'lifecycle-gate' completed successfully.",
-      "head": "0e9c5c8d2c803e8cf0ed9ffab5ae4de036d8fb95",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "lifecycle-gate",
-      "timestamp": 1795586310.222271,
-      "timestamp_str": "2026-11-25 08:58:30"
-    },
-    {
-      "agent": "kilo:goal",
-      "chore": true,
-      "description": "record pass 73 (HUD pins, lifecycle gate, endurance follow-up) in the campaign log",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1795587808",
-      "timestamp": 1795587808.3185208,
-      "timestamp_str": "2026-11-25 09:23:28"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] ApiClient retries one transport failure (timeout/refused/reset) once before reporting status 0, so a loaded machine cannot turn a healthy campaign into an engine error; a second consecutive failure still records the error.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Campaign gates stop flaking on machine load while keeping the strong signal for repeated failures; the retry is one extra attempt and ~50ms, well inside existing time budgets",
-        "mitigation": "failing-first tests: one failure then success returns the response, two failures return status 0, HTTPError is not retried; rerun the seed-11 endurance segment after the change; full suite and gates",
-        "risks": "contract: agent client behavior only (no engine, REST, save or policy change); dependency: stdlib only; concurrency: none, client is single-threaded; state: none",
-        "why": "The seed-11 segmented endurance run just reported 1 error with 0 drifts on a box running 7 python processes, and the only error paths are non-200 actions or status-0 transport failures; an 8.0s HTTP timeout under heavy concurrent load is environmental, not an engine defect, and it currently fails the endurance gate and would fail the mechanics baseline if it landed on a pinned run"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c47335fd24b5d3b2d83b217eda5cb8ce940fea86353a95b9bdfc2274affa3b63",
-      "status": "in_progress",
-      "task_id": "transport-retry",
-      "timestamp": 1795587951.8202367,
-      "timestamp_str": "2026-11-25 09:25:51",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -376,6 +324,65 @@
       "task_id": "campaign-log-75",
       "timestamp": 1795597314.726719,
       "timestamp_str": "2026-11-25 12:01:54"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B/C: docs/COCKPIT.md stops advertising a five-act campaign (the code ships six) and its settings line mentions the GUIDE section; CampaignDocumentationTest extends to pin the cockpit doc, so the stale claim cannot return.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One campaign doc matches the code; the test now covers both documents",
+        "mitigation": "failing-first by construction (the doc currently says five acts); run the story suite and full shards; strict check",
+        "risks": "contract: docs plus a strengthening test edit only; dependency: none; concurrency: none; state: none",
+        "why": "Story F3 in the consolidated report fixed the README but the same stale claim survived in docs/COCKPIT.md, and the existing test only read README, so the documented act count disagreed with CAMPAIGN_CHAPTERS"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "54a814f15e9ae39c906177412778c77f65031ece3ef3afe064f744e419bbf6e3",
+      "status": "in_progress",
+      "task_id": "docs-act-count",
+      "timestamp": 1795598465.1722813,
+      "timestamp_str": "2026-11-25 12:21:05",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] docs/COCKPIT.md now says six acts, mentions the GUIDE section, and carries one AIKit bullet with the measured 58/59-of-69 counts; CampaignDocumentationTest gained a COCKPIT.md case (failing-first on 'five acts'); story doc tests and full 8/8 shards pass; ADR-475; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "docs-act-count",
+      "timestamp": 1795599007.396675,
+      "timestamp_str": "2026-11-25 12:30:07",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'docs-act-count' completed successfully.",
+      "head": "8e8f962c147bbff36ad5bc4ccc1a3f200bdbe542",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "docs-act-count",
+      "timestamp": 1795599009.377784,
+      "timestamp_str": "2026-11-25 12:30:09"
     }
   ]
 }
