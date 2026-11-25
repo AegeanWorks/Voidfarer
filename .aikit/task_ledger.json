@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "docs-storage-f8",
+    "task_id": "settings-guide",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795590165.5855465,
+    "updated_at": 1795596529.8975067,
     "owner": "kilo:goal",
-    "lease_until": 1795597365.5855465,
+    "lease_until": 1795603729.8975067,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795590169.775558,
-    "completed_head": "095e86ee57477a54d5cf0ca8c7e222fd56d8b3af",
-    "completed_tree": "c0cfb72b9c3a7c819f38b21d19477655878623e6"
+    "completed_at": 1795596555.8373263,
+    "completed_head": "416af9b0d73b567274319ddea35152b11655496a",
+    "completed_tree": "fb2e345307ddc994ca517a3738bfe71a14c5112f"
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Docs committed (4dd1a42); six-seed verification complete (1, 2, 6, 8, 11, 42 all 62/62, 0 errors at 6000); 180-step baseline unchanged; sharded suite and 6/6 gates green; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-pass",
-      "timestamp": 1795582208.8043137,
-      "timestamp_str": "2026-11-25 07:50:08",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'campaign-log-pass' completed successfully.",
-      "head": "dcfd872002e50493a6a83323b008ba698e2fd4ff",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-pass",
-      "timestamp": 1795582223.9576256,
-      "timestamp_str": "2026-11-25 07:50:23"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] renderHUD now refreshes the mission pins and NEXT OBJECTIVE strip on every state sync, so the pinned campaign beat is visible without opening CONTRACTS. Real-Edge before evidence: post-academy Act I, missionPins and objectiveStrip both hidden at 1280 and 390 until the tab rendered.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One glance answers what am I working toward on every screen; no new endpoint, no save change",
-        "mitigation": "static cockpit test for the renderHUD call, real-Edge before/after at 390 and 1280, ui verify/finish, full suite and gates",
-        "risks": "contract: cockpit render path and HUD refresh frequency; dependency: none; concurrency: none; state: none (reads existing snapshot)",
-        "why": "Fun F1/F6 asked for an always-visible next-objective strip; the strip and mission pins exist but renderMissionPins was only called from renderContracts and the skip-tutorial path, so the item stayed effectively deferred even though the markup was shipped"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7d71ee69b7c43e9ece0bd30508588c66a13748c4cc37a45d08c4683c2e1f4b32",
-      "status": "in_progress",
-      "task_id": "hud-mission-pins",
-      "timestamp": 1795582606.837321,
-      "timestamp_str": "2026-11-25 07:56:46",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -383,6 +324,65 @@
       "task_id": "chore-1795590280",
       "timestamp": 1795590280.160086,
       "timestamp_str": "2026-11-25 10:04:40"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] SETTINGS gains a GUIDE section listing the core terms (flight, combat, trade, progression, campaign) in plain language, reachable from a GUIDE nav item, with static tests pinning every term and a real-Edge review at 390/768/1280.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One in-game reference for every core term, no new overlay or save state; players who skipped the academy get the same explanations",
+        "mitigation": "static cockpit test pinning the nav item, section id and every term; real-Edge review of the settings GUIDE at three widths with 0 page errors; full suite, mechanics baseline, aikit check",
+        "risks": "contract: static cockpit markup/CSS only, no engine/REST/save change; dependency: none; concurrency: none; state: none",
+        "why": "Proposal #47 (a 'What Is This?' glossary) is the last verified onboarding proposal still open; the rating language elsewhere (absorb, net price, streak, mastery gates) is jargon a new captain has no way to decode"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "37974637dcdfae6e2de5a127e58396379c2ec996cb4fd2fb0fb5d6d071b5018a",
+      "status": "in_progress",
+      "task_id": "settings-guide",
+      "timestamp": 1795590918.9591537,
+      "timestamp_str": "2026-11-25 10:15:18",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: SETTINGS GUIDE with 21 terms in 5 groups, quoting the engine's 1.30x cap, 35%/3-action absorb, 8-fuel flee, 30% boarding window, x2.50 streak and mastery gates; mobile <=640px stacks the rail and collapses both lists. Failing pins absent at HEAD; 346 cockpit+settings tests; real Edge 390/768/1280 sees 21 terms, 5 groups, 0 page errors, no overflow (ui-review/settings-guide); mobile content pane 159px -> 325px; full 8/8 shards; 180-step baseline unchanged; 6/6 gates; UI begin/allow-test/verify/finish recorded; ADR-474",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "settings-guide",
+      "timestamp": 1795596529.8975067,
+      "timestamp_str": "2026-11-25 11:48:49",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'settings-guide' completed successfully.",
+      "head": "416af9b0d73b567274319ddea35152b11655496a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "settings-guide",
+      "timestamp": 1795596555.9118562,
+      "timestamp_str": "2026-11-25 11:49:15"
     }
   ]
 }
