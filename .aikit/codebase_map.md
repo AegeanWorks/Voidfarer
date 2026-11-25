@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `283`
 - **Total Classes**: `661`
-- **Total Top-Level Functions**: `621`
-- **Total Class Methods**: `3606`
-- **Total Source Lines**: `77565`
+- **Total Top-Level Functions**: `622`
+- **Total Class Methods**: `3609`
+- **Total Source Lines**: `77619`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`283` module(s))
@@ -766,17 +766,21 @@
 ---
 
 ### [`tests/test_cadet_protection.py`](tests/test_cadet_protection.py)
-> *Cadet protection: secure systems stay calm while the academy is active.*
+> *Cadet grace: secure systems stay calm through the academy and the first jumps (ADR-468).*
 
-**Size**: `34` lines
+**Size**: `73` lines
 
 **Classes:**
 - `class CadetProtectionTest`
   - Method `.test_secure_system_raises_no_pirates_while_the_academy_runs()`
-  - Method `.test_the_same_jump_meets_pirates_once_the_academy_is_skipped()`
+  - Method `.test_the_first_three_post_academy_jumps_stay_calm()`
+  - Method `.test_the_grace_ends_after_three_jumps()`
+  - Method `.test_the_academy_calms_a_hostile_faction_interception()`
+  - Method `.test_a_hostile_faction_interception_returns_after_the_grace()`
 
 **Functions:**
-- `def _jump(skip_academy)`
+- `def _jump(skip_academy, jumps)`
+- `def _hostile_jump(skip_academy, jumps)`
 
 ---
 
@@ -6538,7 +6542,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11434` lines
+**Size**: `11449` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

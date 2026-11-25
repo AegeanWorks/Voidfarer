@@ -465,6 +465,10 @@ def _cargo_cost_after(previous_cargo: dict[str, int], previous_cost: dict[str, i
 # Systems at or above this security rating are calm while the Cadet Academy is active.
 CADET_PROTECTED_SECURITY = 0.5
 
+# The calm window also covers this many jumps after the academy, so a captain who
+# skips it is not thrown into an ambush on the first jump (ADR-468).
+CADET_GRACE_JUMPS = 3
+
 
 # Jumping into a system below this security rating rolls the 'checkpoint' save first.
 CHECKPOINT_SECURITY = 0.3
@@ -1889,16 +1893,33 @@ class SimulationEngine:
             )
             encounter_risk_mult = float(target_map["encounter_mult"]) * float(reactor_mode.get("encounter_mult", 1.0))
 
-            if is_hostile_territory and self.rng.random() < min(0.95, JUMP_ENCOUNTER_TUNING["hostile_sec_combat"] * encounter_risk_mult * (1.0 - encounter_evasion)):
-                combat = generate_system_enemy(
-                    system_id=target_system_id,
-                    security=target_sys.security,
-                    faction=target_sys.faction,
-                    seed=self.rng.randint(1000, 99999),
-                    threat_level=self.state.ship.mastery.level,
+            # Cadet grace: the academy, plus the first CADET_GRACE_JUMPS jumps after
+            # it, keeps secure systems calm so a new captain learns to navigate and
+            # trade before facing emergencies (ADR-468). It reads existing state only.
+            cadet_safe = (
+                target_sys.security >= CADET_PROTECTED_SECURITY
+                and (
+                    self.state.ship.tutorial.is_active
+                    or int(self.state.stats.get("jumps", 0)) < CADET_GRACE_JUMPS
                 )
-                new_log.append(f"HOSTILE PATROL: Intercepted by {combat.enemy_name} due to hostile faction standing ({standing})!")
-            elif target_sys.security < 0.35:
+            )
+
+            # The hostile roll is consumed even while grace calms it, so the RNG
+            # stream on any given jump is unchanged by the grace decision.
+            hostile_combat = False
+            if is_hostile_territory:
+                hostile_roll = self.rng.random()
+                if not cadet_safe and hostile_roll < min(0.95, JUMP_ENCOUNTER_TUNING["hostile_sec_combat"] * encounter_risk_mult * (1.0 - encounter_evasion)):
+                    combat = generate_system_enemy(
+                        system_id=target_system_id,
+                        security=target_sys.security,
+                        faction=target_sys.faction,
+                        seed=self.rng.randint(1000, 99999),
+                        threat_level=self.state.ship.mastery.level,
+                    )
+                    hostile_combat = True
+                    new_log.append(f"HOSTILE PATROL: Intercepted by {combat.enemy_name} due to hostile faction standing ({standing})!")
+            if not hostile_combat and target_sys.security < 0.35:
                 if has_escort:
                     new_log.append("TACTICAL: Combat escort frigate dispersed hostile ambush.")
                 elif self.rng.random() < min(0.95, JUMP_ENCOUNTER_TUNING["low_sec_combat"] * encounter_risk_mult * (1.0 - encounter_evasion)):
@@ -1915,12 +1936,6 @@ class SimulationEngine:
                 anomaly = GalaxyGenerator.get_random_anomaly(self.rng.randint(1, 99999))
                 new_log.append(f"WARNING: Deep-space anomaly detected! [{anomaly.title}]")
 
-            # Cadet protection: while the academy runs, secure systems stay calm so a
-            # new captain learns to navigate and trade before facing emergencies.
-            cadet_safe = (
-                self.state.ship.tutorial.is_active
-                and target_sys.security >= CADET_PROTECTED_SECURITY
-            )
             active_pirate = None
             if not combat and not anomaly and not cadet_safe and self.allow_decision_events:
                 patrol_escorts = sum(
