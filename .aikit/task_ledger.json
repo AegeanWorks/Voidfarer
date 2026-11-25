@@ -22,24 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records pass 77; docs committed as the preceding commit; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-77",
-      "timestamp": 1795615519.706,
-      "timestamp_str": "2026-11-25 17:05:19",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "delivery": {
         "forced": false,
         "roots": [
@@ -408,6 +390,17 @@
       "task_id": "corrupt-load-message",
       "timestamp": 1795625431.31221,
       "timestamp_str": "2026-11-25 19:50:31"
+    },
+    {
+      "agent": "kilo:goal",
+      "chore": true,
+      "description": "document the save-list health markers in the guarantees",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795626527",
+      "timestamp": 1795626527.49376,
+      "timestamp_str": "2026-11-25 20:08:47"
     }
   ],
   "version": 1

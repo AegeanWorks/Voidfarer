@@ -682,8 +682,8 @@ Tests are the fast proof; `tools/ui_inventory.py`, `tools/ui_audit.py` and `tool
 ## 🛡️ Architecture & Resilience Guarantees
 
 1. **Zero External Dependencies**: standard Python modules only.
-2. **Power-Loss Recovery (PRINCIPLE-013)**: atomic replacement with `fsync`, `.bak` shadows and corrupt-payload quarantine.
-3. **Fast Test Verification**: The full suite runs in a minute (`python -m unittest discover`).
+2. **Power-Loss Recovery (PRINCIPLE-013)**: atomic writes, `.bak` shadows and quarantine; the list marks UNREADABLE and BACKUP.
+3. **Fast Test Verification**: the suite runs in a minute (`python -m unittest discover`).
 4. **Windows Only**: Windows 10/11, batch launchers, UTF-8 console and Windows paths; no Linux/macOS branches or OS-independent claims.
 5. **Realistic Mechanics & Economic Integrity**: anti-arbitrage guards, faction tariffs, cargo-volume refit gates, fuel efficiency and cockpit parity. Trade and specialty bonuses cap at 1.30x so the hull ladder matters.
 
