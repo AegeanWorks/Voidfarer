@@ -1272,6 +1272,19 @@ class TestStoryAndVoidCockpit(unittest.TestCase):
         self.assertIn("vfRecapDismissed", self.js)
         self.assertIn(".story-recap-card", self.css)
 
+    def test_the_current_transmission_is_named_without_opening_the_archive(self):
+        # Story F6: name who is talking on screen while the full archive stays behind
+        # the beginner-compaction disclosure (ADR-486).
+        self.assertIn('id="storyLatestTransmission"', self.html)
+        self.assertIn('id="storyLatestSpeaker"', self.html)
+        self.assertIn('id="storyLatestText"', self.html)
+        self.assertIn("LATEST TRANSMISSION", self.js)
+        self.assertIn(".story-latest-transmission", self.css)
+        self.assertIn('id="transmissionsDetails" hidden', self.html,
+                      "the archive keeps the beginner-compaction default")
+        self.assertIn("TARGET: SOL", self.html)
+        self.assertNotIn("TARGET: ALPHA CENTAURI", self.html)
+
     def test_the_hud_keeps_the_mission_pins_live(self):
         # The pins and the NEXT OBJECTIVE strip exist in the markup, but they only
         # refreshed when CONTRACTS rendered, so the "always visible" objective was

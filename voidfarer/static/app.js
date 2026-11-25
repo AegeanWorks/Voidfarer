@@ -3320,6 +3320,8 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 ? ending.epilogue
                 : "The mysteries of the ancient Precursor network have been unveiled. Your legacy echoes across the hyperlane corridors as First VoidFarer of the New Age.";
             this.storyChoiceContainer.style.display = "none";
+            const latestBox = document.getElementById("storyLatestTransmission");
+            if (latestBox) latestBox.hidden = true;
         } else if (curChap) {
             // The chapter title already carries its act numeral ("Act I: ...").
             this.storyChapterTitle.textContent = curChap.title.toUpperCase();
@@ -3329,6 +3331,22 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 : (curChap.target_system_id ? `TARGET: ${this.systemDisplayName(curChap.target_system_id).toUpperCase()}` : "TARGET: DEEP SPACE");
             this.storyTargetBadge.textContent = targetText;
             this.storySynopsisText.textContent = curChap.synopsis || curChap.objective || "";
+            // Story F6: name the speaker of the active transmission on screen, while the
+            // full archive stays behind the beginner-compaction disclosure (ADR-486).
+            const transmissions = (story.transmission_log) || [];
+            const latest = transmissions.length ? transmissions[transmissions.length - 1] : null;
+            const latestBox = document.getElementById("storyLatestTransmission");
+            const latestSpeaker = document.getElementById("storyLatestSpeaker");
+            const latestText = document.getElementById("storyLatestText");
+            if (latestBox && latestSpeaker && latestText) {
+                if (latest && latest.message) {
+                    latestSpeaker.textContent = `LATEST TRANSMISSION // ${latest.callsign || "UNKNOWN"} // ${latest.speaker || ""}`;
+                    latestText.textContent = latest.message;
+                    latestBox.hidden = false;
+                } else {
+                    latestBox.hidden = true;
+                }
+            }
 
             // Story Choices (locked choices render with their reasons)
             const choiceStatus = {};

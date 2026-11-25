@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795637417.11182,
-    "completed_head": "ec06afd4c1dc1be0799583ab4e844da7545164a6",
-    "completed_tree": "3c66b4afe52f8dcde5a16332523cf35e566ba669",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795644616.44664,
+    "lease_until": 1795645683.26274,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "campaign-log-81",
-    "updated_at": 1795637416.44664,
+    "status": "in_progress",
+    "task_id": "story-visible-comms",
+    "updated_at": 1795638483.26274,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,47 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-79' completed successfully.",
-      "head": "79f4f88d1e90d13d2a1675dc90eb49100f7cdc2d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-79",
-      "timestamp": 1795620213.8952,
-      "timestamp_str": "2026-11-25 18:23:33"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/3] list_saves keeps a slot whose primary and backup are unreadable, marks it health=corrupt, marks a backup-served slot health=backup, and the CLI and cockpit show the state (cockpit disables LOAD); healthy slots keep health=ok.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A corrupt slot stays visible and deletable/overwritable; a backup-served slot is labelled; healthy slots are unchanged",
-        "mitigation": "failing-first storage and CLI tests, a cockpit static test, a real-Edge review with a deliberately corrupt slot, full suite and gates",
-        "risks": "contract: additive health field on the save summary (REST consumers ignore it), CLI rendering, cockpit row rendering; dependency: none; concurrency: list_saves is read-only; state: no save-schema change",
-        "why": "ADR-470 made a load report its recovery, but a slot whose two copies are both corrupt vanishes from list_saves entirely: the player sees no slot, the CLI says only 'No save found', and the cockpit cannot even offer DEL. F8's 'surface it' stops at load time instead of the save list"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "945cf5d960bf93e3e108c917c5d98bce47818db4a5069594a7ade32f30e9cc22",
-      "status": "in_progress",
-      "task_id": "save-slot-health",
-      "timestamp": 1795620725.93268,
-      "timestamp_str": "2026-11-25 18:32:05",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -401,6 +357,48 @@
       "task_id": "campaign-log-81",
       "timestamp": 1795637417.11182,
       "timestamp_str": "2026-11-25 23:10:17"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] The COMMS LOG story panel shows the current transmission stream by default (the HIDE COMMS STREAM toggle can collapse it) and the static target placeholder says the real Act I target (SOL) instead of ALPHA CENTAURI, with static tests and a real-Edge check.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A new player sees who is talking without discovering a disclosure; the badge never shows a wrong system; no save or engine change",
+        "mitigation": "static cockpit test for the open default and the SOL placeholder, real-Edge check that the first transmission is visible without clicking and collapse still works, full suite and gates",
+        "risks": "contract: cockpit markup only; dependency: none; concurrency: none; state: none; collapsing still works through the existing toggle",
+        "why": "Story F6 in the consolidated analysis: the narrative is the hardest system to find - the current transmission sits behind SHOW COMMS STREAM (hidden default) and the initial target badge is a stale placeholder until renderStory runs. Fun F1's always-visible objective strip (ADR-471) closed the objective half; this closes the transmission half"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "96434c65a7213ba0fd776fa3d4859c6fffb84ba4f8baa8de611dd7799b01d6b7",
+      "status": "in_progress",
+      "task_id": "story-visible-comms",
+      "timestamp": 1795637706.50207,
+      "timestamp_str": "2026-11-25 23:15:06",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: full-screen COMS/CREW cockpit cards unified on the console theme; latest-transmission line shows callsign/speaker/message while the archive keeps its collapsed default; the Act I badge placeholder is TARGET: SOL; 342 cockpit tests; real Edge at 768/1280/1440 shows the block, 0 page errors, no overflow (ui-review/latest-transmission); 6/6 gates; ADR-486",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "story-visible-comms",
+      "timestamp": 1795638483.26274,
+      "timestamp_str": "2026-11-25 23:28:03",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
