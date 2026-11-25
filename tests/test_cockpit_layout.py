@@ -1226,6 +1226,13 @@ class TestStoryAndVoidCockpit(unittest.TestCase):
         self.assertIn("choice-lock-reason", self.js)
         self.assertIn("story_status", self.js, "renderStory must consume the story_status objective payload")
 
+    def test_unresolved_choices_do_not_preview_their_outcome(self):
+        # The outcome fields are stripped from the client catalog (ADR-465), so the
+        # renderer must not read them; the post-choice message carries the result.
+        self.assertNotIn("consequence_summary", self.js)
+        self.assertNotIn("outcome_text", self.js)
+        self.assertIn("choice-consequence-preview", self.js)
+
     def test_void_and_locked_choice_styles_exist(self):
         for selector in (".void-traverse-panel", ".story-objectives-box", ".story-choice-locked", "body.void-transit"):
             self.assertIn(selector, self.css, f"missing CSS rule for {selector}")

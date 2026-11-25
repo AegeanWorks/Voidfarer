@@ -3288,15 +3288,17 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                     if (locked) card.disabled = true;
                     const costBadge = c.cost_credits > 0 ? `<span class="choice-cost-badge">COST: ${c.cost_credits} CR</span>` : "";
                     const lockBadge = locked ? `<span class="choice-lock-badge">⚿ LOCKED</span>` : "";
+                    // The outcome is deliberately absent from the client catalog until the
+                    // decision resolves (ADR-465); only a lock reason may preview here.
                     const consequence = locked
                         ? `<span class="choice-lock-reason">${this.escapeHtml(st.lock_reason || "Requirements unmet.")}</span>`
-                        : this.escapeHtml(c.consequence_summary || c.outcome_text);
+                        : "";
                     card.innerHTML = `
                         <div class="choice-header-row">
                             <span class="choice-label-text">${this.escapeHtml(c.label || c.text)}</span>
                             ${costBadge}${lockBadge}
                         </div>
-                        <p class="choice-consequence-preview">${consequence}</p>
+                        ${consequence ? `<p class="choice-consequence-preview">${consequence}</p>` : ""}
                     `;
                     if (!locked) card.addEventListener("click", () => this.handleStoryChoice(c.id));
                     this.storyChoicesList.appendChild(card);
