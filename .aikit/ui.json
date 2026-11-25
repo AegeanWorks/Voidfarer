@@ -40,5 +40,8 @@
   "limits": {
     "max_files": 12,
     "max_lines": 300
-  }
+  },
+  "backend_paths": [
+    "voidfarer/server.py"
+  ]
 }
