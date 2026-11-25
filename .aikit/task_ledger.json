@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "campaign-log-74",
+    "task_id": "docs-storage-f8",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795589445.514892,
+    "updated_at": 1795590165.5855465,
     "owner": "kilo:goal",
-    "lease_until": 1795596645.514892,
+    "lease_until": 1795597365.5855465,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,57 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795589446.1311092,
-    "completed_head": "76149c1041023737352172d112b7f50ffbaa618a",
-    "completed_tree": "136bf29fce42acf830ae8ea37117a4d54323b9d4"
+    "completed_at": 1795590169.775558,
+    "completed_head": "095e86ee57477a54d5cf0ca8c7e222fd56d8b3af",
+    "completed_tree": "c0cfb72b9c3a7c819f38b21d19477655878623e6"
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/3] Verified: failing-first storage tests errored on last_load_report and the CLI printed no warning; now clean primary, backup recovery with quarantine name, and the CLI RECOVERED warning pass; 12 storage tests, 134 server+CLI tests, full 8/8 shards; server /api/load adds recovered+quarantine and the message note via a backend-only UI task (ui.json now declares server.py as a backend path); 6/6 gates; ADR-470",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "load-diagnostics",
-      "timestamp": 1795572924.1768515,
-      "timestamp_str": "2026-11-25 05:15:24",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'load-diagnostics' completed successfully.",
-      "head": "e4756c8c5ca056a5706f5284c3da9cd7e3d6aa47",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "load-diagnostics",
-      "timestamp": 1795573177.6190672,
-      "timestamp_str": "2026-11-25 05:19:37"
-    },
-    {
-      "agent": "kilo:goal",
-      "chore": true,
-      "description": "record the consolidated-report pass in the campaign log",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1795582066",
-      "timestamp": 1795582066.4008124,
-      "timestamp_str": "2026-11-25 07:47:46"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/1] Track B: record the consolidated-report pass in the improvement campaign log, after the six-seed codex verification finished (seeds 1, 2, 6, 8, 11 and 42 each 62/62 with 0 errors at 6000 steps).",
@@ -383,6 +337,65 @@
       "task_id": "campaign-log-74",
       "timestamp": 1795589446.2020805,
       "timestamp_str": "2026-11-25 09:50:46"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: update docs/state_machines.md so F7 and P6 record the implemented load report (StorageManager.last_load_report, CLI RECOVERED warning, /api/load recovered+quarantine) instead of describing an invisible fallback as deferred.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The state-machine doc matches the code and tests; no deferred item remains that is already shipped",
+        "mitigation": "docs-only diff, no code paths; strict check after commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "ADR-470 implemented exactly the P6 proposal this document defers; leaving it stating the fallback is silent would mislead the next session and the README guarantee cross-reference"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "bcc7900352831b4601fd456bd8f3957e29fe8aa5685405cae2bc27e95e99a6a0",
+      "status": "in_progress",
+      "task_id": "docs-storage-f8",
+      "timestamp": 1795589831.6741705,
+      "timestamp_str": "2026-11-25 09:57:11",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] docs/state_machines.md now records F7 as implemented with last_load_report, the CLI RECOVERED warning and the /api/load fields; P6 marked implemented; the deferred list renumbered to two items; 22 state-machine tests pass; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "docs-storage-f8",
+      "timestamp": 1795590165.5855465,
+      "timestamp_str": "2026-11-25 10:02:45",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'docs-storage-f8' completed successfully.",
+      "head": "095e86ee57477a54d5cf0ca8c7e222fd56d8b3af",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "docs-storage-f8",
+      "timestamp": 1795590169.879474,
+      "timestamp_str": "2026-11-25 10:02:49"
     }
   ]
 }
