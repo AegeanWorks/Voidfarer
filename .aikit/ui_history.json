@@ -3299,5 +3299,51 @@
     "final_snapshot_entries": 1393,
     "surface_digest": "0fb81a790d80f2cc82e7ff70304ce53083d81958c0668139d409d2323f10d8da",
     "baseline_digest": "40ed27a9eaf62aaccd4a51b0aba8052944d86ca1cb8cdbfab02a8b7d16eb6b5b"
+  },
+  {
+    "schema": 1,
+    "surface": "cockpit",
+    "mode": "visual",
+    "visual_change": true,
+    "changed_paths": [
+      "tests/test_cockpit_layout.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "no_visual_reason": "",
+    "baseline_commit": "5debb92f6fe17917921b25b63ab6f4f9b4c232b6",
+    "contract_hash": "ee8f2d3b45a0ded1d6ced207bb29c8782264b997bca6cdae4930c318dec202cc",
+    "started_at": 1795570358.4453115,
+    "finished_at": 1795570888.9686909,
+    "strikes": 0,
+    "reviewer": "kilo:goal (real Edge 390/1280)",
+    "review": {
+      "reviewer": "kilo:goal (real Edge 390/1280)",
+      "surface": "cockpit",
+      "surface_digest": "fab864509c674763223eb42cfc669cc2dfc2111035557825f11d39be2a0eaea4",
+      "snapshot_digest": "0e735b2fe0461faf4fe1b935281dd54fbe87b86e37272ac0c9b970d428ec1dfe",
+      "snapshot_entries": 1396,
+      "visual": true,
+      "reviewed_at": 1795570888.968693,
+      "scoped_paths": [
+        "tests/test_cockpit_layout.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "scoped_digest": "726cc2dda016a1d0b56464e22d1d439fcdae6c3054cca148fe845d50bc0b626b"
+    },
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "pins the one-time first-engagement hint this task adds"
+      }
+    ],
+    "final_snapshot_digest": "0e735b2fe0461faf4fe1b935281dd54fbe87b86e37272ac0c9b970d428ec1dfe",
+    "final_snapshot_entries": 1396,
+    "surface_digest": "fab864509c674763223eb42cfc669cc2dfc2111035557825f11d39be2a0eaea4",
+    "baseline_digest": "0fb81a790d80f2cc82e7ff70304ce53083d81958c0668139d409d2323f10d8da"
   }
 ]

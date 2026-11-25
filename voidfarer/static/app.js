@@ -2730,6 +2730,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 // A hostile intercept freezes flight until resolved: take keyboard focus once, on FIRE.
                 const fire = document.getElementById("btnCombatFire");
                 if (fire && !fire.disabled) fire.focus();
+                // One-time first-engagement hint; the flag is browser-local, not save state.
+                const hint = document.getElementById("combatFirstHint");
+                if (hint) hint.hidden = !this.shouldShowCombatHint();
             }
             this.combatEnemyTitle.textContent = `${c.enemy_name} [${c.enemy_class}]`;
             if (this.combatEnemyFaction) {
@@ -6215,7 +6218,26 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         await this.postAction("/api/inventory/use", { item_id: itemId }, "ship");
     }
 
+    shouldShowCombatHint() {
+        try {
+            return localStorage.getItem("vfCombatHintSeen") !== "1";
+        } catch (e) {
+            return true;
+        }
+    }
+
+    dismissCombatHint() {
+        const hint = document.getElementById("combatFirstHint");
+        if (hint) hint.hidden = true;
+        try {
+            localStorage.setItem("vfCombatHintSeen", "1");
+        } catch (e) {
+            // Private-mode storage may be blocked; the hint simply returns next fight.
+        }
+    }
+
     async handleCombat(action) {
+        this.dismissCombatHint();
         this.sound.init();
         this.combatFlash = null;
         this.combatBeamUntil = 0;

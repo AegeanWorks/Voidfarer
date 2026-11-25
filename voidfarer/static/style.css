@@ -1326,6 +1326,18 @@ body.cockpit-theme {
     box-shadow: 0 0 8px var(--console-red);
 }
 
+.combat-first-hint {
+    margin: 10px 0 2px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 196, 87, 0.55);
+    border-radius: 6px;
+    background: rgba(255, 196, 87, 0.08);
+    color: #ffd98a;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+}
+
 .combat-tactics-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

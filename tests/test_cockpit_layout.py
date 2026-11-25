@@ -1241,6 +1241,16 @@ class TestStoryAndVoidCockpit(unittest.TestCase):
         self.assertIn("commander_name", self.js)
         self.assertIn('id="vistaShip"', self.html)
 
+    def test_the_first_engagement_hint_is_one_time(self):
+        # The first intercept explains the core actions once, then never again
+        # (ADR-469); the flag is browser-local, not save state.
+        self.assertIn('id="combatFirstHint"', self.html)
+        self.assertIn("FIRST ENGAGEMENT", self.html)
+        self.assertIn("SHIELD OVERCHARGE", self.html)
+        self.assertIn("combatFirstHint", self.js)
+        self.assertIn("vfCombatHintSeen", self.js)
+        self.assertIn(".combat-first-hint", self.css)
+
     def test_void_and_locked_choice_styles_exist(self):
         for selector in (".void-traverse-panel", ".story-objectives-box", ".story-choice-locked", "body.void-transit"):
             self.assertIn(selector, self.css, f"missing CSS rule for {selector}")
