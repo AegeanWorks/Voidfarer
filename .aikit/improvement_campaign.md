@@ -1255,3 +1255,7 @@ A smoke sweep of every read-only CLI surface (54 invocations, 0 crashes) then fo
 ### Seventy-eighth pass - the audit sweep finds the cockpit clean
 
 The prescribed browser audits ran across the whole cockpit and found nothing to fix. All sixteen terminal tabs report `errors 0 hscroll 0 clipped 0 offscreen 0 tiny 0 targets 0 contrast 0 unlabeled 0 overlaps 0 radar ok` at 1280x720 (`ui-review/audit-tab-*`), the cockpit itself is clean at 4K (3,840x2,160), ultrawide (2,560x1,080), laptop (1,366x768) and short (1,280x720), and the new SETTINGS GUIDE passes the G-007 widths: 390x844, 768x1,024 and 1,440x900 each show 21 terms with no overflow, no sub-11px text, no overlaps and 0 page errors (`ui-review/settings-guide-g007`). No code changed in this pass.
+
+### Seventy-ninth pass - the API boundary joins the release proof
+
+The POST surface now has a guard against type-confusion regressions. `tools/api_type_sweep.py` enumerates the 124 routes advertised by `GET /api/agent/actions`, fills every declared field with a string, boolean, float, 10^18, -999 and null, and fails on any 5xx; a real run answers 600 adversarial requests with 0 server errors (ADR-480). `mechanics_gate --full` runs it as a fourth stage after the campaign, the 2,000-step lifecycle campaign and the widened fuzz, and the whole four-stage release proof passes: 58 families / 59 successes / 10 refusals, lifecycle 103 / 99 / 22, fuzz 2 seeds x 1,000 actions with 805 succeeded, 1,195 refused and 20 round trips, and the API sweep with 0 errors. The commit gate keeps its three-stage timing.
