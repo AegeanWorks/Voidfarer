@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "load-diagnostics",
+    "task_id": "campaign-log-pass",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795572924.1768517,
+    "updated_at": 1795582208.8043137,
     "owner": "kilo:goal",
-    "lease_until": 1795580124.1768517,
+    "lease_until": 1795589408.8043137,
     "started_by": "kilo:goal",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/voidfarer"
       }
     ],
-    "completed_at": 1795573175.2811306,
-    "completed_head": "e4756c8c5ca056a5706f5284c3da9cd7e3d6aa47",
-    "completed_tree": "8ca96fc2c01f5cc801505428c3fc6029819d18f1"
+    "completed_at": 1795582222.5250034,
+    "completed_head": "dcfd872002e50493a6a83323b008ba698e2fd4ff",
+    "completed_tree": "f2d40379722e74d2ee365ef4b94c8fce7075e58c"
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[3/3] One capped sale factor (TRADE_SALE_MARGIN_CAP = 1.30) now drives net_sell_price, the market sale and the depot sale; the depot duplicate block is gone. Failing-first: the new tests failed on the missing constant. Verified: 6 margin/sale tests (raw product 1.632, snapshot 1.30x, live sale pays it, depot <= cap), equipment chassis test isolated on medicines, 333 related tests, all 8 shards, 180-step baseline unchanged (58/59/10), seed 42 62/62 at 6000, 6/6 gates; ADR-464 recorded; README economy bullet updated with 32 chars headroom",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "margin-cap",
-      "timestamp": 1795562622.8391044,
-      "timestamp_str": "2026-11-25 02:23:42",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'margin-cap' completed successfully.",
-      "head": "e523cde2de1784b0e168ce340dff025c8db516bd",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "margin-cap",
-      "timestamp": 1795562665.949375,
-      "timestamp_str": "2026-11-25 02:24:25"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Strip unresolved choice outcomes (outcome_text, consequence_summary, follow_up) from the client chapter catalog; the cockpit renders the preview only for lock reasons and the CLI stops printing the consequence under open choices, while the post-choice message and story log still deliver the result.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Suspense and moral hesitation survive the decision; lock reasons and all objective data stay; the outcome arrives with the choice message and follow-up transmission",
-        "mitigation": "failing-first tests for the snapshot fields, the CLI silence and the post-choice delivery, plus a cockpit contract test; story/catalog/server/agent suites; full shards; mechanics baseline unchanged; UI workflow with real-Edge review at 390/768/1280",
-        "risks": "contract: client snapshot shape (fields removed, not renamed), cockpit and CLI rendering; dependency: none; concurrency: none; state: none, saves keep full chapters",
-        "why": "Story F1 in the consolidated analysis: the static snapshot published each choice's outcome before the decision and both clients rendered it, turning a moral dilemma into a menu of known payoffs"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "22c29455ebc664539dde647797eba857e0349d3d4d5af0d18cb6ecb6528bc4b3",
-      "status": "in_progress",
-      "task_id": "story-spoilers",
-      "timestamp": 1795565054.92112,
-      "timestamp_str": "2026-11-25 03:04:14",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -397,6 +338,65 @@
       "task_id": "chore-1795582066",
       "timestamp": 1795582066.4008124,
       "timestamp_str": "2026-11-25 07:47:46"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record the consolidated-report pass in the improvement campaign log, after the six-seed codex verification finished (seeds 1, 2, 6, 8, 11 and 42 each 62/62 with 0 errors at 6000 steps).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Continuity for the next cycle; the ADR-462..470 set is summarized in one place",
+        "mitigation": "docs-only change, no code paths touched; strict check after commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "The pass that cleared reports/combined/voidfarer.md's deferred list needs a campaign-log entry so the next session sees what landed and what was deferred"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "709c8eb67bfec4398df96a45d9b54a4ed5529ce1b548462729cb2f02fde31cb9",
+      "status": "in_progress",
+      "task_id": "campaign-log-pass",
+      "timestamp": 1795582200.2784266,
+      "timestamp_str": "2026-11-25 07:50:00",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Docs committed (4dd1a42); six-seed verification complete (1, 2, 6, 8, 11, 42 all 62/62, 0 errors at 6000); 180-step baseline unchanged; sharded suite and 6/6 gates green; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-pass",
+      "timestamp": 1795582208.8043137,
+      "timestamp_str": "2026-11-25 07:50:08",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'campaign-log-pass' completed successfully.",
+      "head": "dcfd872002e50493a6a83323b008ba698e2fd4ff",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-pass",
+      "timestamp": 1795582223.9576256,
+      "timestamp_str": "2026-11-25 07:50:23"
     }
   ]
 }
