@@ -23,30 +23,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "description": "[1/3] One capped sale factor (trade margin \u00d7 corporate specialty, capped at TRADE_SALE_MARGIN_CAP = 1.30) becomes the single source for the displayed net price, the market sale and the depot sale, replacing the stacked gross-price multipliers measured in mechanics F4.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Late-game progression keeps its ship ladder meaningful, the Commerce net price stays exactly what a sale pays in all three paths, and the duplicated depot-sale multiplier block collapses into the one helper",
-        "mitigation": "failing-first tests with a maxed-trade character at Hyperion Dynamics' titanium specialty proving the raw product exceeds the cap, the snapshot net equals the capped price, a live sale pays it, and a depot sale stays at or below it; existing display-matches-sale test over every commodity; re-measure the 180-step baseline and six-seed codex only if refusals shift; full suite and aikit check",
-        "risks": "contract: economy balance and the displayed net price (tests/test_sell_price_net.py already asserts display == sale); dependency: none (economy constant imported by engine); concurrency: engine lock unchanged; state: no schema change",
-        "why": "The consolidated analysis (mechanics F4) measured that a maxed Trade skill and the dominant corporation's specialty multiply on the gross quote (margin up to ~1.36 x specialty +20% = ~1.63), letting an experienced trader skip the hull ladder within a few trips and making the market-impact machinery cosmetic; the owner's Proposals.txt #4 asks for exactly this cap"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ceb0e370307283b09bc365e54a5273f2c90aa9f87d16b5521a0150781d9faea4",
-      "status": "in_progress",
-      "task_id": "margin-cap",
-      "timestamp": 1795561011.4109712,
-      "timestamp_str": "2026-11-25 01:56:51",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "checklists": "passed",
       "description": "[3/3] One capped sale factor (TRADE_SALE_MARGIN_CAP = 1.30) now drives net_sell_price, the market sale and the depot sale; the depot duplicate block is gone. Failing-first: the new tests failed on the missing constant. Verified: 6 margin/sale tests (raw product 1.632, snapshot 1.30x, live sale pays it, depot <= cap), equipment chassis test isolated on medicines, 333 related tests, all 8 shards, 180-step baseline unchanged (58/59/10), seed 42 62/62 at 6000, 6/6 gates; ADR-464 recorded; README economy bullet updated with 32 chars headroom",
       "files_affected": [],
@@ -410,6 +386,17 @@
       "task_id": "load-diagnostics",
       "timestamp": 1795573177.6190672,
       "timestamp_str": "2026-11-25 05:19:37"
+    },
+    {
+      "agent": "kilo:goal",
+      "chore": true,
+      "description": "record the consolidated-report pass in the campaign log",
+      "phase": "chore",
+      "phase_num": 1,
+      "status": "completed",
+      "task_id": "chore-1795582066",
+      "timestamp": 1795582066.4008124,
+      "timestamp_str": "2026-11-25 07:47:46"
     }
   ]
 }
