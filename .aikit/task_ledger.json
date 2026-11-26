@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795688699.08745,
-    "completed_head": "e4d6e84d012aea407db7cff1eb7ed0e259efbdf3",
-    "completed_tree": "f8a0b47d13f8934760a0fe3c3f3fbccb7243982d",
+    "completed_at": 1795688835.48818,
+    "completed_head": "42eca4cc54dfff58ef77b7fbdd31e8dc1541074c",
+    "completed_tree": "7e147a7d5cd4d340dcaf58dc7e1743952b67c694",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795695896.1013,
+    "lease_until": 1795696034.56355,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "mastery-points-link",
-    "updated_at": 1795688696.1013,
+    "task_id": "campaign-log-87",
+    "updated_at": 1795688834.56355,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records pass 83; docs committed; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-83",
-      "timestamp": 1795680682.78871,
-      "timestamp_str": "2026-11-26 11:11:22",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-83' completed successfully.",
-      "head": "804c1b53f870b3bc194976753be435660811ee94",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-83",
-      "timestamp": 1795680683.59428,
-      "timestamp_str": "2026-11-26 11:11:23"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 84 (the four-stage release proof passing on the current tree).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A later change has a recorded baseline to beat",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity: the release proof result belongs in the log with the numbers"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "5d028212de2bfd6118492fcc4cf1c85827d6903f768d2f509b065feb95faac22",
-      "status": "in_progress",
-      "task_id": "campaign-log-84",
-      "timestamp": 1795681037.54256,
-      "timestamp_str": "2026-11-26 11:17:17",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "mastery-points-link",
       "timestamp": 1795688699.08745,
       "timestamp_str": "2026-11-26 13:24:59"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 87 (the mastery talent shortcut).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One entry covers the change and the stale-native note",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity for the last quick win from the fun report"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "31e21330567a869efdf3e4375813a180c3df04206cf68ff3435b527df92a5eb1",
+      "status": "in_progress",
+      "task_id": "campaign-log-87",
+      "timestamp": 1795688820.89185,
+      "timestamp_str": "2026-11-26 13:27:00",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 87; docs committed; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-87",
+      "timestamp": 1795688834.56355,
+      "timestamp_str": "2026-11-26 13:27:14",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-87' completed successfully.",
+      "head": "42eca4cc54dfff58ef77b7fbdd31e8dc1541074c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-87",
+      "timestamp": 1795688835.48818,
+      "timestamp_str": "2026-11-26 13:27:15"
     }
   ],
   "version": 1
