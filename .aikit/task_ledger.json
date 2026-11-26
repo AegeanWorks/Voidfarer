@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795681074.58809,
-    "completed_head": "a468e9587bf21be6f9db550c4d3d4f5a2b2ebc96",
-    "completed_tree": "9fb44c0b06597f07a23acde8713c64875e8e0c39",
+    "completed_at": 1795682455.17827,
+    "completed_head": "f782e9e1d4d3f3da35ea1b6475516f5a4b868df6",
+    "completed_tree": "d66775b5006f5f5e9a21cf445f425cd730a417df",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795688273.54373,
+    "lease_until": 1795689654.41226,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-84",
-    "updated_at": 1795681073.54373,
+    "task_id": "story-promises",
+    "updated_at": 1795682454.41226,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: latest-transmission line shows callsign/speaker/message while the archive keeps its collapsed default; the Act I badge placeholder is TARGET: SOL; 342 cockpit tests; real Edge at 768/1280/1440 shows the block, 0 page errors, no overflow (ui-review/latest-transmission); 6/6 gates; ADR-486",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "story-visible-comms",
-      "timestamp": 1795638483.26274,
-      "timestamp_str": "2026-11-25 23:28:03",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'story-visible-comms' completed successfully.",
-      "head": "9925996bff5a9b4da2d90857b59065472fc8e672",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "story-visible-comms",
-      "timestamp": 1795638485.23979,
-      "timestamp_str": "2026-11-25 23:28:05"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] ThreadedHTTPServer retries an ephemeral bind a few times when Windows refuses socket access (WinError 10013), so a loaded machine cannot fail the Phase 4 test gate with a socket error that has nothing to do with the code.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Gates stop failing on transient socket refusal; a repeated refusal still raises so a real environment problem is not hidden",
-        "mitigation": "failing-first test that patches socket bind to fail twice then succeed on an ephemeral port and asserts the server binds; a fixed-port test asserts one attempt; then the full suite and gates",
-        "risks": "contract: server construction only; a fixed port keeps a single attempt (retry cannot help a busy fixed port); dependency: stdlib; concurrency: bind happens before serve; state: none",
-        "why": "A strict check just failed with PermissionError WinError 10013 in tests/test_surface_ops.py while seven shards bound ephemeral ports concurrently; the identical suite passed on the immediate re-run. 29 test modules bind a server per class, so this flare can fail any gate run and block delivery for an environmental reason"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "78d96e8d8ec38bbb1ebdb689e69a7b7621ab965e5acd0d639fe9f69a727d23a9",
-      "status": "in_progress",
-      "task_id": "bind-retry",
-      "timestamp": 1795639021.11913,
-      "timestamp_str": "2026-11-25 23:37:01",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-84",
       "timestamp": 1795681074.58809,
       "timestamp_str": "2026-11-26 11:17:54"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Two chapter outcomes that promised unimplemented world change now state what the mechanics deliver (standing-based favourable dealing, the Sentinel Matrix relic, shipyard access), with every test that pinned the old wording updated.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The fiction stops overclaiming; players can trust later text; no balance or design change",
+        "mitigation": "check every promise against the engine first (standing discount, credits, relics, void storms), then update the copy and the five test references; run story, settings and the full suite",
+        "risks": "contract: narrative copy and the tests pinning it only; dependency: none; concurrency: none; state: none",
+        "why": "Story F5: Act I claimed patrol corvettes improving system security and Act III's seal claimed an era of fortified defense, while neither flag changes security (core systems are already at 1.0) and every other promise was verified as real"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "546abd458e39247c9040c539889a9c4cbb8089d04809a9155013db09ce181593",
+      "status": "in_progress",
+      "task_id": "story-promises",
+      "timestamp": 1795682451.93575,
+      "timestamp_str": "2026-11-26 11:40:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: Act II discount, credits, relics and the gateway void-storm effect are real; the two false clauses rewritten; 50 story/settings tests and full 8/8 shards pass; ADR-490; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "story-promises",
+      "timestamp": 1795682454.41226,
+      "timestamp_str": "2026-11-26 11:40:54",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'story-promises' completed successfully.",
+      "head": "f782e9e1d4d3f3da35ea1b6475516f5a4b868df6",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "story-promises",
+      "timestamp": 1795682455.17827,
+      "timestamp_str": "2026-11-26 11:40:55"
     }
   ],
   "version": 1
