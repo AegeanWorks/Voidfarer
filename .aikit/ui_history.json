@@ -3684,5 +3684,47 @@
     "surface": "cockpit",
     "surface_digest": "fea01390c8c690a5837a3376a95fcbd0e0418da6c46aaced48766824da11b094",
     "visual_change": false
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_radar_quick_service.py",
+        "reason": "pins the target-card quick services this task adds"
+      }
+    ],
+    "baseline_commit": "3c7e188a7846e0527d328e3816c5bac5a2294285",
+    "baseline_digest": "fea01390c8c690a5837a3376a95fcbd0e0418da6c46aaced48766824da11b094",
+    "changed_paths": [
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "f1e97d68d3f21bf638c5a00e53c55ae7cf692656817ce7f7d405c7b40e0d99ba",
+    "final_snapshot_entries": 1411,
+    "finished_at": 1795677908.48397,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795677908.48066,
+      "reviewer": "kilo:goal (real Edge 1280x720 and 1440x900; refuel 18->38, repair 55->80)",
+      "scoped_digest": "a3810442ec7f585b05d6718ac4d9e4529d74135d8d56e81663c84dfccb555221",
+      "scoped_paths": [
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html"
+      ],
+      "snapshot_digest": "f1e97d68d3f21bf638c5a00e53c55ae7cf692656817ce7f7d405c7b40e0d99ba",
+      "snapshot_entries": 1411,
+      "surface": "cockpit",
+      "surface_digest": "b80539c90ffa776f3786d17a16b352a68682b2224333d1f7a463f113faf08220",
+      "visual": true
+    },
+    "reviewer": "kilo:goal (real Edge 1280x720 and 1440x900; refuel 18->38, repair 55->80)",
+    "schema": 1,
+    "started_at": 1795674806.15688,
+    "strikes": 2,
+    "surface": "cockpit",
+    "surface_digest": "b80539c90ffa776f3786d17a16b352a68682b2224333d1f7a463f113faf08220",
+    "visual_change": true
   }
 ]

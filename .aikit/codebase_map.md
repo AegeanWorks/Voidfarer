@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `290`
-- **Total Classes**: `670`
+- **Total Python Modules**: `291`
+- **Total Classes**: `671`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3672`
-- **Total Source Lines**: `78894`
+- **Total Class Methods**: `3676`
+- **Total Source Lines**: `78949`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`290` module(s))
+- **Indexed**: python (`291` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -4325,6 +4325,20 @@
 **Classes:**
 - `class RadarLabelsAvoidTargetCardTests`
   - Method `.test_label_collision_list_starts_with_the_card_rect()`
+
+---
+
+### [`tests/test_radar_quick_service.py`](tests/test_radar_quick_service.py)
+> *The target card offers quick refuel and repair while docked (ADR-488).*
+
+**Size**: `55` lines
+
+**Classes:**
+- `class QuickDockServiceTest`
+  - Method `.test_the_target_card_offers_both_quick_services()`
+  - Method `.test_the_chips_start_hidden_and_reuse_the_existing_handlers()`
+  - Method `.test_the_chips_appear_only_where_they_would_help()`
+  - Method `.test_the_chips_keep_the_32px_click_target()`
 
 ---
 

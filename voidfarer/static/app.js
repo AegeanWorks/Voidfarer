@@ -947,6 +947,9 @@ class CockpitApp {
         this.cargoMeterFill = document.getElementById("cargoMeterFill");
         this.btnDrydockRepair = document.getElementById("btnDrydockRepair");
         this.btnRefuelTanks = document.getElementById("btnRefuelTanks");
+        // Target-card quick service: the same handlers as the commerce row (ADR-488).
+        this.btnQuickRefuel = document.getElementById("btnQuickRefuel");
+        this.btnQuickRepair = document.getElementById("btnQuickRepair");
 
         // Arsenal & Fleet containers
         this.arsenalList = document.getElementById("arsenalList");
@@ -1223,6 +1226,8 @@ class CockpitApp {
         this.btnDrydockRepair.addEventListener("click", () => this.handleRepair());
         if (this.btnDrydockOverhaul) this.btnDrydockOverhaul.addEventListener("click", () => this.handleOverhaul());
         this.btnRefuelTanks.addEventListener("click", () => this.handleRefuel());
+        this.btnQuickRefuel?.addEventListener("click", () => this.handleRefuel());
+        this.btnQuickRepair?.addEventListener("click", () => this.handleRepair());
 
         // Right Deck Tabs
         this.tabBtnMarket.addEventListener("click", () => this.switchRightTab("market"));
@@ -2888,6 +2893,28 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         this.renderEncounter();
 
         const drydock = this.state.drydock || null;
+        if (this.btnQuickRefuel && this.btnQuickRepair) {
+            // The chips live on the target card the player used to dock; each shows only
+            // where it would do something, and COMMERCE stays the fuller terminal (ADR-488).
+            const docked = Boolean(drydock && drydock.docked);
+            const fuelNeeded = Boolean(drydock) && Number(drydock.fuel_units || 0) > 0;
+            const repairNeeded = Boolean(drydock) && Number(drydock.repair_hp || 0) > 0;
+            this.btnQuickRefuel.style.display = docked && fuelNeeded ? "inline-flex" : "none";
+            this.btnQuickRepair.style.display = docked && repairNeeded ? "inline-flex" : "none";
+            if (drydock) {
+                const credits = Number(drydock.credits || 0);
+                this.btnQuickRefuel.disabled = !docked || !fuelNeeded
+                    || (!drydock.free_refuel && credits < Number(drydock.refuel_cost || 0));
+                this.btnQuickRepair.disabled = !docked || !repairNeeded
+                    || credits < Number(drydock.repair_cost || 0);
+                this.btnQuickRefuel.title = drydock.free_refuel
+                    ? "Free refuel at this dock"
+                    : `Refuel at this dock (${Number(drydock.refuel_cost || 0)} CR)`;
+                this.btnQuickRepair.title = repairNeeded
+                    ? `Repair at this dock (${Number(drydock.repair_cost || 0)} CR)`
+                    : "Hull is already sound";
+            }
+        }
         if (drydock) {
             // Prices come from the engine quote so a faction repair discount can never
             // make the label disagree with the charge.
