@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795686660.87281,
-    "completed_head": "4495ee91fb1bbdd65503b9a060fbce0428c3d7c0",
-    "completed_tree": "ab4ba9669bf54eb860a7b4bfcf61deeb6ec3911c",
+    "completed_at": 1795688699.08745,
+    "completed_head": "e4d6e84d012aea407db7cff1eb7ed0e259efbdf3",
+    "completed_tree": "f8a0b47d13f8934760a0fe3c3f3fbccb7243982d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795693798.54157,
+    "lease_until": 1795695896.1013,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-86",
-    "updated_at": 1795686598.54157,
+    "task_id": "mastery-points-link",
+    "updated_at": 1795688696.1013,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[3/3] Verified: 5 contract tests; real Edge at 1280x720 and 1440x900 filters to 1/1/1/2 lines per category with ALL at 5, chips 24px, COMBAT selection survives a reload; UI verify caught a missing testid hook and a hex literal, both fixed; UI verify/finish recorded; full 8/8 shards at 224 suites; 6/6 gates; ADR-489",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "log-filters",
-      "timestamp": 1795680514.73617,
-      "timestamp_str": "2026-11-26 11:08:34",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'log-filters' completed successfully.",
-      "head": "94c0ab9e972376d989516b66b7207ed66b63f858",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "log-filters",
-      "timestamp": 1795680517.37908,
-      "timestamp_str": "2026-11-26 11:08:37"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 83 (quick dock service and flight-log filters).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One entry covers both and the verify catch",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity for two onboarding/economy-of-clicks improvements"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d8ee2d3a4bbf71a1ea1e7d59921d9c2599b67da54c93f1e71758036b42604914",
-      "status": "in_progress",
-      "task_id": "campaign-log-83",
-      "timestamp": 1795680680.5243,
-      "timestamp_str": "2026-11-26 11:11:20",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-86",
       "timestamp": 1795686660.87281,
       "timestamp_str": "2026-11-26 12:51:00"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] The HUD MASTERY card becomes a keyboard-reachable button only while talent points are unspent, and activating it opens the SKILLS terminal (or its lock explanation), with a focus ring, a pointer cursor and a static plus real-Edge proof.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One click from the noticed number to the panel that spends it; inert with no points",
+        "mitigation": "contract test plus real-Edge activation with and without points, full suite and gates",
+        "risks": "contract: cockpit markup, one render path and CSS; dependency: none; concurrency: none; state: none",
+        "why": "Fun F3's quick win: the mastery subtext already prints '+nP' but nothing leads the player to spend them"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "bbcafe5b4582eb9ecbb90052f08e9bf16e9087e8c2490d46ee73b9c642ebd2e4",
+      "status": "in_progress",
+      "task_id": "mastery-points-link",
+      "timestamp": 1795687456.43055,
+      "timestamp_str": "2026-11-26 13:04:16",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] Verified: 4 contract tests; two real-Edge runs prove the 3-point card is a labelled button whose click opens SKILLS and the 0-point card stays a group with tabindex -1 and no action, 0 page errors; UI verify/finish recorded (native lib stale, AIKIT_ALLOW_STALE_NATIVE used); full shards at 226 suites; 6/6 gates; ADR-492",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "mastery-points-link",
+      "timestamp": 1795688696.1013,
+      "timestamp_str": "2026-11-26 13:24:56",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'mastery-points-link' completed successfully.",
+      "head": "e4d6e84d012aea407db7cff1eb7ed0e259efbdf3",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "mastery-points-link",
+      "timestamp": 1795688699.08745,
+      "timestamp_str": "2026-11-26 13:24:59"
     }
   ],
   "version": 1
