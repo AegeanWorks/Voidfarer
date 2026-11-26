@@ -1768,6 +1768,9 @@ def cmd_quests(engine: SimulationEngine) -> int:
 
 def cmd_ai(engine: SimulationEngine, storage: StorageManager, parts: list[str]) -> int:
     action = parts[1] if len(parts) > 1 else "list"
+    # The surface help names diplomacy and alliances, so accept those words and
+    # route them to the engine actions they describe (ADR-495).
+    action = {"diplomacy": "hail", "alliances": "ally"}.get(action, action)
     if action == "list":
         print(f"\n{BOLD}{CYAN}=== AI CAPTAINS ==={RESET}")
         for c in engine.state.ai_captains:
@@ -4246,7 +4249,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     subparsers.add_parser("quests", help="Unified quest panel (story + contracts)")
 
     ai_p = subparsers.add_parser("ai", help="AI captain diplomacy, trade, hire, and alliances")
-    ai_p.add_argument("action", nargs="?", default="list", choices=["list", "hail", "buy", "sell", "hire", "ally"])
+    ai_p.add_argument("action", nargs="?", default="list",
+                      choices=["list", "hail", "buy", "sell", "hire", "ally",
+                               "diplomacy", "alliances"])
     ai_p.add_argument("captain_id", nargs="?", help="AI captain ID")
     ai_p.add_argument("commodity_id", nargs="?", help="Commodity for buy/sell")
     ai_p.add_argument("quantity", nargs="?", type=int, default=1)

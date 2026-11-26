@@ -16,6 +16,7 @@ SURFACES = {
     "surface": "cmd_surface",
     "void": "cmd_void",
     "saves": "cmd_saves",
+    "ai": "cmd_ai",
 }
 
 
@@ -55,6 +56,8 @@ class CliAliasCoverageTest(unittest.TestCase):
             ("surface", "status"), ("surface", "ops"), ("surface", "run"),
             ("void", "map"), ("void", "chart"), ("void", "enter"),
             ("saves", "new"), ("saves", "newgame"),
+            ("fleet", "drones"), ("fleet", "mercenaries"), ("fleet", "alliances"),
+            ("ai", "diplomacy"), ("ai", "alliances"),
         ):
             with self.subTest(surface=surface, alias=alias):
                 self.assertIn(alias, parser_choices(surface))
