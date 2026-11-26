@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `292`
-- **Total Classes**: `672`
+- **Total Python Modules**: `293`
+- **Total Classes**: `673`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3681`
-- **Total Source Lines**: `78997`
+- **Total Class Methods**: `3685`
+- **Total Source Lines**: `79040`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`292` module(s))
+- **Indexed**: python (`293` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1141,7 +1141,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3585` lines
+**Size**: `3584` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -3557,6 +3557,20 @@
   - Method `.test_critical_threshold_and_patchable_state_are_computed()`
   - Method `.test_only_a_patchable_card_fabricates()`
   - Method `.test_styles_exist_for_both_states()`
+
+---
+
+### [`tests/test_map_objectives.py`](tests/test_map_objectives.py)
+> *The galaxy map shows objective badges and a security lens (ADR-491).*
+
+**Size**: `44` lines
+
+**Classes:**
+- `class GalaxyMapBadgeLensTest`
+  - Method `.test_the_map_has_a_security_lens_control()`
+  - Method `.test_the_lens_colours_the_star_glyph_by_security()`
+  - Method `.test_badges_come_from_story_trade_and_contract_state()`
+  - Method `.test_a_badged_system_keeps_its_label_and_shows_the_badge()`
 
 ---
 

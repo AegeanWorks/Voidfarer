@@ -1226,6 +1226,12 @@ class CockpitApp {
         this.btnDrydockRepair.addEventListener("click", () => this.handleRepair());
         if (this.btnDrydockOverhaul) this.btnDrydockOverhaul.addEventListener("click", () => this.handleOverhaul());
         this.btnRefuelTanks.addEventListener("click", () => this.handleRefuel());
+        this.securityLens = false;
+        document.getElementById("btnSecurityLens")?.addEventListener("click", (event) => {
+            this.securityLens = !this.securityLens;
+            event.currentTarget.classList.toggle("active", this.securityLens);
+            event.currentTarget.setAttribute("aria-pressed", String(this.securityLens));
+        });
         this.flightLogFilters = document.getElementById("flightLogFilters");
         if (this.flightLogFilters) {
             this.flightLogFilters.querySelectorAll(".log-filter-chip").forEach((chip) => {
@@ -8952,6 +8958,29 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         };
     }
 
+    securityShade(security) {
+        // Map lens: green when calm, amber when contested, red when lawless (report fun F8).
+        const value = Number(security);
+        if (!Number.isFinite(value)) return "#7f8a99";
+        if (value >= 0.75) return "#8fbf9f";
+        if (value >= 0.45) return "#c9a35a";
+        return "#e07a66";
+    }
+
+    galaxyBadges(systemId) {
+        // Deterministic objective badges from state the snapshot already carries.
+        const badges = [];
+        const storyStatus = this.state?.story_status || {};
+        if (storyStatus.target_system_id === systemId) badges.push("STORY");
+        const tip = this.state?.trade_tip;
+        if (tip && tip.system_id === systemId) badges.push("BEST SELL");
+        const contracts = (this.state?.quests || []).filter(
+            q => q.kind === "contract" && !q.completed && q.target_system_id === systemId,
+        );
+        if (contracts.length) badges.push("CONTRACT");
+        return badges;
+    }
+
     drawGalaxyView(cx, cy) {
         if (!this.state) return;
         const ctx = this.ctx;
@@ -9035,7 +9064,11 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             const isSelected = (this.selectedTarget && this.selectedTarget.id === s.id);
             const radius = (isCurrent ? 9 : 7) * nodeScale;
 
-            this.drawStarGlyph(ctx, sx, sy, radius, s.color || "#6fc3d7", s.id, now);
+            const badgeLabels = this.galaxyBadges(s.id);
+            const glyphColor = this.securityLens
+                ? this.securityShade(s.security)
+                : (s.color || "#6fc3d7");
+            this.drawStarGlyph(ctx, sx, sy, radius, glyphColor, s.id, now);
             // Owner ring: whose system this is, readable even where territories overlap.
             ctx.beginPath();
             ctx.arc(sx, sy, radius + 4 * nodeScale, 0, Math.PI * 2);
@@ -9063,7 +9096,8 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 ctx.strokeRect(sx - box, sy - box, box * 2, box * 2);
             }
 
-            if (crowded && !isCurrent && !isSelected && !owner.front && s.id !== hoveredId) return;
+            if (crowded && !isCurrent && !isSelected && !owner.front
+                && s.id !== hoveredId && !badgeLabels.length) return;
             const fontSize = Math.max(12, 13 * nodeScale);
             ctx.font = `${fontSize}px 'Segoe UI'`;
             const label = s.name;
@@ -9105,6 +9139,13 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             ctx.fillRect(chosen.bx, chosen.by, 2 * nodeScale, boxH);
             ctx.fillStyle = isCurrent ? "#8fbf9f" : "#ece4d4";
             ctx.fillText(label, chosen.lx, chosen.by + 15 * nodeScale);
+            if (badgeLabels.length) {
+                ctx.font = `${Math.max(9, 10 * nodeScale)}px 'Segoe UI'`;
+                ctx.fillStyle = "#ffd98a";
+                const badgeY = chosen.by + boxH + Math.max(9, 11 * nodeScale);
+                ctx.fillText(badgeLabels.join(" \u00b7 "), chosen.lx, badgeY);
+                ctx.font = `${fontSize}px 'Segoe UI'`;
+            }
         });
 
         this.drawGalaxyTraffic(ctx, transform, now);

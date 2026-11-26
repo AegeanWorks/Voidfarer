@@ -1500,13 +1500,12 @@ class TestStrategicGalaxyMap(unittest.TestCase):
 
     def test_galaxy_has_a_nebula_layer_and_seeded_star_rays(self):
         self.assertIn("drawGalaxyNebula(ctx, transform, now)", self.js)
-        self.assertIn(
-            'this.drawStarGlyph(ctx, sx, sy, radius, s.color || "#6fc3d7", s.id, now)',
-            self.js,
-        )
+        # The glyph colour is a variable so the SECURITY lens can recolour stars
+        # without a second draw call (ADR-491).
+        self.assertIn("this.drawStarGlyph(ctx, sx, sy, radius, glyphColor, s.id, now)", self.js)
+        self.assertIn('s.color || "#6fc3d7"', self.js)
         self.assertIn("const ray", self.js)
         self.assertIn("dust lane", self.js.lower())
-
 
 class TestCelestialModels(unittest.TestCase):
     """Procedural celestial models: their own module, loaded before the cockpit, sprites cached."""
