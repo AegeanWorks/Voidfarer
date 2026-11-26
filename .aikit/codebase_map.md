@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `295`
-- **Total Classes**: `675`
+- **Total Python Modules**: `296`
+- **Total Classes**: `676`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3692`
-- **Total Source Lines**: `79148`
+- **Total Class Methods**: `3695`
+- **Total Source Lines**: `79188`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`295` module(s))
+- **Indexed**: python (`296` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -2190,6 +2190,19 @@
   - Method `.test_low_fuel_gauge_offers_the_rescue_when_nothing_else_remains()`
   - Method `.test_the_offer_follows_the_engines_verdict_not_a_client_guess()`
   - Method `.test_the_chip_text_returns_to_burn_cell_when_cells_exist()`
+
+---
+
+### [`tests/test_docs_truth.py`](tests/test_docs_truth.py)
+> *The numbers the docs state match the code and the committed baseline (ADR-497).*
+
+**Size**: `40` lines
+
+**Classes:**
+- `class DocsTruthTest`
+  - Method `.test_the_map_sizes_match_the_engine()`
+  - Method `.test_the_mechanic_counts_match_the_committed_baseline()`
+  - Method `.test_the_guide_milestone_count_matches_the_codex()`
 
 ---
 

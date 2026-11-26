@@ -1,0 +1,40 @@
+"""The numbers the docs state match the code and the committed baseline (ADR-497)."""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from voidfarer.codex import evaluate_codex
+from voidfarer.engine import SimulationEngine
+from voidfarer.factions import CANONICAL_FACTIONS
+
+ROOT = Path(__file__).resolve().parent.parent
+README = (ROOT / "README.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+GUIDE = (ROOT / "voidfarer" / "static" / "index.html").read_text(
+    encoding="utf-8").replace("\r\n", "\n")
+BASELINE = json.loads((ROOT / "tools" / "mechanics_baseline.json").read_text(encoding="utf-8"))
+
+
+class DocsTruthTest(unittest.TestCase):
+    def test_the_map_sizes_match_the_engine(self):
+        state = SimulationEngine(seed=42).state
+        self.assertIn(f"{len(state.systems)} systems", README)
+        self.assertIn(f"{len(CANONICAL_FACTIONS)} factions", README)
+
+    def test_the_mechanic_counts_match_the_committed_baseline(self):
+        families = len(BASELINE["families"])
+        successes = len(BASELINE["succeeded"])
+        self.assertIn(f"{families}\nmechanic families", README)
+        self.assertIn(f"succeeds on {successes} endpoints", README)
+        self.assertIn(f"attempts {BASELINE['attempted_count']} and reports", README)
+
+    def test_the_guide_milestone_count_matches_the_codex(self):
+        total = len(evaluate_codex(SimulationEngine(seed=42).state))
+        self.assertEqual(total, 62, "the GUIDE states 62 milestones")
+        self.assertIn(f"{total} milestones", GUIDE)
+
+
+if __name__ == "__main__":
+    unittest.main()
