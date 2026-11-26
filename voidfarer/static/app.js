@@ -1226,6 +1226,18 @@ class CockpitApp {
         this.btnDrydockRepair.addEventListener("click", () => this.handleRepair());
         if (this.btnDrydockOverhaul) this.btnDrydockOverhaul.addEventListener("click", () => this.handleOverhaul());
         this.btnRefuelTanks.addEventListener("click", () => this.handleRefuel());
+        this.flightLogFilters = document.getElementById("flightLogFilters");
+        if (this.flightLogFilters) {
+            this.flightLogFilters.querySelectorAll(".log-filter-chip").forEach((chip) => {
+                chip.addEventListener("click", () => this.setLogFilter(chip.dataset.filter));
+            });
+        }
+        try {
+            this.logFilter = localStorage.getItem("vfLogFilter") || "all";
+        } catch (e) {
+            this.logFilter = "all";
+        }
+        this.applyLogFilter();
         this.btnQuickRefuel?.addEventListener("click", () => this.handleRefuel());
         this.btnQuickRepair?.addEventListener("click", () => this.handleRepair());
 
@@ -6293,20 +6305,74 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         }
     }
 
+    logCategory(tag) {
+        // A log line's filter category follows its rendered tag, so the log carries no
+        // extra state and no engine change is needed (ADR-489).
+        const upper = String(tag || "").toUpperCase();
+        if (["COMBAT", "ALERT", "WARN", "HOSTILE", "DAMAGE", "PDC"].some(word => upper.includes(word))) {
+            return "combat";
+        }
+        if (["TRADE", "MARKET", "CARGO", "CONTRACT", "CREDIT"].some(word => upper.includes(word))) {
+            return "trade";
+        }
+        if (["STORY", "COMMS", "CAMPAIGN", "ACT"].some(word => upper.includes(word))) {
+            return "story";
+        }
+        return "system";
+    }
+
+    applyLogFilter() {
+        if (!this.flightLogStream) return;
+        const filter = this.logFilter || "all";
+        this.flightLogStream.querySelectorAll(".log-line").forEach((line) => {
+            if (!line.dataset.category) {
+                // Lines rendered before the filter existed (the startup banner) still get
+                // a category from the tag they display (ADR-489).
+                const tagNode = line.querySelector(".log-tag");
+                const tagText = tagNode ? tagNode.textContent.replace(/[\[\]]/g, "") : "";
+                line.dataset.category = this.logCategory(tagText);
+            }
+            const category = line.dataset.category;
+            line.hidden = filter !== "all" && category !== filter;
+        });
+        if (this.flightLogFilters) {
+            this.flightLogFilters.querySelectorAll(".log-filter-chip").forEach((chip) => {
+                const active = chip.dataset.filter === filter;
+                chip.classList.toggle("active", active);
+                chip.setAttribute("aria-pressed", String(active));
+            });
+        }
+    }
+
+    setLogFilter(filter) {
+        const allowed = ["all", "combat", "trade", "story", "system"];
+        this.logFilter = allowed.includes(filter) ? filter : "all";
+        try {
+            localStorage.setItem("vfLogFilter", this.logFilter);
+        } catch (e) {
+            // Storage may be blocked; the filter simply resets next session.
+        }
+        this.applyLogFilter();
+    }
+
     appendLog(text, type = "system") {
         const line = document.createElement("div");
         line.className = `log-line log-${type}`;
         const timeStr = this.state?.tick != null ? `T+${String(this.state.tick).padStart(4, "0")}` : new Date().toLocaleTimeString();
         const tagMatch = String(text || "").match(/^\[([A-Z0-9_\-]+)\]\s*(.*)$/);
+        let tag;
         if (tagMatch) {
-            const tag = tagMatch[1];
+            tag = tagMatch[1];
             const rest = tagMatch[2];
             const tagClass = tag.toLowerCase().replace(/[^a-z0-9]/g, "");
             line.innerHTML = `<span class="log-time">[${timeStr}]</span><span class="log-tag tag-${tagClass}">[${this.escapeHtml(tag)}]</span> ${this.escapeHtml(rest)}`;
         } else {
-            const defaultTag = type === "reward" ? "DATA" : (type === "hazard" ? "WARN" : "SYS");
-            line.innerHTML = `<span class="log-time">[${timeStr}]</span><span class="log-tag tag-${defaultTag.toLowerCase()}">[${defaultTag}]</span> ${this.escapeHtml(text)}`;
+            tag = type === "reward" ? "DATA" : (type === "hazard" ? "WARN" : "SYS");
+            line.innerHTML = `<span class="log-time">[${timeStr}]</span><span class="log-tag tag-${tag.toLowerCase()}">[${tag}]</span> ${this.escapeHtml(text)}`;
         }
+        line.dataset.category = this.logCategory(tag);
+        const filter = this.logFilter || "all";
+        line.hidden = filter !== "all" && line.dataset.category !== filter;
         this.flightLogStream.appendChild(line);
         this.flightLogStream.scrollTop = this.flightLogStream.scrollHeight;
     }

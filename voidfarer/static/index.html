@@ -1465,6 +1465,13 @@
                                 <button class="text-btn" id="clearLogBtn">CLEAR</button>
                             </div>
                         </div>
+                        <div class="log-filter-row" id="flightLogFilters" role="group" aria-label="Filter flight log">
+                            <button class="log-filter-chip active" id="logFilterAll" data-filter="all" data-testid="log-filter-all" aria-pressed="true">ALL</button>
+                            <button class="log-filter-chip" id="logFilterCombat" data-filter="combat" data-testid="log-filter-combat" aria-pressed="false">COMBAT</button>
+                            <button class="log-filter-chip" id="logFilterTrade" data-filter="trade" data-testid="log-filter-trade" aria-pressed="false">TRADE</button>
+                            <button class="log-filter-chip" id="logFilterStory" data-filter="story" data-testid="log-filter-story" aria-pressed="false">STORY</button>
+                            <button class="log-filter-chip" id="logFilterSystem" data-filter="system" data-testid="log-filter-system" aria-pressed="false">SYSTEM</button>
+                        </div>
                         <div class="flight-log-stream" id="flightLogStream" role="status" aria-live="polite">
                             <div class="log-line log-system">[SYS] Sub-space uplink online. Telemetry sync active.</div>
                         </div>

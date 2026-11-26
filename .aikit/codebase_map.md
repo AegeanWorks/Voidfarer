@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `291`
-- **Total Classes**: `671`
+- **Total Python Modules**: `292`
+- **Total Classes**: `672`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3676`
-- **Total Source Lines**: `78949`
+- **Total Class Methods**: `3681`
+- **Total Source Lines**: `78997`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`291` module(s))
+- **Indexed**: python (`292` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -3451,6 +3451,21 @@
 
 **Functions:**
 - `def _drive(engine, actions)` - *A deterministic hop-and-scan tour that lets the tick advance trade links.*
+
+---
+
+### [`tests/test_log_filters.py`](tests/test_log_filters.py)
+> *The flight log can be filtered by thread (ADR-489).*
+
+**Size**: `48` lines
+
+**Classes:**
+- `class FlightLogFilterTest`
+  - Method `.test_the_log_has_all_five_filters()`
+  - Method `.test_all_is_the_default_filter()`
+  - Method `.test_each_line_gets_a_category_from_its_tag()`
+  - Method `.test_the_filter_hides_non_matching_lines_and_persists()`
+  - Method `.test_the_chips_are_styled_with_a_focus_ring()`
 
 ---
 

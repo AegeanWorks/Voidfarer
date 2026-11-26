@@ -3726,5 +3726,49 @@
     "surface": "cockpit",
     "surface_digest": "b80539c90ffa776f3786d17a16b352a68682b2224333d1f7a463f113faf08220",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_log_filters.py",
+        "reason": "pins the flight-log filters this task adds"
+      }
+    ],
+    "baseline_commit": "e7f2701b4438abf06a44a9486b7d90dfce6419ce",
+    "baseline_digest": "b80539c90ffa776f3786d17a16b352a68682b2224333d1f7a463f113faf08220",
+    "changed_paths": [
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "42eec609eacaa70290eea75a11ecdec1b081873a9bfe3007aba4af1f26e0bdd2",
+    "final_snapshot_entries": 1421,
+    "finished_at": 1795680202.41015,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795680202.40242,
+      "reviewer": "kilo:goal (real Edge 1280x720 and 1440x900; per-category counts 1/1/1/2 and reload keeps the filter)",
+      "scoped_digest": "7770fff73a13fcf09b660f4ac463a4fe5ac55ea6455b6374a476b87e4eeba1a5",
+      "scoped_paths": [
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "42eec609eacaa70290eea75a11ecdec1b081873a9bfe3007aba4af1f26e0bdd2",
+      "snapshot_entries": 1421,
+      "surface": "cockpit",
+      "surface_digest": "d8ff7564a45718ba5c08a78ef0f9e477037267103b3b80916ee3dc1b5d358205",
+      "visual": true
+    },
+    "reviewer": "kilo:goal (real Edge 1280x720 and 1440x900; per-category counts 1/1/1/2 and reload keeps the filter)",
+    "schema": 1,
+    "started_at": 1795678462.81428,
+    "strikes": 2,
+    "surface": "cockpit",
+    "surface_digest": "d8ff7564a45718ba5c08a78ef0f9e477037267103b3b80916ee3dc1b5d358205",
+    "visual_change": true
   }
 ]

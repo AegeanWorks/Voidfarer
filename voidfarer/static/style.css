@@ -11404,3 +11404,37 @@ body.cockpit-theme .nav-panel > .panel-header {
 .objective-plot { margin-left: auto; white-space: nowrap; min-height: 24px; }
 .comms-pill { min-height: 24px; }
 .comms-pill[hidden] { display: none; }
+
+/* Flight-log filters: the ten-line window is the main feedback channel, so give each
+   thread its own view without changing the log's format (ADR-489). */
+.log-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px 6px 2px;
+}
+
+.log-filter-chip {
+    flex: 1 1 auto;
+    min-height: 24px;
+    padding: 2px 6px;
+    border: 1px solid rgba(127, 183, 201, 0.35);
+    border-radius: 2px;
+    background: transparent;
+    color: #9fb6c2;
+    font-family: var(--console-ui, inherit);
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+}
+
+.log-filter-chip.active {
+    border-color: var(--console-gold);
+    color: #ffd98a;
+    background: rgba(201, 163, 90, 0.12);
+}
+
+.log-filter-chip:focus-visible {
+    outline: 1px solid var(--console-gold);
+    outline-offset: 1px;
+}
