@@ -1299,3 +1299,7 @@ The cockpit audit run after this session's UI work found exactly one problem: th
 ### Eighty-ninth pass - the help-versus-parser drift class is closed
 
 A final CLI sweep found the old drift in three more places, all fixed: the fleet help names drones, mercenaries and alliances (now accepted, the first routing to the existing drone roster), the ai help names diplomacy and alliances (mapped to hail and ally), and the intel and fitting docstrings name wars and hulls (mapped to war and chassis). The alias coverage test now guards six choices-restricted surfaces with 18 documented examples, and live runs of every word succeed while an invented word still refuses with guidance (ADR-494, ADR-495, ADR-496). Suite count 227, all six gates green.
+
+### Ninetieth pass - the docs check themselves
+
+The figures this campaign kept re-verifying by hand are now a test: `tests/test_docs_truth.py` reads the engine's 32 systems and 9 factions, the committed mechanics baseline's 58 families / 59 successes / 69 attempts, and the codex's 62 milestones, then asserts the README and the in-game GUIDE state those exact numbers (ADR-497). Values come from the sources, so the guard follows the code and only fails when a document drifts. Suite count 228, six gates green.
