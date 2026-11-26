@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795682455.17827,
-    "completed_head": "f782e9e1d4d3f3da35ea1b6475516f5a4b868df6",
-    "completed_tree": "d66775b5006f5f5e9a21cf445f425cd730a417df",
+    "completed_at": 1795684517.8565,
+    "completed_head": "52df4a6d84490497bf79c43615705733a6c1359c",
+    "completed_tree": "d7569909fa1e8a98b992909294720080566ba1dd",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795689654.41226,
+    "lease_until": 1795691709.69735,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "story-promises",
-    "updated_at": 1795682454.41226,
+    "task_id": "map-objectives",
+    "updated_at": 1795684509.69735,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: failing-first retry tests (missing BIND_ATTEMPTS, first-refusal raise) then 3 tests pass in 8ms; ephemeral retries 3x, fixed port once, persistent refusal raises; full 8/8 shards at 222 suites; server change verified under a backend-only UI task; 6/6 gates; ADR-487",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "bind-retry",
-      "timestamp": 1795674245.9058,
-      "timestamp_str": "2026-11-26 09:24:05",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'bind-retry' completed successfully.",
-      "head": "ff355121ed36ea06881581a339cec1b731d10e27",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "bind-retry",
-      "timestamp": 1795674251.84689,
-      "timestamp_str": "2026-11-26 09:24:11"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 82 (the latest-transmission line and the ephemeral bind retry).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One entry covers both changes and their proof",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity for the story-visibility work and the gate reliability fix"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "964bd925d2835f3e77fbf909b7a77e4841b8ff2afbddfaadcde03cef65adea4f",
-      "status": "in_progress",
-      "task_id": "campaign-log-82",
-      "timestamp": 1795674475.79823,
-      "timestamp_str": "2026-11-26 09:27:55",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "story-promises",
       "timestamp": 1795682455.17827,
       "timestamp_str": "2026-11-26 11:40:55"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] The galaxy map badges the act target, the trade tip and contract systems from existing snapshot state, and a SECURITY pill recolours stars by security while faction territory stays the default; static contract test plus real-Edge proof.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A beginner can see where the story, a contract and the best sale are, and where space is dangerous, without opening other tabs",
+        "mitigation": "contract test for the helpers and thresholds, the glyph pin adapted under the task, real-Edge screenshots in both lenses, full suite and gates",
+        "risks": "contract: cockpit canvas drawing and one control; dependency: none; concurrency: none; state: none (lens is a session flag)",
+        "why": "Fun F8: destination choice was guesswork on a 32-system map with no objective badges or security lens, though every value already exists in /api/state"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "26a271d9503a5dad0f629645b12f04b79553c1c9f64030cb5d72ee993348f891",
+      "status": "in_progress",
+      "task_id": "map-objectives",
+      "timestamp": 1795684507.35441,
+      "timestamp_str": "2026-11-26 12:15:07",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] Verified: 4 contract tests; real Edge at 1280x720 and 1440x900 gives STORY on sol, BEST SELL on alpha_centauri, green/amber shades and an active aria-pressed lens with 0 page errors (ui-review/map-lens); UI verify caught the stale glyph pin, adapted under the task; full shards pass; 6/6 gates; ADR-491",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "map-objectives",
+      "timestamp": 1795684509.69735,
+      "timestamp_str": "2026-11-26 12:15:09",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'map-objectives' completed successfully.",
+      "head": "52df4a6d84490497bf79c43615705733a6c1359c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "map-objectives",
+      "timestamp": 1795684517.8565,
+      "timestamp_str": "2026-11-26 12:15:17"
     }
   ],
   "version": 1
