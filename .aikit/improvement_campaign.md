@@ -1271,3 +1271,7 @@ Two story-flow gaps closed. `Engine.story_recap()` now summarises the most recen
 ### Eighty-second pass - the narrative names its speaker, and a loaded machine stops flaking the gate
 
 The COMMS LOG now names the active transmission under the synopsis (callsign, speaker, message) while the full archive keeps the beginner-compaction default, and the story panel's static target badge says the real Act I target instead of ALPHA CENTAURI (ADR-486). The gate itself also got more reliable: a strict check had failed with Windows WinError 10013 while seven shards bound ephemeral ports, so ThreadedHTTPServer now retries an ephemeral bind three times and never retries a fixed port (ADR-487). Both were proved in real Edge and by the sharded suite.
+
+### Eighty-third pass - routine docking and the log become easier to read
+
+The docked target card now carries QUICK REFUEL and QUICK REPAIR, each shown only when it would help and disabled when unaffordable, reusing the existing handlers: a real-Edge click moved fuel 18 to 38 and hull 55 to 80 with matching log lines (ADR-488). The flight log gained ALL / COMBAT / TRADE / STORY / SYSTEM filters derived from each line's existing tag, with the choice remembered across reloads; a seeded real-Edge run shows 5 lines on ALL and 1/1/1/2 per category (ADR-489). The UI verify caught two issues before commit (missing test hooks on the chips, and a hard-coded gold literal), which is the check doing its job.
