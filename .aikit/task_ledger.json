@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795674481.43822,
-    "completed_head": "7152f0cfdcef7ca472e982a7795f8f304484bbca",
-    "completed_tree": "dfe098a36db662c83c8416ad5237fa801878e7e2",
+    "completed_at": 1795678323.49186,
+    "completed_head": "ba5c7cff2c12309c58f4e6f729dd035931ddf9f5",
+    "completed_tree": "558ad02b38c45d8477aa6ff8b595ff5c4bbac73e",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795681678.06858,
+    "lease_until": 1795685518.33058,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-82",
-    "updated_at": 1795674478.06858,
+    "task_id": "quick-dock-service",
+    "updated_at": 1795678318.33058,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,58 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'corrupt-load-message' completed successfully.",
-      "head": "76f7ceeafdcc96b3f47d65482f6897b40f9ef0ed",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "corrupt-load-message",
-      "timestamp": 1795625431.31221,
-      "timestamp_str": "2026-11-25 19:50:31"
-    },
-    {
-      "agent": "kilo:goal",
-      "chore": true,
-      "description": "document the save-list health markers in the guarantees",
-      "phase": "chore",
-      "phase_num": 1,
-      "status": "completed",
-      "task_id": "chore-1795626527",
-      "timestamp": 1795626527.49376,
-      "timestamp_str": "2026-11-25 20:08:47"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: README's power-loss guarantee mentions the save list's UNREADABLE and BACKUP markers, at 39,995 characters.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The guarantee line matches the shipped list",
-        "mitigation": "docs-only commit already made; ledger commit closes the freshness rule",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "ADR-481/482 changed user-visible save behaviour; PRINCIPLE-005 requires the same-commit README update"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c365d7a3739cbefbc4e1eb0ed1a66d616833a81fd9ca7b05a1ce0941fd704c04",
-      "status": "in_progress",
-      "task_id": "readme-save-health",
-      "timestamp": 1795626688.88049,
-      "timestamp_str": "2026-11-25 20:11:28",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -401,6 +349,65 @@
       "task_id": "campaign-log-82",
       "timestamp": 1795674481.43822,
       "timestamp_str": "2026-11-26 09:28:01"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/4] The target card offers QUICK REFUEL and QUICK REPAIR chips at a dock when the tanks are not full or the hull is damaged, reusing the existing /api/refuel and /api/repair handlers, with stable data-testids, affordability guards and a static plus real-Edge proof.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Two clicks less per pit-stop on the surface the player is already looking at; COMMERCE stays the fuller terminal",
+        "mitigation": "static contract test for ids, testids and the dock gating, real-Edge click through refuel and repair with before/after values, full suite and gates",
+        "risks": "contract: cockpit markup and render path only, no engine/REST change; dependency: none; concurrency: none; state: none (reads the existing drydock snapshot)",
+        "why": "Fun F5 in the consolidated analysis: routine pit-stops need select-station, switch tab, find the service row - the most repetitive loop of the first hours. The handlers already exist; only the surface is missing"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "1a8cf534a27015151ef7d96d74c3d67428cc2158625a78fd44d1634e44c9dcd4",
+      "status": "in_progress",
+      "task_id": "quick-dock-service",
+      "timestamp": 1795674778.83266,
+      "timestamp_str": "2026-11-26 09:32:58",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[4/4] Verified: 4 contract tests (failing-first) pass; real Edge at 1280x720 and 1440x900 shows both chips on the docked target card and refuel 18->38 plus repair 55->80 with matching log lines and 0 page errors (ui-review/quick-dock-service); UI verify/finish recorded; full 8/8 shards at 223 suites; 6/6 gates; ADR-488",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "quick-dock-service",
+      "timestamp": 1795678318.33058,
+      "timestamp_str": "2026-11-26 10:31:58",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'quick-dock-service' completed successfully.",
+      "head": "ba5c7cff2c12309c58f4e6f729dd035931ddf9f5",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "quick-dock-service",
+      "timestamp": 1795678323.49186,
+      "timestamp_str": "2026-11-26 10:32:03"
     }
   ],
   "version": 1
