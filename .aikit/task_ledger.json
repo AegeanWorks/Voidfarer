@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795689880.10703,
-    "completed_head": "26cc9730c26e3f2d87876dfa627597af3a836308",
-    "completed_tree": "22545400f0f3f82c0d7e2b47204f86674d7188b3",
+    "completed_at": 1795690534.43896,
+    "completed_head": "1fa3d03d292b4ff0aea1c8060d3d0ebe6e251439",
+    "completed_tree": "176c3020aaa1183820ec4130a867fceb136064a3",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795697078.98312,
+    "lease_until": 1795697730.70595,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-88",
-    "updated_at": 1795689878.98312,
+    "task_id": "fleet-plural-aliases",
+    "updated_at": 1795690530.70595,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[3/3] Verified: 4 contract tests; real Edge at 1280x720 and 1440x900 gives STORY on sol, BEST SELL on alpha_centauri, green/amber shades and an active aria-pressed lens with 0 page errors (ui-review/map-lens); UI verify caught the stale glyph pin, adapted under the task; full shards pass; 6/6 gates; ADR-491",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "map-objectives",
-      "timestamp": 1795684509.69735,
-      "timestamp_str": "2026-11-26 12:15:09",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'map-objectives' completed successfully.",
-      "head": "52df4a6d84490497bf79c43615705733a6c1359c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "map-objectives",
-      "timestamp": 1795684517.8565,
-      "timestamp_str": "2026-11-26 12:15:17"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 85 (honest chapter copy and the galaxy map badges plus security lens).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One entry covers both ADRs and the process correction",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity for the two final story/exploration fixes and the UI-task process note"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ba429eaf0bb067a3ea7a076559259a4edb20d442662e34c038cbf59a9105287d",
-      "status": "in_progress",
-      "task_id": "campaign-log-85",
-      "timestamp": 1795685072.88837,
-      "timestamp_str": "2026-11-26 12:24:32",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-88",
       "timestamp": 1795689880.10703,
       "timestamp_str": "2026-11-26 13:44:40"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] The fleet surface accepts the plurals its help text names: drones, mercenaries and alliances, alongside the escorts fixed in ADR-477; the plural forms route to the existing roster, mercenary list and alliance list.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The help text becomes true; three more documented commands work",
+        "mitigation": "alias coverage test, live replay of the five fleet forms, CLI suites, full shards, gates",
+        "risks": "contract: CLI accepted arguments and three dispatch aliases; dependency: none; concurrency: none; state: none",
+        "why": "A CLI smoke sweep found 'fleet drones' and 'fleet mercenaries' exiting 2 with usage text, while 'fleet' help reads 'drones, escorts, mercenaries and alliances' - the same help-versus-parser drift ADR-477 fixed partially"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "23f76dece5c415c8202f1feb724778ea314e4aef0389635244ec76700f86d6e3",
+      "status": "in_progress",
+      "task_id": "fleet-plural-aliases",
+      "timestamp": 1795690486.65014,
+      "timestamp_str": "2026-11-26 13:54:46",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: alias coverage passes, all five fleet forms exit 0, 87 CLI tests, full shards, 6/6 gates; ADR-494",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "fleet-plural-aliases",
+      "timestamp": 1795690530.70595,
+      "timestamp_str": "2026-11-26 13:55:30",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'fleet-plural-aliases' completed successfully.",
+      "head": "1fa3d03d292b4ff0aea1c8060d3d0ebe6e251439",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "fleet-plural-aliases",
+      "timestamp": 1795690534.43896,
+      "timestamp_str": "2026-11-26 13:55:34"
     }
   ],
   "version": 1
