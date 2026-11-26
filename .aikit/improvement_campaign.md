@@ -1295,3 +1295,7 @@ Fun F3's quick win landed: while talent points are unspent the HUD mastery card 
 ### Eighty-eighth pass - the post-session audit catches one regression
 
 The cockpit audit run after this session's UI work found exactly one problem: the five new log-filter chips sat at 9.28px, under the 12px text floor, while every other metric at 1280x720 was zero. The chips were raised to 12.48px with a pin so they cannot regress, and the audit is now fully clean at 1280x720, 1366x768 and 1920x1080 (ADR-493). The codebase map was refreshed afterwards, which the guidelines gate had flagged.
+
+### Eighty-ninth pass - the help-versus-parser drift class is closed
+
+A final CLI sweep found the old drift in three more places, all fixed: the fleet help names drones, mercenaries and alliances (now accepted, the first routing to the existing drone roster), the ai help names diplomacy and alliances (mapped to hail and ally), and the intel and fitting docstrings name wars and hulls (mapped to war and chassis). The alias coverage test now guards six choices-restricted surfaces with 18 documented examples, and live runs of every word succeed while an invented word still refuses with guidance (ADR-494, ADR-495, ADR-496). Suite count 227, all six gates green.
