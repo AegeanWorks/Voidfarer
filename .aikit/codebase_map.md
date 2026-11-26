@@ -9,8 +9,8 @@
 - **Total Python Modules**: `294`
 - **Total Classes**: `674`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3689`
-- **Total Source Lines**: `79080`
+- **Total Class Methods**: `3690`
+- **Total Source Lines**: `79086`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`294` module(s))
@@ -3457,7 +3457,7 @@
 ### [`tests/test_log_filters.py`](tests/test_log_filters.py)
 > *The flight log can be filtered by thread (ADR-489).*
 
-**Size**: `48` lines
+**Size**: `54` lines
 
 **Classes:**
 - `class FlightLogFilterTest`
@@ -3466,6 +3466,7 @@
   - Method `.test_each_line_gets_a_category_from_its_tag()`
   - Method `.test_the_filter_hides_non_matching_lines_and_persists()`
   - Method `.test_the_chips_are_styled_with_a_focus_ring()`
+  - Method `.test_the_chips_clear_the_text_floor()`
 
 ---
 
