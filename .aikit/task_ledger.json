@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795688835.48818,
-    "completed_head": "42eca4cc54dfff58ef77b7fbdd31e8dc1541074c",
-    "completed_tree": "7e147a7d5cd4d340dcaf58dc7e1743952b67c694",
+    "completed_at": 1795689723.82573,
+    "completed_head": "90243093bd659edafe6c8a1bbdab16f699ed114e",
+    "completed_tree": "2ef6121a1f6e8fde6500fbfaf66d25b6cf132608",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795696034.56355,
+    "lease_until": 1795696922.07941,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-87",
-    "updated_at": 1795688834.56355,
+    "task_id": "log-chip-legibility",
+    "updated_at": 1795689722.07941,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records the four-stage release proof; docs committed; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-84",
-      "timestamp": 1795681073.54373,
-      "timestamp_str": "2026-11-26 11:17:53",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-84' completed successfully.",
-      "head": "a468e9587bf21be6f9db550c4d3d4f5a2b2ebc96",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-84",
-      "timestamp": 1795681074.58809,
-      "timestamp_str": "2026-11-26 11:17:54"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Two chapter outcomes that promised unimplemented world change now state what the mechanics deliver (standing-based favourable dealing, the Sentinel Matrix relic, shipyard access), with every test that pinned the old wording updated.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The fiction stops overclaiming; players can trust later text; no balance or design change",
-        "mitigation": "check every promise against the engine first (standing discount, credits, relics, void storms), then update the copy and the five test references; run story, settings and the full suite",
-        "risks": "contract: narrative copy and the tests pinning it only; dependency: none; concurrency: none; state: none",
-        "why": "Story F5: Act I claimed patrol corvettes improving system security and Act III's seal claimed an era of fortified defense, while neither flag changes security (core systems are already at 1.0) and every other promise was verified as real"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "546abd458e39247c9040c539889a9c4cbb8089d04809a9155013db09ce181593",
-      "status": "in_progress",
-      "task_id": "story-promises",
-      "timestamp": 1795682451.93575,
-      "timestamp_str": "2026-11-26 11:40:51",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-87",
       "timestamp": 1795688835.48818,
       "timestamp_str": "2026-11-26 13:27:15"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] The flight-log filter chips sit at 12.5px instead of 9.3px, clearing the audit's 12px text floor without changing the row height or the panel layout; static pin plus a three-viewport audit.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Readable chips and a clean audit at 1280x720, 1366x768 and 1920x1080",
+        "mitigation": "static font-size pin, audits at three viewports, full suite and gates",
+        "risks": "contract: cockpit CSS plus one test assertion; dependency: none; concurrency: none; state: none",
+        "why": "The post-session cockpit audit reported tiny 5 - exactly the five filter chips at 9.28px - after the log-filter work; every other metric was 0"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "00da07e3df858f4cbfcd9644617d1a977f8345f5a0f5857d8c0835bddaa2e937",
+      "status": "in_progress",
+      "task_id": "log-chip-legibility",
+      "timestamp": 1795689309.66148,
+      "timestamp_str": "2026-11-26 13:35:09",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: audits report all-zero at 1280x720, 1366x768 and 1920x1080; 6 log-filter tests; UI verify/finish recorded; full shards; 6/6 gates; ADR-493",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "log-chip-legibility",
+      "timestamp": 1795689722.07941,
+      "timestamp_str": "2026-11-26 13:42:02",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'log-chip-legibility' completed successfully.",
+      "head": "90243093bd659edafe6c8a1bbdab16f699ed114e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "log-chip-legibility",
+      "timestamp": 1795689723.82573,
+      "timestamp_str": "2026-11-26 13:42:03"
     }
   ],
   "version": 1
