@@ -123,7 +123,28 @@ def tick_interval(speed: float) -> float:
 
 class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
     """Multi-threaded HTTP server handling concurrent HUD telemetry requests."""
+
     daemon_threads = True
+    # Windows can refuse an ephemeral bind with WSAEACCES (10013) when many shards bind
+    # sockets at once. A zero port can pick another one, so it is worth retrying; a
+    # fixed port cannot be freed by retrying, which is why it gets a single attempt.
+    BIND_ATTEMPTS = 3
+    BIND_RETRY_SECONDS = 0.05
+
+    def __init__(self, server_address, RequestHandlerClass, bind_and_activate=True):
+        attempts = self.BIND_ATTEMPTS if int(server_address[1]) == 0 else 1
+        for attempt in range(1, attempts + 1):
+            try:
+                super().__init__(server_address, RequestHandlerClass, bind_and_activate)
+                return
+            except PermissionError:
+                # Drop the half-open listening socket before retrying with a fresh one.
+                sock = getattr(self, "socket", None)
+                if sock is not None:
+                    sock.close()
+                if attempt == attempts:
+                    raise
+                time.sleep(self.BIND_RETRY_SECONDS)
 
 
 class VoidFarerHandler(BaseHTTPRequestHandler):

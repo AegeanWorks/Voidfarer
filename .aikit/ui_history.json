@@ -3644,5 +3644,45 @@
     "surface": "cockpit",
     "surface_digest": "2ad245a397e4b4ef8158d583859086aacebbc9f3f8c48bac48bf4e0170a1f146",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_server_bind_retry.py",
+        "reason": "pins the ephemeral bind retry this task adds"
+      }
+    ],
+    "baseline_commit": "b68d7f59f0e362bcf3b431c319349c8a52f43e8c",
+    "baseline_digest": "2ad245a397e4b4ef8158d583859086aacebbc9f3f8c48bac48bf4e0170a1f146",
+    "changed_paths": [
+      "voidfarer/server.py"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "06612c14a228df3dc43fec62f462a486d4fb0db58f9a72bfcf4c080bc9802bf9",
+    "final_snapshot_entries": 1407,
+    "finished_at": 1795674023.93991,
+    "mode": "backend",
+    "no_visual_reason": "server bind retry only; no visual path changed",
+    "review": {
+      "reviewed_at": 1795674023.92755,
+      "reviewer": "",
+      "scoped_digest": "dafc4bebe6256e2c82dcd1c1459b4e53780ed9c0f47bab1a9c5ef0f2c4e2a880",
+      "scoped_paths": [
+        "voidfarer/server.py"
+      ],
+      "snapshot_digest": "06612c14a228df3dc43fec62f462a486d4fb0db58f9a72bfcf4c080bc9802bf9",
+      "snapshot_entries": 1407,
+      "surface": "cockpit",
+      "surface_digest": "fea01390c8c690a5837a3376a95fcbd0e0418da6c46aaced48766824da11b094",
+      "visual": false
+    },
+    "reviewer": "",
+    "schema": 1,
+    "started_at": 1795673691.03897,
+    "strikes": 1,
+    "surface": "cockpit",
+    "surface_digest": "fea01390c8c690a5837a3376a95fcbd0e0418da6c46aaced48766824da11b094",
+    "visual_change": false
   }
 ]
