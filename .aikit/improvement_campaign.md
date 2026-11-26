@@ -1287,3 +1287,7 @@ Two of the last story and exploration findings closed. Every chapter outcome pro
 ### Eighty-sixth pass - the session closes on a green release proof
 
 Final verification of everything this session changed: the four-stage release proof passes (180-step campaign 58/59/10 against baseline, 2,000-step lifecycle 103/99/22 against its own, widened fuzz 2,000 actions over two seeds with 805 succeeded and 20 save/load round trips, API type sweep 600 requests across 124 routes with 0 server errors), and a fresh 6,000-step segmented endurance run (seed 11, 12 x 500) reports 0 errors and 0 save/reload drifts across 101 mechanic families. Six project gates green, tree clean. Remaining work in the reports is owner-scoped design (tiered tab unlock, New Game+, anomaly chains, multi-room salvage), not defects.
+
+### Eighty-seventh pass - the mastery number leads somewhere
+
+Fun F3's quick win landed: while talent points are unspent the HUD mastery card is a labelled, keyboard-reachable button that opens the SKILLS terminal (and inherits the tab's lock explanation), and with no points it stays an inert group outside the tab order. Two real-Edge runs prove both states; the native AIKit library was stale against rust/ for the UI commands, so AIKIT_ALLOW_STALE_NATIVE=1 was used and no Rust source was touched (ADR-492). The suite count is now 226 and all six gates pass.
