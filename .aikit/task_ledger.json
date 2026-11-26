@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795678323.49186,
-    "completed_head": "ba5c7cff2c12309c58f4e6f729dd035931ddf9f5",
-    "completed_tree": "558ad02b38c45d8477aa6ff8b595ff5c4bbac73e",
+    "completed_at": 1795680517.37908,
+    "completed_head": "94c0ab9e972376d989516b66b7207ed66b63f858",
+    "completed_tree": "2e5c31486ce72d9970813d49cdc5f8767ebad831",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795685518.33058,
+    "lease_until": 1795687714.73617,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "quick-dock-service",
-    "updated_at": 1795678318.33058,
+    "task_id": "log-filters",
+    "updated_at": 1795680514.73617,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] README committed; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "readme-save-health",
-      "timestamp": 1795626689.9558,
-      "timestamp_str": "2026-11-25 20:11:29",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'readme-save-health' completed successfully.",
-      "head": "04469bbb0b3ab64471b9c3d425838f6842f59106",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "readme-save-health",
-      "timestamp": 1795626690.69797,
-      "timestamp_str": "2026-11-25 20:11:30"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/4] After a chapter resolves, the engine exposes a story_recap payload (act title, choice, outcome, alignment, credits, relic, next act and target) that the CLI prints as LAST DECISION and the cockpit shows as a dismissible ACT RECAP card; unresolved choices are never summarised.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The decision and its consequences are reflected back before the next objective; pure presentation over persisted state, no gameplay change",
-        "mitigation": "failing-first engine, CLI and cockpit tests; real-Edge review at 390/768/1440 with dismissal and reload; full suite and gates",
-        "risks": "contract: additive snapshot key story_recap, CLI text and cockpit markup; dependency: none; concurrency: none; state: dismissal is a browser-local key per chapter index, no save-schema change",
-        "why": "Story F8 in the consolidated analysis: each act swaps in the next objective with no beat that names what the player chose and what it cost, so the emotional payoff is one log line"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "19df9d6ff6b420bc5412f4e2a967e9a23c9c7ff65e1cf40dfcba8b28d362a8fb",
-      "status": "in_progress",
-      "task_id": "act-recap",
-      "timestamp": 1795635572.54655,
-      "timestamp_str": "2026-11-25 22:39:32",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "quick-dock-service",
       "timestamp": 1795678323.49186,
       "timestamp_str": "2026-11-26 10:32:03"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/3] The flight log gains a filter row (ALL / COMBAT / TRADE / STORY / SYSTEM) that shows only matching lines, remembers the choice in a browser-local key, and always keeps ALL selected by default.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A player can watch just combat or just the market while learning; no engine or log-format change, as the category is derived from the tag already rendered",
+        "mitigation": "static contract test for the chips and the category mapping, real-Edge filtering check across categories, full suite and gates",
+        "risks": "contract: cockpit markup, render path and CSS only; dependency: none; concurrency: none; state: filter is a browser-local key",
+        "why": "Fun F6 in the consolidated analysis: the ten-line log is the main feedback channel, yet combat rolls, market fills, faction war chatter and payroll share it with no way to follow one thread; the causal feedback that makes systems feel responsive gets buried"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ed291fdd7c29d634e9daf9d1421d9592c3dcc0297d7105a43f101be2019f7307",
+      "status": "in_progress",
+      "task_id": "log-filters",
+      "timestamp": 1795678430.60475,
+      "timestamp_str": "2026-11-26 10:33:50",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[3/3] Verified: 5 contract tests; real Edge at 1280x720 and 1440x900 filters to 1/1/1/2 lines per category with ALL at 5, chips 24px, COMBAT selection survives a reload; UI verify caught a missing testid hook and a hex literal, both fixed; UI verify/finish recorded; full 8/8 shards at 224 suites; 6/6 gates; ADR-489",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "log-filters",
+      "timestamp": 1795680514.73617,
+      "timestamp_str": "2026-11-26 11:08:34",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'log-filters' completed successfully.",
+      "head": "94c0ab9e972376d989516b66b7207ed66b63f858",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "log-filters",
+      "timestamp": 1795680517.37908,
+      "timestamp_str": "2026-11-26 11:08:37"
     }
   ],
   "version": 1
