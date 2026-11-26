@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `294`
-- **Total Classes**: `674`
+- **Total Python Modules**: `295`
+- **Total Classes**: `675`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3690`
-- **Total Source Lines**: `79100`
+- **Total Class Methods**: `3692`
+- **Total Source Lines**: `79148`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`294` module(s))
+- **Indexed**: python (`295` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -5425,6 +5425,16 @@
 
 ---
 
+### [`tests/test_surface_plurals.py`](tests/test_surface_plurals.py)
+**Size**: `40` lines
+
+**Classes:**
+- `class SurfacePluralAliasTest`
+  - Method `.test_plural_category_words_work()`
+  - Method `.test_an_unknown_word_still_refuses()`
+
+---
+
 ### [`tests/test_survey_revisit.py`](tests/test_survey_revisit.py)
 > *A survey sweep revisits unfinished neighbours instead of quitting (ADR-456).*
 
@@ -6485,7 +6495,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5022` lines
+**Size**: `5030` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*

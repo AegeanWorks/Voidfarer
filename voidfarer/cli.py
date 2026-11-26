@@ -670,6 +670,9 @@ def cmd_fitting(engine: SimulationEngine, storage: StorageManager, parts: list[s
     """One ship-fitting surface: upgrades, structural modules, weapons and hulls."""
     args = [part for part in parts[1:] if part]
     action = args[0].lower() if args else "status"
+    # The docstring says "hulls"; chassis is the category id (ADR-496).
+    if action == "hulls":
+        action = "chassis"
     report = fitting_report(engine.state)
 
     if action in FITTING_CATEGORIES:
@@ -693,6 +696,8 @@ def cmd_fitting(engine: SimulationEngine, storage: StorageManager, parts: list[s
             print(f"{RED}Usage:{RESET} fitting {action} <category> <item-or-slot>")
             return 1
         category, item = args[1].lower(), args[2]
+        if category == "hulls":
+            category = "chassis"
         if category not in FITTING_CATEGORIES:
             print(f"{RED}Unknown fitting category '{category}'.{RESET}")
             return 1
@@ -1026,6 +1031,9 @@ def cmd_intel(engine: SimulationEngine, storage: StorageManager, parts: list[str
     """One intel surface: chart, economy, factions, wars and corporations."""
     args = [part for part in parts[1:] if part]
     action = args[0].lower() if args else "status"
+    # The docstring and status line say "wars", so accept the plural (ADR-496).
+    if action == "wars":
+        action = "war"
     if action in ("scan", "war_support"):
         if action == "scan":
             ok, message = intel_action(engine, "scan")
