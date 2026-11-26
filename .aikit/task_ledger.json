@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795680683.59428,
-    "completed_head": "804c1b53f870b3bc194976753be435660811ee94",
-    "completed_tree": "94251f5b8067114dde8398469bf5fb82def78a0e",
+    "completed_at": 1795681074.58809,
+    "completed_head": "a468e9587bf21be6f9db550c4d3d4f5a2b2ebc96",
+    "completed_tree": "9fb44c0b06597f07a23acde8713c64875e8e0c39",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795687882.78871,
+    "lease_until": 1795688273.54373,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-83",
-    "updated_at": 1795680682.78871,
+    "task_id": "campaign-log-84",
+    "updated_at": 1795681073.54373,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records pass 81; docs committed as the preceding commit; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-81",
-      "timestamp": 1795637416.44664,
-      "timestamp_str": "2026-11-25 23:10:16",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-81' completed successfully.",
-      "head": "ec06afd4c1dc1be0799583ab4e844da7545164a6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-81",
-      "timestamp": 1795637417.11182,
-      "timestamp_str": "2026-11-25 23:10:17"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] The COMMS LOG story panel shows the current transmission stream by default (the HIDE COMMS STREAM toggle can collapse it) and the static target placeholder says the real Act I target (SOL) instead of ALPHA CENTAURI, with static tests and a real-Edge check.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A new player sees who is talking without discovering a disclosure; the badge never shows a wrong system; no save or engine change",
-        "mitigation": "static cockpit test for the open default and the SOL placeholder, real-Edge check that the first transmission is visible without clicking and collapse still works, full suite and gates",
-        "risks": "contract: cockpit markup only; dependency: none; concurrency: none; state: none; collapsing still works through the existing toggle",
-        "why": "Story F6 in the consolidated analysis: the narrative is the hardest system to find - the current transmission sits behind SHOW COMMS STREAM (hidden default) and the initial target badge is a stale placeholder until renderStory runs. Fun F1's always-visible objective strip (ADR-471) closed the objective half; this closes the transmission half"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "96434c65a7213ba0fd776fa3d4859c6fffb84ba4f8baa8de611dd7799b01d6b7",
-      "status": "in_progress",
-      "task_id": "story-visible-comms",
-      "timestamp": 1795637706.50207,
-      "timestamp_str": "2026-11-25 23:15:06",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-83",
       "timestamp": 1795680683.59428,
       "timestamp_str": "2026-11-26 11:11:23"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 84 (the four-stage release proof passing on the current tree).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A later change has a recorded baseline to beat",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity: the release proof result belongs in the log with the numbers"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "5d028212de2bfd6118492fcc4cf1c85827d6903f768d2f509b065feb95faac22",
+      "status": "in_progress",
+      "task_id": "campaign-log-84",
+      "timestamp": 1795681037.54256,
+      "timestamp_str": "2026-11-26 11:17:17",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records the four-stage release proof; docs committed; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-84",
+      "timestamp": 1795681073.54373,
+      "timestamp_str": "2026-11-26 11:17:53",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-84' completed successfully.",
+      "head": "a468e9587bf21be6f9db550c4d3d4f5a2b2ebc96",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-84",
+      "timestamp": 1795681074.58809,
+      "timestamp_str": "2026-11-26 11:17:54"
     }
   ],
   "version": 1
