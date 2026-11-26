@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795692717.95909,
-    "completed_head": "09b39b4575b7715d5000d8eebe0291ce23d9a22d",
-    "completed_tree": "a79fa91ff9d973d5f6f6d4938ce87e8359fb9736",
+    "completed_at": 1795692904.44337,
+    "completed_head": "be056b3d6133dbb749356f4697af2fffbef57681",
+    "completed_tree": "95a8bd4584ef9970fc602d3d4604b40232f5604d",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795699916.24154,
+    "lease_until": 1795700103.5017,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "surface-plurals",
-    "updated_at": 1795692716.24154,
+    "task_id": "campaign-log-89",
+    "updated_at": 1795692903.5017,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[3/3] Verified: 4 contract tests; two real-Edge runs prove the 3-point card is a labelled button whose click opens SKILLS and the 0-point card stays a group with tabindex -1 and no action, 0 page errors; UI verify/finish recorded (native lib stale, AIKIT_ALLOW_STALE_NATIVE used); full shards at 226 suites; 6/6 gates; ADR-492",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "mastery-points-link",
-      "timestamp": 1795688696.1013,
-      "timestamp_str": "2026-11-26 13:24:56",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'mastery-points-link' completed successfully.",
-      "head": "e4d6e84d012aea407db7cff1eb7ed0e259efbdf3",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "mastery-points-link",
-      "timestamp": 1795688699.08745,
-      "timestamp_str": "2026-11-26 13:24:59"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 87 (the mastery talent shortcut).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One entry covers the change and the stale-native note",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity for the last quick win from the fun report"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "31e21330567a869efdf3e4375813a180c3df04206cf68ff3435b527df92a5eb1",
-      "status": "in_progress",
-      "task_id": "campaign-log-87",
-      "timestamp": 1795688820.89185,
-      "timestamp_str": "2026-11-26 13:27:00",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "surface-plurals",
       "timestamp": 1795692717.95909,
       "timestamp_str": "2026-11-26 14:31:57"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 89 (the CLI help-versus-parser drift class closed across fleet, ai, intel and fitting).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One entry covers the whole drift class and the guard",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity: the sweep result and the three fixes belong in the log"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "f67640a1a0b1a46b3359892cba5f40c9687d15dd823e2d41ba06ad2e2e7b7efa",
+      "status": "in_progress",
+      "task_id": "campaign-log-89",
+      "timestamp": 1795692826.11623,
+      "timestamp_str": "2026-11-26 14:33:46",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 89; docs committed; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-89",
+      "timestamp": 1795692903.5017,
+      "timestamp_str": "2026-11-26 14:35:03",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-89' completed successfully.",
+      "head": "be056b3d6133dbb749356f4697af2fffbef57681",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-89",
+      "timestamp": 1795692904.44337,
+      "timestamp_str": "2026-11-26 14:35:04"
     }
   ],
   "version": 1
