@@ -1275,3 +1275,7 @@ The COMMS LOG now names the active transmission under the synopsis (callsign, sp
 ### Eighty-third pass - routine docking and the log become easier to read
 
 The docked target card now carries QUICK REFUEL and QUICK REPAIR, each shown only when it would help and disabled when unaffordable, reusing the existing handlers: a real-Edge click moved fuel 18 to 38 and hull 55 to 80 with matching log lines (ADR-488). The flight log gained ALL / COMBAT / TRADE / STORY / SYSTEM filters derived from each line's existing tag, with the choice remembered across reloads; a seeded real-Edge run shows 5 lines on ALL and 1/1/1/2 per category (ADR-489). The UI verify caught two issues before commit (missing test hooks on the chips, and a hard-coded gold literal), which is the check doing its job.
+
+### Eighty-fourth pass - the full release proof after the session's changes
+
+The opt-in four-stage release proof passes on the tree these passes produced: the 180-step campaign still matches its baseline (58 families / 59 successes / 10 refusals), the 2,000-step lifecycle campaign matches its own (103 / 99 / 22), the widened fuzz runs 2,000 actions over two seeds (805 succeeded, 1,195 refused, 20 save/load round trips), and the API type sweep answers 600 adversarial requests across 124 routes with 0 server errors. Nothing needed fixing; this is the evidence hook that a later change can be measured against.
