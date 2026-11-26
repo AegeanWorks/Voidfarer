@@ -1539,6 +1539,9 @@ def cmd_fleet(engine: SimulationEngine, storage: StorageManager, parts: list[str
         return 0
 
     sub = parts[1].lower()
+    if sub == "drones":
+        # The bare command already prints the drone roster, so the plural does the same.
+        return cmd_fleet(engine, storage, ["fleet"])
     if sub in ("overview", "report"):
         report = fleet_report(engine.state)
         counts = report["counts"]
@@ -1564,7 +1567,7 @@ def cmd_fleet(engine: SimulationEngine, storage: StorageManager, parts: list[str
                 print(f"  {GREEN}{captain['name']:<24}{RESET} ally (trust {captain['trust']})")
         print(f"{DIM}Inspect: fleet mercs | fleet allies | fleet ships{RESET}")
         return 0
-    if sub == "mercs":
+    if sub in ("mercs", "mercenaries"):
         report = fleet_report(engine.state)
         print(f"\n{BOLD}{CYAN}=== MERCENARY CONTRACTS ==={RESET}")
         for merc in report["mercenaries"]:
@@ -1572,7 +1575,7 @@ def cmd_fleet(engine: SimulationEngine, storage: StorageManager, parts: list[str
             print(f"  {merc['id']:<16} {merc['name']:<20} {status:<12} {DIM}{merc['description']}{RESET}")
         print(f"{DIM}Hire: fleet hire <merc_id>{RESET}")
         return 0
-    if sub == "allies":
+    if sub in ("allies", "alliances"):
         report = fleet_report(engine.state)
         print(f"\n{BOLD}{CYAN}=== ALLIANCES ==={RESET}")
         print("  Allies:", ", ".join(report["alliances"]["allies"]) or "none")
@@ -4230,7 +4233,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         "mercs", "allies", "hire", "dismiss", "refit", "refit_damaged", "ally",
         # Long-form and short aliases the handler already accepts; listing them here
         # keeps argparse from rejecting a command the dispatcher would run (ADR-477).
+        # The help text names drones, escorts, mercenaries and alliances, so the
+        # plurals must work (ADR-494).
         "report", "escorts", "manager", "recruit_escort", "train_escort",
+        "drones", "mercenaries", "alliances",
         "assign_captain", "recall", "squadron", "repair_ships", "decommission",
         "sell", "collect",
     ])

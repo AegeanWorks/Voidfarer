@@ -10,7 +10,7 @@
 - **Total Classes**: `674`
 - **Total Top-Level Functions**: `632`
 - **Total Class Methods**: `3690`
-- **Total Source Lines**: `79086`
+- **Total Source Lines**: `79092`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`294` module(s))
@@ -6485,7 +6485,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5011` lines
+**Size**: `5017` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
