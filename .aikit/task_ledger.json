@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795680517.37908,
-    "completed_head": "94c0ab9e972376d989516b66b7207ed66b63f858",
-    "completed_tree": "2e5c31486ce72d9970813d49cdc5f8767ebad831",
+    "completed_at": 1795680683.59428,
+    "completed_head": "804c1b53f870b3bc194976753be435660811ee94",
+    "completed_tree": "94251f5b8067114dde8398469bf5fb82def78a0e",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795687714.73617,
+    "lease_until": 1795687882.78871,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "log-filters",
-    "updated_at": 1795680514.73617,
+    "task_id": "campaign-log-83",
+    "updated_at": 1795680682.78871,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[4/4] Verified: engine recap payload + CLI LAST DECISION (failing-first then 117 story/CLI tests); cockpit card with local dismissal (341 cockpit tests); real Edge 768/1280/1440 shows the card, DISMISS hides it, reload keeps it hidden, no horizontal overflow; 390 is out of the desktop-only cockpit scope (pre-existing off-screen column); full 8/8 shards; 6/6 gates; ADR-484 backend, ADR-485 cockpit",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "act-recap",
-      "timestamp": 1795637286.24853,
-      "timestamp_str": "2026-11-25 23:08:06",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'act-recap' completed successfully.",
-      "head": "8be7703bc59ccff88abf85574e3b6b0b7d7babef",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "act-recap",
-      "timestamp": 1795637288.29592,
-      "timestamp_str": "2026-11-25 23:08:08"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 81 (the act recap and the corrupt-slot load message).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One entry covers both the recap payload/card and the CORRUPT load answer",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity for the story-flow beats and the save-diagnostic wording"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "552bd96ab54dd47e7a721e5b6d82235d91a39eda62e2b6aa17be6c62c171be31",
-      "status": "in_progress",
-      "task_id": "campaign-log-81",
-      "timestamp": 1795637414.16838,
-      "timestamp_str": "2026-11-25 23:10:14",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "log-filters",
       "timestamp": 1795680517.37908,
       "timestamp_str": "2026-11-26 11:08:37"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 83 (quick dock service and flight-log filters).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One entry covers both and the verify catch",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity for two onboarding/economy-of-clicks improvements"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d8ee2d3a4bbf71a1ea1e7d59921d9c2599b67da54c93f1e71758036b42604914",
+      "status": "in_progress",
+      "task_id": "campaign-log-83",
+      "timestamp": 1795680680.5243,
+      "timestamp_str": "2026-11-26 11:11:20",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records pass 83; docs committed; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-83",
+      "timestamp": 1795680682.78871,
+      "timestamp_str": "2026-11-26 11:11:22",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-83' completed successfully.",
+      "head": "804c1b53f870b3bc194976753be435660811ee94",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-83",
+      "timestamp": 1795680683.59428,
+      "timestamp_str": "2026-11-26 11:11:23"
     }
   ],
   "version": 1
