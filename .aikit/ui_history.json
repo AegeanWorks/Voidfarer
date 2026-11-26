@@ -3770,5 +3770,35 @@
     "surface": "cockpit",
     "surface_digest": "d8ff7564a45718ba5c08a78ef0f9e477037267103b3b80916ee3dc1b5d358205",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "43df7dcc4edd28bb793be5915401a8aee2111d22",
+    "baseline_digest": "ebfe247e5c4de184ebcccd0fc5d5e351c9e11e1d5b2f4cfa98dc1a320262ffa7",
+    "changed_paths": [],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "3e71ceadffdc724bd2cc89278843c4e2c88657d7fd0993597f58050c49901b14",
+    "final_snapshot_entries": 1425,
+    "finished_at": 1795684863.67186,
+    "mode": "visual",
+    "no_change_reason": "the map badges and security lens landed in 2a7dd45; real-Edge proof recorded (STORY on sol, BEST SELL on alpha_centauri, green/amber shades, aria-pressed lens, 0 page errors)",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795684863.67185,
+      "reviewer": "kilo:goal (real Edge 1280x720 and 1440x900)",
+      "snapshot_digest": "3e71ceadffdc724bd2cc89278843c4e2c88657d7fd0993597f58050c49901b14",
+      "snapshot_entries": 1425,
+      "surface": "cockpit",
+      "surface_digest": "ebfe247e5c4de184ebcccd0fc5d5e351c9e11e1d5b2f4cfa98dc1a320262ffa7",
+      "visual": true
+    },
+    "reviewer": "kilo:goal (real Edge 1280x720 and 1440x900)",
+    "schema": 1,
+    "started_at": 1795684751.70019,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "ebfe247e5c4de184ebcccd0fc5d5e351c9e11e1d5b2f4cfa98dc1a320262ffa7",
+    "visual_change": true
   }
 ]
