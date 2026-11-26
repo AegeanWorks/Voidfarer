@@ -1291,3 +1291,7 @@ Final verification of everything this session changed: the four-stage release pr
 ### Eighty-seventh pass - the mastery number leads somewhere
 
 Fun F3's quick win landed: while talent points are unspent the HUD mastery card is a labelled, keyboard-reachable button that opens the SKILLS terminal (and inherits the tab's lock explanation), and with no points it stays an inert group outside the tab order. Two real-Edge runs prove both states; the native AIKit library was stale against rust/ for the UI commands, so AIKIT_ALLOW_STALE_NATIVE=1 was used and no Rust source was touched (ADR-492). The suite count is now 226 and all six gates pass.
+
+### Eighty-eighth pass - the post-session audit catches one regression
+
+The cockpit audit run after this session's UI work found exactly one problem: the five new log-filter chips sat at 9.28px, under the 12px text floor, while every other metric at 1280x720 was zero. The chips were raised to 12.48px with a pin so they cannot regress, and the audit is now fully clean at 1280x720, 1366x768 and 1920x1080 (ADR-493). The codebase map was refreshed afterwards, which the guidelines gate had flagged.
