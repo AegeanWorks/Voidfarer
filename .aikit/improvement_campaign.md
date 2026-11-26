@@ -1267,3 +1267,7 @@ ADR-470 surfaced recovery at load time, but a slot whose primary and backup were
 ### Eighty-first pass - resolved acts leave a recap, and a corrupt slot says so on load
 
 Two story-flow gaps closed. `Engine.story_recap()` now summarises the most recently resolved chapter (act title, chosen text, outcome, alignment, credits, relic and the next act or ending), the CLI prints it as LAST DECISION and the cockpit renders a dismissible ACT RECAP card whose browser-local dismissal survives a reload (ADR-484, ADR-485). Only resolved chapters are summarised, so the choice card stays outcome-free. Separately, a load attempt against a slot whose primary and backup both failed to parse now answers CORRUPT with the quarantined filename instead of "No save found", in both the CLI and `POST /api/load` (ADR-483), matching the UNREADABLE row ADR-481 added to the list.
+
+### Eighty-second pass - the narrative names its speaker, and a loaded machine stops flaking the gate
+
+The COMMS LOG now names the active transmission under the synopsis (callsign, speaker, message) while the full archive keeps the beginner-compaction default, and the story panel's static target badge says the real Act I target instead of ALPHA CENTAURI (ADR-486). The gate itself also got more reliable: a strict check had failed with Windows WinError 10013 while seven shards bound ephemeral ports, so ThreadedHTTPServer now retries an ephemeral bind three times and never retries a fixed port (ADR-487). Both were proved in real Edge and by the sharded suite.
