@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795693595.01005,
-    "completed_head": "ec37440dd63fdd2ef1073834334501aec915fa8d",
-    "completed_tree": "773d6321cd445656c37d41b3d6eb775a890713cb",
+    "completed_at": 1795696183.39402,
+    "completed_head": "253eccb109fb56347f5e08af332c6279a41f8159",
+    "completed_tree": "a940119912b33cf8e7743d8b6412a0bde507ff1f",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795700793.3864,
+    "lease_until": 1795703382.31218,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "campaign-log-90",
-    "updated_at": 1795693593.3864,
+    "task_id": "campaign-log-91",
+    "updated_at": 1795696182.31218,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records pass 88; docs committed; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-88",
-      "timestamp": 1795689878.98312,
-      "timestamp_str": "2026-11-26 13:44:38",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-88' completed successfully.",
-      "head": "26cc9730c26e3f2d87876dfa627597af3a836308",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-88",
-      "timestamp": 1795689880.10703,
-      "timestamp_str": "2026-11-26 13:44:40"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] The fleet surface accepts the plurals its help text names: drones, mercenaries and alliances, alongside the escorts fixed in ADR-477; the plural forms route to the existing roster, mercenary list and alliance list.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The help text becomes true; three more documented commands work",
-        "mitigation": "alias coverage test, live replay of the five fleet forms, CLI suites, full shards, gates",
-        "risks": "contract: CLI accepted arguments and three dispatch aliases; dependency: none; concurrency: none; state: none",
-        "why": "A CLI smoke sweep found 'fleet drones' and 'fleet mercenaries' exiting 2 with usage text, while 'fleet' help reads 'drones, escorts, mercenaries and alliances' - the same help-versus-parser drift ADR-477 fixed partially"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "23f76dece5c415c8202f1feb724778ea314e4aef0389635244ec76700f86d6e3",
-      "status": "in_progress",
-      "task_id": "fleet-plural-aliases",
-      "timestamp": 1795690486.65014,
-      "timestamp_str": "2026-11-26 13:54:46",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "campaign-log-90",
       "timestamp": 1795693595.01005,
       "timestamp_str": "2026-11-26 14:46:35"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/1] Track B: record pass 91 (closing verification via the shipped gate and sweep tools, the owner-scoped remainder, and the polled-payload measurement).",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The next session knows what is done, what is owner-scoped, and what the payload measurement suggests",
+        "mitigation": "docs-only change; strict check after the ledger commit",
+        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
+        "why": "Continuity: the closing evidence and the explicit remainder belong in the log so the next session starts oriented"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "26c97cc2e736b9183aa83c84935be40ba804e64d62eb76633451622c2347bd42",
+      "status": "in_progress",
+      "task_id": "campaign-log-91",
+      "timestamp": 1795696148.02615,
+      "timestamp_str": "2026-11-26 15:29:08",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[1/1] Campaign log records the closing verification; docs committed; checklists: passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "campaign-log-91",
+      "timestamp": 1795696182.31218,
+      "timestamp_str": "2026-11-26 15:29:42",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'campaign-log-91' completed successfully.",
+      "head": "253eccb109fb56347f5e08af332c6279a41f8159",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "campaign-log-91",
+      "timestamp": 1795696183.39402,
+      "timestamp_str": "2026-11-26 15:29:43"
     }
   ],
   "version": 1
