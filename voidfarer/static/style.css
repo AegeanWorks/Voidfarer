@@ -11438,3 +11438,18 @@ body.cockpit-theme .nav-panel > .panel-header {
     outline: 1px solid var(--console-gold);
     outline-offset: 1px;
 }
+
+/* A mastery card with unspent talent points is a shortcut, so it must read as one
+   and be reachable by keyboard (ADR-492). */
+.mastery-card.has-talent-points {
+    cursor: pointer;
+}
+
+.mastery-card.has-talent-points:focus-visible {
+    outline: 1px solid var(--console-gold);
+    outline-offset: 2px;
+}
+
+.mastery-card.has-talent-points .vital-subtext {
+    color: var(--console-gold-bright);
+}

@@ -1226,6 +1226,21 @@ class CockpitApp {
         this.btnDrydockRepair.addEventListener("click", () => this.handleRepair());
         if (this.btnDrydockOverhaul) this.btnDrydockOverhaul.addEventListener("click", () => this.handleOverhaul());
         this.btnRefuelTanks.addEventListener("click", () => this.handleRefuel());
+        // The mastery card is a shortcut to the terminal that spends talent points.
+        const masteryCard = document.getElementById("vitalMasteryCard");
+        if (masteryCard) {
+            const openSkills = () => {
+                const points = Number(((this.state || {}).ship || {}).mastery?.talent_points || 0);
+                if (points > 0) this.switchRightTab("skills");
+            };
+            masteryCard.addEventListener("click", openSkills);
+            masteryCard.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openSkills();
+                }
+            });
+        }
         this.securityLens = false;
         document.getElementById("btnSecurityLens")?.addEventListener("click", (event) => {
             this.securityLens = !this.securityLens;
@@ -2537,6 +2552,22 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         const xpPct = Math.min(100, Math.round((mastery.xp / mastery.next_level_xp) * 100));
         this.masteryBar.style.width = `${xpPct}%`;
         this.masterySubtext.textContent = `${mastery.xp}/${mastery.next_level_xp} XP${mastery.talent_points ? ' · +' + mastery.talent_points + 'P' : ''}`;
+        // Only a card with unspent points behaves like a button (ADR-492).
+        if (this.vitalMasteryCard) {
+            const spendable = Number(mastery.talent_points || 0) > 0;
+            this.vitalMasteryCard.classList.toggle("has-talent-points", spendable);
+            this.vitalMasteryCard.setAttribute("role", spendable ? "button" : "group");
+            this.vitalMasteryCard.setAttribute("tabindex", spendable ? "0" : "-1");
+            this.vitalMasteryCard.setAttribute(
+                "aria-label",
+                spendable
+                    ? `Spend ${mastery.talent_points} talent point(s) in the skills terminal`
+                    : "Pilot mastery",
+            );
+            this.vitalMasteryCard.title = spendable
+                ? "Open the skills terminal and spend your talent points"
+                : "Pilot mastery";
+        }
 
         // Contract ready notification badge
         const contracts = ship.active_contracts || [];

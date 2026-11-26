@@ -3800,5 +3800,49 @@
     "surface": "cockpit",
     "surface_digest": "ebfe247e5c4de184ebcccd0fc5d5e351c9e11e1d5b2f4cfa98dc1a320262ffa7",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_mastery_shortcut.py",
+        "reason": "pins the mastery talent shortcut this task adds"
+      }
+    ],
+    "baseline_commit": "1595aa29ad00d07f393001f1e01fb846cb30693c",
+    "baseline_digest": "ebfe247e5c4de184ebcccd0fc5d5e351c9e11e1d5b2f4cfa98dc1a320262ffa7",
+    "changed_paths": [
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "18779a611775cce216767969c2ffc24cd22a48027dd05e5113c4af9f9370f3dc",
+    "final_snapshot_entries": 1426,
+    "finished_at": 1795688578.47876,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795688578.47317,
+      "reviewer": "kilo:goal (real Edge 1280x720 and 1440x900: role=button, tabindex 0, labelled, click opens SKILLS; zero-point card stays group/-1 and inert)",
+      "scoped_digest": "41e71ecaa0598354ea1f3cdee15cc54bf9e49d93fbb7122e0a490ac9c0422475",
+      "scoped_paths": [
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "18779a611775cce216767969c2ffc24cd22a48027dd05e5113c4af9f9370f3dc",
+      "snapshot_entries": 1426,
+      "surface": "cockpit",
+      "surface_digest": "530dfcc57b83dbeffa302c7e18c0feac0b591ab6ba8a696d40713ded9f4351ad",
+      "visual": true
+    },
+    "reviewer": "kilo:goal (real Edge 1280x720 and 1440x900: role=button, tabindex 0, labelled, click opens SKILLS; zero-point card stays group/-1 and inert)",
+    "schema": 1,
+    "started_at": 1795687488.66433,
+    "strikes": 3,
+    "surface": "cockpit",
+    "surface_digest": "530dfcc57b83dbeffa302c7e18c0feac0b591ab6ba8a696d40713ded9f4351ad",
+    "visual_change": true
   }
 ]

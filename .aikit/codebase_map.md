@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `293`
-- **Total Classes**: `673`
+- **Total Python Modules**: `294`
+- **Total Classes**: `674`
 - **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3685`
-- **Total Source Lines**: `79040`
+- **Total Class Methods**: `3689`
+- **Total Source Lines**: `79080`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`293` module(s))
+- **Indexed**: python (`294` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -3600,6 +3600,20 @@
 
 **Functions:**
 - `def _lane_ratios(seed)`
+
+---
+
+### [`tests/test_mastery_shortcut.py`](tests/test_mastery_shortcut.py)
+> *The mastery card is a shortcut to spending talent points (ADR-492).*
+
+**Size**: `40` lines
+
+**Classes:**
+- `class MasteryTalentShortcutTest`
+  - Method `.test_the_card_is_a_group_by_default()`
+  - Method `.test_only_a_card_with_points_becomes_a_button()`
+  - Method `.test_activating_it_opens_the_skills_terminal()`
+  - Method `.test_the_shortcut_reads_as_interactive()`
 
 ---
 
