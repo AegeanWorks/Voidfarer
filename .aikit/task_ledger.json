@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795691618.45976,
-    "completed_head": "1e86971d90de8e866b6523a86d3091a5ec5cca29",
-    "completed_tree": "0dc538a8b255fb656b7176052f0dbfa57189800a",
+    "completed_at": 1795692717.95909,
+    "completed_head": "09b39b4575b7715d5000d8eebe0291ce23d9a22d",
+    "completed_tree": "a79fa91ff9d973d5f6f6d4938ce87e8359fb9736",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795698816.40709,
+    "lease_until": 1795699916.24154,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "ai-surface-aliases",
-    "updated_at": 1795691616.40709,
+    "task_id": "surface-plurals",
+    "updated_at": 1795692716.24154,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records the final release proof and endurance result; docs committed; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-86",
-      "timestamp": 1795686598.54157,
-      "timestamp_str": "2026-11-26 12:49:58",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-86' completed successfully.",
-      "head": "4495ee91fb1bbdd65503b9a060fbce0428c3d7c0",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-86",
-      "timestamp": 1795686660.87281,
-      "timestamp_str": "2026-11-26 12:51:00"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/3] The HUD MASTERY card becomes a keyboard-reachable button only while talent points are unspent, and activating it opens the SKILLS terminal (or its lock explanation), with a focus ring, a pointer cursor and a static plus real-Edge proof.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One click from the noticed number to the panel that spends it; inert with no points",
-        "mitigation": "contract test plus real-Edge activation with and without points, full suite and gates",
-        "risks": "contract: cockpit markup, one render path and CSS; dependency: none; concurrency: none; state: none",
-        "why": "Fun F3's quick win: the mastery subtext already prints '+nP' but nothing leads the player to spend them"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "bbcafe5b4582eb9ecbb90052f08e9bf16e9087e8c2490d46ee73b9c642ebd2e4",
-      "status": "in_progress",
-      "task_id": "mastery-points-link",
-      "timestamp": 1795687456.43055,
-      "timestamp_str": "2026-11-26 13:04:16",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "ai-surface-aliases",
       "timestamp": 1795691618.45976,
       "timestamp_str": "2026-11-26 14:13:38"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] intel accepts 'wars' and fitting accepts 'hulls' (for chassis, in listing and install/remove), the words their own docstrings use; a two-case unit test pins it and the unknown-word refusal.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The docstrings become true; two natural plurals work",
+        "mitigation": "failing-first unit test, live checks, full shards, gates",
+        "risks": "contract: CLI word mapping only; dependency: none; concurrency: none; state: none",
+        "why": "A CLI smoke sweep found 'intel wars' and 'fitting hulls' failing while cmd_intel's docstring says 'chart, economy, factions, wars and corporations' and cmd_fitting's says 'upgrades, structural modules, weapons and hulls' - the same drift class as ADR-477/494/495"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b76305e10f058d71dfb2f7075712de474571bd68af63e6eceba5f85327894f07",
+      "status": "in_progress",
+      "task_id": "surface-plurals",
+      "timestamp": 1795692660.00763,
+      "timestamp_str": "2026-11-26 14:31:00",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: failing-first test then 2 tests pass; live intel wars prints WARS, fitting hulls prints CHASSIS; 76 CLI tests; full shards at 227 suites; 6/6 gates; ADR-496",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "surface-plurals",
+      "timestamp": 1795692716.24154,
+      "timestamp_str": "2026-11-26 14:31:56",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'surface-plurals' completed successfully.",
+      "head": "09b39b4575b7715d5000d8eebe0291ce23d9a22d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "surface-plurals",
+      "timestamp": 1795692717.95909,
+      "timestamp_str": "2026-11-26 14:31:57"
     }
   ],
   "version": 1
