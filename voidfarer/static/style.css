@@ -11417,14 +11417,15 @@ body.cockpit-theme .nav-panel > .panel-header {
 .log-filter-chip {
     flex: 1 1 auto;
     min-height: 24px;
-    padding: 2px 6px;
+    padding: 3px 6px;
     border: 1px solid rgba(127, 183, 201, 0.35);
     border-radius: 2px;
     background: transparent;
     color: #9fb6c2;
     font-family: var(--console-ui, inherit);
-    font-size: 0.58rem;
-    letter-spacing: 0.06em;
+    /* The audit floor is 12px; the first cut sat at 9.3px (ADR-493). */
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
     cursor: pointer;
 }
 

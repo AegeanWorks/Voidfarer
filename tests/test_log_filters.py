@@ -43,6 +43,12 @@ class FlightLogFilterTest(unittest.TestCase):
         self.assertIn(".log-filter-chip.active {", CSS)
         self.assertIn(".log-filter-chip:focus-visible {", CSS)
 
+    def test_the_chips_clear_the_text_floor(self):
+        # The audit flags anything under 12px; the first cut was 9.28px (ADR-493).
+        block = CSS[CSS.index(".log-filter-chip {"):]
+        block = block[:block.index("}")]
+        self.assertIn("font-size: 0.78rem;", block)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3844,5 +3844,47 @@
     "surface": "cockpit",
     "surface_digest": "530dfcc57b83dbeffa302c7e18c0feac0b591ab6ba8a696d40713ded9f4351ad",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_log_filters.py",
+        "reason": "pins the chip font floor this task raises"
+      }
+    ],
+    "baseline_commit": "af2dfbd6fa8c95684de534aadd01128bc4614014",
+    "baseline_digest": "530dfcc57b83dbeffa302c7e18c0feac0b591ab6ba8a696d40713ded9f4351ad",
+    "changed_paths": [
+      "tests/test_log_filters.py",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "18779a611775cce216767969c2ffc24cd22a48027dd05e5113c4af9f9370f3dc",
+    "final_snapshot_entries": 1426,
+    "finished_at": 1795689684.50727,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795689684.50489,
+      "reviewer": "kilo:goal (audits clean at 1280x720, 1366x768 and 1920x1080)",
+      "scoped_digest": "58e88e55a577358ea8fd337b2ce22f4abf095f3ba57a77646ef4372811d8ffb8",
+      "scoped_paths": [
+        "tests/test_log_filters.py",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "18779a611775cce216767969c2ffc24cd22a48027dd05e5113c4af9f9370f3dc",
+      "snapshot_entries": 1426,
+      "surface": "cockpit",
+      "surface_digest": "c611185c26999fc02817c7c28a911112aaeaff36d2a71de8ca455865662f572e",
+      "visual": true
+    },
+    "reviewer": "kilo:goal (audits clean at 1280x720, 1366x768 and 1920x1080)",
+    "schema": 1,
+    "started_at": 1795689396.00016,
+    "strikes": 2,
+    "surface": "cockpit",
+    "surface_digest": "c611185c26999fc02817c7c28a911112aaeaff36d2a71de8ca455865662f572e",
+    "visual_change": true
   }
 ]
