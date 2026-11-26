@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1795690534.43896,
-    "completed_head": "1fa3d03d292b4ff0aea1c8060d3d0ebe6e251439",
-    "completed_tree": "176c3020aaa1183820ec4130a867fceb136064a3",
+    "completed_at": 1795691618.45976,
+    "completed_head": "1e86971d90de8e866b6523a86d3091a5ec5cca29",
+    "completed_tree": "0dc538a8b255fb656b7176052f0dbfa57189800a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795697730.70595,
+    "lease_until": 1795698816.40709,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "fleet-plural-aliases",
-    "updated_at": 1795690530.70595,
+    "task_id": "ai-surface-aliases",
+    "updated_at": 1795691616.40709,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records pass 85; docs committed; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-85",
-      "timestamp": 1795685074.65523,
-      "timestamp_str": "2026-11-26 12:24:34",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-85' completed successfully.",
-      "head": "28f2fe5de7c4e7912f871201fae7072698ab608a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-85",
-      "timestamp": 1795685075.77095,
-      "timestamp_str": "2026-11-26 12:24:35"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 86 (final four-stage release proof and the 6,000-step endurance run both green).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A later change has recorded numbers to compare",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity: the session-close verification belongs in the log"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "43524d2c1b3c95b67cd28e2e711550be0681d460a18a4802b303099230760200",
-      "status": "in_progress",
-      "task_id": "campaign-log-86",
-      "timestamp": 1795686352.42519,
-      "timestamp_str": "2026-11-26 12:45:52",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -408,6 +349,65 @@
       "task_id": "fleet-plural-aliases",
       "timestamp": 1795690534.43896,
       "timestamp_str": "2026-11-26 13:55:34"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] The ai surface accepts diplomacy and alliances, the words its own help uses, mapping them to the hail and ally engine actions; the alias coverage test now includes the ai surface and the fleet plurals.",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The help text becomes true; two more documented invocations work; the alias guard now covers six surfaces",
+        "mitigation": "alias test with the new surface and examples, live diplomacy/alliances runs against a real captain, full shards, gates",
+        "risks": "contract: CLI accepted arguments and a two-entry action map; dependency: none; concurrency: none; state: none",
+        "why": "The surface help reads 'AI captain diplomacy, trade, hire, and alliances' while 'ai diplomacy <captain>' and 'ai alliances <captain>' exited 2 with argparse usage; the same help-versus-parser drift as ADR-477/494"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3e29dc2e59b6514d7ea9e861ee69c86c45357af87fc4c6add4881d7db5349f2f",
+      "status": "in_progress",
+      "task_id": "ai-surface-aliases",
+      "timestamp": 1795691580.57781,
+      "timestamp_str": "2026-11-26 14:13:00",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "[2/2] Verified: alias tests across six surfaces with 18 documented examples; live ai diplomacy hails and raises trust, ai alliances reaches the trust gate; 77 CLI tests; full shards; 6/6 gates; ADR-495",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "ai-surface-aliases",
+      "timestamp": 1795691616.40709,
+      "timestamp_str": "2026-11-26 14:13:36",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'ai-surface-aliases' completed successfully.",
+      "head": "1e86971d90de8e866b6523a86d3091a5ec5cca29",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "ai-surface-aliases",
+      "timestamp": 1795691618.45976,
+      "timestamp_str": "2026-11-26 14:13:38"
     }
   ],
   "version": 1
