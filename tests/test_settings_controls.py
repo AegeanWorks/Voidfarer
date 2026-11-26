@@ -68,7 +68,7 @@ class TestSettingsGuide(unittest.TestCase):
 
     def test_the_guide_does_not_spoil_a_choice_outcome(self) -> None:
         block = self._guide()
-        self.assertNotIn("Coalition patrol corvettes bolster", block)
+        self.assertNotIn("Coalition factors will deal", block)
         self.assertNotIn("outcome_text", block)
 
 

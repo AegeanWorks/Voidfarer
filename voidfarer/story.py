@@ -102,7 +102,7 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 text="Transmit decoded telemetry directly to Coalition Naval High Command.",
                 faction_alignment="coalition",
                 reward_credits=800,
-                outcome_text="Admiral Vance commends your loyalty. Coalition patrol corvettes bolster local system security.",
+                outcome_text="Admiral Vance commends your loyalty before the Assembly. Coalition factors will deal with you more favourably along the core lanes, and your name enters High Command's trusted rolls.",
                 sets_flags=("intel_shared_coalition",),
                 follow_up=StoryTransmission(
                     speaker="Admiral Vance",
@@ -193,7 +193,7 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 faction_alignment="coalition",
                 reward_credits=2500,
                 reward_relic_id="relic_sentinel_matrix",
-                outcome_text="The gateway locks with a resonant hum. Galactic civilization enters an era of fortified defense.",
+                outcome_text="The gateway locks with a resonant hum. The Sentinel Matrix bonds to your reactor, and Coalition shipwrights open their yards to a sworn defender of the charted stars.",
                 sets_flags=("gateways_sealed",),
             ),
         ),

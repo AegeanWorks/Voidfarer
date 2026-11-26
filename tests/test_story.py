@@ -494,7 +494,7 @@ class TestStoryAndTutorial(unittest.TestCase):
         self.assertIsNotNone(recap)
         self.assertEqual(recap["chapter_title"], "Act I: The Ghost Transmission")
         self.assertEqual(recap["choice_id"], "choice_vance_telemetry")
-        self.assertIn("Coalition patrol corvettes", recap["outcome_text"])
+        self.assertIn("Coalition factors will deal", recap["outcome_text"])
         self.assertEqual(recap["faction_alignment"], "coalition")
         self.assertEqual(recap["reward_credits"], 800)
         self.assertEqual(recap["relic_name"], "")
@@ -515,7 +515,7 @@ class TestStoryAndTutorial(unittest.TestCase):
         printed = after.getvalue()
         self.assertIn("LAST DECISION", printed)
         self.assertIn("Transmit decoded telemetry", printed)
-        self.assertIn("Coalition patrol corvettes", printed)
+        self.assertIn("Coalition factors will deal", printed)
 
     def test_an_unresolved_choice_does_not_preview_its_outcome(self):
         # The dilemma stayed a menu because the static catalog published each
@@ -535,12 +535,12 @@ class TestStoryAndTutorial(unittest.TestCase):
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             self.assertEqual(cmd_story(self.engine, self.storage, ["story"]), 0)
-        self.assertNotIn("Coalition patrol corvettes bolster", buffer.getvalue(),
+        self.assertNotIn("Coalition factors will deal", buffer.getvalue(),
                          "the CLI must not print the outcome before the decision")
 
         ok, msg = self.engine.make_story_choice("choice_vance_telemetry")
         self.assertTrue(ok, msg)
-        self.assertIn("Coalition patrol corvettes bolster", msg,
+        self.assertIn("Coalition factors will deal", msg,
                       "the resolved outcome must still reach the player")
 
     def test_cli_tutorial_and_story_commands(self):
