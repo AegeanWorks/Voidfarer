@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795906550.79917,
-    "completed_head": "e5e4ce4c6126526387928bc2669706c07f776760",
-    "completed_tree": "167765c7b6b9a21d1366c82c6c5815789b05301a",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795913415.88792,
+    "lease_until": 1795914413.38471,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "codex-next-goals",
-    "updated_at": 1795906215.88792,
+    "status": "in_progress",
+    "task_id": "swarm-sweep-revert",
+    "updated_at": 1795907213.38471,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: 3 docs-truth tests pass against the engine, baseline and codex; full shards at 228 suites; 6/6 gates; ADR-497",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "docs-truth",
-      "timestamp": 1795693395.156,
-      "timestamp_str": "2026-11-26 14:43:15",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'docs-truth' completed successfully.",
-      "head": "964ca7cf516fb6e6d06c15b9692fb8fe40acdbe2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "docs-truth",
-      "timestamp": 1795693397.17383,
-      "timestamp_str": "2026-11-26 14:43:17"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/1] Track B: record pass 90 (the docs-truth guard).",
@@ -408,6 +370,48 @@
       "task_id": "codex-next-goals",
       "timestamp": 1795906550.79917,
       "timestamp_str": "2026-11-29 01:55:50"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: revert the derelict eligibility change that the six-seed sweep proved broke seed 2",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Restores 62 of 62 on all six seeds without losing the other three swarm truth fixes",
+        "mitigation": "Seed-2 before/after sweep evidence, ADR-502, targeted tests, mechanics gate and six delivery gates",
+        "risks": "contract: derelict eligibility and swarm tests; dependency: none; concurrency: none; state: none",
+        "why": "A released campaign claim must hold on all benchmark seeds; seed 2 ended at relic_master 3 of 4"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e86c22f95415e6a637d2bdd617aba67e7a1929b349eca6d4bafb3722b6c7cab7",
+      "status": "in_progress",
+      "task_id": "swarm-sweep-revert",
+      "timestamp": 1795907212.82999,
+      "timestamp_str": "2026-11-29 02:06:52",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Derelict expansion reverted, seed 2 back to 62/62, three remaining swarm tests green, baseline unchanged",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "swarm-sweep-revert",
+      "timestamp": 1795907213.38471,
+      "timestamp_str": "2026-11-29 02:06:53",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

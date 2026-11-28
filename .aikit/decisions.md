@@ -4421,3 +4421,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The swarm meta report showed the codex listed 62 milestones in catalog order with no ranking, so a player could not see which discovery was closest; the goal-gradient design promise had no on-screen target
 - **Decision**: Add a deterministic nearest-goal projection to the codex report, CLI and cockpit, ranked by remaining count then progress then id, from already-persisted milestone state with no new save field
 - **Consequences**: Three failing-first tests failed before the change and pass after; the full suite is green at 2649 tests and the 180-step baseline is unchanged. Real Edge at 1280x720 and 1920x1080 quotes NEXT GOALS with xeno/crew/megastructure entries, 0 errors, 0 hscroll, 0 tiny text and a clean 220-control click map (ui-review/codex-next-goals). The 62-milestone count and docs truth guard are untouched
+
+### ADR-502: A six-seed sweep reverts the dockable-world derelict expansion
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: ADR-500 shipped derelict eligibility on dockable habitable worlds; the later six-seed codex sweep found benchmark seed 2 stuck at relic_master with relic_sets 3 of 4 at 6,000 steps, while seeds 1, 6, 8, 11 and 42 stayed at 62 of 62
+- **Decision**: Restore the blanket station_dockable exclusion in derive_derelict and drop its two swarm tests; keep the drone-yield, fitting and streak truth fixes, which the same seed-2 sweep proves still reach 62 of 62
+- **Consequences**: Failing-first evidence: seed 2 was 61 of 62 on the expanded rule and 62 of 62 after the revert, both at 6,000 steps with 0 engine errors; the three remaining swarm tests pass and the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The campaign claim that all six benchmark seeds close every codex entry is restored. The rejected idea stays in the combined swarm triage for a later owner-scoped pass

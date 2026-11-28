@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `301`
-- **Total Classes**: `694`
+- **Total Classes**: `693`
 - **Total Top-Level Functions**: `641`
-- **Total Class Methods**: `3736`
-- **Total Source Lines**: `80150`
+- **Total Class Methods**: `3734`
+- **Total Source Lines**: `80127`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`301` module(s))
@@ -5570,12 +5570,9 @@
 ### [`tests/test_swarm_fixes.py`](tests/test_swarm_fixes.py)
 > *Failing-first tests for the ten-agent swarm report's low-risk fixes.*
 
-**Size**: `87` lines
+**Size**: `66` lines
 
 **Classes:**
-- `class DerelictReachTest`
-  - Method `.test_habitable_worlds_can_host_a_derelict()`
-  - Method `.test_structures_still_cannot_host_a_derelict()`
 - `class DroneYieldModTest`
   - Method `.test_fleet_control_nexus_pays_its_promised_twenty_percent()`
 - `class FittingTruthTest`
@@ -7150,7 +7147,7 @@
 ### [`voidfarer/exploration.py`](voidfarer/exploration.py)
 > *Derelict salvage sites, fuel scooping profiles, and crew training drills.*
 
-**Size**: `169` lines
+**Size**: `167` lines
 
 **Classes:**
 - `class DerelictSite` - *A deterministic, once-per-body salvage site with a risk/reward profile.*

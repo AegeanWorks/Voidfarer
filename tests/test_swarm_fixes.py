@@ -8,9 +8,8 @@ from contextlib import redirect_stdout
 
 from voidfarer.cli import cmd_streak
 from voidfarer.engine import SimulationEngine
-from voidfarer.exploration import DERELICT_EXCLUDED_TYPES, derive_derelict
 from voidfarer.fitting import fitting_report
-from voidfarer.models import CelestialBody, FleetDrone
+from voidfarer.models import FleetDrone
 
 STATIC = __import__("pathlib").Path(__file__).resolve().parents[1] / "voidfarer" / "static"
 
@@ -26,26 +25,6 @@ def _drone_ship(engine, ship_mods=None):
     )
     engine.state = engine._clone_state(ship=ship)
     return engine
-
-
-class DerelictReachTest(unittest.TestCase):
-    def test_habitable_worlds_can_host_a_derelict(self):
-        body = CelestialBody(
-            id="sol_body_test", name="Terra", body_type="terrestrial",
-            station_dockable=True, radius_km=8000, orbit_radius=1.0,
-        )
-        self.assertTrue(any(
-            derive_derelict("sol", seed, body) is not None
-            for seed in range(1, 200)
-        ))
-
-    def test_structures_still_cannot_host_a_derelict(self):
-        body = CelestialBody(
-            id="station", name="Dock", body_type="orbital_station",
-            station_dockable=True, radius_km=200, orbit_radius=1.0,
-        )
-        self.assertIn("orbital_station", DERELICT_EXCLUDED_TYPES)
-        self.assertIsNone(derive_derelict("sol", 42, body))
 
 
 class DroneYieldModTest(unittest.TestCase):
