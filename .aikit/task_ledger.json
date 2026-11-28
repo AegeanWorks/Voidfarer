@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795903030.20716,
-    "completed_head": "b4e59f89d83014b7561616470d90f62568e20ce5",
-    "completed_tree": "aa6f387fa52b66558ade22e7bc341c8f3e094c78",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795910219.37646,
+    "lease_until": 1795912213.89416,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "report-driven-story-fixes",
-    "updated_at": 1795903019.37646,
+    "status": "in_progress",
+    "task_id": "swarm-truth-fixes",
+    "updated_at": 1795905013.89416,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: failing-first test then 2 tests pass; live intel wars prints WARS, fitting hulls prints CHASSIS; 76 CLI tests; full shards at 227 suites; 6/6 gates; ADR-496",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "surface-plurals",
-      "timestamp": 1795692716.24154,
-      "timestamp_str": "2026-11-26 14:31:56",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'surface-plurals' completed successfully.",
-      "head": "09b39b4575b7715d5000d8eebe0291ce23d9a22d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "surface-plurals",
-      "timestamp": 1795692717.95909,
-      "timestamp_str": "2026-11-26 14:31:57"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/1] Track B: record pass 89 (the CLI help-versus-parser drift class closed across fleet, ai, intel and fitting).",
@@ -408,6 +370,48 @@
       "task_id": "report-driven-story-fixes",
       "timestamp": 1795903030.20716,
       "timestamp_str": "2026-11-29 00:57:10"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: ship the four lowest-risk fixes from the ten-agent swarm while preserving the pinned mechanics baseline and galaxy invariants",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "More derelict discovery space, a working +20% drone mod, honest fitting and streak text",
+        "mitigation": "Five failing-first tests, full suite, mechanics gate, deliberate reverts with recorded evidence and six gates before commit",
+        "risks": "contract: derelict eligibility, drone yield and fitting/streak reports; dependency: none; concurrency: engine lock; state: no new fields",
+        "why": "The swarm reports were evidence-backed and named several promises the engine did not keep"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3e569111d39e35996eeadf9b12e218e0efd38e8f9c94adb8b23babcf734e1b9d",
+      "status": "in_progress",
+      "task_id": "swarm-truth-fixes",
+      "timestamp": 1795905013.46366,
+      "timestamp_str": "2026-11-29 01:30:13",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Four fixes shipped, five failing-first tests pass, 2646-test suite green and 180-step baseline unchanged; two risky proposals reverted with recorded evidence",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "swarm-truth-fixes",
+      "timestamp": 1795905013.89416,
+      "timestamp_str": "2026-11-29 01:30:13",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

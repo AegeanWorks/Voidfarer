@@ -108,7 +108,9 @@ def _stable_crc(*parts: str) -> int:
 
 def derive_derelict(system_id: str, system_seed: int, body: CelestialBody) -> DerelictSite | None:
     """Return the body's deterministic salvage site, or None when it has none."""
-    if body.body_type in DERELICT_EXCLUDED_TYPES or body.station_dockable:
+    # Structure types are already excluded above; a habitable world can be a
+    # dockable station and still have a wreck in its debris shadow.
+    if body.body_type in DERELICT_EXCLUDED_TYPES:
         return None
     kind_data = DERELICT_KINDS.get(body.body_type, ("freighter", "Freighter Wreck", "titanium"))
     kind, kind_label, cargo_item = kind_data

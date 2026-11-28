@@ -58,7 +58,10 @@ def _upgrades(state: GameState) -> dict[str, Any]:
         {
             **upgrade.to_dict(),
             "category": "upgrades",
-            "affordable": ship.credits >= upgrade.cost,
+            "slot_occupied": upgrade.slot in installed,
+            "affordable": (
+                upgrade.slot not in installed and ship.credits >= upgrade.cost
+            ),
         }
         for upgrade in get_available_upgrades(installed)
     ]

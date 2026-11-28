@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `299`
-- **Total Classes**: `689`
-- **Total Top-Level Functions**: `640`
-- **Total Class Methods**: `3728`
-- **Total Source Lines**: `79969`
+- **Total Python Modules**: `300`
+- **Total Classes**: `693`
+- **Total Top-Level Functions**: `641`
+- **Total Class Methods**: `3733`
+- **Total Source Lines**: `80071`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`299` module(s))
+- **Indexed**: python (`300` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -5554,6 +5554,27 @@
 
 ---
 
+### [`tests/test_swarm_fixes.py`](tests/test_swarm_fixes.py)
+> *Failing-first tests for the ten-agent swarm report's low-risk fixes.*
+
+**Size**: `87` lines
+
+**Classes:**
+- `class DerelictReachTest`
+  - Method `.test_habitable_worlds_can_host_a_derelict()`
+  - Method `.test_structures_still_cannot_host_a_derelict()`
+- `class DroneYieldModTest`
+  - Method `.test_fleet_control_nexus_pays_its_promised_twenty_percent()`
+- `class FittingTruthTest`
+  - Method `.test_occupied_slots_are_not_advertised_as_installable()`
+- `class StreakTruthTest`
+  - Method `.test_streak_help_names_only_the_rewards_it_multiplies()`
+
+**Functions:**
+- `def _drone_ship(engine, ship_mods)`
+
+---
+
 ### [`tests/test_system_target_hotkeys.py`](tests/test_system_target_hotkeys.py)
 > *On the galaxy map, comma and period cycle the star systems linked to the current one.*
 
@@ -6570,7 +6591,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5055` lines
+**Size**: `5057` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6833,7 +6854,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11527` lines
+**Size**: `11535` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7116,7 +7137,7 @@
 ### [`voidfarer/exploration.py`](voidfarer/exploration.py)
 > *Derelict salvage sites, fuel scooping profiles, and crew training drills.*
 
-**Size**: `167` lines
+**Size**: `169` lines
 
 **Classes:**
 - `class DerelictSite` - *A deterministic, once-per-body salvage site with a risk/reward profile.*
@@ -7217,7 +7238,7 @@
 ### [`voidfarer/fitting.py`](voidfarer/fitting.py)
 > *One fitting surface for every ship hardware catalog.*
 
-**Size**: `244` lines
+**Size**: `247` lines
 
 **Functions:**
 - `def _service_dock(state)`

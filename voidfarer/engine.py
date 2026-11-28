@@ -6198,8 +6198,16 @@ class SimulationEngine:
                 return False, "No yield accumulated by fleet drones yet.", {"credits": 0, "cargo": 0}
 
             passives = calculate_passive_multipliers(self.state.ship)
-            total_cargo = int(raw_cargo * passives.get("drone_yield", 1.0))
-            total_credits = int(raw_credits * passives.get("drone_yield", 1.0))
+            # A ship mod promising +20% drone yield must actually pay it (swarm
+            # research report); the passive relic bonus and equipment stack.
+            equipment_bonus = self._combined_equipment().get("drone_yield", 0.0)
+            yield_mult = min(
+                3.0,
+                max(1.0, passives.get("drone_yield", 1.0))
+                * (1.0 + max(0.0, float(equipment_bonus))),
+            )
+            total_cargo = int(raw_cargo * yield_mult)
+            total_credits = int(raw_credits * yield_mult)
 
             cargo = dict(self.state.ship.cargo)
             free_volume = self.state.ship.cargo_capacity - calculate_cargo_volume(cargo)

@@ -120,6 +120,7 @@ from voidfarer.upgrades import (
     CATALOG_UPGRADES,
     CHASSIS_MAP,
     UPGRADE_MAP,
+    calculate_equipment_bonuses,
     get_available_chassis,
     get_sell_value,
 )
@@ -2431,7 +2432,8 @@ def cmd_relics(engine: SimulationEngine) -> int:
     print(f"  Shield Capacity:      +{int(multipliers['shield_cap'])} MW")
     print(f"  Hull Reinforcement:   +{int(multipliers['max_hull'])} HP")
     print(f"  Jump Fuel Efficiency: +{int((1.0 - multipliers['fuel_efficiency']) * 100)}%")
-    print(f"  Fleet Drone Yield:    +{int((multipliers['drone_yield'] - 1.0) * 100)}%")
+    drone_bonus = calculate_equipment_bonuses(engine.state.ship).get("drone_yield", 0.0)
+    print(f"  Fleet Drone Yield:    +{int((multipliers['drone_yield'] - 1.0 + drone_bonus) * 100)}%")
     return 0
 
 
@@ -2560,10 +2562,10 @@ def cmd_streak(engine: SimulationEngine) -> int:
     mult = streak_multiplier(ship.streak)
     print(f"\n{BOLD}{CYAN}=== EXPEDITION JUMP STREAK ==={RESET}")
     print(f"Current Streak: {RED}{BOLD}🔥 {ship.streak} consecutive jumps{RESET}")
-    print(f"Streak Multiplier: {YELLOW}{BOLD}x{mult:.2f}{RESET} (+{int((mult - 1.0) * 100)}% to all trade, scan, and contract rewards)")
+    print(f"Streak Multiplier: {YELLOW}{BOLD}x{mult:.2f}{RESET} (+{int((mult - 1.0) * 100)}% to scan bounties and trade margins)")
     print(f"\n{DIM}Mechanics (Loss Aversion):{RESET}")
     print(f"  • Every successful hyperlane jump increments streak by +1 (capped at x2.50).")
-    print(f"  • All scan credits, trade profits, and pilot XP scale with this multiplier.")
+    print(f"  • Scan bounties and trade profits scale with this multiplier; contract and XP rewards do not.")
     print(f"  • {RED}CAUTION:{RESET} Fleeing from hostile combat resets your streak back to 1!")
     return 0
 
