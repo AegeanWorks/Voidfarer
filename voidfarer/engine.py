@@ -1952,6 +1952,9 @@ class SimulationEngine:
                 raid_risk = pirate_risk(
                     target_sys, standing, has_escort, encounter_evasion,
                     patrol_escorts=patrol_escorts,
+                    encounter_mult=float(get_reactor_mode(
+                        self.state.ship.reactor.mode
+                    ).get("encounter_mult", 1.0)),
                     allied=(
                         target_sys.faction != "Unclaimed"
                         and get_faction_id_from_name(target_sys.faction)
@@ -2021,6 +2024,10 @@ class SimulationEngine:
                             transmission_log=tuple(list(story.transmission_log) + [cur_chap.transmission]),
                             reputation=story.reputation,
                             completed=story.completed,
+                            # An arrival rebuild must not erase earned branch gates
+                            # or a resolved ending (G-010).
+                            flags=dict(story.flags),
+                            ending_id=story.ending_id,
                         )
 
             new_hull, new_max_hull, new_shield, new_max_shield = self._apply_relic_stat_bonuses(
@@ -8232,7 +8239,9 @@ class SimulationEngine:
                         "id": story.ending_id,
                         "title": ending["title"],
                         "tone": ending.get("tone", "TRIUMPHANT VICTORY"),
-                        "epilogue": ending_epilogue(story.ending_id, story.flags),
+                        "epilogue": ending_epilogue(
+                story.ending_id, story.flags, self.state.signal_chain.completed
+            ),
                     },
                     "flags": dict(story.flags),
                     "reputation": dict(story.reputation),

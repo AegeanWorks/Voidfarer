@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `298`
-- **Total Classes**: `683`
+- **Total Python Modules**: `299`
+- **Total Classes**: `689`
 - **Total Top-Level Functions**: `640`
-- **Total Class Methods**: `3719`
-- **Total Source Lines**: `79740`
+- **Total Class Methods**: `3728`
+- **Total Source Lines**: `79969`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`298` module(s))
+- **Indexed**: python (`299` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -4696,6 +4696,30 @@
 
 ---
 
+### [`tests/test_report_fixes.py`](tests/test_report_fixes.py)
+> *Failing-first tests for fixes named in the 2026-11-29 subagent reports.*
+
+**Size**: `148` lines
+
+**Classes:**
+- `class StoryFlagPreservationTest`
+  - Method `.test_arrival_keeps_flags_and_ending_when_transmission_is_missing()`
+- `class StoryAftermathTest`
+  - Method `.test_acts_two_three_five_and_six_have_aftermath_transmissions()`
+  - Method `.test_aftermath_names_the_commander_they_created()`
+- `class HarbourEpilogueTest`
+  - Method `.test_completed_chain_adds_the_first_harbour_stanza()`
+  - Method `.test_status_epilogue_reads_the_persisted_chain()`
+- `class ResearchTruthTest`
+  - Method `.test_entangled_lattice_does_not_promise_shielding_it_cannot_deliver()`
+- `class SilentRunningTest`
+  - Method `.test_pirate_risk_accepts_the_reactor_encounter_multiplier()`
+  - Method `.test_jump_passes_silent_running_to_pirate_risk()`
+- `class ObjectiveHandoffTest`
+  - Method `.test_objective_strip_offers_the_comms_choice_entry()`
+
+---
+
 ### [`tests/test_research_pacts.py`](tests/test_research_pacts.py)
 > *Research pacts: standing gate, war suspension and passive research bonus.*
 
@@ -6809,7 +6833,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11518` lines
+**Size**: `11527` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7670,13 +7694,13 @@
 ### [`voidfarer/pirates.py`](voidfarer/pirates.py)
 > *Pirate bands, toll encounters, and deterministic raid generation.*
 
-**Size**: `112` lines
+**Size**: `118` lines
 
 **Classes:**
 - `class PirateRisk`
 
 **Functions:**
-- `def pirate_risk(system, faction_standing, has_escort, evasion, patrol_escorts, allied)` - *Risk of a pirate toll encounter in a system, before the engine RNG roll.*
+- `def pirate_risk(system, faction_standing, has_escort, evasion, patrol_escorts, allied, encounter_mult)` - *Risk of a pirate toll encounter in a system, before the engine RNG roll.*
 - `def generate_pirate_encounter(system, seed, threat_level, standing)` - *Build a deterministic pirate toll encounter for one jump or orbit.*
 
 ---
@@ -7899,13 +7923,13 @@
 ### [`voidfarer/story.py`](voidfarer/story.py)
 > *Interactive Cadet Flight Academy tutorial and branching narrative campaign systems.*
 
-**Size**: `597` lines
+**Size**: `663` lines
 
 **Functions:**
 - `def generate_initial_tutorial()` - *Construct a fresh Cadet Flight Academy tutorial state.*
 - `def _personalize_chapter(chapter, commander_name)` - *Resolve the {commander} template in a chapter's transmissions (ADR-466).*
 - `def generate_initial_story(commander_name)` - *Construct fresh narrative campaign state addressed to the chosen commander.*
-- `def ending_epilogue(ending_id, flags)` - *The base epilogue plus the stanza of the charter the captain signed (ADR-467).*
+- `def ending_epilogue(ending_id, flags, harbour_open)` - *Base epilogue, the charter stanza, and the First Harbour payoff if earned.*
 - `def resolve_story_ending(story)` - *Deterministically resolve which ending variant the campaign resolves to.*
 - `def ending_transmission(ending_id, timestamp_system)` - *Build the final campaign transmission for a resolved ending.*
 - `def migrate_story_state(story, commander_name)` - *Extend a legacy campaign save into the current chapter list, preserving all resolved state.*

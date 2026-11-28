@@ -152,6 +152,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_relic_id="relic_core_matrix",
                 outcome_text="Alien nanites synchronize with your core reactor, dramatically surging engine power and shields.",
                 sets_flags=("core_matrix_installed",),
+                follow_up=StoryTransmission(
+                    speaker="Cipher", callsign="Shadow-Relay",
+                    channel="Shadow Frequency 99.4",
+                    message="The nanites chose you, {commander}. High Command will call it theft. We call it the first honest bargain in this system.",
+                    timestamp_system="sirius",
+                ),
             ),
             StoryChoice(
                 id="choice_colony_power",
@@ -161,6 +167,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_relic_id="relic_humanitarian_medal",
                 outcome_text="Thousands of frontier colonists celebrate your heroic deed. Station merchants grant permanent discounts.",
                 sets_flags=("sirius_colony_powered",),
+                follow_up=StoryTransmission(
+                    speaker="Admiral Vance", callsign="SC-HighCommand",
+                    channel="Encrypted Coalition Command",
+                    message="Colony logs are already circulating, {commander}. You gave them light; the Assembly is deciding whether to call it strategy or conscience.",
+                    timestamp_system="sirius",
+                ),
             ),
         ),
         completed=False,
@@ -186,6 +198,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_relic_id="relic_archon_crest",
                 outcome_text="The galaxy blazes with iridescent hyperlane streams! You are hailed as the First VoidFarer of the New Age.",
                 sets_flags=("gateways_open",),
+                follow_up=StoryTransmission(
+                    speaker="Archon Intelligence", callsign="Archon-Prime",
+                    channel="Subspace Void Broadcast",
+                    message="The streams are open, {commander}. Nine gates answered; two remain silent. Silence, in our tongue, is not an absence.",
+                    timestamp_system="vega",
+                ),
             ),
             StoryChoice(
                 id="choice_safeguard_lock",
@@ -195,6 +213,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_relic_id="relic_sentinel_matrix",
                 outcome_text="The gateway locks with a resonant hum. The Sentinel Matrix bonds to your reactor, and Coalition shipwrights open their yards to a sworn defender of the charted stars.",
                 sets_flags=("gateways_sealed",),
+                follow_up=StoryTransmission(
+                    speaker="Admiral Vance", callsign="SC-HighCommand",
+                    channel="Encrypted Coalition Command",
+                    message="The firewall holds, {commander}. Cartographers are already drawing the line you drew.",
+                    timestamp_system="vega",
+                ),
             ),
         ),
         completed=False,
@@ -269,6 +293,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_relic_id="relic_echo_crown",
                 outcome_text="The chorus falls silent, then sings as one. The Crown of Echoes settles on your brow.",
                 sets_flags=("title_claimed",),
+                follow_up=StoryTransmission(
+                    speaker="Echo of the First VoidFarers", callsign="Hollow-Chorus",
+                    channel="Beyond the Event Horizon",
+                    message="The crown is yours to wear, {commander}. The song does not ask who sings it next. It only asks whether anyone is listening.",
+                    timestamp_system="rift_station",
+                ),
                 requirements=StoryRequirements(required_flags=("voidfarer_oath",)),
                 locked_text="Requires swearing the Voidfarer's Oath at the Cygnus Void Gate (Act IV).",
             ),
@@ -279,6 +309,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_credits=2400,
                 outcome_text="The echoes rest in encrypted silence. The Coalition awards you its highest civilian honor.",
                 sets_flags=("echoes_archived",),
+                follow_up=StoryTransmission(
+                    speaker="Chief Archivist", callsign="Coalition-DeepVault",
+                    channel="Assembly Records",
+                    message="The archive is sealed, {commander}. Three prefixes still resist decryption. We will not sleep until we know why they are named after you.",
+                    timestamp_system="sol",
+                ),
             ),
             StoryChoice(
                 id="choice_sell_echoes",
@@ -287,6 +323,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_credits=5000,
                 outcome_text="Cipher pays a fortune for the song of the dead. Somewhere in the dark, a broker smiles.",
                 sets_flags=("echoes_sold",),
+                follow_up=StoryTransmission(
+                    speaker="Cipher", callsign="Shadow-Relay",
+                    channel="Shadow Frequency 99.4",
+                    message="A fortune for a dead chorus, {commander}. The broker asks only one question: when the song wakes, whose side will you be on?",
+                    timestamp_system="rift_station",
+                ),
                 requirements=StoryRequirements(required_flags=("intel_leaked_syndicate",)),
                 locked_text="Requires leaking the Cipher telemetry to the Syndicate in Act I.",
             ),
@@ -313,6 +355,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_credits=1500,
                 outcome_text="Vance countersigns the charter himself. Coalition supply ships are already plotting the course.",
                 sets_flags=("charter_signed_coalition",),
+                follow_up=StoryTransmission(
+                    speaker="Admiral Vance", callsign="SC-HighCommand",
+                    channel="Encrypted Coalition Command",
+                    message="Counter signature filed, {commander}. The fleet will fly beside your colony. Whether it answers to the charter or to you, time will tell.",
+                    timestamp_system="sol",
+                ),
                 requirements=StoryRequirements(min_reputation={"coalition": 20}),
                 locked_text="Requires +20 Coalition reputation.",
             ),
@@ -323,6 +371,12 @@ CAMPAIGN_CHAPTERS: tuple[StoryChapter, ...] = (
                 reward_credits=800,
                 outcome_text="No countersignature, no oversight, no safety net. The frontier holds its breath, then applauds.",
                 sets_flags=("charter_free",),
+                follow_up=StoryTransmission(
+                    speaker="First Officer", callsign="FreePort-Aboard",
+                    channel="Local Charter Frequency",
+                    message="No seal but your own, {commander}. The first ship to dock without asking leave is already on final approach.",
+                    timestamp_system="sol",
+                ),
             ),
         ),
         completed=False,
@@ -511,13 +565,25 @@ ENDING_CHARTER_STANZAS: dict[str, str] = {
 }
 
 
-def ending_epilogue(ending_id: str | None, flags: dict[str, bool]) -> str:
-    """The base epilogue plus the stanza of the charter the captain signed (ADR-467)."""
+FIRST_HARBOUR_STANZA = (
+    "The three fragments still hum in your archive. When the chorus fell silent, "
+    "the course they described remained: the First Harbour, the home the Precursors "
+    "named, and an invitation no fleet has yet accepted."
+)
+
+
+def ending_epilogue(
+    ending_id: str | None, flags: dict[str, bool], harbour_open: bool = False
+) -> str:
+    """Base epilogue, the charter stanza, and the First Harbour payoff if earned."""
     variant = ENDING_VARIANTS.get(ending_id or "", ENDING_VARIANTS["ending_sentinel"])
     epilogue = variant["epilogue"]
     for flag, stanza in ENDING_CHARTER_STANZAS.items():
         if flags.get(flag):
-            return f"{epilogue} {stanza}"
+            epilogue = f"{epilogue} {stanza}"
+            break
+    if harbour_open:
+        epilogue = f"{epilogue} {FIRST_HARBOUR_STANZA}"
     return epilogue
 
 

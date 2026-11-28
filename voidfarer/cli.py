@@ -2650,7 +2650,7 @@ def cmd_story(engine: SimulationEngine, storage: StorageManager, parts: list[str
         rep = story.faction_reputation
         print(f"║ Sol Coalition: {CYAN}{rep.get('coalition', 0):>+4}{RESET}  │  Free Spacers Syndicate: {YELLOW}{rep.get('syndicate', 0):>+4}{RESET}  │  Precursor Watch: {MAGENTA}{rep.get('precursor', 0):>+4}{RESET} ║")
         print(f"╠════ EPILOGUE ════════════════════════════════════════════════════════╣{RESET}")
-        print(f"  {ending_epilogue(ending, story.flags)}")
+        print(f"  {ending_epilogue(ending, story.flags, engine.state.signal_chain.completed)}")
         print(f"\n{BOLD}Archived Subspace Transmissions ({len(story.transmission_log)} total):{RESET}")
         for tx in story.transmission_log[-3:]:
             speaker_color = CYAN if "Vance" in tx.speaker else (YELLOW if "Cipher" in tx.speaker else MAGENTA)

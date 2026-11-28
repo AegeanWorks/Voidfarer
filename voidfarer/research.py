@@ -107,10 +107,10 @@ RESEARCH_PROJECTS: tuple[ResearchProject, ...] = (
     ),
     ResearchProject(
         id="quantum_shielding",
-        name="Entangled Deflector Lattice",
+        name="Entangled Resonance Lattice",
         category="quantum",
         cost=400,
-        description="Entangled particles spread incoming fire across the shield lattice.",
+        description="Entangled coils focus reactor heat into a resonant damage pulse (+5 combat damage, +5 cooling).",
         effects={"reactor_cooling": 5.0, "combat_damage": 5.0},
         prerequisites=("advanced_cooling",),
     ),
