@@ -823,6 +823,7 @@ class CockpitApp {
         this.objectiveStrip = document.getElementById("objectiveStrip");
         this.objectiveText = document.getElementById("objectiveText");
         this.objectivePlot = document.getElementById("btnObjectivePlot");
+        this.objectiveChoose = document.getElementById("btnObjectiveChoose");
         this.marketBadge = document.getElementById("marketBadge");
         this.aiBadge = document.getElementById("aiBadge");
         this.skillsBadge = document.getElementById("skillsBadge");
@@ -11153,6 +11154,12 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 if (this.objectivePlot) {
                     this.objectivePlot.hidden = !plotId;
                     this.objectivePlot.dataset.system = plotId || "";
+                }
+                // The chapter resolves through a COMMS choice, not through travel.
+                // Give that choice a direct entry point on the objective strip.
+                if (this.objectiveChoose) {
+                    this.objectiveChoose.hidden = !(chapter.choices && chapter.choices.length);
+                    this.objectiveChoose.onclick = () => this.switchRightTab("story");
                 }
             }
         }

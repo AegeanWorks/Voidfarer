@@ -11443,6 +11443,8 @@ body.cockpit-theme .nav-panel > .panel-header {
 .objective-tag { color: var(--console-gold); font-weight: 700; white-space: nowrap; }
 .objective-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .objective-plot { margin-left: auto; white-space: nowrap; min-height: 24px; }
+.objective-choose { white-space: nowrap; min-height: 24px; }
+.objective-choose[hidden] { display: none; }
 .comms-pill { min-height: 24px; }
 .comms-pill[hidden] { display: none; }
 
