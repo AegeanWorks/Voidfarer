@@ -2511,6 +2511,16 @@ body.cockpit-theme {
     color: var(--text-primary, #e6eef2);
 }
 
+.codex-next-goals {
+    margin: 8px 0 10px;
+    padding: 6px 10px;
+    border-left: 2px solid var(--console-cyan);
+    background: rgba(127, 183, 201, 0.05);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--text-primary, #e6eef2);
+}
+
 .signal-chain-box {
     margin: 8px 0 10px;
     padding: 8px 10px;

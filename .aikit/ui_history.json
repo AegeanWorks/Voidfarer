@@ -3970,5 +3970,44 @@
     "surface": "cockpit",
     "surface_digest": "4b6fff5998037ed891bd00a5b9f24d0ec0d5cb99dc8c2901d5ccf1761e58655f",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "HEAD",
+    "baseline_digest": "4b6fff5998037ed891bd00a5b9f24d0ec0d5cb99dc8c2901d5ccf1761e58655f",
+    "changed_paths": [
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "ada1707d840d2a041aea54e258e8db17a728130cd2f89c645c1036a984f11d67",
+    "final_snapshot_entries": 1434,
+    "finished_at": 1795906509.13989,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795906509.13019,
+      "reviewer": "opencode:goal",
+      "scoped_digest": "dd24d965008e71c979ebd04a92787d0278c8556f0cdc8d73c5f44da87682f012",
+      "scoped_paths": [
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "ada1707d840d2a041aea54e258e8db17a728130cd2f89c645c1036a984f11d67",
+      "snapshot_entries": 1434,
+      "surface": "cockpit",
+      "surface_digest": "30fe4b60a8b57ffa8647c8f27dc82ed8fde46ec9f5bc1e501cc7f09ddedd2314",
+      "visual": true
+    },
+    "reviewer": "opencode:goal",
+    "schema": 1,
+    "started_at": 1795906363.45206,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "30fe4b60a8b57ffa8647c8f27dc82ed8fde46ec9f5bc1e501cc7f09ddedd2314",
+    "visual_change": true
   }
 ]

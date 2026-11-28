@@ -5849,6 +5849,15 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             this.codexProgressBadge.textContent = `${totals.claimed} / ${totals.entries} CLAIMED (${claimedPct}%)`;
         }
 
+        const nextGoals = document.getElementById("codexNextGoals");
+        if (nextGoals) {
+            const goals = Array.isArray(codex.next_goals) ? codex.next_goals : [];
+            nextGoals.innerHTML = goals.length
+                ? "<strong>NEXT GOALS</strong> " + goals.map(goal =>
+                    this.escapeHtml(goal.title) + " (" + goal.value + "/" + goal.target + ")").join(" // ")
+                : "<strong>NEXT GOALS</strong> All milestones discovered.";
+        }
+
         if (this.codexSummaryStrip) {
             this.codexSummaryStrip.innerHTML = `
                 <div class="codex-metric-card">
