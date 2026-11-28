@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `300`
-- **Total Classes**: `693`
+- **Total Python Modules**: `301`
+- **Total Classes**: `694`
 - **Total Top-Level Functions**: `641`
-- **Total Class Methods**: `3733`
-- **Total Source Lines**: `80071`
+- **Total Class Methods**: `3736`
+- **Total Source Lines**: `80150`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`300` module(s))
+- **Indexed**: python (`301` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1746,6 +1746,19 @@
 - `def _engine()`
 - `def _member_id(engine)`
 - `def _dock(engine)`
+
+---
+
+### [`tests/test_codex_next_goals.py`](tests/test_codex_next_goals.py)
+> *The codex projects the nearest goals instead of only listing 62 milestones.*
+
+**Size**: `44` lines
+
+**Classes:**
+- `class CodexNextGoalTest`
+  - Method `.test_report_projects_the_three_nearest_open_goals()`
+  - Method `.test_cli_shows_the_projection()`
+  - Method `.test_cockpit_has_a_stable_projection_hook()`
 
 ---
 
@@ -6591,7 +6604,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5057` lines
+**Size**: `5065` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6673,7 +6686,7 @@
 ### [`voidfarer/codex.py`](voidfarer/codex.py)
 > *Captain's log and discovery codex: milestones, statistics, and rewards.*
 
-**Size**: `776` lines
+**Size**: `803` lines
 
 **Classes:**
 - `class CodexCategory` - *A thematic grouping of codex milestones.*

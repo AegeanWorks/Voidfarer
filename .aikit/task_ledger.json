@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795905057.21102,
-    "completed_head": "b6e722b7c69a84283f1c09da11ec48bb84e0369f",
-    "completed_tree": "9820e6ce618a4ce317f9c7cc08a1386f6e002887",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795912213.89416,
+    "lease_until": 1795913415.88792,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "swarm-truth-fixes",
-    "updated_at": 1795905013.89416,
+    "status": "in_progress",
+    "task_id": "codex-next-goals",
+    "updated_at": 1795906215.88792,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[1/1] Campaign log records pass 89; docs committed; checklists: passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "campaign-log-89",
-      "timestamp": 1795692903.5017,
-      "timestamp_str": "2026-11-26 14:35:03",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'campaign-log-89' completed successfully.",
-      "head": "be056b3d6133dbb749356f4697af2fffbef57681",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "campaign-log-89",
-      "timestamp": 1795692904.44337,
-      "timestamp_str": "2026-11-26 14:35:04"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] A test compares the numbers the README and the in-game GUIDE state (map sizes, mechanic families/successes/attempts, milestone count) against the engine and the committed mechanics baseline, so a later change cannot leave a stale figure in the docs.",
@@ -408,6 +370,48 @@
       "task_id": "swarm-truth-fixes",
       "timestamp": 1795905057.21102,
       "timestamp_str": "2026-11-29 01:30:57"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: a deterministic nearest-goal projection from persisted codex state, surfaced in report, CLI and cockpit",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Players can see the closest discoveries and choose a direction",
+        "mitigation": "Three failing-first tests, docs-truth guard, real-Edge capture, scoped UI task and six gates before commit",
+        "risks": "contract: codex report shape and cockpit render; dependency: none; concurrency: snapshot build; state: none",
+        "why": "The 62-entry catalog had no next target, weakening the documented goal-gradient loop"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "1ae77fbd694d7577b3f8a935759154f1da61f13467807f01f588a6a855c320cd",
+      "status": "in_progress",
+      "task_id": "codex-next-goals",
+      "timestamp": 1795906215.50945,
+      "timestamp_str": "2026-11-29 01:50:15",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Projection shipped in report/CLI/cockpit, 2649-test suite green, baseline unchanged, real-Edge capture clean and UI task closed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "codex-next-goals",
+      "timestamp": 1795906215.88792,
+      "timestamp_str": "2026-11-29 01:50:15",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

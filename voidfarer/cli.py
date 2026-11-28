@@ -2528,6 +2528,14 @@ def cmd_codex(engine: SimulationEngine, storage: StorageManager, parts: list[str
         f"{totals['completed']} milestones discovered ({totals['completion_pct']}%) | "
         f"{GREEN if totals['ready'] else DIM}{totals['ready']} ready{RESET}"
     )
+    goals = report.get("next_goals") or []
+    if goals:
+        print(f"\n{YELLOW}NEXT GOALS{RESET}")
+        for goal in goals:
+            print(
+                f"  {goal['title']:<26} {goal['value']}/{goal['target']} "
+                f"({goal['remaining']} to go)"
+            )
     for category in report["categories"]:
         if category_filter and category["id"] != category_filter:
             continue

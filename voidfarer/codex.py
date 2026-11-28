@@ -743,6 +743,32 @@ def build_codex_report(state: GameState) -> dict[str, Any]:
             "claimed": sum(1 for record in members if record["claimed"]),
         })
 
+    # A deterministic nearest-goal projection: the goal-gradient loop needs a
+    # next target even when the catalog is still mostly unexplored.
+    next_goals = sorted(
+        (
+            record for record in records
+            if not record["completed"] and not record["claimed"]
+        ),
+        key=lambda record: (
+            record["target"] - record["value"],
+            -record["value"],
+            record["id"],
+        ),
+    )[:3]
+    next_goals = [
+        {
+            "id": record["id"],
+            "title": record["title"],
+            "value": record["value"],
+            "target": record["target"],
+            "remaining": record["target"] - record["value"],
+            "completed": record["completed"],
+            "claimed": record["claimed"],
+        }
+        for record in next_goals
+    ]
+
     log = []
     for entry_id in reversed(state.codex.claimed):
         record = by_id.get(entry_id)
@@ -767,6 +793,7 @@ def build_codex_report(state: GameState) -> dict[str, Any]:
             "ready": ready,
             "completion_pct": round(completed / len(records) * 100) if records else 0,
         },
+        "next_goals": next_goals,
         "stats": [
             {"id": metric, "label": METRIC_LABELS[metric], "value": metric_value(state, metric)}
             for metric in STATS_ORDER
