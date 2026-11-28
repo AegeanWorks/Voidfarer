@@ -3424,6 +3424,37 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 }
             }
 
+            // Precursor signal chain: persistent fragments recovered from deep anomaly
+            // investigations. Hidden until the player has actually started the thread.
+            const chainBox = document.getElementById("signalChainBox");
+            if (chainBox) {
+                const chain = this.state.signal_chain;
+                const rows = chain && Array.isArray(chain.fragments) ? chain.fragments : [];
+                const count = rows.filter(fragment => fragment.found).length;
+                if (!chain || count === 0) {
+                    chainBox.hidden = true;
+                } else {
+                    chainBox.hidden = false;
+                    const countEl = document.getElementById("signalChainCount");
+                    const hintEl = document.getElementById("signalChainHint");
+                    const listEl = document.getElementById("signalChainList");
+                    if (countEl) countEl.textContent = count + "/" + (chain.total || 3);
+                    if (hintEl) hintEl.textContent = chain.completed
+                        ? "All fragments recovered - the route to the First Harbour is open."
+                        : (chain.next_hint || "");
+                    if (listEl) {
+                        listEl.innerHTML = "";
+                        rows.forEach(fragment => {
+                            const li = document.createElement("li");
+                            li.className = fragment.found ? "is-found" : "";
+                            li.textContent = fragment.numeral + " " + fragment.title
+                                + " - " + (fragment.found ? "RECOVERED" : "OPEN");
+                            listEl.appendChild(li);
+                        });
+                    }
+                }
+            }
+
             // Story Choices (locked choices render with their reasons)
             const choiceStatus = {};
             if (status && Array.isArray(status.choices)) {

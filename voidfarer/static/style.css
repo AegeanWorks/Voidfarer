@@ -2511,6 +2511,47 @@ body.cockpit-theme {
     color: var(--text-primary, #e6eef2);
 }
 
+.signal-chain-box {
+    margin: 8px 0 10px;
+    padding: 8px 10px;
+    border-left: 2px solid rgba(127, 183, 201, 0.7);
+    background: rgba(127, 183, 201, 0.05);
+}
+
+.signal-chain-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--console-cyan);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+}
+
+.signal-chain-hint {
+    margin: 4px 0 6px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--text-primary, #e6eef2);
+}
+
+.signal-chain-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 3px;
+}
+
+.signal-chain-list li {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--text-primary, #e6eef2);
+}
+
+.signal-chain-list li.is-found {
+    color: #ffd98a;
+}
+
 .story-synopsis-box {
     background: rgba(169, 139, 189, 0.06);
     border-left: 3px solid var(--neon-purple);

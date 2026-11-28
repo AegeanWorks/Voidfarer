@@ -3886,5 +3886,50 @@
     "surface": "cockpit",
     "surface_digest": "c611185c26999fc02817c7c28a911112aaeaff36d2a71de8ca455865662f572e",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "HEAD",
+    "baseline_digest": "c611185c26999fc02817c7c28a911112aaeaff36d2a71de8ca455865662f572e",
+    "changed_paths": [
+      ".aikit/decisions.md",
+      ".aikit/improvement_campaign.md",
+      "voidfarer/server.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "181b668c51eb197ff3763637d1e9729f40ee1ffa3daaf2313c2964bd25ad588e",
+    "final_snapshot_entries": 1431,
+    "finished_at": 1795900379.65743,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795900379.53483,
+      "reviewer": "opencode:goal",
+      "scoped_digest": "fdbe84414e541a9cf8a2264ea0b1883bdb6b033840e654cce072ee9b5f623fee",
+      "scoped_paths": [
+        ".aikit/decisions.md",
+        ".aikit/improvement_campaign.md",
+        "voidfarer/server.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "181b668c51eb197ff3763637d1e9729f40ee1ffa3daaf2313c2964bd25ad588e",
+      "snapshot_entries": 1431,
+      "surface": "cockpit",
+      "surface_digest": "6a72c06eba89581493191e581e2221e070c60c42de466c24e1e94d40bae84ff0",
+      "visual": true
+    },
+    "reviewer": "opencode:goal",
+    "schema": 1,
+    "started_at": 1795899733.04458,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "6a72c06eba89581493191e581e2221e070c60c42de466c24e1e94d40bae84ff0",
+    "visual_change": true
   }
 ]

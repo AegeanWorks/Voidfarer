@@ -21,6 +21,7 @@ from voidfarer.comms import comms_action, comms_report
 from voidfarer.crew_command import crew_action, crew_report
 from voidfarer.empire import empire_action, empire_report
 from voidfarer.encounters import encounter_report, resolve as resolve_encounter
+from voidfarer.signal_chain import chain_report
 from voidfarer.engineering import engineering_action, engineering_report
 from voidfarer.intel import intel_action, intel_report
 from voidfarer.narrative import narrative_action, narrative_report
@@ -251,6 +252,12 @@ class VoidFarerHandler(BaseHTTPRequestHandler):
         if path == "/api/encounter":
             with self.engine.lock:
                 report = encounter_report(self.engine.state)
+            self._send_json({"ok": True, **report})
+            return
+
+        if path == "/api/chain":
+            with self.engine.lock:
+                report = chain_report(self.engine.state)
             self._send_json({"ok": True, **report})
             return
 

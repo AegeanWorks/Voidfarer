@@ -10,7 +10,7 @@
 - **Total Classes**: `683`
 - **Total Top-Level Functions**: `640`
 - **Total Class Methods**: `3719`
-- **Total Source Lines**: `79733`
+- **Total Source Lines**: `79740`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`298` module(s))
@@ -7748,7 +7748,7 @@
 ### [`voidfarer/server.py`](voidfarer/server.py)
 > *Zero-dependency embedded HTTP server and REST API for the VoidFarer Web Cockpit.*
 
-**Size**: `1826` lines
+**Size**: `1833` lines
 
 **Classes:**
 - `class ThreadedHTTPServer` - *Multi-threaded HTTP server handling concurrent HUD telemetry requests.*
