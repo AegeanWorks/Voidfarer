@@ -1,19 +1,19 @@
 # Codebase Map & Symbol Catalog 🗺️
 
-> **AUTO-GENERATED & VERIFIED BY `scripts/update_knowledge_base.py`**
-> This document catalogues Python modules, classes, and exported functions. See Map Coverage for any stack it does not index.
+> **AUTO-GENERATED & VERIFIED BY `aikit update-kb`**
+> This document catalogues source modules, types, and exported functions. See Map Coverage for any stack it does not index.
 
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `296`
-- **Total Classes**: `676`
-- **Total Top-Level Functions**: `632`
-- **Total Class Methods**: `3695`
-- **Total Source Lines**: `79188`
+- **Total Python Modules**: `298`
+- **Total Classes**: `683`
+- **Total Top-Level Functions**: `640`
+- **Total Class Methods**: `3719`
+- **Total Source Lines**: `79733`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`296` module(s))
+- **Indexed**: python (`298` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -5082,6 +5082,43 @@
 
 ---
 
+### [`tests/test_signal_chain.py`](tests/test_signal_chain.py)
+> *A persistent three-fragment Precursor signal chain rewards deep investigation.*
+
+**Size**: `235` lines
+
+**Classes:**
+- `class SignalChainTest`
+  - Method `.setUp()`
+  - Method `.test_fresh_state_has_an_empty_three_slot_chain()`
+  - Method `.test_investigative_choice_collects_one_fragment_and_writes_its_transcript()`
+  - Method `.test_a_repeat_resolution_does_not_collect_the_same_fragment_twice()`
+  - Method `.test_completing_all_three_fragments_pays_once_and_marks_complete()`
+  - Method `.test_safe_choice_and_failed_check_do_not_advance_the_chain()`
+  - Method `.test_chain_survives_a_save_round_trip_and_a_legacy_save()`
+  - Method `.test_unknown_fragment_ids_cannot_inflate_a_saved_chain()`
+  - Method `.test_snapshot_and_encounter_card_expose_chain_progress()`
+  - Method `.test_every_fragment_points_at_a_real_catalog_choice()`
+  - Method `.test_the_encounter_card_carries_the_chain_detail()`
+  - Method `.test_cli_chain_reports_progress()`
+- `class ChainCockpitTest` - *The cockpit must render the report it already receives in every poll.*
+  - Method `.setUpClass()`
+  - Method `.test_the_story_panel_has_a_stable_signal_chain_hook()`
+  - Method `.test_render_story_consumes_the_snapshot_report()`
+- `class ChainDocsTest`
+  - Method `.test_the_readme_promises_the_chain_the_engine_implements()`
+- `class ChainApiTest`
+  - Method `.setUpClass()`
+  - Method `.tearDownClass()`
+  - Method `.setUp()`
+  - Method `._get(path)`
+  - Method `.test_chain_endpoint_returns_the_report()`
+
+**Functions:**
+- `def _activate(engine, anomaly_id)`
+
+---
+
 ### [`tests/test_sim_mechanics.py`](tests/test_sim_mechanics.py)
 > *Unit and integration tests for the living crew, volume-aware market, and cash-flow mechanics.*
 
@@ -6215,7 +6252,7 @@
 ### [`tools/ui_browser.py`](tools/ui_browser.py)
 > *Drive the real VoidFarer cockpit in Edge through Playwright.*
 
-**Size**: `605` lines
+**Size**: `628` lines
 
 **Functions:**
 - `def _open_cockpit(page, scenario, tab, timeout, weapon)` - *Wait for the cockpit and move it into the requested review state.*
@@ -6223,6 +6260,7 @@
 - `def _click_probe(page)` - *Enumerate every cockpit control through the shipped click map and prove handles are unique.*
 - `def _run_viewport(browser, url, name, viewport, scenario, tab, out, timeout, scroll, click_map, weapon)` - *Open one real browser viewport, drive it and capture a true screenshot.*
 - `def _prepare_boarding(engine)` - *Put a marine aboard and a crippled hostile in front of the flagship.*
+- `def _prepare_chain(engine)` - *Install one recovered fragment and the next Precursor anomaly for review.*
 - `def _prepare_customs(engine)` - *Install a real customs interdiction so the unified encounter card can be reviewed.*
 - `def _prepare_relief(engine)` - *Devastate an inhabited Sol world and put the flagship in orbit for the target card.*
 - `def _prepare_surface(engine)` - *Put the live engine on a landed body so the surface-ops panel has real data.*
@@ -6508,13 +6546,14 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5030` lines
+**Size**: `5055` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
 - `def _bar(current, maximum, length, color)` - *Generate ANSI filled progress bar.*
 - `def cmd_status(engine)` - *Display current flagship telemetry, fleet roster, and star system status.*
 - `def cmd_state_machines(engine, as_json)` - *Print the canonical state-machine registry and the current state of each.*
+- `def cmd_chain(engine, as_json)` - *Print the recovered Precursor signal fragments and how far the chain has gone.*
 - `def cmd_time(engine, storage, argv)` - *Manage simulation cosmic time, ticks, and speed controls.*
 - `def cmd_chart(engine)` - *Print galaxy starmap and celestial bodies within current system.*
 - `def cmd_autotrade(engine, storage, parts)` - *Inspect or configure the docked buy-low/sell-high broker.*
@@ -6738,7 +6777,7 @@
 ### [`voidfarer/encounters.py`](voidfarer/encounters.py)
 > *Unified view and resolver for VoidFarer's blocking encounters.*
 
-**Size**: `235` lines
+**Size**: `236` lines
 
 **Functions:**
 - `def _action(action_id, label, detail, *, cost, disabled, reason)`
@@ -6770,7 +6809,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11494` lines
+**Size**: `11518` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -6792,6 +6831,7 @@
   - Method `._drift_world_technology(systems, faction_tech, previous_tick, new_tick)` - *Upgrade settled worlds toward their owner's tech at most once per drift window.*
   - Method `._map_effects(system)` - *Aggregate the active map modifiers of a system (defaults to the current one).*
   - Method `._effective_power(subsystem, ship)` - *Allocated subsystem power after reactor mode, heat, and integrity derating.*
+  - Method `.signal_chain_report()` - *Progress of the optional Precursor signal chain (ADR-498).*
   - Method `.encounter_report()` - *Encounter payload with each anomaly check judged against real output.*
   - Method `._recompute_caps(ship, equipped, ship_mods)` - *Recompute maximum hull, shield, cargo, and fuel from chassis, modules, and mods.*
   - Method `._grant_cargo(cargo, commodity_id, quantity)` - *Add as many units as the hold allows, returning (granted, overflow).*
@@ -7374,7 +7414,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2521` lines
+**Size**: `2559` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*
@@ -7555,6 +7595,9 @@
   - Method `.to_dict()`
   - Method `.from_dict(data)`
 - `class CodexState` - *Persistent captain's log progress: claimed milestones and their dates.*
+  - Method `.to_dict()`
+  - Method `.from_dict(data)`
+- `class SignalChainState` - *Recovered fragments of the optional Precursor signal chain.*
   - Method `.to_dict()`
   - Method `.from_dict(data)`
 - `class GameState` - *Master simulation universe state container.*
@@ -7752,6 +7795,24 @@
 - `def calculate_ship_mod_bonuses(ship_mods)` - *Aggregate structural modification effects into the common bonus keyspace.*
 - `def slot_label(slot)`
 - `def slot_code(slot)` - *Short, always-fitting code for the 48px silhouette case.*
+
+---
+
+### [`voidfarer/signal_chain.py`](voidfarer/signal_chain.py)
+> *The Precursor signal chain: an opt-in investigation thread across anomalies.*
+
+**Size**: `199` lines
+
+**Classes:**
+- `class SignalFragment` - *One recoverable fragment and the anomaly choice that yields it.*
+- `class ChainUpdate` - *The additive result of one successful investigative resolution.*
+
+**Functions:**
+- `def fragment_for(anomaly_id, choice_id)` - *Return the fragment this anomaly choice would recover, if any.*
+- `def fragment_for_anomaly(anomaly_id)`
+- `def chain_report(state)` - *Public, JSON-safe progress report for the CLI, REST and cockpit.*
+- `def anomaly_detail(state, anomaly_id)` - *A one-line progress hint for the existing encounter card detail slot.*
+- `def apply_chain_choice(chain, anomaly_id, choice_id)` - *Advance the chain after a successful anomaly resolution.*
 
 ---
 

@@ -28,12 +28,16 @@ if str(PROJECT_DIR) not in sys.path:
 
 from voidfarer.crew import recruit_crew_member  # noqa: E402
 from voidfarer.engine import SimulationEngine  # noqa: E402
-from voidfarer.models import CombatEncounter  # noqa: E402
+from voidfarer.galaxy import ANOMALIES_CATALOG  # noqa: E402
+from voidfarer.models import (  # noqa: E402
+    AnomalyEncounter, CombatEncounter, SignalChainState, TutorialState,
+)
+from voidfarer.signal_chain import FRAGMENTS  # noqa: E402
 from voidfarer.server import VoidFarerHandler, start_background_server  # noqa: E402
 from voidfarer.storage import StorageManager  # noqa: E402
 from tools.ui_audit import TABS, VIEWPORTS  # noqa: E402
 
-SCENARIOS = ("cockpit", "menu", "settings", "character", "target", "event", "combat", "boarding", "galaxy", "death", "ability", "surface", "waypoint", "vector", "relief", "customs")
+SCENARIOS = ("cockpit", "menu", "settings", "character", "target", "event", "combat", "boarding", "galaxy", "death", "ability", "surface", "waypoint", "vector", "relief", "customs", "chain")
 TAB_IDS = {
     "player": "tabBtnPlayer",
     "skills": "tabBtnSkills",
@@ -238,7 +242,7 @@ def _open_cockpit(page: Any, scenario: str, tab: str, timeout: int, weapon: str 
         # the same unified blocking-encounter card a real interdiction produces.
         page.wait_for_timeout(700)
 
-    if tab and scenario == "cockpit":
+    if tab and scenario in ("cockpit", "chain"):
         page.evaluate("(name) => window.cockpit.switchRightTab(name)", tab)
         page.wait_for_timeout(900)
 
@@ -378,6 +382,21 @@ def _prepare_boarding(engine: SimulationEngine) -> bool:
         active_combat=combat,
     )
     engine.pause_time()
+    return True
+
+
+def _prepare_chain(engine: SimulationEngine) -> bool:
+    """Install one recovered fragment and the next Precursor anomaly for review."""
+    catalog = {entry["id"]: entry for entry in ANOMALIES_CATALOG}
+    if len(FRAGMENTS) < 2 or FRAGMENTS[1].anomaly_id not in catalog:
+        return False
+    engine.state = engine._clone_state(
+        ship=engine._clone_ship(
+            tutorial=TutorialState(active=False, completed=True)
+        ),
+        active_anomaly=AnomalyEncounter.from_dict(catalog[FRAGMENTS[1].anomaly_id]),
+        signal_chain=SignalChainState(fragments=(FRAGMENTS[0].id,)),
+    )
     return True
 
 
@@ -528,6 +547,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.scenario == "surface" and _prepare_surface(engine) is None:
             print("Why: no landable body was available for the surface scenario.")
             print("Fix: retry with a save that has a habitable body in the current system.")
+            return 1
+        if args.scenario == "chain" and not _prepare_chain(engine):
+            print("Why: the Precursor chain scenario could not install an anomaly.")
+            print("Fix: retry with a fresh campaign.")
             return 1
         if args.scenario == "customs" and not _prepare_customs(engine):
             print("Why: the customs scenario could not install an interdiction.")

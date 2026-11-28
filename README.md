@@ -124,6 +124,7 @@ voidfarer/
 │   ├── exploration.py    <- derelict salvage, fuel scooping & crew drills
 │   ├── megastructures.py <- restorable Dyson swarms, ring worlds & relays
 │   ├── codex.py          <- discovery codex, career statistics & milestones
+│   ├── signal_chain.py   <- persistent Precursor investigation fragments
 │   ├── inventory.py      <- item catalog, consumables & cargo manifest
 │   ├── logbook.py        <- flight-log windowing that keeps galactic war news
 │   ├── storage.py        <- crash-safe atomic persistence & shadow backup
@@ -156,7 +157,7 @@ voidfarer/
 │   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
 │   ├── mechanics_lifecycle_baseline.json <- the same pins for the 2,000-step run
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
-└── tests/                <- unit & integration test suite (228 suites)
+└── tests/                <- unit & integration test suite (229 suites)
 ```
 
 ---
@@ -398,17 +399,11 @@ python -m voidfarer.cli settings show
 ### 14c. Headless AI Play & Testable Clicks
 
 Every mechanic is reachable without a human. `GET /api/agent/actions` publishes the
-action catalog scraped from the server's own route table, `window.voidfarerClickMap()`
-enumerates every cockpit control with a stable `data-testid`, and the bundled captain
-plays a full campaign through the same HTTP API the UI uses. `tools/chaos_fuzz.py`
-does the opposite: random legal actions (jumps, trades, salvos, encounters, crew,
-power, reactor modes, outposts, escorts, mods, research) checked against declared
-bounds. With
-`--save-every` it also saves and reloads mid-stream: 40,000 random actions across
-twenty seeds with 400 round trips produced no crashes, breaches or save drift.
-
-A 10,000-step run plays twenty 500-step segments with a save, reload and compare
-between each: 0 errors, 0 drift, 104 families (`tools/endurance_check.py`).
+action catalog, `window.voidfarerClickMap()` enumerates every cockpit control, and the
+bundled captain plays a full campaign through the same HTTP API. `tools/chaos_fuzz.py`
+fires random legal actions with optional save/reload;
+`tools/endurance_check.py` plays 20 x 500-step segments with reload/compare:
+0 errors, 0 drift.
 
 ```bash
 python tools/ai_play.py --steps 180           # human-readable mechanic coverage
@@ -495,6 +490,13 @@ headlines; catalogs hidden
 `voidfarer state-machines [--json]` expose them. `/api/encounter` and the `encounter`
 command unify the four blocking encounters. Anomaly choices show `READY` or `FAILS` beside each power check,
 judged against the ship's effective output (reactor mode included) rather than raw allocation.
+
+### 14e. Precursor Signal Chain
+
+Three investigative anomaly choices (`download_logs`, `library_decrypt`,
+`harmonic_decrypt`) recover fragments; the card shows `PRECURSOR SIGNAL n/3` and the third
+pays 1,500 CR. It is saved in `signal_chain`; `voidfarer chain [--json]` and
+`GET /api/chain` expose it.
 
 ### 15. Cosmic Calendar & Temporal Clock Controls
 ```bash

@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 from voidfarer.models import GameState
+from voidfarer.signal_chain import anomaly_detail
 
 ENCOUNTER_KINDS = ("decision", "pirate", "customs", "anomaly")
 
@@ -162,7 +163,7 @@ def _anomaly(state: GameState, power: dict[str, float] | None = None) -> dict[st
         "title": anomaly.title,
         "tag": f"PROXIMITY HAZARD // {str(anomaly.severity).upper()}",
         "description": anomaly.description,
-        "detail": "",
+        "detail": anomaly_detail(state, anomaly.id),
         "actions": actions,
         "data": anomaly.to_dict(),
     }

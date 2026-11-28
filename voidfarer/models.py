@@ -2308,6 +2308,41 @@ class CodexState:
         return cls(claimed=claimed, claimed_dates=dates)
 
 
+SIGNAL_CHAIN_LENGTH = 3
+SIGNAL_FRAGMENT_IDS = ("beacon_cipher", "lattice_index", "vault_key")
+
+
+@dataclass(frozen=True)
+class SignalChainState:
+    """Recovered fragments of the optional Precursor signal chain.
+
+    Separate from the codex: a chain is an opt-in investigation thread woven
+    through deep anomaly choices, with a backward-compatible empty default.
+    """
+
+    fragments: tuple[str, ...] = ()
+    completed: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "fragments": list(self.fragments),
+            "completed": bool(self.completed),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any] | None) -> SignalChainState:
+        if not isinstance(data, dict):
+            return cls()
+        seen: list[str] = []
+        for raw in data.get("fragments", ()) or ():
+            fragment_id = str(raw)
+            if fragment_id in SIGNAL_FRAGMENT_IDS and fragment_id not in seen:
+                seen.append(fragment_id)
+        # A completion flag with fewer than the full set is not trustworthy.
+        completed = bool(data.get("completed", False)) and len(seen) == SIGNAL_CHAIN_LENGTH
+        return cls(fragments=tuple(seen), completed=completed)
+
+
 @dataclass(frozen=True)
 class GameState:
     """Master simulation universe state container."""
@@ -2359,6 +2394,7 @@ class GameState:
     trade_links: tuple[TradeLink, ...] = ()
     eliminated_factions: tuple[str, ...] = ()
     codex: CodexState = field(default_factory=CodexState)
+    signal_chain: SignalChainState = field(default_factory=SignalChainState)
     local_dock_purchases: dict[tuple[str, str, str], tuple[int, int]] = field(default_factory=dict)
     completed_quests: tuple[CompletedQuest, ...] = ()
     trade_automation: TradeAutomation = field(default_factory=TradeAutomation)
@@ -2396,6 +2432,7 @@ class GameState:
             "trade_links": [t.to_dict() for t in self.trade_links],
             "eliminated_factions": list(self.eliminated_factions),
             "codex": self.codex.to_dict(),
+            "signal_chain": self.signal_chain.to_dict(),
             "local_dock_purchases": {
                 "|".join(tag): [quantity, cost]
                 for tag, (quantity, cost) in self.local_dock_purchases.items()
@@ -2491,6 +2528,7 @@ class GameState:
             ),
             eliminated_factions=tuple(data.get("eliminated_factions", ())),
             codex=CodexState.from_dict(data.get("codex", {})),
+            signal_chain=SignalChainState.from_dict(data.get("signal_chain")),
             local_dock_purchases=dock_purchases,
             completed_quests=tuple(
                 CompletedQuest.from_dict(q) for q in (data.get("completed_quests") or ())

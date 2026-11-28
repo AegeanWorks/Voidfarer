@@ -343,6 +343,7 @@ from voidfarer.comms import comms_summary
 from voidfarer.crew_command import crew_summary
 from voidfarer.empire import empire_summary
 from voidfarer.encounters import encounter_report
+from voidfarer.signal_chain import apply_chain_choice, chain_report
 from voidfarer.engineering import engineering_summary
 from voidfarer.fitting import fitting_summary
 from voidfarer.fleet_command import fleet_summary
@@ -866,6 +867,7 @@ class SimulationEngine:
             trade_links=kwargs.get("trade_links", cur.trade_links),
             eliminated_factions=kwargs.get("eliminated_factions", cur.eliminated_factions),
             codex=kwargs.get("codex", cur.codex),
+            signal_chain=kwargs.get("signal_chain", cur.signal_chain),
             local_dock_purchases=kwargs.get("local_dock_purchases", cur.local_dock_purchases),
             completed_quests=kwargs.get("completed_quests", cur.completed_quests),
             trade_automation=kwargs.get("trade_automation", cur.trade_automation),
@@ -996,6 +998,11 @@ class SimulationEngine:
         allocation = float(getattr(target.power, subsystem, 0))
         output_bonus = float(self._combined_equipment(target).get("reactor_output", 0.0))
         return allocation * reactor_output_efficiency(target.reactor, output_bonus)
+
+    def signal_chain_report(self) -> dict[str, Any]:
+        """Progress of the optional Precursor signal chain (ADR-498)."""
+        with self.lock:
+            return chain_report(self.state)
 
     def encounter_report(self) -> dict[str, Any]:
         """Encounter payload with each anomaly check judged against real output."""
@@ -7289,14 +7296,23 @@ class SimulationEngine:
 
                     return False, log_entry
 
-            # Success outcome
+            # Success outcome. A chain fragment is additive: it never replaces
+            # the anomaly's own reward and never creates a new blocking step.
+            chain_update = apply_chain_choice(
+                self.state.signal_chain, anomaly.id, choice.choice_id
+            )
+            chain_credits = chain_update.reward_credits if chain_update else 0
             new_hull = min(self.state.ship.max_hull, max(0, self.state.ship.hull + choice.hull_delta))
-            new_credits = max(0, self.state.ship.credits + choice.credits_delta)
+            new_credits = max(0, self.state.ship.credits + choice.credits_delta + chain_credits)
             new_fuel = min(self.state.ship.max_fuel, max(0, self.state.ship.fuel + choice.fuel_delta))
 
+            rewards = dict(choice.cargo_reward)
+            if chain_update and chain_update.reward_cargo:
+                for item_k, item_v in chain_update.reward_cargo.items():
+                    rewards[item_k] = rewards.get(item_k, 0) + item_v
             cargo = dict(self.state.ship.cargo)
             overflow_items: list[str] = []
-            for item_k, item_v in choice.cargo_reward.items():
+            for item_k, item_v in rewards.items():
                 granted, overflow = self._grant_cargo(cargo, item_k, item_v)
                 if overflow:
                     overflow_items.append(f"{overflow}x {item_k}")
@@ -7307,6 +7323,8 @@ class SimulationEngine:
             new_log = list(self.state.ship.flight_log[-19:]) + [log_entry]
             new_contracts, contract_logs = self._progress_contracts("anomaly", 1)
             new_log.extend(contract_logs)
+            if chain_update:
+                new_log.extend(chain_update.logs)
 
             new_ship = self._clone_ship(
                 hull=new_hull,
@@ -7321,11 +7339,16 @@ class SimulationEngine:
             stats["anomalies_resolved"] += 1
             if choice.credits_delta > 0:
                 stats["credits_earned"] += choice.credits_delta
+            if chain_credits:
+                stats["credits_earned"] += chain_credits
 
             self.state = self._clone_state(
                 ship=new_ship,
                 active_anomaly=None,
                 stats=stats,
+                signal_chain=(
+                    chain_update.chain if chain_update else self.state.signal_chain
+                ),
             )
 
             return True, choice.outcome_text
@@ -8941,6 +8964,7 @@ class SimulationEngine:
                 "story_recap": self.story_recap(),
                 "state_machines": state_machine_situation(self.state),
                 "encounter": self.encounter_report(),
+                "signal_chain": chain_report(self.state),
                 "fitting": fitting_summary(self.state),
                 "fleet": fleet_summary(self.state),
                 "logistics": logistics_summary(self.state),

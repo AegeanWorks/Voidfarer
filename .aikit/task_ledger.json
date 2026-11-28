@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795696183.39402,
-    "completed_head": "253eccb109fb56347f5e08af332c6279a41f8159",
-    "completed_tree": "a940119912b33cf8e7743d8b6412a0bde507ff1f",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1795703382.31218,
-    "owner": "kilo:goal",
-    "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "campaign-log-91",
-    "updated_at": 1795696182.31218,
+    "impact_assessment": {
+      "benefits": "Adds story continuity, a discovery-driven gameplay goal and a reward loop without new tabs or new blocking encounters",
+      "mitigation": "Frozen dataclass with default, to_dict/from_dict round trip and legacy-save test; chain is additive so mechanics baseline and codex count stay unchanged; failing-first tests and all six gates before commit",
+      "risks": "contract: GameState serialization and anomaly resolution; dependency: none, stdlib only; concurrency: engine lock; state: new field needs a backward-compatible default",
+      "why": "The campaign record lists anomaly chains as open content; anomalies today are one-off encounters with no narrative continuity or reason to seek investigative choices"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1795904395.71927,
+    "owner": "opencode:goal",
+    "started_by": "opencode:goal",
+    "status": "in_progress",
+    "task_id": "anomaly-signal-chain",
+    "updated_at": 1795897195.71927,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,24 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "[2/2] Verified: alias coverage passes, all five fleet forms exit 0, 87 CLI tests, full shards, 6/6 gates; ADR-494",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "fleet-plural-aliases",
-      "timestamp": 1795690530.70595,
-      "timestamp_str": "2026-11-26 13:55:30",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -408,6 +393,30 @@
       "task_id": "campaign-log-91",
       "timestamp": 1795696183.39402,
       "timestamp_str": "2026-11-26 15:29:43"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/4] Plan: a persistent three-fragment Precursor signal chain advanced by deep investigation of specific anomalies, with narrative log lines, a completion reward, CLI/REST/cockpit visibility and failing-first tests",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Adds story continuity, a discovery-driven gameplay goal and a reward loop without new tabs or new blocking encounters",
+        "mitigation": "Frozen dataclass with default, to_dict/from_dict round trip and legacy-save test; chain is additive so mechanics baseline and codex count stay unchanged; failing-first tests and all six gates before commit",
+        "risks": "contract: GameState serialization and anomaly resolution; dependency: none, stdlib only; concurrency: engine lock; state: new field needs a backward-compatible default",
+        "why": "The campaign record lists anomaly chains as open content; anomalies today are one-off encounters with no narrative continuity or reason to seek investigative choices"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "5544344067da8525a2e4990836200c1c5b47c9eb3805bdc6ca2a1b691522410f",
+      "status": "in_progress",
+      "task_id": "anomaly-signal-chain",
+      "timestamp": 1795897195.71927,
+      "timestamp_str": "2026-11-28 23:19:55",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

@@ -340,6 +340,25 @@ def cmd_state_machines(engine: SimulationEngine, as_json: bool = False) -> int:
     return 0
 
 
+def cmd_chain(engine: SimulationEngine, as_json: bool = False) -> int:
+    """Print the recovered Precursor signal fragments and how far the chain has gone."""
+    report = engine.signal_chain_report()
+    if as_json:
+        print(json.dumps(report, indent=2))
+        return 0
+    print(f"{BOLD}{CYAN}PRECURSOR SIGNAL {report['count']}/{report['total']}{RESET}")
+    if report["completed"]:
+        print(f"{GREEN}CHAIN COMPLETE - the route to the First Harbour is open.{RESET}")
+    else:
+        print(f"{DIM}Next: {report['next_hint']}{RESET}")
+    for fragment in report["fragments"]:
+        state = f"{GREEN}RECOVERED{RESET}" if fragment["found"] else f"{DIM}OPEN{RESET}"
+        print(f"  {fragment['numeral']:<4} {fragment['title']:<24} {state}")
+        if fragment["found"]:
+            print(f"       {DIM}{fragment['transcript']}{RESET}")
+    return 0
+
+
 def cmd_time(engine: SimulationEngine, storage: StorageManager, argv: list[str]) -> int:
     """Manage simulation cosmic time, ticks, and speed controls."""
     if not argv or argv[0].lower() in ("status", "info"):
@@ -4122,6 +4141,7 @@ def cmd_repl(engine: SimulationEngine, storage: StorageManager) -> int:
             print("  encounter [status|<action>]    - Inspect or resolve the one blocking encounter")
             print("  state-machines                 - Implicit state machines and their current states")
             print("  anomaly <choice_id>            - Resolve active spatial encounter")
+            print("  chain                          - Precursor signal fragments recovered so far")
             print("  repair [amt]                   - Repair hull integrity at station")
             print("  refuel [amt]                   - Replenish quantum fuel at station")
             print("  void [status|lanes|dive|emerge] - The Hollow Between void lane traversal")
@@ -4378,6 +4398,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     anom_p = subparsers.add_parser("anomaly", help=argparse.SUPPRESS)
     anom_p.add_argument("choice_id", help="Selected choice ID")
+
+    chain_p = subparsers.add_parser("chain", help="Precursor signal chain progress")
+    chain_p.add_argument("--json", action="store_true", help="Emit the progress report as JSON")
 
     rep_p = subparsers.add_parser("repair", help="Repair hull integrity")
     rep_p.add_argument("amount_pos", nargs="?", type=int, help="Hull points to restore (default 25)")
@@ -5006,6 +5029,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print((GREEN if ok else RED) + msg + RESET)
         storage.save(engine.state)
         return 0 if ok else 1
+    elif args.command == "chain":
+        return cmd_chain(engine, as_json=args.json)
     elif args.command == "repair":
         amount = args.amount if args.amount is not None else (args.amount_pos if args.amount_pos is not None else 25)
         ok, msg = engine.repair_hull(amount)
