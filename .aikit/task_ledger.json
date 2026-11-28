@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795907241.24269,
+    "completed_head": "2e7c9eb7d673655b4e8d332ce3c507c94fd0203e",
+    "completed_tree": "d693091afe0cd8b31ea3bd45caed2b2e5bf4b986",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795914413.38471,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "swarm-sweep-revert",
     "updated_at": 1795907213.38471,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/1] Track B: record pass 90 (the docs-truth guard).",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One entry explains the guard and its scope",
-        "mitigation": "docs-only change; strict check after the ledger commit",
-        "risks": "contract: docs only; dependency: none; concurrency: none; state: none",
-        "why": "Continuity: the new guard and the numbers it pins belong in the log"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "2059cbf0f6bd425ba710bb1b45ee8056c0cfc4820329589f754d3151d56e412b",
-      "status": "in_progress",
-      "task_id": "campaign-log-90",
-      "timestamp": 1795693533.25153,
-      "timestamp_str": "2026-11-26 14:45:33",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'swarm-sweep-revert' completed successfully.",
+      "head": "2e7c9eb7d673655b4e8d332ce3c507c94fd0203e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "swarm-sweep-revert",
+      "timestamp": 1795907241.24269,
+      "timestamp_str": "2026-11-29 02:07:21"
     }
   ],
   "version": 1
