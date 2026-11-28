@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795901509.94763,
+    "completed_head": "48bf858051f75295fd6d19a14f395c055c58b952",
+    "completed_tree": "9234c8d81a3f957f3dfc17beb80bbfc61fb9cb22",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795908624.56006,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "anomaly-signal-chain",
     "updated_at": 1795901424.56006,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] The ai surface accepts diplomacy and alliances, the words its own help uses, mapping them to the hail and ally engine actions; the alias coverage test now includes the ai surface and the fleet plurals.",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The help text becomes true; two more documented invocations work; the alias guard now covers six surfaces",
-        "mitigation": "alias test with the new surface and examples, live diplomacy/alliances runs against a real captain, full shards, gates",
-        "risks": "contract: CLI accepted arguments and a two-entry action map; dependency: none; concurrency: none; state: none",
-        "why": "The surface help reads 'AI captain diplomacy, trade, hire, and alliances' while 'ai diplomacy <captain>' and 'ai alliances <captain>' exited 2 with argparse usage; the same help-versus-parser drift as ADR-477/494"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3e29dc2e59b6514d7ea9e861ee69c86c45357af87fc4c6add4881d7db5349f2f",
-      "status": "in_progress",
-      "task_id": "ai-surface-aliases",
-      "timestamp": 1795691580.57781,
-      "timestamp_str": "2026-11-26 14:13:00",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'anomaly-signal-chain' completed successfully.",
+      "head": "48bf858051f75295fd6d19a14f395c055c58b952",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "anomaly-signal-chain",
+      "timestamp": 1795901509.94763,
+      "timestamp_str": "2026-11-29 00:31:49"
     }
   ],
   "version": 1
