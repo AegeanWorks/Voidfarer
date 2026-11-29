@@ -24,18 +24,19 @@ voidfarer.bat   # CLI passthrough launcher (e.g. `voidfarer.bat status`, `voidfa
 - **Runtime Prerequisites**: Windows 10/11 and Python 3.10+ (Standard Library only; zero third-party packages required).
 - **Canonical Regression Shield Gate**:
   ```bash
-  python aikit.py check voidfarer
+  aikit check voidfarer
   ```
 - **UI inventory proof**: `python tools/ui_inventory.py`
 
 ### 🛠️ AIKit Commands (run from the AIKit folder)
+`aikit` below is `rust/prebuilt/win32-x64/aikit.exe`.
 | Role | Command |
 |---|---|
-| Status, task and gates | `python aikit.py status voidfarer` |
-| Phase 4: every gate | `python aikit.py check voidfarer` |
-| Repair memory and map, then check | `python aikit.py fix voidfarer` |
-| Resume an interrupted task | `python aikit.py resume voidfarer` |
-| Bounded cockpit UI task | `python aikit.py ui begin voidfarer --surface cockpit` (then `ui verify`) |
+| Status, task and gates | `aikit status voidfarer` |
+| Phase 4: every gate | `aikit check voidfarer` |
+| Repair memory and map, then check | `aikit fix voidfarer` |
+| Resume an interrupted task | `aikit resume voidfarer` |
+| Bounded cockpit UI task | `aikit ui begin voidfarer --surface cockpit` (then `ui verify`) |
 
 ---
 
@@ -176,7 +177,7 @@ Displays commander dossier, vital telemetry (hull, shields, fuel), reactor power
 ```bash
 python -m voidfarer.cli chart
 ```
-Prints hyperlanes, visited flags, security and every local body; each system has 7-8 worlds and a dockable station (the Sol and Betelgeuse forges carry eight).
+Prints hyperlanes, visited flags, security and every local body; each system has 7-10 worlds and a dockable station (Sol carries 10, Betelgeuse 8).
 
 ### 3. Navigation & Spaceflight
 ```bash
@@ -685,7 +686,7 @@ Tests are the fast proof; `tools/ui_inventory.py`, `tools/ui_audit.py` and `tool
 
 1. **Zero External Dependencies**: standard Python modules only.
 2. **Power-Loss Recovery (PRINCIPLE-013)**: atomic writes, `.bak` shadows and quarantine; the list marks UNREADABLE and BACKUP.
-3. **Fast Test Verification**: the suite runs in a minute (`python -m unittest discover`).
+3. **Fast Test Verification**: the suite takes about two minutes (`python tools/fast_tests.py`).
 4. **Windows Only**: Windows 10/11, batch launchers, UTF-8 console and Windows paths; no Linux/macOS branches or OS-independent claims.
 5. **Realistic Mechanics & Economic Integrity**: anti-arbitrage guards, faction tariffs, cargo-volume refit gates, fuel efficiency and cockpit parity. Trade and specialty bonuses cap at 1.30x so the hull ladder matters.
 
@@ -709,7 +710,7 @@ Free for personal play under the Aegean Game License 1.1 (AGL-1.1); see [LICENSE
 *commit `95cf80c` · 2026-11-03 · viewport 1920x1080 · scripted `ui_browser` menu + cockpit; absolute-path caption fixed*
 <!-- aegean:screenshots:end -->
 The project declares that contract in `.aikit/project.json` as `mechanics.core` and
-`mechanics.test`, so `python aikit.py check voidfarer` runs the 180-step captain as a
+`mechanics.test`, so `aikit check voidfarer` runs the 180-step captain as a
 gate and fails when a mechanic becomes unreachable, when a family or success in
 `tools/mechanics_baseline.json` regresses, or when refusals exceed the baseline budget
 (ADR-462).

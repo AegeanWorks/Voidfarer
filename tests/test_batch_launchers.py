@@ -30,6 +30,26 @@ class TestReadmeColdStartAccuracy(unittest.TestCase):
         self.assertIsNotNone(match, "README tree no longer states a suite count")
         self.assertEqual(int(match.group(1)), len(suites))
 
+    def test_readme_teaches_the_real_aikit_binary(self):
+        readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("python aikit.py", readme)
+        self.assertIn("rust/prebuilt/win32-x64/aikit.exe", readme)
+
+    def test_readme_world_counts_match_the_generated_galaxy(self):
+        from voidfarer.engine import SimulationEngine
+
+        engine = SimulationEngine(seed=42)
+        counts = [
+            len([body for body in system.bodies if body.body_type != "star"])
+            for system in engine.state.systems.values()
+        ]
+        readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"{min(counts)}-{max(counts)} worlds", readme)
+        sol = engine.state.systems.get("sol")
+        if sol is not None:
+            sol_count = len([body for body in sol.bodies if body.body_type != "star"])
+            self.assertIn(f"Sol carries {sol_count}", readme)
+
 
 class TestLauncherLineEndings(unittest.TestCase):
     """cmd.exe parses CRLF batches reliably; lone LF endings can abort a script mid-file."""

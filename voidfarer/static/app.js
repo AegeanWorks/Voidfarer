@@ -4132,8 +4132,10 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             const tip = this.state.trade_tip;
             this.btnTradeTip.hidden = !tip;
             if (tip) {
-                this.btnTradeTip.textContent = `TIP +${tip.margin} · ${tip.name} → ${tip.system_name}`;
-                this.btnTradeTip.title = `Buy ${tip.name} here for ${tip.buy_price} cr and sell it next door at ${tip.system_name} for ${tip.sell_price} cr. That is +${tip.margin} cr per unit. Click to select ${tip.system_name} on the Galaxy Map.`;
+                const net = tip.sell_price_net ?? tip.sell_price;
+                const netMargin = tip.margin_net ?? net - tip.buy_price;
+                this.btnTradeTip.textContent = `TIP +${netMargin} · ${tip.name} → ${tip.system_name}`;
+                this.btnTradeTip.title = `Buy ${tip.name} here for ${tip.buy_price} cr and sell it next door at ${tip.system_name} for ${net} cr net. That is +${netMargin} cr per unit. Click to select ${tip.system_name} on the Galaxy Map.`;
             }
         }
         if (this.customsRiskBanner) {

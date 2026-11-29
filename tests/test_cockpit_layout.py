@@ -404,7 +404,8 @@ class TestTradeTipLine(unittest.TestCase):
         self.assertIn(".trade-tip[hidden] { display: none; }", self.css)
 
     def test_tip_leads_with_the_margin_and_click_selects_the_destination(self):
-        self.assertIn("`TIP +${tip.margin} · ${tip.name} → ${tip.system_name}`", self.js)
+        self.assertIn("const netMargin = tip.margin_net ?? net - tip.buy_price;", self.js)
+        self.assertIn("`TIP +${netMargin} · ${tip.name} → ${tip.system_name}`", self.js)
         self.assertIn("handleTradeTipPlot()", self.js)
         self.assertIn("this.galaxySystems?.[tip.system_id]", self.js)
 

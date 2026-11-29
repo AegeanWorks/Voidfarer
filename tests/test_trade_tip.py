@@ -24,6 +24,19 @@ class TradeTipTest(unittest.TestCase):
         tip = engine.trade_tip()
         self.assertEqual(engine.trade_tip(), tip)  # deterministic
 
+    def test_tip_quotes_the_net_price_a_sale_actually_pays(self):
+        engine = SimulationEngine(seed=42)
+        tip = engine.trade_tip()
+        self.assertEqual(
+            tip["sell_price_net"],
+            engine.net_sell_price(tip["commodity_id"], tip["sell_price"]),
+        )
+        self.assertEqual(tip["margin_net"], tip["sell_price_net"] - tip["buy_price"])
+        self.assertGreater(tip["sale_factor"], 0.0)
+        # The ranking key is deliberately unchanged, so the seeded campaign
+        # still picks the same route; only the displayed truth improves.
+        self.assertEqual(tip["margin"], tip["sell_price"] - tip["buy_price"])
+
     def test_no_tip_away_from_a_station(self):
         engine = SimulationEngine(seed=42)
         engine.state = engine._clone_state(ship=engine._clone_ship(orbiting_body_id=None))

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `309`
 - **Total Classes**: `718`
 - **Total Top-Level Functions**: `647`
-- **Total Class Methods**: `3774`
-- **Total Source Lines**: `80729`
+- **Total Class Methods**: `3777`
+- **Total Source Lines**: `80769`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`309` module(s))
@@ -770,11 +770,13 @@
 ### [`tests/test_batch_launchers.py`](tests/test_batch_launchers.py)
 > *Regression tests for the Windows batch launchers (``play.bat``, ``voidfarer.bat``).*
 
-**Size**: `70` lines
+**Size**: `90` lines
 
 **Classes:**
 - `class TestReadmeColdStartAccuracy` - *Hand-maintained README counts must match the repository layout.*
   - Method `.test_tree_suite_count_matches_tests_dir()`
+  - Method `.test_readme_teaches_the_real_aikit_binary()`
+  - Method `.test_readme_world_counts_match_the_generated_galaxy()`
 - `class TestLauncherLineEndings` - *cmd.exe parses CRLF batches reliably; lone LF endings can abort a script mid-file.*
   - Method `._assert_crlf(path)`
   - Method `.test_play_bat_uses_crlf_line_endings()`
@@ -1141,7 +1143,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3584` lines
+**Size**: `3585` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -5791,12 +5793,13 @@
 ### [`tests/test_trade_tip.py`](tests/test_trade_tip.py)
 > *The status snapshot names the best buy-here, sell-next-door tip while docked.*
 
-**Size**: `34` lines
+**Size**: `47` lines
 
 **Classes:**
 - `class TradeTipTest`
   - Method `.test_docked_tip_names_a_profitable_adjacent_route()`
   - Method `.test_the_tip_is_the_best_margin_among_legal_goods()`
+  - Method `.test_tip_quotes_the_net_price_a_sale_actually_pays()`
   - Method `.test_no_tip_away_from_a_station()`
 
 ---
@@ -7004,7 +7007,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11656` lines
+**Size**: `11662` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

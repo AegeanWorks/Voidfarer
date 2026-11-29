@@ -4498,3 +4498,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Bisection of the wave-six codex sweep showed seed 1 at 61/62 with decorated_crew crew_medals 1 in 2; worktrees at 599d8f6 passed, af8fdb2 failed, and removing only the extra award_character_xp restored 62 in 62
 - **Decision**: Remove the wave-five extra award_character_xp from claim_contract so reward_xp pays only the Pilot Mastery track the CLI and README promise; replace the wave-five test with a stronger assertion that pilot XP rises and commander XP does not
 - **Consequences**: All six benchmark seeds are back to 62 in 62 at 6000 steps with zero errors; the replacement test is strictly stronger because it pins both tracks, the 180-step baseline stays at 58 families 59 successes 10 refusals, and the catalogue message and cap fixes from waves five and six remain intact
+
+### ADR-513: Wave eight quotes net trade margins and teaches real AIKit commands
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Ten design subagents returned implementation-ready findings; the safest truth fixes were chosen that add no save field, no RNG call and no XP track change
+- **Decision**: Expose net sell price, net margin and sale factor in trade tips while ranking on the unchanged gross margin, render the net figure in the cockpit with a fallback, and correct README commands world counts and suite timing to match the real binary and generated galaxy
+- **Consequences**: Four failing-first tests pinned the new keys, label and docs truth; the full suite is green at 2686 tests, the real-Edge cockpit audit is clean and the pinned 58 families 59 successes 10 refusals baseline and six-seed 62 in 62 campaign remain untouched

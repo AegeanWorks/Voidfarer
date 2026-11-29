@@ -7924,6 +7924,12 @@ class SimulationEngine:
                             "buy_price": local.buy_price,
                             "sell_price": quote.sell_price,
                             "margin": margin,
+                            # Display the price a sale actually pays (ADR-464);
+                            # ranking stays on the gross quote so seeded runs
+                            # choose exactly the same route as before.
+                            "sell_price_net": self.net_sell_price(commodity.id, quote.sell_price),
+                            "margin_net": self.net_sell_price(commodity.id, quote.sell_price) - local.buy_price,
+                            "sale_factor": self._sale_factor(commodity.id),
                             "system_id": system.id,
                             "system_name": system.name,
                         }

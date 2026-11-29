@@ -4299,5 +4299,71 @@
     "surface": "cockpit",
     "surface_digest": "6709412b014231169c8900804aadd4208f394360ab7a8659b07e371bab450a32",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "voidfarer/engine.py",
+        "reason": "trade_tip net price projection consumed by the cockpit"
+      },
+      {
+        "path": "tests/test_trade_tip.py",
+        "reason": "failing-first pin for the net price keys"
+      },
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "the tip label assertion must follow the net price label"
+      },
+      {
+        "path": "tests/test_batch_launchers.py",
+        "reason": "docs truth pins for the corrected README commands and world counts"
+      },
+      {
+        "path": "README.md",
+        "reason": "documentation truth fix paired with the cockpit tip change"
+      }
+    ],
+    "baseline_commit": "HEAD",
+    "baseline_digest": "6709412b014231169c8900804aadd4208f394360ab7a8659b07e371bab450a32",
+    "changed_paths": [
+      "README.md",
+      "tests/test_batch_launchers.py",
+      "tests/test_cockpit_layout.py",
+      "tests/test_trade_tip.py",
+      "voidfarer/engine.py",
+      "voidfarer/static/app.js"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "bedd92b68e5b1a5d827d01c4a7269e30534712be0e32d2468da696af07a480ed",
+    "final_snapshot_entries": 1440,
+    "finished_at": 1795982389.95034,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1795982389.93774,
+      "reviewer": "opencode:goal",
+      "scoped_digest": "e7902e7af3cbef756c63017c1df597f0b780f6c29606b1964c0909e099e59c78",
+      "scoped_paths": [
+        "README.md",
+        "tests/test_batch_launchers.py",
+        "tests/test_cockpit_layout.py",
+        "tests/test_trade_tip.py",
+        "voidfarer/engine.py",
+        "voidfarer/static/app.js"
+      ],
+      "snapshot_digest": "bedd92b68e5b1a5d827d01c4a7269e30534712be0e32d2468da696af07a480ed",
+      "snapshot_entries": 1440,
+      "surface": "cockpit",
+      "surface_digest": "7848ea270655b569edcf231ca62bec4cee3acdee348f8e028d1ed96010634d47",
+      "visual": true
+    },
+    "reviewer": "opencode:goal",
+    "schema": 1,
+    "started_at": 1795982082.4883,
+    "strikes": 1,
+    "surface": "cockpit",
+    "surface_digest": "7848ea270655b569edcf231ca62bec4cee3acdee348f8e028d1ed96010634d47",
+    "visual_change": true
   }
 ]
