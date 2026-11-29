@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795968204.38237,
-    "completed_head": "e7b1427d7fb4d41f6dc9f33cb9f761ddbdc77aa8",
-    "completed_tree": "e10aac04c5261018cda614d9734e369837a94c8c",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795974531.06088,
+    "lease_until": 1795978780.92219,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave5-secrecy-promises",
-    "updated_at": 1795967331.06088,
+    "status": "in_progress",
+    "task_id": "wave6-caps-visibility",
+    "updated_at": 1795971580.92219,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Three fixes shipped, 2652-test suite green, six codex seeds at 62/62, baseline unchanged and GUIDE row visually verified",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "second-swarm-truths",
-      "timestamp": 1795919589.71138,
-      "timestamp_str": "2026-11-29 05:33:09",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'second-swarm-truths' completed successfully.",
-      "head": "8a9299ac4a6c276e63286c0b40a3d9916406c9f9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "second-swarm-truths",
-      "timestamp": 1795919923.41263,
-      "timestamp_str": "2026-11-29 05:38:43"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: make owned weapons usable mid-combat with a deterministic CLI/REST/cockpit switch action",
@@ -408,6 +370,48 @@
       "task_id": "wave5-secrecy-promises",
       "timestamp": 1795968204.38237,
       "timestamp_str": "2026-11-29 19:03:24"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: ship wave-six numeric caps, lineage, harbour expedition, research visibility and quarantine safety",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Honest caps, visible progression, message provenance and safer saves",
+        "mitigation": "Six failing-first tests, pinned baseline, real-Edge audit, all six gates before commit",
+        "risks": "contract: report fields and storage quarantine; dependency: none; concurrency: engine lock and write lock; state: one defaulted provenance key",
+        "why": "Reviewers found runaway multipliers, hidden systems and a crash path that could delete the only corrupt save"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "439e3f1c91441858c80b63bd22493263af6846cd39a852d7882230c43c92522a",
+      "status": "in_progress",
+      "task_id": "wave6-caps-visibility",
+      "timestamp": 1795971580.419,
+      "timestamp_str": "2026-11-29 19:59:40",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Wave-six fixes shipped, 2679-test suite green, baseline unchanged and cockpit audit clean",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave6-caps-visibility",
+      "timestamp": 1795971580.92219,
+      "timestamp_str": "2026-11-29 19:59:40",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

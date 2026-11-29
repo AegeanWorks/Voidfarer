@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `307`
-- **Total Classes**: `709`
-- **Total Top-Level Functions**: `645`
-- **Total Class Methods**: `3763`
-- **Total Source Lines**: `80517`
+- **Total Python Modules**: `308`
+- **Total Classes**: `714`
+- **Total Top-Level Functions**: `646`
+- **Total Class Methods**: `3770`
+- **Total Source Lines**: `80661`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`307` module(s))
+- **Indexed**: python (`308` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -6200,6 +6200,26 @@
 
 ---
 
+### [`tests/test_wave6_fixes.py`](tests/test_wave6_fixes.py)
+> *Wave-6 fixes: numeric caps, message lineage, harbour waypoint, research visibility, quarantine.*
+
+**Size**: `76` lines
+
+**Classes:**
+- `class CapTest`
+  - Method `.test_outpost_yield_multiplier_is_capped()`
+  - Method `.test_megastructure_output_bonus_is_capped()`
+- `class LineageTest`
+  - Method `.test_follow_up_records_provenance_and_old_saves_default()`
+- `class HarbourTest`
+  - Method `.test_chain_report_projects_a_derived_expedition()`
+- `class ResearchTest`
+  - Method `.test_research_report_shows_locked_projects_and_next_hint()`
+- `class QuarantineTest`
+  - Method `.test_quarantine_preserves_the_source_on_move_failure()`
+
+---
+
 ### [`tests/test_wave8_fixbatch.py`](tests/test_wave8_fixbatch.py)
 > *Wave 8 fix-batch: failing-first regressions for swarm-verified defects.*
 
@@ -6967,7 +6987,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11634` lines
+**Size**: `11658` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7542,7 +7562,7 @@
 ### [`voidfarer/megastructures.py`](voidfarer/megastructures.py)
 > *Ancient megastructure restoration catalog and production bonuses.*
 
-**Size**: `97` lines
+**Size**: `103` lines
 
 **Functions:**
 - `def megastructure_progress(state)` - *Derived restoration counts across the whole galaxy; no save field.*
@@ -7555,7 +7575,7 @@
 ### [`voidfarer/messaging.py`](voidfarer/messaging.py)
 > *Branching quantum message trees and their consequences.*
 
-**Size**: `332` lines
+**Size**: `336` lines
 
 **Classes:**
 - `class MessageNode`
@@ -7564,7 +7584,7 @@
 
 **Functions:**
 - `def tree_root_message(tree_id, tick, message_id)`
-- `def follow_up_message(tree_id, node_id, tick, parent_id)`
+- `def follow_up_message(tree_id, node_id, tick, parent_id, choice_id)`
 - `def choice_by_id(message, choice_id)`
 - `def quantum_offer_for_standing(standings, existing_messages, tick)` - *Offer the Collective compact once standing first reaches the threshold.*
 - `def refugee_messages_for_new_wars(old_war_ids, new_wars, existing_messages, tick)` - *Queue one refugee-fleet plea when fresh wars break out.*
@@ -7575,7 +7595,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2570` lines
+**Size**: `2572` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*
@@ -7806,13 +7826,14 @@
 ### [`voidfarer/outposts.py`](voidfarer/outposts.py)
 > *Outpost construction and production catalogs.*
 
-**Size**: `319` lines
+**Size**: `329` lines
 
 **Classes:**
 - `class OutpostType`
   - Method `.to_dict()`
 
 **Functions:**
+- `def outpost_yield_multiplier(research_bonus, trade_skill)` - *Research and trade stack, but never past the advertised cap.*
 - `def outpost_supply_multiplier(outpost, outposts)` - *Linked outposts gain 5%; a hub gains 8% per attached outpost (max 2).*
 - `def get_outpost_type(outpost_type)`
 - `def can_build_on(body, outpost_type)`
@@ -7963,7 +7984,7 @@
 ### [`voidfarer/signal_chain.py`](voidfarer/signal_chain.py)
 > *The Precursor signal chain: an opt-in investigation thread across anomalies.*
 
-**Size**: `201` lines
+**Size**: `216` lines
 
 **Classes:**
 - `class SignalFragment` - *One recoverable fragment and the anomaly choice that yields it.*
@@ -8036,13 +8057,14 @@
 ### [`voidfarer/storage.py`](voidfarer/storage.py)
 > *Crash-resilient storage engine and atomic persistence for VoidFarer.*
 
-**Size**: `278` lines
+**Size**: `285` lines
 
 **Classes:**
 - `class StorageManager` - *Manages power-loss safe atomic persistence and shadow backups.*
   - Method `.__init__(data_dir)`
   - Method `._write_atomic(target_path, data)` - *Write JSON payload atomically using a unique temporary file, fsync, and shadow backup.*
   - Method `._read_json_file(target_path)`
+  - Method `._unique_corrupt_path(target_path)` - *A collision-proof quarantine name; two loads in one second must not merge.*
   - Method `._quarantine(target_path)`
   - Method `._slot_path(slot)`
   - Method `.save(state, slot, *, activate)` - *Atomically persist state into the requested or active save slot.*

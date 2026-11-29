@@ -96,14 +96,21 @@ class StorageManager:
         except (json.JSONDecodeError, OSError, UnicodeDecodeError):
             return None
 
+    def _unique_corrupt_path(self, target_path: Path) -> Path:
+        """A collision-proof quarantine name; two loads in one second must not merge."""
+        return self.data_dir / (
+            f"{target_path.name}.corrupt_{int(time.time())}_{uuid.uuid4().hex[:8]}"
+        )
+
     def _quarantine(self, target_path: Path) -> str | None:
         if not target_path.exists():
             return None
-        corrupt_path = self.data_dir / f"{target_path.name}.corrupt_{int(time.time())}"
+        corrupt_path = self._unique_corrupt_path(target_path)
         try:
-            shutil.move(target_path, corrupt_path)
+            os.replace(target_path, corrupt_path)
         except OSError:
-            target_path.unlink(missing_ok=True)
+            # Never delete the only evidence of a corrupt save. A failed rename
+            # leaves the source in place so CLI/REST can still report CORRUPT.
             return None
         return corrupt_path.name
 

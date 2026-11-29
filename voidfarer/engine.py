@@ -166,6 +166,7 @@ from voidfarer.outposts import (
     OUTPOST_SUPPLY_LINK_BONUS,
     OUTPOST_SUPPLY_MAX_LINKS,
     OUTPOST_TYPES,
+    outpost_yield_multiplier,
     build_outpost,
     can_build_on,
     get_outpost_type,
@@ -3872,6 +3873,23 @@ class SimulationEngine:
                 for faction_id in self.state.ship.research_pacts
                 if self.research_pact_active(faction_id)
             )
+            available = available_projects(research.completed, research.active_project_id)
+            available_ids = {project.id for project in available}
+            locked = [
+                {
+                    **project.to_dict(),
+                    "missing": [
+                        prerequisite for prerequisite in project.prerequisites
+                        if prerequisite not in research.completed
+                    ],
+                }
+                for project in RESEARCH_PROJECTS
+                if project.id not in available_ids and project.id not in research.completed
+            ]
+            next_project = next(
+                (project for project in available if project.id not in research.queue),
+                None,
+            )
             return {
                 "points": research.points,
                 "progress": research.progress,
@@ -3884,14 +3902,16 @@ class SimulationEngine:
                 "pact_bonus": round(0.05 * active_pacts, 2),
                 "completed": list(research.completed),
                 "bonuses": calculate_research_bonuses(research.completed),
-                "available": [p.to_dict() for p in available_projects(research.completed, research.active_project_id)],
+                "available": [p.to_dict() for p in available],
+                "locked": locked,
+                "next": next_project.to_dict() if next_project else None,
                 "catalog": [p.to_dict() for p in RESEARCH_PROJECTS],
             }
 
     def get_outpost_report(self) -> dict[str, Any]:
         with self.lock:
             research_bonus = self._research_bonuses()
-            yield_mult = 1.0 + float(research_bonus["outpost_yield"]) + self._skill("trade")
+            yield_mult = outpost_yield_multiplier(research_bonus["outpost_yield"], self._skill("trade"))
             return {
                 "outposts": [
                     self._outpost_payload(o, yield_mult)
@@ -4869,7 +4889,9 @@ class SimulationEngine:
                 yield_bonus = 1.0 + float(perks["drone_yield_bonus"])
                 passive += max(10.0, 75 * drone.efficiency * (0.5 + drone.integrity / 200.0) * yield_bonus) / 4.0
             # Outposts produce credits each tick
-            research_yield_mult = 1.0 + float(self._research_bonuses()["outpost_yield"]) + self._skill("trade")
+            research_yield_mult = outpost_yield_multiplier(
+                self._research_bonuses()["outpost_yield"], self._skill("trade")
+            )
             for outpost in self.state.outposts:
                 production = self._outpost_production(
                     outpost,
@@ -5020,7 +5042,7 @@ class SimulationEngine:
                 research=research,
             )
 
-            next_message = follow_up_message(message.tree_id, choice.next_node_id, self.state.time.tick, message.id) if choice.next_node_id and message.tree_id else None
+            next_message = follow_up_message(message.tree_id, choice.next_node_id, self.state.time.tick, message.id, choice_id=choice.id) if choice.next_node_id and message.tree_id else None
             updated = tuple(
                 replace(m, read=True, resolved_choice=choice_id) if m.id == message_id else m
                 for m in self.state.messages
@@ -10744,7 +10766,9 @@ class SimulationEngine:
             research_state = self.state.research
             outpost_credits = 0
             research_gain = RESEARCH_BASE_GAIN_PER_TICK + int((new_character.skills.get("science", 1) - 1) * 0.5)
-            research_yield_mult = 1.0 + float(self._research_bonuses()["outpost_yield"]) + self._skill("trade")
+            research_yield_mult = outpost_yield_multiplier(
+                self._research_bonuses()["outpost_yield"], self._skill("trade")
+            )
             updated_outposts = []
             updated_depots = list(self.state.depots)
             for outpost in self.state.outposts:

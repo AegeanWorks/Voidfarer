@@ -245,7 +245,10 @@ def tree_root_message(tree_id: str, tick: int, message_id: str | None = None) ->
     )
 
 
-def follow_up_message(tree_id: str, node_id: str, tick: int, parent_id: str) -> QuantumMessage | None:
+def follow_up_message(
+    tree_id: str, node_id: str, tick: int, parent_id: str,
+    choice_id: str | None = None,
+) -> QuantumMessage | None:
     tree = TREE_MAP.get(tree_id)
     if not tree:
         return None
@@ -262,6 +265,7 @@ def follow_up_message(tree_id: str, node_id: str, tick: int, parent_id: str) -> 
         tree_id=tree.id,
         node_id=node.id,
         choices=node.choices,
+        from_choice_id=choice_id,
     )
 
 

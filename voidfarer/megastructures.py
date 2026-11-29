@@ -86,12 +86,18 @@ def restoration_bonuses(bodies: Iterable[CelestialBody]) -> dict[str, float]:
     return bonuses
 
 
+OUTPUT_BONUS_CAP = 1.50
+
+
 def apply_output_bonus(
     production: dict[str, float], bonuses: dict[str, float]
 ) -> dict[str, float]:
     """Apply the shared restoration table to one outpost's per-tick yield."""
     boosted: dict[str, float] = {}
     for key, value in production.items():
-        multiplier = 1.0 + bonuses.get("all", 0.0) + bonuses.get(key, 0.0)
+        multiplier = min(
+            OUTPUT_BONUS_CAP,
+            1.0 + bonuses.get("all", 0.0) + bonuses.get(key, 0.0),
+        )
         boosted[key] = round(value * multiplier, 2)
     return boosted

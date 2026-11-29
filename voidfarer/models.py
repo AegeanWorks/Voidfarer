@@ -452,6 +452,7 @@ class QuantumMessage:
     node_id: str | None = None
     choices: tuple[MessageChoice, ...] = ()
     resolved_choice: str | None = None
+    from_choice_id: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -483,6 +484,7 @@ class QuantumMessage:
             node_id=data.get("node_id"),
             choices=tuple(MessageChoice.from_dict(c) for c in data.get("choices", ())),
             resolved_choice=data.get("resolved_choice"),
+            from_choice_id=data.get("from_choice_id"),
         )
 
 

@@ -7,6 +7,16 @@ from typing import Any
 
 from voidfarer.models import CelestialBody, Outpost
 
+OUTPOST_YIELD_MULTIPLIER_CAP = 1.60
+
+
+def outpost_yield_multiplier(research_bonus: float, trade_skill: float) -> float:
+    """Research and trade stack, but never past the advertised cap."""
+    return min(
+        OUTPOST_YIELD_MULTIPLIER_CAP,
+        max(1.0, 1.0 + float(research_bonus) + float(trade_skill)),
+    )
+
 
 @dataclass(frozen=True)
 class OutpostType:

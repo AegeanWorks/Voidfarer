@@ -138,6 +138,16 @@ def chain_report(state: GameState) -> dict[str, Any]:
         for fragment in FRAGMENTS
     ]
     next_fragment = next((f for f in FRAGMENTS if f.id not in found), None)
+    target = "golconda" if "golconda" in state.systems else ""
+    bodies = state.systems[target].bodies if target else ()
+    arrived = bool(target and target in state.visited_systems)
+    surveyed = bool(bodies) and all(body.scan_completed for body in bodies)
+    expedition_state = (
+        "locked" if not chain.completed or not target
+        else "done" if arrived and surveyed
+        else "underway" if arrived
+        else "open"
+    )
     return {
         "id": CHAIN_ID,
         "title": CHAIN_TITLE,
@@ -146,6 +156,11 @@ def chain_report(state: GameState) -> dict[str, Any]:
         "completed": chain.completed,
         "harbour_ready": chain.completed,
         "harbour_system_id": "first_harbour" if chain.completed else "",
+        "expedition": {
+            "state": expedition_state,
+            "target_system_id": target,
+            "surveyed": surveyed,
+        },
         "fragments": rows,
         "next_hint": (
             "Investigate the " + next_fragment.source_title + " with a deep scan."

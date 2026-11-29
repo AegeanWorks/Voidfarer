@@ -4477,3 +4477,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Ten design subagents produced implementation-ready fixes; six low-risk items were chosen that leave RNG, codex count and the pinned 180-step baseline untouched
 - **Decision**: Detect payload.pop action fields in the agent catalog, add a public_message projection that hides choice outcomes on the wire while keeping them in saves, reduce the COMMS pill to one sync, show absolute DMG/TURN instead of a self-cancelling gauge, pay contract XP to the commander as advertised, and make the x2.50 streak cap reachable at streak 11
 - **Consequences**: Seven failing-first tests failed before the changes and pass after; the full suite is green at 2673 tests and the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The real-Edge combat audit reports 0 errors, 0 hscroll, 0 tiny text and a clean 212-control click map (ui-review/wave5-fixes/). No save field, RNG call or codex entry changed
+
+### ADR-510: Wave six caps runaway multipliers and makes hidden systems visible
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Ten design subagents returned implementation-ready fixes; six low-risk items shipped that leave the RNG stream, codex count and pinned 180-step baseline untouched
+- **Decision**: Cap the outpost research/trade yield multiplier at 1.60 and the megastructure output bonus at 1.50, record message branch provenance with a backward-compatible from_choice_id, derive a four-state First Harbour expedition, expose locked research projects and a next hint, and quarantine corrupt saves without ever deleting the only copy using collision-proof names
+- **Consequences**: Six failing-first tests failed before the changes and pass after; the full suite is green at 2679 tests and the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The real-Edge cockpit audit reports 0 errors, 0 hscroll, 0 tiny text and a clean 212-control click map (ui-review/wave6-fixes/). No save field except a defaulted provenance key, no RNG call and no codex entry changed
