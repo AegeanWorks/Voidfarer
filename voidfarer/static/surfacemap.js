@@ -224,7 +224,8 @@ class SurfaceMapRenderer {
             const x = (site.x + 0.5) * tw;
             const y = (site.y + 0.5) * th;
             const selected = site.id === selectedOpId;
-            const color = site.used ? "#6b7280" : site.risk >= 35 ? "#c96b5a" : site.risk >= 18 ? "#c9a35a" : "#8fbf9f";
+            const riskColor = site.risk >= 35 ? "#c96b5a" : site.risk >= 18 ? "#c9a35a" : "#8fbf9f";
+            const color = site.used ? "#6b7280" : riskColor;
             ctx.save();
             ctx.translate(x, y);
             // Risk glow: unused elevated-risk sites breathe in their risk
@@ -238,6 +239,16 @@ class SurfaceMapRenderer {
                 ctx.lineWidth = 1.2;
                 ctx.beginPath();
                 ctx.arc(0, 0, 7 + pulse * 2.5, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+            if (site.used && site.risk >= 18) {
+                ctx.save();
+                ctx.globalAlpha = 0.7;
+                ctx.strokeStyle = riskColor;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(0, 0, 7, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.restore();
             }
@@ -264,7 +275,7 @@ class SurfaceMapRenderer {
             ctx.lineWidth = 1.2;
             ctx.strokeRect(-5.5, -5.5, 11, 11);
             ctx.restore();
-            ctx.fillStyle = "#06101d";
+            ctx.fillStyle = site.used ? "#ece4d4" : "#06101d";
             ctx.font = "12px 'Cascadia Mono', Consolas, monospace";
             ctx.textAlign = "center";
             ctx.fillText(site.used ? "X" : String(site.index), x, y + 3.6);
@@ -284,7 +295,8 @@ class SurfaceMapRenderer {
             const w2 = ctx.measureText(line2).width;
             const width = Math.max(w1, w2) + 12;
             const lx = Math.max(2, Math.min(cssW - width - 2, x - width / 2));
-            const ly = Math.max(2, y - 38);
+            const above = y - 38 >= 2;
+            const ly = above ? y - 38 : Math.min(cssH - 36, y + 12);
             ctx.fillStyle = "rgba(4, 9, 19, 0.92)";
             ctx.fillRect(lx, ly, width, 34);
             ctx.strokeStyle = "#7fb7c9";

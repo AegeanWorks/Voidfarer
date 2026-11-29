@@ -889,7 +889,7 @@ class CockpitApp {
 
         // Death Overlay
         this.deathOverlay = document.getElementById("deathOverlay");
-        this.deathTitle = document.getElementById("deathTitle");
+        this.deathTitleText = document.getElementById("deathTitleText");
         this.deathMessage = document.getElementById("deathMessage");
         this.deathStats = document.getElementById("deathStats");
         this.btnDeathInsurance = document.getElementById("btnDeathInsurance");
@@ -1350,7 +1350,16 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         this.btnAutoTradeDisable?.addEventListener("click", () => this.handleTradeAutomation(false));
         this.panelLeft?.addEventListener("pointerdown", () => { this.terminalPointerDown = true; });
         this.hudSkillsGrid?.addEventListener("pointerdown", () => { this.skillsPointerDown = true; });
-        window.addEventListener("pointerup", () => { this.terminalPointerDown = false; this.skillsPointerDown = false; });
+        window.addEventListener("pointerup", (event) => {
+            this.terminalPointerDown = false;
+            this.skillsPointerDown = false;
+            // A mouse click leaves the clicked button focused, which used to
+            // suppress the documented SPACE pause hotkey. Blur pointer-activated
+            // buttons; Tab+Space keyboard activation still works normally.
+            const button = event.target && event.target.closest
+                ? event.target.closest("button") : null;
+            if (button && document.activeElement === button) button.blur();
+        });
         window.addEventListener("pointercancel", () => { this.terminalPointerDown = false; this.skillsPointerDown = false; });
         [
             "settingSound", "settingVolume", "settingGrid", "settingLabels", "settingAnimation", "settingStarDensity",
@@ -3236,7 +3245,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         const msg = deathMessages[Math.floor(Math.random() * deathMessages.length)];
         const title = deathTitles[Math.floor(Math.random() * deathTitles.length)];
         
-        this.deathTitle.textContent = title;
+        this.deathTitleText.textContent = title;
         this.deathMessage.textContent = msg;
         
         this.deathStats.innerHTML = `
@@ -8233,7 +8242,12 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         ctx.font = "12px 'Cascadia Mono', Consolas, monospace";
         ctx.textAlign = "center";
         ctx.fillStyle = "rgba(201, 107, 90, 0.85)";
-        ctx.fillText("LOCK: TGT-01 // 1.4M KM", enemy.x, enemy.y - boxS - 6);
+        const lockName = String(this.state.active_combat?.enemy_name || "UNKNOWN").toUpperCase().slice(0, 18);
+        const lockHull = Math.max(0, Number(this.state.active_combat?.enemy_hull || 0));
+        ctx.fillStyle = Number(this.state.active_combat?.enemy_shield || 0) > 0
+            ? "rgba(111, 195, 215, 0.85)"
+            : "rgba(201, 107, 90, 0.85)";
+        ctx.fillText("LOCK: " + lockName + " // " + lockHull + " HULL", enemy.x, enemy.y - boxS - 6);
         ctx.restore();
         ctx.restore();
         this.combatFx?.trail(player.x - 12, player.y, 0, "#8fd8ff", 0.8);
