@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `303`
-- **Total Classes**: `695`
+- **Total Python Modules**: `304`
+- **Total Classes**: `698`
 - **Total Top-Level Functions**: `644`
-- **Total Class Methods**: `3736`
-- **Total Source Lines**: `80179`
+- **Total Class Methods**: `3741`
+- **Total Source Lines**: `80257`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`303` module(s))
+- **Indexed**: python (`304` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -3257,6 +3257,22 @@
 
 ---
 
+### [`tests/test_goal_continuation.py`](tests/test_goal_continuation.py)
+> *Continuation fixes: codex claim-all, academy flair, accessible vital labels.*
+
+**Size**: `50` lines
+
+**Classes:**
+- `class CodexCascadeTest`
+  - Method `.test_cli_claim_all_reports_each_claimed_entry()`
+  - Method `.test_cockpit_has_a_claim_all_control()`
+- `class AcademyFlairTest`
+  - Method `.test_completing_a_step_emits_a_deterministic_flair_line()`
+- `class VitalAccessibilityTest`
+  - Method `.test_actionable_vital_cards_get_accessible_names()`
+
+---
+
 ### [`tests/test_half_sim_tick.py`](tests/test_half_sim_tick.py)
 > *Half-simulation tick proofs: economy, factions, and crew drift with zero player input.*
 
@@ -5971,7 +5987,7 @@
 ### [`tests/test_vital_card_keyboard.py`](tests/test_vital_card_keyboard.py)
 > *Actionable vital cards (burn cell, patch hull) are real keyboard controls, not mouse-only divs.*
 
-**Size**: `33` lines
+**Size**: `34` lines
 
 **Classes:**
 - `class TestVitalCardKeyboard`
@@ -6625,7 +6641,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5088` lines
+**Size**: `5096` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6889,7 +6905,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11596` lines
+**Size**: `11615` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -6959,6 +6975,7 @@
   - Method `.get_simulation_report()` - *Unified simulation telemetry: reactor, environment, and structural refits.*
   - Method `.get_codex_report()` - *Captain's log and discovery codex derived from the saved game state.*
   - Method `.claim_codex_reward(entry_id)` - *Claim one completed codex milestone and persist its reward.*
+  - Method `.claim_all_ready_codex()` - *Claim every ready milestone through the existing single-claim path.*
   - Method `.train_character_skill(skill)`
   - Method `.use_character_ability(ability_id, target_faction_id)`
   - Method `.choose_research(project_id)`

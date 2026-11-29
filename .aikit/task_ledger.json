@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795936891.77845,
-    "completed_head": "379d201036d6d4e8009c6d0020454174d27f7d1b",
-    "completed_tree": "d626b830d080041e5c7611732838ebeb16d43a2b",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795943474.45128,
+    "lease_until": 1795962074.13161,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "four-lens-review-fixes",
-    "updated_at": 1795936274.45128,
+    "status": "in_progress",
+    "task_id": "claim-cascade",
+    "updated_at": 1795954874.13161,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/3] Seven fixes from four reports landed with nine failing-first tests; 2641-test suite green, mechanics baseline 58/59/10, real-Edge click map clean and UI task closed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "report-driven-story-fixes",
-      "timestamp": 1795903019.37646,
-      "timestamp_str": "2026-11-29 00:56:59",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'report-driven-story-fixes' completed successfully.",
-      "head": "b4e59f89d83014b7561616470d90f62568e20ce5",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "report-driven-story-fixes",
-      "timestamp": 1795903030.20716,
-      "timestamp_str": "2026-11-29 00:57:10"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: ship the four lowest-risk fixes from the ten-agent swarm while preserving the pinned mechanics baseline and galaxy invariants",
@@ -408,6 +370,48 @@
       "task_id": "four-lens-review-fixes",
       "timestamp": 1795936891.77845,
       "timestamp_str": "2026-11-29 10:21:31"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: codex claim-all, academy flourish and accessible vital labels from the remaining fun/UI findings",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One-click claim cascade, a deterministic celebration line and screen-reader names on vital actions",
+        "mitigation": "Four failing-first tests, pinned baseline, live Edge handler probe, scoped UI task and six gates before commit",
+        "risks": "contract: CLI command, cockpit render and tutorial logs; dependency: none; concurrency: engine lock; state: none",
+        "why": "Claiming milestones one at a time and flat academy logs undercut pacing and feedback"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "2c1d38e9b34fe0c744aa413aba9ea7cf997a48eeb429a1387e4f7dd2ce850d84",
+      "status": "in_progress",
+      "task_id": "claim-cascade",
+      "timestamp": 1795954848.8892,
+      "timestamp_str": "2026-11-29 15:20:48",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Claim-all, flair and accessible labels shipped; 2652-test suite green, baseline unchanged, live Edge claim probe passed",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "claim-cascade",
+      "timestamp": 1795954874.13161,
+      "timestamp_str": "2026-11-29 15:21:14",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

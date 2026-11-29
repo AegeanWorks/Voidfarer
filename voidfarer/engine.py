@@ -1138,6 +1138,15 @@ class SimulationEngine:
         logs: list[str] = [
             f"ACADEMY STEP COMPLETE: [{current_step.title}] finished (+{current_step.reward_credits} cr, +{current_step.reward_xp} XP)!"
         ]
+        # A deterministic, RNG-free flourish: the achievement is reported with
+        # facts the player can already see, so cadets get a moment without the
+        # seeded campaign path changing at all.
+        reactor_name = get_reactor_mode(self.state.ship.reactor.mode)["name"]
+        logs.append(
+            f"CADET FLAIR: {reactor_name} profile, "
+            f"{len(self.state.ship.relics)} relic(s) aboard, streak {int(self.state.ship.streak)} "
+            f"- the dock crews are watching, {self.state.ship.commander_name}."
+        )
 
         next_idx = cur.current_step_index + 1
         is_all_done = next_idx >= len(cur.steps)
@@ -3118,6 +3127,16 @@ class SimulationEngine:
                 f"Codex milestone claimed: {entry.title} "
                 f"(+{entry.reward_credits} cr, +{entry.reward_xp} XP)."
             )
+
+    def claim_all_ready_codex(self) -> tuple[int, list[str]]:
+        """Claim every ready milestone through the existing single-claim path."""
+        ready = [entry["id"] for entry in self.get_codex_report()["entries"] if entry["ready"]]
+        messages: list[str] = []
+        for entry_id in ready:
+            ok, message = self.claim_codex_reward(entry_id)
+            if ok:
+                messages.append(message)
+        return len(messages), messages
 
     def train_character_skill(self, skill: str) -> tuple[bool, str]:
         with self.lock:

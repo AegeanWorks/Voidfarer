@@ -13,7 +13,7 @@ class TestCockpit(unittest.TestCase):
         self.assertIn("CALL RESCUE", JS)
         self.assertIn('action: "distress"', JS)
         self.assertIn("handleDistress()", JS)
-        self.assertIn("this.setVitalAction(fuelCard, true, () => this.handleDistress());", JS)
+        self.assertIn('this.setVitalAction(fuelCard, true, () => this.handleDistress(), "Call for rescue when stranded");', JS)
 
     def test_the_offer_follows_the_engines_verdict_not_a_client_guess(self) -> None:
         self.assertIn("this.state.rescue && this.state.rescue.available", JS)

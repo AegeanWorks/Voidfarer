@@ -2504,6 +2504,14 @@ def cmd_log(engine: SimulationEngine) -> int:
 def cmd_codex(engine: SimulationEngine, storage: StorageManager, parts: list[str]) -> int:
     """Inspect the discovery codex and claim completed milestone rewards."""
     sub = parts[1].lower() if len(parts) > 1 else "list"
+    if sub in ("claim-all", "claimall"):
+        count, messages = engine.claim_all_ready_codex()
+        print(f"{BOLD}{CYAN}CLAIM ALL: {count} milestones{RESET}")
+        for message in messages:
+            print(f"  {GREEN}{message}{RESET}")
+        if storage is not None and count:
+            storage.save(engine.state)
+        return 0
     if sub in ("claim", "collect"):
         if len(parts) < 3:
             print(f"{RED}Usage:{RESET} codex claim <entry_id>")

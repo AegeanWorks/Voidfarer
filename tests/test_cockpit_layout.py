@@ -318,7 +318,7 @@ class TestDockedHullRepairChip(unittest.TestCase):
     def test_docked_repair_wins_below_sixty_percent_out_of_combat(self):
         self.assertIn("hullPct <= 60 && !this.state.active_combat", self.js)
         self.assertIn("dock.docked", self.js)
-        self.assertIn("this.setVitalAction(hullCard, true, () => this.handleRepair());", self.js)
+        self.assertIn('this.setVitalAction(hullCard, true, () => this.handleRepair(), "Repair hull at dock");', self.js)
         self.assertIn('dockRepair ? "REPAIR" : "PATCH HULL"', self.js)
 
     def test_the_chip_never_crowds_out_the_hull_value(self):
