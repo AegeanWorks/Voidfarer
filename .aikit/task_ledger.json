@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795933060.22776,
+    "completed_head": "40795be87a9fef8ffc6693ffb31e2d53b48a314f",
+    "completed_tree": "e27a0f0c4b24d98ddee90dd353d166d66a0b0f73",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795939096.93081,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "weapon-rack",
     "updated_at": 1795931896.93081,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/4] Plan: a persistent three-fragment Precursor signal chain advanced by deep investigation of specific anomalies, with narrative log lines, a completion reward, CLI/REST/cockpit visibility and failing-first tests",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Adds story continuity, a discovery-driven gameplay goal and a reward loop without new tabs or new blocking encounters",
-        "mitigation": "Frozen dataclass with default, to_dict/from_dict round trip and legacy-save test; chain is additive so mechanics baseline and codex count stay unchanged; failing-first tests and all six gates before commit",
-        "risks": "contract: GameState serialization and anomaly resolution; dependency: none, stdlib only; concurrency: engine lock; state: new field needs a backward-compatible default",
-        "why": "The campaign record lists anomaly chains as open content; anomalies today are one-off encounters with no narrative continuity or reason to seek investigative choices"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "5544344067da8525a2e4990836200c1c5b47c9eb3805bdc6ca2a1b691522410f",
-      "status": "in_progress",
-      "task_id": "anomaly-signal-chain",
-      "timestamp": 1795897195.71927,
-      "timestamp_str": "2026-11-28 23:19:55",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'weapon-rack' completed successfully.",
+      "head": "40795be87a9fef8ffc6693ffb31e2d53b48a314f",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "weapon-rack",
+      "timestamp": 1795933060.22776,
+      "timestamp_str": "2026-11-29 09:17:40"
     }
   ],
   "version": 1
