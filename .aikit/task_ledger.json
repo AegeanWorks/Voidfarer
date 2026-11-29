@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795987545.56424,
+    "completed_head": "3e02c1fd15089ef90ca135a8ca7b893bfc533b94",
+    "completed_tree": "d3d7a90371d1e698a78e4f0709d7dd9cdfe7ef23",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795994714.0264,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave12-slot-hardening",
     "updated_at": 1795987514.0264,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: REPL commands, honest stance hint, via labels and research snapshot forwarding",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Truthful help and visible research progression",
-        "mitigation": "Four failing-first tests, pinned baseline and all six delivery gates before commit",
-        "risks": "contract: REPL dispatch, static text and snapshot fields; dependency: none; concurrency: none; state: none",
-        "why": "The audit found documented commands that failed and a hint that promised an evasion penalty the engine does not apply"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b6abc8e131c8280c150ca11dbb244f8f156338709e70770c52ee498df3a56644",
-      "status": "in_progress",
-      "task_id": "wave7-promise-truth",
-      "timestamp": 1795975321.52704,
-      "timestamp_str": "2026-11-29 21:02:01",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave12-slot-hardening' completed successfully.",
+      "head": "3e02c1fd15089ef90ca135a8ca7b893bfc533b94",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave12-slot-hardening",
+      "timestamp": 1795987545.56424,
+      "timestamp_str": "2026-11-30 00:25:45"
     }
   ],
   "version": 1
