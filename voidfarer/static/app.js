@@ -720,6 +720,7 @@ class CockpitApp {
         this.btnCombatBoard = document.getElementById("btnCombatBoard");
         this.btnCombatGambit = document.getElementById("btnCombatGambit");
         this.btnCombatDecoy = document.getElementById("btnCombatDecoy");
+        this.btnCombatSwitch = document.getElementById("btnCombatSwitch");
         this.btnToggleCombatTactics = document.getElementById("btnToggleCombatTactics");
         this.combatTacticsDetails = document.getElementById("combatTacticsDetails");
         this.btnCombatPdc = document.getElementById("btnCombatPdc");
@@ -1578,6 +1579,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         }
         if (this.btnCombatGambit) {
             this.btnCombatGambit.addEventListener("click", () => this.postAction("/api/combat/gambit", {}));
+        }
+        if (this.btnCombatSwitch) {
+            this.btnCombatSwitch.addEventListener("click", () => this.handleCombat("switch_weapon"));
         }
         if (this.btnCombatDecoy) {
             this.btnCombatDecoy.addEventListener("click", () => this.handleCombatItem("decoy_countermeasure"));
