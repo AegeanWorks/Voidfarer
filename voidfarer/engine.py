@@ -6503,6 +6503,34 @@ class SimulationEngine:
             if not combat:
                 return False, "No hostile ship in combat proximity."
             ship = self.state.ship
+            if action == "switch_weapon" or action.startswith("switch_weapon:"):
+                # The second-swarm weapon-rack finding: an owned weapon can be
+                # brought to bear mid-fight. It costs no RNG and resolves no
+                # enemy turn, so the pinned AI campaigns are unaffected.
+                owned = [str(w) for w in ship.weapons if get_weapon(str(w))]
+                if len(owned) < 2:
+                    return False, "Only one weapon is fitted; there is nothing to switch to."
+                requested = action.split(":", 1)[1] if ":" in action else ""
+                if requested:
+                    if requested not in owned:
+                        return False, (
+                            f"Weapon '{requested}' is not in your rack. "
+                            f"Owned: {', '.join(owned)}."
+                        )
+                    chosen = requested
+                else:
+                    index = owned.index(ship.primary_weapon) if ship.primary_weapon in owned else -1
+                    chosen = owned[(index + 1) % len(owned)]
+                message = (
+                    f"Primary weapon switched to {get_weapon(chosen).name}. "
+                    "No turn was spent."
+                )
+                new_log = list(self.state.ship.flight_log[-19:]) + [message]
+                new_ship = self._clone_ship(
+                    primary_weapon=chosen, flight_log=tuple(new_log[-20:])
+                )
+                self.state = self._clone_state(ship=new_ship)
+                return True, message
             if ship.reactor.surge_ticks > 0:
                 remaining = ship.reactor.surge_ticks - 1
                 self.state = self._clone_state(

@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `302`
-- **Total Classes**: `696`
-- **Total Top-Level Functions**: `643`
-- **Total Class Methods**: `3739`
-- **Total Source Lines**: `80286`
+- **Total Python Modules**: `303`
+- **Total Classes**: `697`
+- **Total Top-Level Functions**: `644`
+- **Total Class Methods**: `3744`
+- **Total Source Lines**: `80393`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`302` module(s))
+- **Indexed**: python (`303` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -6152,6 +6152,24 @@
 
 ---
 
+### [`tests/test_weapon_switch.py`](tests/test_weapon_switch.py)
+> *The second-swarm weapon-rack finding: owned weapons must be usable in combat.*
+
+**Size**: `74` lines
+
+**Classes:**
+- `class WeaponSwitchTest`
+  - Method `.test_switch_cycles_to_the_next_owned_weapon_without_resolving_a_turn()`
+  - Method `.test_switch_can_select_a_specific_owned_weapon()`
+  - Method `.test_single_weapon_ship_refuses_the_switch()`
+  - Method `.test_cockpit_exposes_the_switch_action()`
+  - Method `.test_cli_accepts_switch_and_names_the_action()`
+
+**Functions:**
+- `def _combat_engine(owned)`
+
+---
+
 ### [`tests/test_world_relief.py`](tests/test_world_relief.py)
 > *Post-war reconstruction, relief cargo and the market premium for bombed worlds.*
 
@@ -6618,7 +6636,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5083` lines
+**Size**: `5088` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6882,7 +6900,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11553` lines
+**Size**: `11581` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

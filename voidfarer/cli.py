@@ -2149,6 +2149,7 @@ def cmd_combat(engine: SimulationEngine, storage: StorageManager, parts: list[st
         print(f"  {BOLD}combat absorb{RESET}  - Overcharge shield capacitors")
         print(f"  {BOLD}combat evade{RESET}   - High-G thruster evasion")
         print(f"  {BOLD}combat flee{RESET}    - Emergency hyperspace jump (costs 8 fuel)")
+        print(f"  {BOLD}combat switch [id]{RESET} - Cycle or select an owned weapon (no turn)")
         return 0
 
     sub = parts[1].lower()
@@ -2194,8 +2195,12 @@ def cmd_combat(engine: SimulationEngine, storage: StorageManager, parts: list[st
         "vent": "vent_heat",
         "coolant": "vent_heat",
         "purge": "vent_heat",
+        "switch": "switch_weapon",
+        "weapon": "switch_weapon",
     }
     action = action_map.get(sub, sub)
+    if sub in ("switch", "weapon") and target_arg:
+        action = "switch_weapon:" + target_arg
     ok, msg = engine.combat_action(action)
     print((GREEN if ok else RED) + msg + RESET)
     storage.save(engine.state)
@@ -4347,7 +4352,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "fire", "laser", "attack", "drone", "strike", "target", "subsystem",
             "board", "capture", "prize", "absorb", "shield", "defend", "evade",
             "dodge", "flee", "escape", "stance", "formation", "gambit", "captain",
-            "pdc", "vent",
+            "pdc", "vent", "switch", "weapon",
         ],
         help="Tactical maneuver",
     )
