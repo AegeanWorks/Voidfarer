@@ -236,14 +236,25 @@ class StorageManager:
         return summaries
 
 
+RESERVED_SLOT_NAMES = {"default": "default", CHECKPOINT_SLOT.casefold(): CHECKPOINT_SLOT}
+
+
 def resolve_slot_name(slot: str | None = None) -> str:
-    """Validate and normalize a save slot identifier."""
+    """Validate and normalize a save slot identifier.
+
+    Windows paths are case-insensitive, so a case variant of a reserved slot
+    would otherwise alias the real file and let a player overwrite the
+    pre-jump safety net (ADR-301/413).
+    """
     if slot is None:
         return "default"
     if not isinstance(slot, str):
         raise ValueError("Save slot must be a string.")
     cleaned = slot.strip()
-    if cleaned in ("", "default"):
+    reserved = RESERVED_SLOT_NAMES.get(cleaned.casefold())
+    if reserved is not None:
+        return reserved
+    if cleaned == "":
         return "default"
     if not _SLOT_NAME_RE.match(cleaned):
         raise ValueError(
@@ -251,6 +262,14 @@ def resolve_slot_name(slot: str | None = None) -> str:
             "Fix: choose a safe slot name such as 'slot_1' or 'alpha'."
         )
     return cleaned
+
+
+def _safe_int(value: Any, default: int = 0) -> int:
+    """Coerce a save field to int without letting one malformed slot hide every slot."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
 
 
 def _extract_save_summary(
@@ -263,7 +282,7 @@ def _extract_save_summary(
     """
     ship = data.get("ship") if isinstance(data.get("ship"), dict) else {}
     time_data = data.get("time") if isinstance(data.get("time"), dict) else {}
-    ticks = int(time_data.get("tick", time_data.get("ticks", 0)) or 0)
+    ticks = _safe_int(time_data.get("tick", time_data.get("ticks", 0)) or 0)
     date_str = str(time_data.get("date") or "01.01.3042")
     stat_path = path if path.exists() else path.with_suffix(".bak")
     try:
@@ -278,7 +297,7 @@ def _extract_save_summary(
         "callsign": str(ship.get("callsign", "VF-01")),
         "ship_class": str(ship.get("ship_class", "Vanguard Scout")),
         "current_system_id": str(ship.get("current_system_id", "sol")),
-        "credits": int(ship.get("credits", 0) or 0),
+        "credits": _safe_int(ship.get("credits", 0) or 0),
         "tick": ticks,
         "stardate": date_str,
         "updated_at": mtime,

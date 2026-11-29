@@ -4527,3 +4527,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The 180-step coverage pin stayed green through the ADR-512 regression that cost seed 1 a codex entry, because neither baseline recorded engine errors and the docs tests pinned counts rather than identities
 - **Decision**: Add error_count 0 to both committed mechanics baselines, emit it from build_baseline, fail compare_baseline when engine errors exceed the pin, and assert the exact 180-step and 2,000-step baseline identity tuples
 - **Consequences**: Two failing-first tests failed before and pass after; a campaign with engine errors can no longer pass the mechanics gate and a silent baseline refresh becomes visible, while the 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain unchanged
+
+### ADR-517: Wave twelve hardens reserved save slots and malformed slot summaries
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: Case variants of the reserved checkpoint slot could hijack the pre-jump safety net on Windows and one malformed numeric field could crash every save listing across CLI REST and cockpit
+- **Decision**: Casefold reserved slot names to canonical default and checkpoint, coerce malformed numeric save fields with a safe int helper, and pin both behaviours with failing-first storage tests
+- **Consequences**: Two failing-first tests failed before and pass after; all storage tests pass, the 180-step baseline stays at 58 families 59 successes 10 refusals and no RNG XP save schema or route changed

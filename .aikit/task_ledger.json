@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795986582.23841,
-    "completed_head": "5f6ecf7c8561ac3911deb82b9ba9caa5c77a7b4d",
-    "completed_tree": "78a8498abeab096ea3a28d73ce8c60f788001e30",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795993757.83421,
+    "lease_until": 1795994714.0264,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave11-baseline-pins",
-    "updated_at": 1795986557.83421,
+    "status": "in_progress",
+    "task_id": "wave12-slot-hardening",
+    "updated_at": 1795987514.0264,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Wave-six fixes shipped, 2679-test suite green, baseline unchanged and cockpit audit clean",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave6-caps-visibility",
-      "timestamp": 1795971580.92219,
-      "timestamp_str": "2026-11-29 19:59:40",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave6-caps-visibility' completed successfully.",
-      "head": "255c8c92a049a38c9e60426a26845262d4daeaac",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave6-caps-visibility",
-      "timestamp": 1795971656.8499,
-      "timestamp_str": "2026-11-29 20:00:56"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: REPL commands, honest stance hint, via labels and research snapshot forwarding",
@@ -408,6 +370,48 @@
       "task_id": "wave11-baseline-pins",
       "timestamp": 1795986582.23841,
       "timestamp_str": "2026-11-30 00:09:42"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: harden reserved save slots and malformed summaries",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Safer saves and a visible slot list on every surface",
+        "mitigation": "Two failing-first storage tests, full suite and all six gates",
+        "risks": "contract: save slot normalization and summary parsing; dependency: none; concurrency: write lock; state: none",
+        "why": "Windows case variants could hijack the checkpoint safety net and one bad numeric field could hide every save slot"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "8a99417f794e59f9e45a9f2b431ff0dddfb9f9fba9e29da24c0cd6329ba06939",
+      "status": "in_progress",
+      "task_id": "wave12-slot-hardening",
+      "timestamp": 1795987513.46133,
+      "timestamp_str": "2026-11-30 00:25:13",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Slot hardening shipped, 2699 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave12-slot-hardening",
+      "timestamp": 1795987514.0264,
+      "timestamp_str": "2026-11-30 00:25:14",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

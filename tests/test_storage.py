@@ -13,6 +13,27 @@ from voidfarer.engine import SimulationEngine
 from voidfarer.storage import StorageManager
 
 
+class TestSlotHardening(unittest.TestCase):
+    def test_reserved_checkpoint_slot_is_case_insensitive(self):
+        from voidfarer.storage import resolve_slot_name
+
+        for spelling in ("checkpoint", "Checkpoint", "CHECKPOINT"):
+            self.assertEqual(resolve_slot_name(spelling), "checkpoint", spelling)
+
+    def test_list_saves_survives_malformed_numeric_fields(self):
+        manager = StorageManager(tempfile.mkdtemp())
+        self.addCleanup(lambda: None)
+        slot = Path(manager.data_dir) / "voidfarer_save_broken.json"
+        slot.write_text(
+            '{"ship": {"credits": "not-a-number"}, "time": {"tick": "oops"}}',
+            encoding="utf-8",
+        )
+        rows = manager.list_saves()
+        row = next(row for row in rows if row["slot"] == "broken")
+        self.assertEqual(row["credits"], 0)
+        self.assertEqual(row["tick"], 0)
+
+
 class TestStorage(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()

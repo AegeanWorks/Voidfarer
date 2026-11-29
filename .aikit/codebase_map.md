@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `309`
-- **Total Classes**: `723`
-- **Total Top-Level Functions**: `647`
-- **Total Class Methods**: `3789`
-- **Total Source Lines**: `80905`
+- **Total Classes**: `724`
+- **Total Top-Level Functions**: `648`
+- **Total Class Methods**: `3791`
+- **Total Source Lines**: `80945`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`309` module(s))
@@ -5401,9 +5401,12 @@
 ### [`tests/test_storage.py`](tests/test_storage.py)
 > *Unit tests for atomic persistence, crash safety, and shadow backup recovery.*
 
-**Size**: `248` lines
+**Size**: `269` lines
 
 **Classes:**
+- `class TestSlotHardening`
+  - Method `.test_reserved_checkpoint_slot_is_case_insensitive()`
+  - Method `.test_list_saves_survives_malformed_numeric_fields()`
 - `class TestStorage`
   - Method `.setUp()`
   - Method `.test_save_and_load()`
@@ -8095,7 +8098,7 @@
 ### [`voidfarer/storage.py`](voidfarer/storage.py)
 > *Crash-resilient storage engine and atomic persistence for VoidFarer.*
 
-**Size**: `285` lines
+**Size**: `304` lines
 
 **Classes:**
 - `class StorageManager` - *Manages power-loss safe atomic persistence and shadow backups.*
@@ -8114,6 +8117,7 @@
 
 **Functions:**
 - `def resolve_slot_name(slot)` - *Validate and normalize a save slot identifier.*
+- `def _safe_int(value, default)` - *Coerce a save field to int without letting one malformed slot hide every slot.*
 - `def _extract_save_summary(slot_name, path, data, health)` - *Build a compact metadata dictionary for a save slot.*
 
 ---

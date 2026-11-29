@@ -1383,3 +1383,7 @@ Ten design agents returned implementation-ready plans for the remaining deferred
 ### One-hundred-and-tenth pass - wave eleven protects the pins
 
 Ten design agents returned ship-ready plans for the remaining deferred work. The mechanics gate now pins error_count 0 in both committed baselines, rejects engine errors above that pin and asserts the exact 180-step and 2,000-step identity tuples, so the ADR-512 class of silent codex regression can no longer hide behind a green 58/59/10 gate (ADR-516). Two failing-first tests failed before and pass after. The REST batch, modal traps, crew and combat projections, save-slot hardening, seeded postcards, derived-read caching and hull precedence stay in the triage report.
+
+### One-hundred-and-eleventh pass - wave twelve slot hardening
+
+Ten design agents returned ship-ready plans. The reserved checkpoint slot is now case-insensitive so a Windows case variant cannot hijack the pre-jump safety net, and malformed numeric fields in one save can no longer crash every save listing across CLI REST and cockpit (ADR-517). Two failing-first tests failed before and pass after; all 19 storage tests pass and the 180-step baseline stays at 58/59/10. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, hull precedence, canary fingerprint and log retention stay in the triage report.
