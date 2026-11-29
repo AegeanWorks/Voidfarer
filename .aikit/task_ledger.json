@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795991307.1863,
+    "completed_head": "34b98a695e92bea4b93507a63afb3b3365a71f55",
+    "completed_tree": "407100f01b060939b2fb12205c93956f49aa9c32",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795998477.32507,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave16-xp-postcondition",
     "updated_at": 1795991277.32507,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: publish net profit on galactic arbitrage routes",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Honest route decisions across CLI REST and cockpit",
-        "mitigation": "Two failing-first tests, unchanged gross ranking and all six gates",
-        "risks": "contract: route payload and CLI table; dependency: none; concurrency: none; state: none",
-        "why": "The last major trade surface advertised gross profit while sales pay the capped net price"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0ece39456c7b4bf96cc20ca6653a28fdf294b9322a075cef481054dc59979238",
-      "status": "in_progress",
-      "task_id": "wave10-net-routes",
-      "timestamp": 1795985203.0135,
-      "timestamp_str": "2026-11-29 23:46:43",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave16-xp-postcondition' completed successfully.",
+      "head": "34b98a695e92bea4b93507a63afb3b3365a71f55",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave16-xp-postcondition",
+      "timestamp": 1795991307.1863,
+      "timestamp_str": "2026-11-30 01:28:27"
     }
   ],
   "version": 1
