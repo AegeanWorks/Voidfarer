@@ -30,6 +30,19 @@ class NarrativeTruthTest(unittest.TestCase):
         self.assertIn("Nine gates are listed", corpus)
 
 
+    def test_the_decision_count_matches_the_engine(self):
+        from voidfarer.decisions import DECISION_DEFINITIONS
+
+        self.assertIn(f"{len(DECISION_DEFINITIONS)} decisions block time", README)
+
+    def test_click_map_note_is_not_stale(self):
+        self.assertNotIn("184 controls, 39 visible", README)
+
+    def test_shipyard_refit_parity_is_documented(self):
+        guide = (ROOT / "docs" / "COCKPIT.md").read_text(encoding="utf-8")
+        self.assertIn("shipyard outpost", guide)
+
+
 class DocsTruthTest(unittest.TestCase):
     def test_the_baseline_literals_are_pinned(self):
         self.assertEqual(len(BASELINE["families"]), 58)
