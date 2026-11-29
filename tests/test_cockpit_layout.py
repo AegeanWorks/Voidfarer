@@ -904,8 +904,8 @@ class TestFrontierCockpitUI(unittest.TestCase):
         end = self.js.find("});", at)
         self.assertGreater(end, at)
         block = self.js[at:end]
-        self.assertIn("closeMainMenu", block)
-        self.assertNotIn("/api/load", block)
+        self.assertIn("/api/load", block)
+        self.assertIn("Flight resumed.", block)
 
     def test_multiple_save_slots_ui_exists(self):
         for marker in ("saveSlotInput", "saveSlotsList"):

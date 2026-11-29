@@ -36,7 +36,8 @@ class ObjectiveHandoffContractTest(unittest.TestCase):
         self.assertIn("const showObjective = !inAcademy", self.js)
 
     def test_comms_pill_tracks_unread_messages(self):
-        self.assertIn("this.commsPillCount.textContent = String(unread)", self.js)
+        self.assertIn("this.commsPillCount.textContent = String(pending)", self.js)
+        self.assertIn("syncCommsPill()", self.js)
         self.assertIn('this.commsPill?.addEventListener("click"', self.js)
 
     def test_strip_has_a_compact_css_contract(self):

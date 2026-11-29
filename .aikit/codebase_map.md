@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `305`
-- **Total Classes**: `703`
-- **Total Top-Level Functions**: `644`
-- **Total Class Methods**: `3750`
-- **Total Source Lines**: `80377`
+- **Total Python Modules**: `306`
+- **Total Classes**: `704`
+- **Total Top-Level Functions**: `645`
+- **Total Class Methods**: `3755`
+- **Total Source Lines**: `80421`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`305` module(s))
+- **Indexed**: python (`306` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -3650,7 +3650,7 @@
 ### [`tests/test_mastery_shortcut.py`](tests/test_mastery_shortcut.py)
 > *The mastery card is a shortcut to spending talent points (ADR-492).*
 
-**Size**: `40` lines
+**Size**: `41` lines
 
 **Classes:**
 - `class MasteryTalentShortcutTest`
@@ -3965,7 +3965,7 @@
 ### [`tests/test_objective_handoff.py`](tests/test_objective_handoff.py)
 > *The post-graduation objective hand-off stays on the HUD, not in a hidden tab.*
 
-**Size**: `49` lines
+**Size**: `50` lines
 
 **Classes:**
 - `class ObjectiveHandoffContractTest`
@@ -6158,6 +6158,24 @@
   - Method `.test_completed_story_reports_forward_goals()`
 - `class GuardTest`
   - Method `.test_the_baseline_numbers_are_literally_pinned()`
+
+---
+
+### [`tests/test_wave4_fixes.py`](tests/test_wave4_fixes.py)
+> *Wave-four reviewer fixes: perks, telegraph, canvas badges, COMMS pill, resume.*
+
+**Size**: `42` lines
+
+**Classes:**
+- `class Wave4FixTest`
+  - Method `.test_mastery_shortcut_reveals_perks()`
+  - Method `.test_telegraph_states_inbound_damage()`
+  - Method `.test_galaxy_badges_respect_the_twelve_pixel_floor()`
+  - Method `.test_comms_pill_has_one_shared_sync()`
+  - Method `.test_continue_flight_restores_state()`
+
+**Functions:**
+- `def _window(start, size)`
 
 ---
 

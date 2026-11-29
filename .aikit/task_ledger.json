@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795960826.73578,
-    "completed_head": "2551f314139de71936ea0ff518941e015412e22f",
-    "completed_tree": "28a3e081c4c26cb1e6feee5a106492669b33903a",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795967524.50715,
+    "lease_until": 1795970692.77307,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave3-parity-fixes",
-    "updated_at": 1795960324.50715,
+    "status": "in_progress",
+    "task_id": "wave4-feedback-truth",
+    "updated_at": 1795963492.77307,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Projection shipped in report/CLI/cockpit, 2649-test suite green, baseline unchanged, real-Edge capture clean and UI task closed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "codex-next-goals",
-      "timestamp": 1795906215.88792,
-      "timestamp_str": "2026-11-29 01:50:15",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'codex-next-goals' completed successfully.",
-      "head": "e5e4ce4c6126526387928bc2669706c07f776760",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "codex-next-goals",
-      "timestamp": 1795906550.79917,
-      "timestamp_str": "2026-11-29 01:55:50"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: revert the derelict eligibility change that the six-seed sweep proved broke seed 2",
@@ -408,6 +370,48 @@
       "task_id": "wave3-parity-fixes",
       "timestamp": 1795960826.73578,
       "timestamp_str": "2026-11-29 17:00:26"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: ship wave-four telegraph, perk, badge, COMMS pill and resume fixes",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Honest risk disclosure, a complete mastery loop, legible badges, correct notifications and a working resume",
+        "mitigation": "Five failing-first tests, pinned baseline, real-Edge combat audit, scoped UI task and six gates before commit",
+        "risks": "contract: static DOM and report projections; dependency: none; concurrency: none; state: none",
+        "why": "Reviewers found a misleading combat gauge, a folded destination for earned points, sub-floor canvas text, a desynced notification pill and a broken resume path"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "692a612587bc0bed588129a845bb0bf362463af0ee8bd812d75d795f307e529f",
+      "status": "in_progress",
+      "task_id": "wave4-feedback-truth",
+      "timestamp": 1795963491.41029,
+      "timestamp_str": "2026-11-29 17:44:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Fixes shipped, 2666-test suite green, baseline unchanged and combat audit clean",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave4-feedback-truth",
+      "timestamp": 1795963492.77307,
+      "timestamp_str": "2026-11-29 17:44:52",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

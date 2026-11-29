@@ -25,7 +25,8 @@ class MasteryTalentShortcutTest(unittest.TestCase):
         self.assertIn("const spendable = Number(mastery.talent_points || 0) > 0;", JS)
 
     def test_activating_it_opens_the_skills_terminal(self):
-        self.assertIn('if (points > 0) this.switchRightTab("skills");', JS)
+        self.assertIn('if (points > 0) {', JS)
+        self.assertIn('const perks = document.getElementById("perksDetails");', JS)
         self.assertIn('masteryCard.addEventListener("click", openSkills);', JS)
         self.assertIn('masteryCard.addEventListener("keydown", (event) => {', JS)
         self.assertIn('if (event.key === "Enter" || event.key === " ") {', JS)

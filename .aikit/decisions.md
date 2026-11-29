@@ -4463,3 +4463,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Ten subagents reviewed saves, RNG, balance, branches, parity, tests, payload, keyboard, voice and endgame; the safest player-facing findings were selected without shifting seeded long runs
 - **Decision**: Accept outpost repair_all and fleet buy_drone/repair as CLI aliases, support Shift+Enter/Space for max trades and scroll the active rail tab into view, give crew roles and enemy archetypes a defaulted voice line, project harbour readiness and three post-campaign goals from persisted state, and pin the literal 58/59/69/10 baseline numbers in a test
 - **Consequences**: Eight failing-first tests failed before the changes and pass after; the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The cockpit audit reports 0 errors, 0 hscroll, 0 tiny text and a clean 231-control click map (ui-review/wave3-fixes/), and live CLI runs of the new aliases reach their engine handlers. No RNG call, save field or new endpoint was added
+
+### ADR-508: Wave four makes combat, masteries and comms feedback honest
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Ten subagents reviewed combat UX, trade, map, crew, fleet, empire, progression, messages, menu and endgame; five display-only fixes were selected that cannot shift seeded long runs
+- **Decision**: Show inbound damage and intent in the combat telegraph, reveal the perks block when the mastery shortcut spends a point, raise galaxy objective badges to the 12px canvas floor, share one COMMS pill sync across message and story badges, and make Resume Flight restore state through the existing load endpoint
+- **Consequences**: Five failing-first tests failed before the changes and pass after; the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The real-Edge combat audit reports 0 errors, 0 hscroll, 0 tiny text and a clean 212-control click map (ui-review/wave4-fixes-combat/). No RNG call, save field or engine rule changed
