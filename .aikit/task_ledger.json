@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795987545.56424,
-    "completed_head": "3e02c1fd15089ef90ca135a8ca7b893bfc533b94",
-    "completed_tree": "d3d7a90371d1e698a78e4f0709d7dd9cdfe7ef23",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795994714.0264,
+    "lease_until": 1795995609.63353,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave12-slot-hardening",
-    "updated_at": 1795987514.0264,
+    "status": "in_progress",
+    "task_id": "wave13-rng-validation",
+    "updated_at": 1795988409.63353,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Fixes shipped, 2683-test suite green, baseline unchanged",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave7-promise-truth",
-      "timestamp": 1795975323.73815,
-      "timestamp_str": "2026-11-29 21:02:03",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave7-promise-truth' completed successfully.",
-      "head": "a08e519e2f33297a9004568ac976a2453c03b68d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave7-promise-truth",
-      "timestamp": 1795980381.55841,
-      "timestamp_str": "2026-11-29 22:26:21"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: quote net trade margins and correct stale README commands and counts",
@@ -408,6 +370,48 @@
       "task_id": "wave12-slot-hardening",
       "timestamp": 1795987545.56424,
       "timestamp_str": "2026-11-30 00:25:45"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: validate RNG state at the load boundary",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Corrupt streams degrade to the documented fallback without changing valid saves",
+        "mitigation": "Failing-first test, full suite, mechanics baseline and all six gates",
+        "risks": "contract: save field parsing; dependency: stdlib random; concurrency: none; state: none",
+        "why": "Malformed saved RNG streams silently replayed from seed or crashed reconstruction"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "472a6437e79a55992637ff81c02d0ccaf214c9d9871e7f8e8498bdfa4f237c2c",
+      "status": "in_progress",
+      "task_id": "wave13-rng-validation",
+      "timestamp": 1795988408.95847,
+      "timestamp_str": "2026-11-30 00:40:08",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] RNG validation shipped, 2700 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave13-rng-validation",
+      "timestamp": 1795988409.63353,
+      "timestamp_str": "2026-11-30 00:40:09",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

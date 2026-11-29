@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from datetime import date, timedelta
 import math
+import random
 from typing import Any
 
 
@@ -2572,7 +2573,28 @@ def _parse_rng_state(raw: Any) -> tuple | None:
     version, internal, gauss = raw
     if not isinstance(internal, (list, tuple)) or len(internal) != 625:
         return None
+    expected_version = random.Random().getstate()[0]
+    if not isinstance(version, int) or version != expected_version:
+        return None
+    if gauss is not None and (
+        isinstance(gauss, bool) or not isinstance(gauss, (int, float))
+    ):
+        return None
     try:
-        return (int(version), tuple(int(value) for value in internal), gauss)
+        values = tuple(int(value) for value in internal)
     except (TypeError, ValueError):
+        return None
+    if any(value < 0 or value >= 2**32 for value in values):
+        return None
+    try:
+        candidate = (version, values, gauss)
+        # A structurally valid tuple can still be rejected by setstate (wrong
+        # version, bad gauss tail, out-of-range ints). Validate at the load
+        # boundary so a corrupt stream degrades to None instead of silently
+        # replaying from galaxy_seed or crashing the next reconstruction.
+        probe = random.Random()
+        probe.setstate(candidate)
+        probe.getstate()
+        return candidate
+    except (TypeError, ValueError, OverflowError):
         return None

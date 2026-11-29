@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `309`
-- **Total Classes**: `724`
+- **Total Classes**: `725`
 - **Total Top-Level Functions**: `648`
-- **Total Class Methods**: `3791`
-- **Total Source Lines**: `80945`
+- **Total Class Methods**: `3792`
+- **Total Source Lines**: `80985`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`309` module(s))
@@ -4846,9 +4846,11 @@
 ### [`tests/test_rng_checkpoint.py`](tests/test_rng_checkpoint.py)
 > *A save resumes the same random stream instead of replaying earlier rolls (ADR-405).*
 
-**Size**: `97` lines
+**Size**: `115` lines
 
 **Classes:**
+- `class RngLoadValidationTest`
+  - Method `.test_malformed_rng_state_degrades_to_none()`
 - `class RngCheckpointTest`
   - Method `.test_a_mutation_captures_the_live_rng_stream()`
   - Method `.test_the_save_round_trips_the_stream()`
@@ -7635,7 +7637,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2578` lines
+**Size**: `2600` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*

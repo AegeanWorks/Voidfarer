@@ -4534,3 +4534,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Case variants of the reserved checkpoint slot could hijack the pre-jump safety net on Windows and one malformed numeric field could crash every save listing across CLI REST and cockpit
 - **Decision**: Casefold reserved slot names to canonical default and checkpoint, coerce malformed numeric save fields with a safe int helper, and pin both behaviours with failing-first storage tests
 - **Consequences**: Two failing-first tests failed before and pass after; all storage tests pass, the 180-step baseline stays at 58 families 59 successes 10 refusals and no RNG XP save schema or route changed
+
+### ADR-518: Wave thirteen validates RNG state at the load boundary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: A structurally valid but semantically malformed rng_state was stored on GameState and only failed at reconstruction, where the engine silently reseeded from galaxy_seed or raised OverflowError
+- **Decision**: Validate the version numeric gauss tail and 32-bit internal values in _parse_rng_state with a setstate probe, so malformed saved streams degrade to the documented None fallback at load time
+- **Consequences**: A failing-first test failed before and passes after; all rng checkpoint tests pass, the full suite is green at 2700 tests, the 180-step baseline stays at 58 families 59 successes 10 refusals and no save schema route RNG call or XP track changed

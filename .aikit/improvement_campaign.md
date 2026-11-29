@@ -1387,3 +1387,7 @@ Ten design agents returned ship-ready plans for the remaining deferred work. The
 ### One-hundred-and-eleventh pass - wave twelve slot hardening
 
 Ten design agents returned ship-ready plans. The reserved checkpoint slot is now case-insensitive so a Windows case variant cannot hijack the pre-jump safety net, and malformed numeric fields in one save can no longer crash every save listing across CLI REST and cockpit (ADR-517). Two failing-first tests failed before and pass after; all 19 storage tests pass and the 180-step baseline stays at 58/59/10. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, hull precedence, canary fingerprint and log retention stay in the triage report.
+
+### One-hundred-and-twelfth pass - wave thirteen RNG load validation
+
+Ten design agents returned ship-ready plans. A structurally valid but semantically malformed rng_state is now rejected at the load boundary: version, gauss tail and 32-bit internal values are validated with a setstate probe, so a corrupt stream degrades to the documented None fallback instead of silently replaying from galaxy_seed or crashing reconstruction (ADR-518). A failing-first test failed before and passes after; all rng checkpoint tests pass, the full suite is green at 2700 tests and the 180-step baseline stays at 58/59/10. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, hull precedence, canary fingerprint and log retention stay in the triage report.

@@ -35,6 +35,24 @@ def _drive(engine: SimulationEngine, actions: int) -> None:
         engine.tick(3)
 
 
+class RngLoadValidationTest(unittest.TestCase):
+    def test_malformed_rng_state_degrades_to_none(self):
+        import random
+
+        from voidfarer.models import _parse_rng_state
+
+        good = random.Random(7).getstate()
+        valid = _parse_rng_state([good[0], list(good[1]), good[2]])
+        self.assertIsNotNone(valid)
+        for bad in (
+            [99, list(good[1]), good[2]],
+            [good[0], list(good[1]), "garbage"],
+            [good[0], list(good[1])[:624], good[2]],
+        ):
+            with self.subTest(bad=bad[0]):
+                self.assertIsNone(_parse_rng_state(bad), "malformed state must not be stored")
+
+
 class RngCheckpointTest(unittest.TestCase):
     def test_a_mutation_captures_the_live_rng_stream(self):
         engine = SimulationEngine(seed=7)
