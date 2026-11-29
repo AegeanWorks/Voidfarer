@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795955876.40779,
+    "completed_head": "21197d42da19da2d26c1c76a422be0e0436bd57b",
+    "completed_tree": "9484737b1bdf4398efbcb05d1ae3da5d369f40a1",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795962074.13161,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "claim-cascade",
     "updated_at": 1795954874.13161,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: ship the four lowest-risk fixes from the ten-agent swarm while preserving the pinned mechanics baseline and galaxy invariants",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "More derelict discovery space, a working +20% drone mod, honest fitting and streak text",
-        "mitigation": "Five failing-first tests, full suite, mechanics gate, deliberate reverts with recorded evidence and six gates before commit",
-        "risks": "contract: derelict eligibility, drone yield and fitting/streak reports; dependency: none; concurrency: engine lock; state: no new fields",
-        "why": "The swarm reports were evidence-backed and named several promises the engine did not keep"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3e569111d39e35996eeadf9b12e218e0efd38e8f9c94adb8b23babcf734e1b9d",
-      "status": "in_progress",
-      "task_id": "swarm-truth-fixes",
-      "timestamp": 1795905013.46366,
-      "timestamp_str": "2026-11-29 01:30:13",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'claim-cascade' completed successfully.",
+      "head": "21197d42da19da2d26c1c76a422be0e0436bd57b",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "claim-cascade",
+      "timestamp": 1795955876.40779,
+      "timestamp_str": "2026-11-29 15:37:56"
     }
   ],
   "version": 1
