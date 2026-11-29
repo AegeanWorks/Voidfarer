@@ -218,7 +218,7 @@ class StellarDepthAndOfficerTest(unittest.TestCase):
         self.assertIn(".character-abilities .ability-row.ready", style_css)
         self.assertIn("solar array", celestial_js)
         self.assertIn(".war-bond-note { color: var(--console-gold-bright); font-family: var(--font-mono); font-size: 12px; }", style_css)
-        self.assertIn("LOCK: TGT-01", app_js)
+        self.assertIn('ctx.fillText("LOCK: " + lockName + " // " + lockHull + " HULL"', app_js)
         self.assertIn("const auScale = this.orbitFitScale(bodies);", app_js)
 
     def test_radar_hit_test_scale_alignment(self):

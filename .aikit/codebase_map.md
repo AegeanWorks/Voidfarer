@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `303`
-- **Total Classes**: `697`
+- **Total Classes**: `695`
 - **Total Top-Level Functions**: `644`
-- **Total Class Methods**: `3744`
-- **Total Source Lines**: `80393`
+- **Total Class Methods**: `3736`
+- **Total Source Lines**: `80179`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`303` module(s))
@@ -4792,33 +4792,22 @@
 ---
 
 ### [`tests/test_review_fixes.py`](tests/test_review_fixes.py)
-> *Regressions pinned by the post-implementation review pass.*
+> *Fix batch from the four 2026-11-29 review subagents (graphics/UI/gameplay/fun).*
 
-**Size**: `328` lines
+**Size**: `97` lines
 
 **Classes:**
-- `class FlightSafetyTest`
-  - Method `.test_void_traversal_locks_flight_and_body_actions()`
-  - Method `.test_transit_blocks_body_services_until_arrival_or_origin_abort()`
-  - Method `.test_transit_blocks_station_trade_and_refuel()`
-  - Method `.test_waypoint_extremes_are_rejected_without_raising()`
-  - Method `.test_home_traffic_survives_the_first_tick()`
-- `class EconomyIntegrityTest`
-  - Method `.test_ai_trade_cannot_mint_stock_at_the_floor()`
-  - Method `.test_ai_trade_cannot_destroy_stock_at_the_ceiling()`
-- `class LegacyMigrationTest`
-  - Method `.test_tech_drift_survives_save_and_load()`
-- `class CadenceLifecycleTest`
-  - Method `.test_cadence_is_restored_on_load_and_reset_to_default()`
-  - Method `.test_a_batched_tick_compounds_the_decision_windows()`
-- `class WarNewsTest`
-  - Method `.test_bankrupt_peace_is_notable_and_becomes_a_headline()`
-  - Method `.test_jump_keeps_hostile_arrival_morale_even_with_economy_news()`
-- `class AgentTransportTest`
-  - Method `.test_transport_failure_returns_a_reportable_error()`
-  - Method `.test_malformed_json_is_a_protocol_error()`
-  - Method `.test_blocked_actions_are_not_counted_as_attempted()`
-  - Method `.test_missing_catalog_is_an_error_not_silent_coverage()`
+- `class GraphicsFixTest`
+  - Method `.test_used_sites_keep_a_risk_hue_and_a_bright_completion_glyph()`
+  - Method `.test_selected_site_tooltip_flips_below_top_row_markers()`
+  - Method `.test_combat_lock_readout_comes_from_live_combat_state()`
+- `class UiFixTest`
+  - Method `.test_death_dialog_has_one_title_id_and_a_unique_visible_label()`
+  - Method `.test_pointer_click_blurs_buttons_so_space_pause_keeps_working()`
+- `class GameplayFixTest`
+  - Method `.test_away_report_excludes_outpost_and_escort_crew_like_launch()`
+- `class FunFixTest`
+  - Method `.test_pirate_and_customs_actions_state_their_real_escape_odds()`
 
 ---
 
@@ -6868,7 +6857,7 @@
 ### [`voidfarer/encounters.py`](voidfarer/encounters.py)
 > *Unified view and resolver for VoidFarer's blocking encounters.*
 
-**Size**: `236` lines
+**Size**: `238` lines
 
 **Functions:**
 - `def _action(action_id, label, detail, *, cost, disabled, reason)`
@@ -6900,7 +6889,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11581` lines
+**Size**: `11596` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7031,6 +7020,7 @@
   - Method `.auto_staff_stations()` - *Seat the most skilled active officer of the matching role at every bridge station.*
   - Method `.get_crew_report()`
   - Method `._away_assigned_ids(ship)`
+  - Method `._unavailable_crew_ids(ship)` - *Every crew member a launch must refuse, shared by report and launch.*
   - Method `._away_reward_preview(mission_type)`
   - Method `.get_away_report()` - *Body expeditions available from orbit, active teams, and crew readiness.*
   - Method `.launch_away_mission(mission_type, crew_ids)` - *Deploy an away team from orbit. Spent crew stop contributing ship bonuses.*

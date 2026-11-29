@@ -70,7 +70,8 @@ def _pirate(state: GameState) -> dict[str, Any]:
         "description": pirate.description,
         "detail": (
             f"DEMAND: {pirate.toll_credits} CREDITS // "
-            f"THREAT {pirate.threat} // {pirate.system_name}"
+            f"THREAT {pirate.threat} // {pirate.system_name} // "
+            "CLEAN EVADE 40%"
         ),
         "actions": [
             _action(
@@ -106,7 +107,8 @@ def _customs(state: GameState) -> dict[str, Any]:
         "description": customs.description,
         "detail": (
             f"ILLICIT GOODS: {units} units // "
-            f"FINE {customs.fine_amount} CR // BRIBE {customs.bribe_amount} CR"
+            f"FINE {customs.fine_amount} CR // BRIBE {customs.bribe_amount} CR // "
+            "FLEE: AUTO CLEAN AT ENG >= 35%, ELSE 65%"
         ),
         "actions": [
             _action(

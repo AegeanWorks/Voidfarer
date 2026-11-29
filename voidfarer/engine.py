@@ -4593,6 +4593,24 @@ class SimulationEngine:
         target = ship if ship is not None else self.state.ship
         return {cid for mission in target.away_missions for cid in mission.crew_ids}
 
+    def _unavailable_crew_ids(self, ship: ShipState | None = None) -> set[str]:
+        """Every crew member a launch must refuse, shared by report and launch.
+
+        The report used to consider only away assignments while launch also
+        excluded outpost staff and escort captains, so it advertised teams that
+        could not be launched (UI gameplay review 2026-11-29).
+        """
+        target = ship if ship is not None else self.state.ship
+        unavailable = self._away_assigned_ids(target)
+        unavailable.update(
+            cid for outpost in self.state.outposts for cid in outpost.assigned_crew
+        )
+        unavailable.update(
+            str(escort.captain_id) for escort in target.fleet_ships
+            if escort.captain_id
+        )
+        return unavailable
+
     def _away_reward_preview(self, mission_type: Any) -> list[str]:
         rewards = [f"+{mission_type.credits} cr", f"{mission_type.research} research"]
         rewards.extend(f"{quantity} x {get_item_info(item_id).name}" for item_id, quantity in mission_type.cargo)
@@ -4607,7 +4625,7 @@ class SimulationEngine:
         with self.lock:
             ship = self.state.ship
             body = self.docked_body
-            assigned = self._away_assigned_ids(ship)
+            assigned = self._unavailable_crew_ids(ship)
             tick = self.state.time.tick
             active: list[dict[str, Any]] = []
             for mission in ship.away_missions:
@@ -4730,10 +4748,7 @@ class SimulationEngine:
             if site_key(mission_type_def.id, body.id) in ship.away_completed:
                 return False, f"{mission_type_def.name} site at {body.name} is already worked; move to a fresh body."
 
-            assigned = self._away_assigned_ids(ship)
-            assigned.update(
-                cid for outpost in self.state.outposts for cid in outpost.assigned_crew
-            )
+            assigned = self._unavailable_crew_ids(ship)
             if crew_ids is not None:
                 requested = list(dict.fromkeys(str(cid) for cid in crew_ids))
                 by_id = {member.id: member for member in ship.crew}

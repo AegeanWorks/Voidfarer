@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795933060.22776,
-    "completed_head": "40795be87a9fef8ffc6693ffb31e2d53b48a314f",
-    "completed_tree": "e27a0f0c4b24d98ddee90dd353d166d66a0b0f73",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795939096.93081,
+    "lease_until": 1795943474.45128,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "weapon-rack",
-    "updated_at": 1795931896.93081,
+    "status": "in_progress",
+    "task_id": "four-lens-review-fixes",
+    "updated_at": 1795936274.45128,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/4] Implemented the persistent signal chain and its CLI/REST/cockpit surfaces; 15 new tests pass, 2632-test suite green, 6/6 gates, codex sweep 62/62 on six seeds, mechanics baseline unchanged, real-Edge review captured in ui-review/signal-chain-final",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "anomaly-signal-chain",
-      "timestamp": 1795901424.56006,
-      "timestamp_str": "2026-11-29 00:30:24",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'anomaly-signal-chain' completed successfully.",
-      "head": "48bf858051f75295fd6d19a14f395c055c58b952",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "anomaly-signal-chain",
-      "timestamp": 1795901509.94763,
-      "timestamp_str": "2026-11-29 00:31:49"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/3] Plan: apply the four subagent reports highest-value fixes across story flags, aftermath transmissions, the First Harbour payoff, research truth, Silent Running and the objective-to-COMMS handoff",
@@ -408,6 +370,48 @@
       "task_id": "weapon-rack",
       "timestamp": 1795933060.22776,
       "timestamp_str": "2026-11-29 09:17:40"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: ship seven low-risk fixes from the graphics, gameplay, UI and fun review reports",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Clearer risk feedback, truthful HUD labels, a working Space hotkey and consistent away-team eligibility",
+        "mitigation": "Seven failing-first tests, pinned baseline, real-Edge audits and live probes, scoped UI task and six gates before commit",
+        "risks": "contract: static DOM/canvas strings, away crew set, encounter detail; dependency: none; concurrency: engine lock; state: none",
+        "why": "Four reviewers found concrete defects that remove feedback or advertise impossible actions"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "476c10beaf0c722a430830e31f8dae407323626f021e3eddd5a3d3c398d87fc8",
+      "status": "in_progress",
+      "task_id": "four-lens-review-fixes",
+      "timestamp": 1795936273.46389,
+      "timestamp_str": "2026-11-29 10:11:13",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Seven fixes shipped, 2648-test suite green, real-Edge death/surface/combat audits clean, Space hotkey probe passed and baseline unchanged",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "four-lens-review-fixes",
+      "timestamp": 1795936274.45128,
+      "timestamp_str": "2026-11-29 10:11:14",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
