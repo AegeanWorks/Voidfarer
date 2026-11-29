@@ -53,6 +53,17 @@ def play_seed(seed: int, steps: int, static_dir: Path) -> dict:
         {"id": row["id"], "metric": row["metric"], "value": row["value"], "target": row["target"]}
         for row in records if not row["completed"]
     ]
+    # Full per-entry identity for the canary: counts alone cannot see a
+    # reward or target edit on an already-completed codex entry (ADR-523).
+    codex_rows = [
+        {
+            "id": row["id"], "metric": row["metric"], "value": row["value"],
+            "target": row["target"], "completed": row["completed"],
+            "claimed": row["claimed"], "reward_credits": row["reward_credits"],
+            "reward_xp": row["reward_xp"],
+        }
+        for row in records
+    ]
     return {
         "seed": seed,
         "steps": report["steps"],
@@ -62,6 +73,9 @@ def play_seed(seed: int, steps: int, static_dir: Path) -> dict:
         "total": len(records),
         "open": open_rows,
         "stats": stats,
+        "codex": codex_rows,
+        "claimed_ids": sorted(str(entry_id) for entry_id in engine.state.codex.claimed),
+        "commander_xp": int(engine.state.character.xp),
     }
 
 

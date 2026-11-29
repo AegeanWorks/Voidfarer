@@ -7,6 +7,47 @@ import unittest
 from tools import codex_fingerprint
 
 
+class CodexIdentityTest(unittest.TestCase):
+    def test_completed_entry_reward_is_part_of_the_identity(self):
+        base = {
+            "seed": 1, "errors": 0, "refusals": 4, "stats": {"jumps": 3}, "open": [],
+            "codex": [{"id": "first_light", "metric": "jumps", "value": 2,
+                       "completed": True, "claimed": True, "reward_xp": 100,
+                       "reward_credits": 50}],
+            "claimed_ids": ["first_light"],
+            "commander_xp": 0,
+        }
+        drifted = {**base, "codex": [{**base["codex"][0], "reward_xp": 999}]}
+        self.assertNotEqual(
+            codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted)
+        )
+
+    def test_measure_pins_per_entry_codex_identity(self):
+        from pathlib import Path
+        from unittest import mock
+
+        row = {
+            "seed": 1, "steps": 600, "errors": 0, "refusals": 4,
+            "completed": 62, "total": 62, "open": [], "stats": {"jumps": 3},
+            "codex": [{"id": "first_light", "reward_xp": 100, "completed": True}],
+            "claimed_ids": ["first_light"],
+            "commander_xp": 0,
+        }
+        with mock.patch.object(codex_fingerprint, "play_seed", return_value=row):
+            measured = codex_fingerprint.measure(Path("."))
+        result = measured["results"]["1"]
+        self.assertEqual(result["codex"], row["codex"])
+        self.assertEqual(result["claimed_ids"], ["first_light"])
+        self.assertEqual(result["commander_xp"], 0)
+
+    def test_golden_with_a_stale_algorithm_is_refused(self):
+        ok, reason = codex_fingerprint.can_use_golden(
+            {"fingerprint_algo": "sha256|voidfarer-codex-canary-v1"}
+        )
+        self.assertFalse(ok)
+        self.assertIn("algorithm", reason.lower())
+
+
 class GoldenDisciplineTest(unittest.TestCase):
     def test_write_golden_refuses_a_run_with_engine_errors(self):
         dirty = {

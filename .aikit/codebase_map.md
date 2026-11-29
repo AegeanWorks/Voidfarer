@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `729`
-- **Total Top-Level Functions**: `652`
-- **Total Class Methods**: `3801`
-- **Total Source Lines**: `81246`
+- **Total Classes**: `730`
+- **Total Top-Level Functions**: `653`
+- **Total Class Methods**: `3804`
+- **Total Source Lines**: `81319`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -1754,9 +1754,13 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `70` lines
+**Size**: `111` lines
 
 **Classes:**
+- `class CodexIdentityTest`
+  - Method `.test_completed_entry_reward_is_part_of_the_identity()`
+  - Method `.test_measure_pins_per_entry_codex_identity()`
+  - Method `.test_golden_with_a_stale_algorithm_is_refused()`
 - `class GoldenDisciplineTest`
   - Method `.test_write_golden_refuses_a_run_with_engine_errors()`
   - Method `.test_write_golden_requires_review_of_an_existing_pin()`
@@ -6418,12 +6422,13 @@
 ### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
 > *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
 
-**Size**: `125` lines
+**Size**: `143` lines
 
 **Functions:**
 - `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*
 - `def measure(static_dir)`
-- `def can_write_golden(measured, existing)` - *A golden may only be recorded from a clean run, and never silently over an old pin.*
+- `def can_use_golden(golden)` - *A golden from an older algorithm must be deliberately re-reviewed.*
+- `def can_write_golden(measured, existing, force)` - *A golden may only be recorded from a clean run, and never silently over an old pin.*
 - `def main(argv)`
 
 ---
@@ -6431,7 +6436,7 @@
 ### [`tools/codex_sweep.py`](tools/codex_sweep.py)
 > *Prove the codex claim across galaxy seeds: play each seed headlessly and grade it.*
 
-**Size**: `116` lines
+**Size**: `130` lines
 
 **Functions:**
 - `def play_seed(seed, steps, static_dir)` - *Play one seed against an in-process server and grade its codex.*

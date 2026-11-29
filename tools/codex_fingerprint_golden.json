@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v1",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v2",
   "seeds": [
     1,
     42
@@ -9,7 +9,7 @@
   "steps": 600,
   "results": {
     "1": {
-      "fingerprint": "2302b6362a4d45a55fd165563f02ba2fda97e796baaa0a54b6d47214bf4a7292",
+      "fingerprint": "015de6a8cd1d7c917212432915fcb14a11969dfb3f2218e9cce230d2e158733e",
       "completed": 49,
       "total": 62,
       "open": [
@@ -93,10 +93,642 @@
         }
       ],
       "errors": 0,
-      "refusals": 20
+      "refusals": 20,
+      "codex": [
+        {
+          "id": "first_light",
+          "metric": "jumps",
+          "value": 44,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 150,
+          "reward_xp": 50
+        },
+        {
+          "id": "pathfinder",
+          "metric": "systems_visited",
+          "value": 17,
+          "target": 3,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 300,
+          "reward_xp": 100
+        },
+        {
+          "id": "cartographer",
+          "metric": "systems_visited",
+          "value": 17,
+          "target": 6,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 600,
+          "reward_xp": 200
+        },
+        {
+          "id": "surveyor",
+          "metric": "scans",
+          "value": 34,
+          "target": 10,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 250,
+          "reward_xp": 100
+        },
+        {
+          "id": "deep_survey",
+          "metric": "scans",
+          "value": 34,
+          "target": 30,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 800,
+          "reward_xp": 250
+        },
+        {
+          "id": "system_surveyor",
+          "metric": "systems_surveyed",
+          "value": 3,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 400,
+          "reward_xp": 120
+        },
+        {
+          "id": "sector_cartographer",
+          "metric": "systems_surveyed",
+          "value": 3,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1200,
+          "reward_xp": 350
+        },
+        {
+          "id": "bootprint",
+          "metric": "landings",
+          "value": 4,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 200,
+          "reward_xp": 75
+        },
+        {
+          "id": "wreck_diver",
+          "metric": "salvage",
+          "value": 5,
+          "target": 5,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 800,
+          "reward_xp": 250
+        },
+        {
+          "id": "fuel_rat",
+          "metric": "scoops",
+          "value": 10,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 150,
+          "reward_xp": 50
+        },
+        {
+          "id": "field_team",
+          "metric": "away_missions",
+          "value": 1,
+          "target": 5,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 500,
+          "reward_xp": 160
+        },
+        {
+          "id": "corsair_bane",
+          "metric": "pirates_fought",
+          "value": 2,
+          "target": 5,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 240
+        },
+        {
+          "id": "freight_baron",
+          "metric": "deliveries",
+          "value": 11,
+          "target": 10,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1200,
+          "reward_xp": 300
+        },
+        {
+          "id": "surface_pioneer",
+          "metric": "surface_ops",
+          "value": 10,
+          "target": 3,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 600,
+          "reward_xp": 180
+        },
+        {
+          "id": "decision_maker",
+          "metric": "decisions_resolved",
+          "value": 16,
+          "target": 10,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 750,
+          "reward_xp": 200
+        },
+        {
+          "id": "helium_harvester",
+          "metric": "scoops",
+          "value": 10,
+          "target": 10,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 200
+        },
+        {
+          "id": "megastructure",
+          "metric": "megastructures_seen",
+          "value": 5,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 300
+        },
+        {
+          "id": "ancient_engineer",
+          "metric": "megastructures_restored",
+          "value": 0,
+          "target": 1,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1500,
+          "reward_xp": 450
+        },
+        {
+          "id": "event_horizon",
+          "metric": "black_holes_visited",
+          "value": 2,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 250
+        },
+        {
+          "id": "xenobiologist",
+          "metric": "body_types_seen",
+          "value": 24,
+          "target": 12,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 200
+        },
+        {
+          "id": "first_crew",
+          "metric": "crew",
+          "value": 6,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 200,
+          "reward_xp": 75
+        },
+        {
+          "id": "skeleton_crew",
+          "metric": "crew",
+          "value": 6,
+          "target": 4,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 800,
+          "reward_xp": 250
+        },
+        {
+          "id": "veteran_crew",
+          "metric": "crew_max_skill",
+          "value": 5,
+          "target": 5,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 600,
+          "reward_xp": 200
+        },
+        {
+          "id": "decorated_crew",
+          "metric": "crew_medals",
+          "value": 0,
+          "target": 2,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 260
+        },
+        {
+          "id": "escort",
+          "metric": "escorts",
+          "value": 3,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 500,
+          "reward_xp": 150
+        },
+        {
+          "id": "squadron",
+          "metric": "escorts",
+          "value": 3,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1200,
+          "reward_xp": 350
+        },
+        {
+          "id": "fleet_captain",
+          "metric": "escort_captains",
+          "value": 3,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 600,
+          "reward_xp": 180
+        },
+        {
+          "id": "captain_corps",
+          "metric": "escort_captains",
+          "value": 3,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1400,
+          "reward_xp": 380
+        },
+        {
+          "id": "outpost",
+          "metric": "outposts",
+          "value": 3,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 500,
+          "reward_xp": 150
+        },
+        {
+          "id": "industrialist",
+          "metric": "outposts",
+          "value": 3,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1500,
+          "reward_xp": 450
+        },
+        {
+          "id": "outpost_specialist",
+          "metric": "outposts_specialized",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 200
+        },
+        {
+          "id": "outpost_warden",
+          "metric": "outposts_repaired",
+          "value": 0,
+          "target": 1,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 200
+        },
+        {
+          "id": "scholar",
+          "metric": "research",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 400,
+          "reward_xp": 120
+        },
+        {
+          "id": "technologist",
+          "metric": "research",
+          "value": 1,
+          "target": 4,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1200,
+          "reward_xp": 350
+        },
+        {
+          "id": "first_trade",
+          "metric": "trades",
+          "value": 16,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 100,
+          "reward_xp": 40
+        },
+        {
+          "id": "merchant",
+          "metric": "trades",
+          "value": 16,
+          "target": 25,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 220
+        },
+        {
+          "id": "tycoon",
+          "metric": "credits_earned",
+          "value": 33453,
+          "target": 50000,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 2000,
+          "reward_xp": 500
+        },
+        {
+          "id": "contractor",
+          "metric": "contracts_completed",
+          "value": 3,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 220
+        },
+        {
+          "id": "shipbreaker",
+          "metric": "ships_sold",
+          "value": 4,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 800,
+          "reward_xp": 220
+        },
+        {
+          "id": "quantum_broker",
+          "metric": "quantum_auto_orders",
+          "value": 11,
+          "target": 5,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 280
+        },
+        {
+          "id": "bondholder",
+          "metric": "war_bond_payouts",
+          "value": 0,
+          "target": 2000,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 260
+        },
+        {
+          "id": "first_blood",
+          "metric": "combat_victories",
+          "value": 4,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 250,
+          "reward_xp": 90
+        },
+        {
+          "id": "ace",
+          "metric": "combat_victories",
+          "value": 4,
+          "target": 5,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 300
+        },
+        {
+          "id": "warlord",
+          "metric": "combat_victories",
+          "value": 4,
+          "target": 15,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 2500,
+          "reward_xp": 600
+        },
+        {
+          "id": "privateer",
+          "metric": "ships_captured",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 260
+        },
+        {
+          "id": "anomaly",
+          "metric": "anomalies_resolved",
+          "value": 9,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 250,
+          "reward_xp": 80
+        },
+        {
+          "id": "first_contact",
+          "metric": "allies",
+          "value": 5,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 300,
+          "reward_xp": 100
+        },
+        {
+          "id": "envoy",
+          "metric": "allies",
+          "value": 5,
+          "target": 2,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 220
+        },
+        {
+          "id": "diplomat",
+          "metric": "faction_standing_max",
+          "value": 100,
+          "target": 60,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 250
+        },
+        {
+          "id": "ambassador",
+          "metric": "allies",
+          "value": 5,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1200,
+          "reward_xp": 320
+        },
+        {
+          "id": "trade_envoy",
+          "metric": "trade_pacts",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 600,
+          "reward_xp": 180
+        },
+        {
+          "id": "science_envoy",
+          "metric": "research_pacts",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 800,
+          "reward_xp": 220
+        },
+        {
+          "id": "rebuilder",
+          "metric": "worlds_rebuilt",
+          "value": 7,
+          "target": 5,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1400,
+          "reward_xp": 350
+        },
+        {
+          "id": "relief_runner",
+          "metric": "relief_deliveries",
+          "value": 3,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 280
+        },
+        {
+          "id": "signal",
+          "metric": "messages_resolved",
+          "value": 4,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 300,
+          "reward_xp": 100
+        },
+        {
+          "id": "network",
+          "metric": "messages_resolved",
+          "value": 4,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 250
+        },
+        {
+          "id": "cipher",
+          "metric": "story_complete",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 2000,
+          "reward_xp": 600
+        },
+        {
+          "id": "relic_hunter",
+          "metric": "relics",
+          "value": 25,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 280
+        },
+        {
+          "id": "relic_resonance",
+          "metric": "relic_sets",
+          "value": 4,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 500,
+          "reward_xp": 150
+        },
+        {
+          "id": "relic_master",
+          "metric": "relic_sets",
+          "value": 4,
+          "target": 4,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 2000,
+          "reward_xp": 600
+        },
+        {
+          "id": "curator",
+          "metric": "codex_claimed",
+          "value": 7,
+          "target": 10,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 300
+        },
+        {
+          "id": "completionist",
+          "metric": "codex_claimed",
+          "value": 7,
+          "target": 25,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 3000,
+          "reward_xp": 800
+        }
+      ],
+      "claimed_ids": [
+        "bootprint",
+        "cartographer",
+        "deep_survey",
+        "first_light",
+        "pathfinder",
+        "surface_pioneer",
+        "surveyor"
+      ],
+      "commander_xp": 6
     },
     "42": {
-      "fingerprint": "e5d953bc524d3995568141d2763658f81c4717339ea6e1626344acd98ca23607",
+      "fingerprint": "c43dd313914a97b1968782ecd48318e63faf7ec5ddf3632bc37d18e39799436a",
       "completed": 46,
       "total": 62,
       "open": [
@@ -198,7 +830,654 @@
         }
       ],
       "errors": 0,
-      "refusals": 21
+      "refusals": 21,
+      "codex": [
+        {
+          "id": "first_light",
+          "metric": "jumps",
+          "value": 27,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 150,
+          "reward_xp": 50
+        },
+        {
+          "id": "pathfinder",
+          "metric": "systems_visited",
+          "value": 11,
+          "target": 3,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 300,
+          "reward_xp": 100
+        },
+        {
+          "id": "cartographer",
+          "metric": "systems_visited",
+          "value": 11,
+          "target": 6,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 600,
+          "reward_xp": 200
+        },
+        {
+          "id": "surveyor",
+          "metric": "scans",
+          "value": 30,
+          "target": 10,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 250,
+          "reward_xp": 100
+        },
+        {
+          "id": "deep_survey",
+          "metric": "scans",
+          "value": 30,
+          "target": 30,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 800,
+          "reward_xp": 250
+        },
+        {
+          "id": "system_surveyor",
+          "metric": "systems_surveyed",
+          "value": 3,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 400,
+          "reward_xp": 120
+        },
+        {
+          "id": "sector_cartographer",
+          "metric": "systems_surveyed",
+          "value": 3,
+          "target": 3,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 1200,
+          "reward_xp": 350
+        },
+        {
+          "id": "bootprint",
+          "metric": "landings",
+          "value": 6,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 200,
+          "reward_xp": 75
+        },
+        {
+          "id": "wreck_diver",
+          "metric": "salvage",
+          "value": 5,
+          "target": 5,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 800,
+          "reward_xp": 250
+        },
+        {
+          "id": "fuel_rat",
+          "metric": "scoops",
+          "value": 10,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 150,
+          "reward_xp": 50
+        },
+        {
+          "id": "field_team",
+          "metric": "away_missions",
+          "value": 2,
+          "target": 5,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 500,
+          "reward_xp": 160
+        },
+        {
+          "id": "corsair_bane",
+          "metric": "pirates_fought",
+          "value": 0,
+          "target": 5,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 240
+        },
+        {
+          "id": "freight_baron",
+          "metric": "deliveries",
+          "value": 11,
+          "target": 10,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 1200,
+          "reward_xp": 300
+        },
+        {
+          "id": "surface_pioneer",
+          "metric": "surface_ops",
+          "value": 21,
+          "target": 3,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 600,
+          "reward_xp": 180
+        },
+        {
+          "id": "decision_maker",
+          "metric": "decisions_resolved",
+          "value": 9,
+          "target": 10,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 750,
+          "reward_xp": 200
+        },
+        {
+          "id": "helium_harvester",
+          "metric": "scoops",
+          "value": 10,
+          "target": 10,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 700,
+          "reward_xp": 200
+        },
+        {
+          "id": "megastructure",
+          "metric": "megastructures_seen",
+          "value": 4,
+          "target": 3,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 1000,
+          "reward_xp": 300
+        },
+        {
+          "id": "ancient_engineer",
+          "metric": "megastructures_restored",
+          "value": 0,
+          "target": 1,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1500,
+          "reward_xp": 450
+        },
+        {
+          "id": "event_horizon",
+          "metric": "black_holes_visited",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 900,
+          "reward_xp": 250
+        },
+        {
+          "id": "xenobiologist",
+          "metric": "body_types_seen",
+          "value": 23,
+          "target": 12,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 700,
+          "reward_xp": 200
+        },
+        {
+          "id": "first_crew",
+          "metric": "crew",
+          "value": 5,
+          "target": 3,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 200,
+          "reward_xp": 75
+        },
+        {
+          "id": "skeleton_crew",
+          "metric": "crew",
+          "value": 5,
+          "target": 4,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 800,
+          "reward_xp": 250
+        },
+        {
+          "id": "veteran_crew",
+          "metric": "crew_max_skill",
+          "value": 5,
+          "target": 5,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 600,
+          "reward_xp": 200
+        },
+        {
+          "id": "decorated_crew",
+          "metric": "crew_medals",
+          "value": 0,
+          "target": 2,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 260
+        },
+        {
+          "id": "escort",
+          "metric": "escorts",
+          "value": 2,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 500,
+          "reward_xp": 150
+        },
+        {
+          "id": "squadron",
+          "metric": "escorts",
+          "value": 2,
+          "target": 3,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1200,
+          "reward_xp": 350
+        },
+        {
+          "id": "fleet_captain",
+          "metric": "escort_captains",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 600,
+          "reward_xp": 180
+        },
+        {
+          "id": "captain_corps",
+          "metric": "escort_captains",
+          "value": 1,
+          "target": 3,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1400,
+          "reward_xp": 380
+        },
+        {
+          "id": "outpost",
+          "metric": "outposts",
+          "value": 3,
+          "target": 1,
+          "completed": true,
+          "claimed": true,
+          "reward_credits": 500,
+          "reward_xp": 150
+        },
+        {
+          "id": "industrialist",
+          "metric": "outposts",
+          "value": 3,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1500,
+          "reward_xp": 450
+        },
+        {
+          "id": "outpost_specialist",
+          "metric": "outposts_specialized",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 200
+        },
+        {
+          "id": "outpost_warden",
+          "metric": "outposts_repaired",
+          "value": 0,
+          "target": 1,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 200
+        },
+        {
+          "id": "scholar",
+          "metric": "research",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 400,
+          "reward_xp": 120
+        },
+        {
+          "id": "technologist",
+          "metric": "research",
+          "value": 1,
+          "target": 4,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1200,
+          "reward_xp": 350
+        },
+        {
+          "id": "first_trade",
+          "metric": "trades",
+          "value": 51,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 100,
+          "reward_xp": 40
+        },
+        {
+          "id": "merchant",
+          "metric": "trades",
+          "value": 51,
+          "target": 25,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 220
+        },
+        {
+          "id": "tycoon",
+          "metric": "credits_earned",
+          "value": 50771,
+          "target": 50000,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 2000,
+          "reward_xp": 500
+        },
+        {
+          "id": "contractor",
+          "metric": "contracts_completed",
+          "value": 6,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 220
+        },
+        {
+          "id": "shipbreaker",
+          "metric": "ships_sold",
+          "value": 0,
+          "target": 3,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 800,
+          "reward_xp": 220
+        },
+        {
+          "id": "quantum_broker",
+          "metric": "quantum_auto_orders",
+          "value": 10,
+          "target": 5,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 280
+        },
+        {
+          "id": "bondholder",
+          "metric": "war_bond_payouts",
+          "value": 2252,
+          "target": 2000,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 260
+        },
+        {
+          "id": "first_blood",
+          "metric": "combat_victories",
+          "value": 2,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 250,
+          "reward_xp": 90
+        },
+        {
+          "id": "ace",
+          "metric": "combat_victories",
+          "value": 2,
+          "target": 5,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 300
+        },
+        {
+          "id": "warlord",
+          "metric": "combat_victories",
+          "value": 2,
+          "target": 15,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 2500,
+          "reward_xp": 600
+        },
+        {
+          "id": "privateer",
+          "metric": "ships_captured",
+          "value": 0,
+          "target": 1,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 260
+        },
+        {
+          "id": "anomaly",
+          "metric": "anomalies_resolved",
+          "value": 4,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 250,
+          "reward_xp": 80
+        },
+        {
+          "id": "first_contact",
+          "metric": "allies",
+          "value": 5,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 300,
+          "reward_xp": 100
+        },
+        {
+          "id": "envoy",
+          "metric": "allies",
+          "value": 5,
+          "target": 2,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 700,
+          "reward_xp": 220
+        },
+        {
+          "id": "diplomat",
+          "metric": "faction_standing_max",
+          "value": 100,
+          "target": 60,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 250
+        },
+        {
+          "id": "ambassador",
+          "metric": "allies",
+          "value": 5,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1200,
+          "reward_xp": 320
+        },
+        {
+          "id": "trade_envoy",
+          "metric": "trade_pacts",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 600,
+          "reward_xp": 180
+        },
+        {
+          "id": "science_envoy",
+          "metric": "research_pacts",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 800,
+          "reward_xp": 220
+        },
+        {
+          "id": "rebuilder",
+          "metric": "worlds_rebuilt",
+          "value": 0,
+          "target": 5,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1400,
+          "reward_xp": 350
+        },
+        {
+          "id": "relief_runner",
+          "metric": "relief_deliveries",
+          "value": 0,
+          "target": 3,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 280
+        },
+        {
+          "id": "signal",
+          "metric": "messages_resolved",
+          "value": 4,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 300,
+          "reward_xp": 100
+        },
+        {
+          "id": "network",
+          "metric": "messages_resolved",
+          "value": 4,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 250
+        },
+        {
+          "id": "cipher",
+          "metric": "story_complete",
+          "value": 1,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 2000,
+          "reward_xp": 600
+        },
+        {
+          "id": "relic_hunter",
+          "metric": "relics",
+          "value": 26,
+          "target": 3,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 900,
+          "reward_xp": 280
+        },
+        {
+          "id": "relic_resonance",
+          "metric": "relic_sets",
+          "value": 4,
+          "target": 1,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 500,
+          "reward_xp": 150
+        },
+        {
+          "id": "relic_master",
+          "metric": "relic_sets",
+          "value": 4,
+          "target": 4,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 2000,
+          "reward_xp": 600
+        },
+        {
+          "id": "curator",
+          "metric": "codex_claimed",
+          "value": 22,
+          "target": 10,
+          "completed": true,
+          "claimed": false,
+          "reward_credits": 1000,
+          "reward_xp": 300
+        },
+        {
+          "id": "completionist",
+          "metric": "codex_claimed",
+          "value": 22,
+          "target": 25,
+          "completed": false,
+          "claimed": false,
+          "reward_credits": 3000,
+          "reward_xp": 800
+        }
+      ],
+      "claimed_ids": [
+        "bootprint",
+        "cartographer",
+        "deep_survey",
+        "escort",
+        "event_horizon",
+        "first_crew",
+        "first_light",
+        "fleet_captain",
+        "freight_baron",
+        "fuel_rat",
+        "helium_harvester",
+        "megastructure",
+        "outpost",
+        "pathfinder",
+        "sector_cartographer",
+        "skeleton_crew",
+        "surface_pioneer",
+        "surveyor",
+        "system_surveyor",
+        "veteran_crew",
+        "wreck_diver",
+        "xenobiologist"
+      ],
+      "commander_xp": 326
     }
   }
 }

@@ -4569,3 +4569,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: A docked ship at hull 0 could be repaired for a small fee bypassing insurance rebuild, and the fitting report advertised occupied-slot modules as affordable while the engine rejects them
 - **Decision**: Guard repair_hull on a destroyed hull before the dock check with a message pointing to insurance rebuild, and require an unoccupied slot in the fitting report affordable flag
 - **Consequences**: Two failing-first tests failed before and pass after; all engine and fitting tests pass, full suite 2708 tests green, the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain untouched
+
+### ADR-523: Wave eighteen pins full codex identity in the canary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The canary hashed only stats and open entries because play_seed never emitted codex records, so a reward or target edit on a completed entry could pass every verification rung
+- **Decision**: Return per-entry codex identity claimed ids and commander XP from play_seed, hash them unconditionally in the fingerprint, bump the algorithm tag to v2 and require an explicit reviewed --force re-pin for an older golden
+- **Consequences**: The stale golden is refused until deliberately re-recorded, the v2 golden matches for seeds 1 and 42, the full suite is green at 2711 tests and the 180-step 58 families 59 successes 10 refusals pin plus six-seed 62 in 62 campaign remain untouched

@@ -25,7 +25,7 @@ from tools.codex_sweep import play_seed  # noqa: E402
 FAST_PAIR = (1, 42)
 STEPS = 600
 GOLDEN = Path(__file__).resolve().parent / "codex_fingerprint_golden.json"
-ALGO = "sha256|voidfarer-codex-canary-v1"
+ALGO = "sha256|voidfarer-codex-canary-v2"
 
 
 def fingerprint(row: dict[str, Any]) -> str:
@@ -36,12 +36,13 @@ def fingerprint(row: dict[str, Any]) -> str:
         "refusals": int(row.get("refusals", 0)),
         "stats": {str(k): v for k, v in sorted((row.get("stats") or {}).items())},
         "open": row.get("open") or [],
-    }
-    if row.get("codex") is not None:
-        payload["codex"] = sorted(
-            (dict(entry) for entry in row["codex"]),
+        "codex": sorted(
+            (dict(entry) for entry in (row.get("codex") or [])),
             key=lambda entry: str(entry.get("id", "")),
-        )
+        ),
+        "claimed_ids": sorted(str(value) for value in (row.get("claimed_ids") or [])),
+        "commander_xp": int(row.get("commander_xp") or 0),
+    }
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
@@ -57,6 +58,9 @@ def measure(static_dir: Path) -> dict[str, Any]:
             "open": row["open"],
             "errors": row["errors"],
             "refusals": row["refusals"],
+            "codex": row.get("codex") or [],
+            "claimed_ids": row.get("claimed_ids") or [],
+            "commander_xp": int(row.get("commander_xp") or 0),
         }
     return {
         "schema": 1,
@@ -68,13 +72,20 @@ def measure(static_dir: Path) -> dict[str, Any]:
     }
 
 
-def can_write_golden(measured: dict[str, Any], existing: dict[str, Any] | None) -> tuple[bool, str]:
+def can_use_golden(golden: dict[str, Any]) -> tuple[bool, str]:
+    """A golden from an older algorithm must be deliberately re-reviewed."""
+    if golden.get("fingerprint_algo") != ALGO:
+        return False, f"golden uses algorithm {golden.get('fingerprint_algo')!r}, expected {ALGO!r}"
+    return True, ""
+
+
+def can_write_golden(measured: dict[str, Any], existing: dict[str, Any] | None, force: bool = False) -> tuple[bool, str]:
     """A golden may only be recorded from a clean run, and never silently over an old pin."""
     errored = [seed for seed, row in measured["results"].items() if row["errors"]]
     if errored:
         return False, f"engine errors on seeds {errored}; record a golden only from a clean run"
-    if existing is not None:
-        return False, "existing golden requires a reviewed diff and explicit confirmation"
+    if existing is not None and not force:
+        return False, "existing golden requires a reviewed diff and explicit --force confirmation"
     return True, ""
 
 
@@ -82,13 +93,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-golden", action="store_true",
                         help="Record the current run as the golden fingerprint")
+    parser.add_argument("--force", action="store_true",
+                        help="Replace an existing golden after a reviewed algorithm or identity change")
     parser.add_argument("--json", action="store_true", help="Print the measured report")
     args = parser.parse_args(argv)
 
     measured = measure(PROJECT_DIR / "voidfarer" / "static")
     if args.write_golden:
         existing = json.loads(GOLDEN.read_text(encoding="utf-8")) if GOLDEN.exists() else None
-        ok, reason = can_write_golden(measured, existing)
+        ok, reason = can_write_golden(measured, existing, args.force)
         if not ok:
             print(f"Why: {reason}.")
             print("Fix: reproduce a clean run and record an reviewed change explicitly; never re-pin to hide drift.")
@@ -101,6 +114,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("Fix: review a clean run, then run python tools/codex_fingerprint.py --write-golden")
         return 2
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
+    usable, reason = can_use_golden(golden)
+    if not usable:
+        print(f"Why: {reason}.")
+        print("Fix: review a clean v2 run and re-record with --write-golden --force; never silently re-pin.")
+        return 2
     drifted = [
         seed for seed, row in measured["results"].items()
         if row["fingerprint"] != golden.get("results", {}).get(seed, {}).get("fingerprint")

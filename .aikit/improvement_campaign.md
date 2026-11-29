@@ -1407,3 +1407,7 @@ Ten design agents returned final ship-ready plans. The ADR-512 XP tripwire now h
 ### One-hundred-and-sixteenth pass - wave seventeen wreck and fitting truth
 
 Ten design agents returned final ship-ready plans. A destroyed docked hull can no longer be revived by a routine repair, so the insurance rebuild path keeps its deductible and cargo loss; an occupied slot's modules are no longer advertised as affordable when the engine will reject them (ADR-522). Two failing-first tests failed before and pass after; full suite 2708 tests green. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, log retention and state vocabulary gaps stay in the triage report.
+
+### One-hundred-and-seventeenth pass - wave eighteen full codex identity
+
+Ten design agents returned final ship-ready plans and a verification audit found that the canary's codex branch was dead code because play_seed never emitted per-entry records. The sweep now returns codex identity, claimed ids and commander XP, the fingerprint hashes them unconditionally under a v2 algorithm tag, and an older golden is refused until an explicit reviewed --force re-pin (ADR-523). Full suite 2711 tests green; golden matches for seeds 1 and 42. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, log retention and state vocabulary gaps stay in the triage report.
