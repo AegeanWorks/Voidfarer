@@ -4555,3 +4555,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The wave fourteen canary recorded a golden with no clean-run or review guard, and the fast XP tripwire only scanned two literal source substrings so a helper-based regression could slip through
 - **Decision**: Require a clean run and an existing reviewed pin before --write-golden can overwrite, add a postcondition test that the whole commander DTO is unchanged by a contract claim, and document the canary command in README
 - **Consequences**: Two failing-first golden discipline tests failed before and pass after; the tool refuses to re-pin from an erroring run or silently over an existing golden, the canary still matches for seeds 1 and 42 and the full suite is green at 2705 tests with no engine save RNG XP or route change
+
+### ADR-521: Wave sixteen adds a behavioural contract XP postcondition
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The ADR-512 XP guard scanned two source literals and failed open against a helper alias renamed variable or a direct character mutation
+- **Decision**: Add a behavioural postcondition test that asserts the entire frozen commander DTO is unchanged after a contract claim while pilot XP rises by exactly the advertised reward, keeping the literal guard as a redundant fast hint
+- **Consequences**: The new test fails on the regressed af8fdb2 tree with commander xp 320 versus 0 and passes on the current tree; full suite 2706 tests green, the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain untouched

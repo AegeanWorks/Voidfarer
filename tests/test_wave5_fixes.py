@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from voidfarer.agent_api import build_action_catalog
@@ -69,6 +70,39 @@ class SixSeedGuardTest(unittest.TestCase):
         source = inspect.getsource(SimulationEngine.claim_contract)
         self.assertNotIn("award_character_xp", source)
         self.assertNotIn("character=new_character", source)
+
+
+class ContractXpPostconditionTest(unittest.TestCase):
+    """ADR-512: claims pay Pilot XP only and leave the whole commander DTO alone.
+
+    Behavioural guard: a helper, alias or renamed variable that awards
+    commander XP is caught even when a source-literal scan sees none of the
+    banned spellings (ADR-520).
+    """
+
+    @staticmethod
+    def _completed_first_contract(engine):
+        contract = engine.state.ship.active_contracts[0]
+        updated = tuple(
+            replace(contract, completed=True, current_count=contract.target_count)
+            if candidate.id == contract.id else candidate
+            for candidate in engine.state.ship.active_contracts
+        )
+        engine.state = engine._clone_state(ship=engine._clone_ship(active_contracts=updated))
+        return contract
+
+    def test_claim_leaves_commander_dto_unchanged_and_raises_pilot_xp(self):
+        engine = SimulationEngine(seed=42)
+        contract = self._completed_first_contract(engine)
+        commander_before = engine.state.character
+        pilot_before = engine.state.ship.mastery
+
+        ok, _, info = engine.claim_contract(contract.id)
+
+        self.assertTrue(ok)
+        self.assertGreater(contract.reward_xp, 0)
+        self.assertEqual(engine.state.character, commander_before)
+        self.assertEqual(engine.state.ship.mastery.xp, pilot_before.xp + contract.reward_xp)
 
 
 class GaugeTest(unittest.TestCase):

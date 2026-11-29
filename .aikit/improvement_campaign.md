@@ -1399,3 +1399,7 @@ Ten design agents returned final ship-ready plans. The missing middle shield bet
 ### One-hundred-and-fourteenth pass - wave fifteen golden discipline
 
 Ten design agents returned final ship-ready plans. The canary's --write-golden now refuses to re-pin from a run with engine errors or silently overwrite an existing golden, and README documents the canary command; the ADR-512 tripwire is recommended to assert the commander DTO postcondition instead of scanning source literals (ADR-520). Two failing-first golden discipline tests failed before and pass after; full suite 2705 tests green. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, hull precedence and log retention stay in the triage report.
+
+### One-hundred-and-fifteenth pass - wave sixteen XP postcondition
+
+Ten design agents returned final ship-ready plans. The ADR-512 XP tripwire now has a behavioural postcondition: the whole frozen commander DTO must be unchanged after a contract claim while pilot XP rises by exactly the advertised reward (ADR-521). The new test fails on the regressed af8fdb2 tree with commander xp 320 versus 0 and passes on the delivered tree; the literal source guard stays as a redundant fast hint. Full suite 2706 tests green. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, hull precedence, log retention and state vocabulary gaps stay in the triage report.

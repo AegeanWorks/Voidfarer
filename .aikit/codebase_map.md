@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `727`
+- **Total Classes**: `728`
 - **Total Top-Level Functions**: `652`
-- **Total Class Methods**: `3797`
-- **Total Source Lines**: `81180`
+- **Total Class Methods**: `3799`
+- **Total Source Lines**: `81214`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -6219,7 +6219,7 @@
 ### [`tests/test_wave5_fixes.py`](tests/test_wave5_fixes.py)
 > *Wave-5 design fixes: catalog fields, secrecy, one pill sync, gauge, XP and streak.*
 
-**Size**: `110` lines
+**Size**: `144` lines
 
 **Classes:**
 - `class AgentCatalogTest`
@@ -6232,6 +6232,9 @@
   - Method `.test_exactly_one_pill_count_assignment()`
 - `class SixSeedGuardTest`
   - Method `.test_contract_claims_never_pay_commander_xp()`
+- `class ContractXpPostconditionTest` - *ADR-512: claims pay Pilot XP only and leave the whole commander DTO alone.*
+  - Method `._completed_first_contract(engine)`
+  - Method `.test_claim_leaves_commander_dto_unchanged_and_raises_pilot_xp()`
 - `class GaugeTest`
   - Method `.test_weapons_gauge_uses_absolute_damage()`
 - `class PromiseTest`
