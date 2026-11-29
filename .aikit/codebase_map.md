@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `728`
+- **Total Classes**: `729`
 - **Total Top-Level Functions**: `652`
-- **Total Class Methods**: `3799`
-- **Total Source Lines**: `81214`
+- **Total Class Methods**: `3801`
+- **Total Source Lines**: `81246`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -2530,9 +2530,11 @@
 ### [`tests/test_engine.py`](tests/test_engine.py)
 > *Unit tests for simulation engine state transitions, flight, upgrades, fleet, and combat.*
 
-**Size**: `513` lines
+**Size**: `526` lines
 
 **Classes:**
+- `class DestroyedRepairTest`
+  - Method `.test_destroyed_hull_cannot_be_repaired_at_a_dock()`
 - `class TestEngine`
   - Method `.setUp()`
   - Method `.test_initial_state()`
@@ -2745,11 +2747,12 @@
 ### [`tests/test_fitting.py`](tests/test_fitting.py)
 > *Unified ship-fitting report, install/remove, REST and CLI tests.*
 
-**Size**: `209` lines
+**Size**: `223` lines
 
 **Classes:**
 - `class TestFittingReport`
   - Method `.test_report_covers_all_four_categories()`
+  - Method `.test_occupied_slot_modules_are_not_advertised_as_buyable()`
   - Method `.test_summary_is_compact_and_counts_are_named()`
   - Method `.test_snapshot_carries_fitting_counts()`
 - `class TestFittingOperations`
@@ -7060,7 +7063,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11664` lines
+**Size**: `11669` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

@@ -1403,3 +1403,7 @@ Ten design agents returned final ship-ready plans. The canary's --write-golden n
 ### One-hundred-and-fifteenth pass - wave sixteen XP postcondition
 
 Ten design agents returned final ship-ready plans. The ADR-512 XP tripwire now has a behavioural postcondition: the whole frozen commander DTO must be unchanged after a contract claim while pilot XP rises by exactly the advertised reward (ADR-521). The new test fails on the regressed af8fdb2 tree with commander xp 320 versus 0 and passes on the delivered tree; the literal source guard stays as a redundant fast hint. Full suite 2706 tests green. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, hull precedence, log retention and state vocabulary gaps stay in the triage report.
+
+### One-hundred-and-sixteenth pass - wave seventeen wreck and fitting truth
+
+Ten design agents returned final ship-ready plans. A destroyed docked hull can no longer be revived by a routine repair, so the insurance rebuild path keeps its deductible and cargo loss; an occupied slot's modules are no longer advertised as affordable when the engine will reject them (ADR-522). Two failing-first tests failed before and pass after; full suite 2708 tests green. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, log retention and state vocabulary gaps stay in the triage report.

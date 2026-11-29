@@ -4562,3 +4562,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The ADR-512 XP guard scanned two source literals and failed open against a helper alias renamed variable or a direct character mutation
 - **Decision**: Add a behavioural postcondition test that asserts the entire frozen commander DTO is unchanged after a contract claim while pilot XP rises by exactly the advertised reward, keeping the literal guard as a redundant fast hint
 - **Consequences**: The new test fails on the regressed af8fdb2 tree with commander xp 320 versus 0 and passes on the current tree; full suite 2706 tests green, the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain untouched
+
+### ADR-522: Wave seventeen stops wreck repairs and false fitting affordability
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: A docked ship at hull 0 could be repaired for a small fee bypassing insurance rebuild, and the fitting report advertised occupied-slot modules as affordable while the engine rejects them
+- **Decision**: Guard repair_hull on a destroyed hull before the dock check with a message pointing to insurance rebuild, and require an unoccupied slot in the fitting report affordable flag
+- **Consequences**: Two failing-first tests failed before and pass after; all engine and fitting tests pass, full suite 2708 tests green, the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain untouched

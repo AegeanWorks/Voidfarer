@@ -41,6 +41,20 @@ class TestFittingReport(unittest.TestCase):
             self.assertIn("installed_count", category, name)
             self.assertIn("available_count", category, name)
 
+    def test_occupied_slot_modules_are_not_advertised_as_buyable(self):
+        engine = _engine()
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(ship_mods={"frame": "reinforced_spine"})
+        )
+        report = fitting_report(engine.state)
+        occupied = [
+            mod for mod in report["categories"]["modules"]["available"]
+            if mod.get("slot_occupied")
+        ]
+        self.assertTrue(occupied)
+        for mod in occupied:
+            self.assertFalse(mod["affordable"], mod["id"])
+
     def test_summary_is_compact_and_counts_are_named(self):
         summary = fitting_summary(_engine().state)
         self.assertTrue(summary["service_dock"])

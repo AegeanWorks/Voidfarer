@@ -93,7 +93,7 @@ def _modules(state: GameState) -> dict[str, Any]:
             "category": "modules",
             "slot_label": slot_label(mod.slot),
             "slot_occupied": mod.slot in installed,
-            "affordable": ship.credits >= mod.cost,
+            "affordable": mod.slot not in installed and ship.credits >= mod.cost,
         }
         for mod in get_available_ship_mods(installed)
     ]

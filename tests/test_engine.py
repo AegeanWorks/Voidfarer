@@ -9,6 +9,19 @@ from voidfarer.models import AnomalyChoice, AnomalyEncounter, CombatEncounter, F
 from voidfarer.upgrades import get_upgrade
 
 
+class DestroyedRepairTest(unittest.TestCase):
+    def test_destroyed_hull_cannot_be_repaired_at_a_dock(self):
+        engine = SimulationEngine(seed=42)
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(hull=0, credits=10_000)
+        )
+        before = engine.state.ship.hull
+        ok, message = engine.repair_hull(25)
+        self.assertFalse(ok)
+        self.assertEqual(engine.state.ship.hull, before)
+        self.assertIn("destroy", message.lower())
+
+
 class TestEngine(unittest.TestCase):
     def setUp(self):
         self.engine = SimulationEngine(seed=42)

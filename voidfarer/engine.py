@@ -7693,6 +7693,11 @@ class SimulationEngine:
         with self.lock:
             if not isinstance(amount, int) or isinstance(amount, bool) or amount <= 0:
                 return False, "Repair amount must be a positive integer."
+            if self.state.ship.hull <= 0:
+                return False, (
+                    "Ship destroyed: routine repair cannot revive a wreck; "
+                    "load a save, start a new game or use insurance rebuild."
+                )
             ok, msg = self._require_service_dock()
             if not ok:
                 return False, (
