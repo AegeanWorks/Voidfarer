@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `309`
-- **Total Classes**: `718`
+- **Total Classes**: `720`
 - **Total Top-Level Functions**: `647`
-- **Total Class Methods**: `3777`
-- **Total Source Lines**: `80769`
+- **Total Class Methods**: `3784`
+- **Total Source Lines**: `80823`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`309` module(s))
@@ -2211,9 +2211,14 @@
 ### [`tests/test_docs_truth.py`](tests/test_docs_truth.py)
 > *The numbers the docs state match the code and the committed baseline (ADR-497).*
 
-**Size**: `46` lines
+**Size**: `72` lines
 
 **Classes:**
+- `class NarrativeTruthTest`
+  - Method `.test_story_and_chain_agree_on_gate_count_and_age()`
+  - Method `.test_the_decision_count_matches_the_engine()`
+  - Method `.test_click_map_note_is_not_stale()`
+  - Method `.test_shipyard_refit_parity_is_documented()`
 - `class DocsTruthTest`
   - Method `.test_the_baseline_literals_are_pinned()`
   - Method `.test_the_map_sizes_match_the_engine()`
@@ -6185,7 +6190,7 @@
 ### [`tests/test_wave5_fixes.py`](tests/test_wave5_fixes.py)
 > *Wave-5 design fixes: catalog fields, secrecy, one pill sync, gauge, XP and streak.*
 
-**Size**: `88` lines
+**Size**: `110` lines
 
 **Classes:**
 - `class AgentCatalogTest`
@@ -6193,8 +6198,11 @@
 - `class SecrecyTest`
   - Method `.test_public_message_omits_choice_outcomes_but_preserves_the_save()`
   - Method `.test_client_call_sites_use_the_public_projection()`
+  - Method `.test_tree_catalog_never_leaks_choice_outcomes()`
 - `class PillTest`
   - Method `.test_exactly_one_pill_count_assignment()`
+- `class SixSeedGuardTest`
+  - Method `.test_contract_claims_never_pay_commander_xp()`
 - `class GaugeTest`
   - Method `.test_weapons_gauge_uses_absolute_damage()`
 - `class PromiseTest`
@@ -7616,7 +7624,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2572` lines
+**Size**: `2578` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*
@@ -7654,6 +7662,7 @@
   - Method `.from_dict(data)`
 - `class MessageChoice` - *One branch of an interactive message-tree node.*
   - Method `.to_dict()`
+  - Method `.public_choice()` - *Wire projection: the branch label is visible, its reward is not.*
   - Method `.from_dict(data)`
 - `class QuantumMessage` - *Intergalactic quantum-encrypted message stored in the ship inbox.*
   - Method `.to_dict()`
