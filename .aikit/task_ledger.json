@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795988432.31011,
+    "completed_head": "27dc01c5190800ea137a09f88e8b283878f614c1",
+    "completed_tree": "edcbcfa80724e4f922e657c76745320243239bb7",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1795995609.63353,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave13-rng-validation",
     "updated_at": 1795988409.63353,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: quote net trade margins and correct stale README commands and counts",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Honest trade decisions and accurate cold-start documentation",
-        "mitigation": "Four failing-first tests, unchanged gross ranking, real-Edge cockpit audit, all gates before commit",
-        "risks": "contract: tip payload and cockpit label; dependency: none; concurrency: none; state: none",
-        "why": "The trade tip advertised a gross price a sale never pays and README taught a nonexistent CLI"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6dcd734b5060cfeffb1f16e607daccd297eb4b3817e342cb81ec60d7e5f2cbcb",
-      "status": "in_progress",
-      "task_id": "wave8-net-trade-truth",
-      "timestamp": 1795982491.19845,
-      "timestamp_str": "2026-11-29 23:01:31",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave13-rng-validation' completed successfully.",
+      "head": "27dc01c5190800ea137a09f88e8b283878f614c1",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave13-rng-validation",
+      "timestamp": 1795988432.31011,
+      "timestamp_str": "2026-11-30 00:40:32"
     }
   ],
   "version": 1
