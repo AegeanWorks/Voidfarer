@@ -33,7 +33,7 @@ def comms_report(engine: Any) -> dict[str, Any]:
     """Return captains, inbox, trees and unresolved choices in one payload."""
     state = engine.state
     captains = [captain.to_dict() for captain in state.ai_captains]
-    messages = [message.to_dict() for message in state.messages]
+    messages = [message.public_message() for message in state.messages]
     trees = engine.get_message_tree_report()["trees"]
     return {
         "captains": captains,

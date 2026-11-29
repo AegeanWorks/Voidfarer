@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795964092.53653,
-    "completed_head": "4f2d701c308d3cb10274ad8e5537676aef082e32",
-    "completed_tree": "a178e3b1a3685c585bdfafc911f0ef5ffc9b83cb",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795970692.77307,
+    "lease_until": 1795974531.06088,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave4-feedback-truth",
-    "updated_at": 1795963492.77307,
+    "status": "in_progress",
+    "task_id": "wave5-secrecy-promises",
+    "updated_at": 1795967331.06088,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Derelict expansion reverted, seed 2 back to 62/62, three remaining swarm tests green, baseline unchanged",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "swarm-sweep-revert",
-      "timestamp": 1795907213.38471,
-      "timestamp_str": "2026-11-29 02:06:53",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'swarm-sweep-revert' completed successfully.",
-      "head": "2e7c9eb7d673655b4e8d332ce3c507c94fd0203e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "swarm-sweep-revert",
-      "timestamp": 1795907241.24269,
-      "timestamp_str": "2026-11-29 02:07:21"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: ship odds exposure, scientific salvage fairness and megastructure payoff from ten deferred-system reports",
@@ -408,6 +370,48 @@
       "task_id": "wave4-feedback-truth",
       "timestamp": 1795964092.53653,
       "timestamp_str": "2026-11-29 17:54:52"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: ship wave-five catalog, secrecy, gauge, XP and streak fixes",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Truthful agent contracts, secret branches, honest combat telemetry and advertised progression",
+        "mitigation": "Seven failing-first tests, pinned baseline, real-Edge combat audit, scoped UI task and six gates before commit",
+        "risks": "contract: wire serialization and snapshot fields; dependency: none; concurrency: engine lock; state: none new",
+        "why": "Reviewers found hidden action fields, outcome leaks on the wire, a misleading gauge and two unmet numeric promises"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "498b25ef8418b18b0d522930eedc783867d6986bf5da3a1955f92e5612d334f2",
+      "status": "in_progress",
+      "task_id": "wave5-secrecy-promises",
+      "timestamp": 1795967321.24943,
+      "timestamp_str": "2026-11-29 18:48:41",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Fixes shipped, 2673-test suite green, baseline unchanged and combat audit clean",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave5-secrecy-promises",
+      "timestamp": 1795967331.06088,
+      "timestamp_str": "2026-11-29 18:48:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

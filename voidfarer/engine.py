@@ -5035,7 +5035,7 @@ class SimulationEngine:
         with self.lock:
             return {
                 "trees": tree_catalog(),
-                "messages": [m.to_dict() for m in self.state.messages],
+                "messages": [m.public_message() for m in self.state.messages],
             }
 
     def _bulk_buy_cost(
@@ -8106,6 +8106,7 @@ class SimulationEngine:
 
             new_credits = self.state.ship.credits + found.reward_credits
             new_mastery, xp_logs = self._award_pilot_xp(found.reward_xp, self.state.ship.mastery)
+            new_character, _, _ = award_character_xp(self.state.character, found.reward_xp)
 
             # Roll relic if tier specified
             relic = None
@@ -8173,7 +8174,8 @@ class SimulationEngine:
             )
             new_completed = tuple((list(self.state.completed_quests) + [completed_quest])[-50:])
             self.state = self._clone_state(
-                ship=new_ship, stats=stats, completed_quests=new_completed
+                ship=new_ship, stats=stats, completed_quests=new_completed,
+                character=new_character,
             )
 
             return True, f"Claimed {found.title}: +{found.reward_credits} cr, +{found.reward_xp} XP.{relic_msg} New contract: [{new_contract.title}].", {
@@ -9058,7 +9060,7 @@ class SimulationEngine:
                     {**d.to_dict(), "used_volume": calculate_cargo_volume(d.cargo)}
                     for d in self.state.depots
                 ],
-                "messages": [m.to_dict() for m in self.state.messages],
+                "messages": [m.public_message() for m in self.state.messages],
                 "events": [e.to_dict() for e in self.state.events],
                 "undismissed_events": [e.to_dict() for e in self.state.events if not e.dismissed],
                 "travel": self.state.ship.travel.to_dict() if self.state.ship.travel else None,

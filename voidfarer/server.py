@@ -440,7 +440,7 @@ class VoidFarerHandler(BaseHTTPRequestHandler):
 
         if path == "/api/messages":
             with self.engine.lock:
-                messages = [m.to_dict() for m in self.engine.state.messages]
+                messages = [m.public_message() for m in self.engine.state.messages]
             self._send_json({"ok": True, "messages": messages})
             return
 

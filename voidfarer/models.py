@@ -458,6 +458,17 @@ class QuantumMessage:
         data["choices"] = [c.to_dict() for c in self.choices]
         return data
 
+    def public_message(self) -> dict[str, Any]:
+        """Wire projection: choice outcomes stay in saves, never on the client.
+
+        Mirrors the story chapter protection (ADR-465): a player may see a
+        branch label and its requirements, not the reward for taking it.
+        """
+        data = self.to_dict()
+        for choice in data["choices"]:
+            choice.pop("outcome", None)
+        return data
+
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> QuantumMessage:
         return cls(

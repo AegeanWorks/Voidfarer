@@ -4470,3 +4470,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Ten subagents reviewed combat UX, trade, map, crew, fleet, empire, progression, messages, menu and endgame; five display-only fixes were selected that cannot shift seeded long runs
 - **Decision**: Show inbound damage and intent in the combat telegraph, reveal the perks block when the mastery shortcut spends a point, raise galaxy objective badges to the 12px canvas floor, share one COMMS pill sync across message and story badges, and make Resume Flight restore state through the existing load endpoint
 - **Consequences**: Five failing-first tests failed before the changes and pass after; the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The real-Edge combat audit reports 0 errors, 0 hscroll, 0 tiny text and a clean 212-control click map (ui-review/wave4-fixes-combat/). No RNG call, save field or engine rule changed
+
+### ADR-509: Wave five makes messages secret, agents honest and streak promises true
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Ten design subagents produced implementation-ready fixes; six low-risk items were chosen that leave RNG, codex count and the pinned 180-step baseline untouched
+- **Decision**: Detect payload.pop action fields in the agent catalog, add a public_message projection that hides choice outcomes on the wire while keeping them in saves, reduce the COMMS pill to one sync, show absolute DMG/TURN instead of a self-cancelling gauge, pay contract XP to the commander as advertised, and make the x2.50 streak cap reachable at streak 11
+- **Consequences**: Seven failing-first tests failed before the changes and pass after; the full suite is green at 2673 tests and the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The real-Edge combat audit reports 0 errors, 0 hscroll, 0 tiny text and a clean 212-control click map (ui-review/wave5-fixes/). No save field, RNG call or codex entry changed

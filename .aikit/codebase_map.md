@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `306`
-- **Total Classes**: `704`
+- **Total Python Modules**: `307`
+- **Total Classes**: `709`
 - **Total Top-Level Functions**: `645`
-- **Total Class Methods**: `3755`
-- **Total Source Lines**: `80421`
+- **Total Class Methods**: `3763`
+- **Total Source Lines**: `80517`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`306` module(s))
+- **Indexed**: python (`307` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -6179,6 +6179,27 @@
 
 ---
 
+### [`tests/test_wave5_fixes.py`](tests/test_wave5_fixes.py)
+> *Wave-5 design fixes: catalog fields, secrecy, one pill sync, gauge, XP and streak.*
+
+**Size**: `82` lines
+
+**Classes:**
+- `class AgentCatalogTest`
+  - Method `.test_alias_action_routes_advertise_their_action_field()`
+- `class SecrecyTest`
+  - Method `.test_public_message_omits_choice_outcomes_but_preserves_the_save()`
+  - Method `.test_client_call_sites_use_the_public_projection()`
+- `class PillTest`
+  - Method `.test_exactly_one_pill_count_assignment()`
+- `class GaugeTest`
+  - Method `.test_weapons_gauge_uses_absolute_damage()`
+- `class PromiseTest`
+  - Method `.test_contract_xp_reaches_the_commander_track()`
+  - Method `.test_the_advertised_streak_ceiling_is_reachable()`
+
+---
+
 ### [`tests/test_wave8_fixbatch.py`](tests/test_wave8_fixbatch.py)
 > *Wave 8 fix-batch: failing-first regressions for swarm-verified defects.*
 
@@ -6440,7 +6461,7 @@
 ### [`voidfarer/agent_api.py`](voidfarer/agent_api.py)
 > *Discoverable action catalog so an AI can play every mechanic through the public API.*
 
-**Size**: `86` lines
+**Size**: `87` lines
 
 **Functions:**
 - `def _sections(source)` - *Split the handler source into the GET and POST halves.*
@@ -6946,7 +6967,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11632` lines
+**Size**: `11634` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7554,7 +7575,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2559` lines
+**Size**: `2570` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*
@@ -7595,6 +7616,7 @@
   - Method `.from_dict(data)`
 - `class QuantumMessage` - *Intergalactic quantum-encrypted message stored in the ship inbox.*
   - Method `.to_dict()`
+  - Method `.public_message()` - *Wire projection: choice outcomes stay in saves, never on the client.*
   - Method `.from_dict(data)`
 - `class ShipUpgrade` - *Modular hardware upgrade installed on flagship.*
   - Method `.to_dict()`

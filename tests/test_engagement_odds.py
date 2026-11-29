@@ -35,7 +35,7 @@ class TestStreakMultiplier(unittest.TestCase):
     def test_tuning_table_is_the_single_source(self):
         self.assertEqual(STREAK_TUNING["per_jump"], 0.15)
         self.assertEqual(STREAK_TUNING["cap"], 1.5)
-        self.assertEqual(STREAK_TUNING["max_streak"], 10)
+        self.assertEqual(STREAK_TUNING["max_streak"], 11)
 
 
 class TestPayoutMagnitude(unittest.TestCase):

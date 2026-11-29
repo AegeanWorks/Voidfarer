@@ -18,7 +18,7 @@ from voidfarer.models import BountyContract, PilotMastery, PrecursorRelic, ShipS
 STREAK_TUNING: dict[str, float] = {
     "per_jump": 0.15,   # +15% yield per consecutive jump
     "cap": 1.5,         # +150% maximum (x2.50 multiplier)
-    "max_streak": 10,   # jumps counted toward the multiplier
+    "max_streak": 11,   # jumps counted toward the x2.50 cap
 }
 
 
