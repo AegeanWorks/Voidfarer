@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795994213.66861,
+    "completed_head": "7d42f40df0bc28cb8d4c29add99bcdcaa926cec2",
+    "completed_tree": "0840c0428478f5e8215447bb3412697d55e64f1a",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796001365.75581,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave19-claim-date-pin",
     "updated_at": 1795994165.75581,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: validate RNG state at the load boundary",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Corrupt streams degrade to the documented fallback without changing valid saves",
-        "mitigation": "Failing-first test, full suite, mechanics baseline and all six gates",
-        "risks": "contract: save field parsing; dependency: stdlib random; concurrency: none; state: none",
-        "why": "Malformed saved RNG streams silently replayed from seed or crashed reconstruction"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "472a6437e79a55992637ff81c02d0ccaf214c9d9871e7f8e8498bdfa4f237c2c",
-      "status": "in_progress",
-      "task_id": "wave13-rng-validation",
-      "timestamp": 1795988408.95847,
-      "timestamp_str": "2026-11-30 00:40:08",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave19-claim-date-pin' completed successfully.",
+      "head": "7d42f40df0bc28cb8d4c29add99bcdcaa926cec2",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave19-claim-date-pin",
+      "timestamp": 1795994213.66861,
+      "timestamp_str": "2026-11-30 02:16:53"
     }
   ],
   "version": 1
