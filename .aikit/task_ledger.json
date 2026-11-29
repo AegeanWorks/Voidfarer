@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795994213.66861,
-    "completed_head": "7d42f40df0bc28cb8d4c29add99bcdcaa926cec2",
-    "completed_tree": "0840c0428478f5e8215447bb3412697d55e64f1a",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796001365.75581,
+    "lease_until": 1796002137.60504,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave19-claim-date-pin",
-    "updated_at": 1795994165.75581,
+    "status": "in_progress",
+    "task_id": "wave20-claim-order-pin",
+    "updated_at": 1795994937.60504,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] RNG validation shipped, 2700 tests green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave13-rng-validation",
-      "timestamp": 1795988409.63353,
-      "timestamp_str": "2026-11-30 00:40:09",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave13-rng-validation' completed successfully.",
-      "head": "27dc01c5190800ea137a09f88e8b283878f614c1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave13-rng-validation",
-      "timestamp": 1795988432.31011,
-      "timestamp_str": "2026-11-30 00:40:32"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: add a fast codex identity canary for seeds 1 and 42",
@@ -408,6 +370,48 @@
       "task_id": "wave19-claim-date-pin",
       "timestamp": 1795994213.66861,
       "timestamp_str": "2026-11-30 02:16:53"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: pin persisted claim order in the canary",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The canary now covers claim sequence as well as identity set and dates",
+        "mitigation": "Failing-first digest test, reviewed v4 golden re-pin, full suite and all six gates",
+        "risks": "contract: golden schema; dependency: none; concurrency: none; state: none",
+        "why": "Sorted ids hid same-day claim reordering that changes log order on every surface"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "53f8e82bd56727e48011a088e492ed20733fc68acc8d0d8b7a35aef1d06a33fb",
+      "status": "in_progress",
+      "task_id": "wave20-claim-order-pin",
+      "timestamp": 1795994931.36312,
+      "timestamp_str": "2026-11-30 02:28:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Claim-order pin shipped, 2714 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave20-claim-order-pin",
+      "timestamp": 1795994937.60504,
+      "timestamp_str": "2026-11-30 02:28:57",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v3",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v4",
   "seeds": [
     1,
     42
@@ -9,7 +9,7 @@
   "steps": 600,
   "results": {
     "1": {
-      "fingerprint": "9f72988cd4a078ea7cbbc14da69f85a2a96eb89f328aaddd1d0ec16535d41e5b",
+      "fingerprint": "1f491ccee76edb965e143fd843c46b2a9b64a03d408235e1f7d32e84cbcaca71",
       "completed": 49,
       "total": 62,
       "open": [
@@ -779,18 +779,18 @@
         }
       ],
       "claimed_ids": [
-        "bootprint",
-        "cartographer",
-        "deep_survey",
         "first_light",
         "pathfinder",
+        "cartographer",
+        "bootprint",
         "surface_pioneer",
-        "surveyor"
+        "surveyor",
+        "deep_survey"
       ],
       "commander_xp": 6
     },
     "42": {
-      "fingerprint": "9241bd03fdbd06d45f22df38e7341fe9673df8adc9a7fd3ba0c31f52d68168a8",
+      "fingerprint": "6dad3d984a595b3d270a61822a4f9b5f6a91cb831880b45e9692acf8ea7d3f16",
       "completed": 46,
       "total": 62,
       "open": [
@@ -1578,28 +1578,28 @@
         }
       ],
       "claimed_ids": [
-        "bootprint",
-        "cartographer",
-        "deep_survey",
-        "escort",
-        "event_horizon",
-        "first_crew",
         "first_light",
-        "fleet_captain",
-        "freight_baron",
-        "fuel_rat",
-        "helium_harvester",
-        "megastructure",
-        "outpost",
         "pathfinder",
-        "sector_cartographer",
-        "skeleton_crew",
+        "cartographer",
+        "bootprint",
         "surface_pioneer",
         "surveyor",
+        "deep_survey",
         "system_surveyor",
-        "veteran_crew",
+        "sector_cartographer",
         "wreck_diver",
-        "xenobiologist"
+        "fuel_rat",
+        "freight_baron",
+        "helium_harvester",
+        "megastructure",
+        "event_horizon",
+        "xenobiologist",
+        "first_crew",
+        "skeleton_crew",
+        "veteran_crew",
+        "escort",
+        "fleet_captain",
+        "outpost"
       ],
       "commander_xp": 326
     }

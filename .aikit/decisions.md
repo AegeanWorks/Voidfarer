@@ -4583,3 +4583,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v2 canary hashed reward identity but play_seed omitted the persisted claimed_date field, leaving one deterministic per-save value able to drift silently
 - **Decision**: Emit claimed_date in every codex row from play_seed, bump the canary algorithm to v3 and re-pin the golden with the reviewed --force flow, with a failing-first emission test
 - **Consequences**: The stale v2 golden is refused until deliberately re-recorded, the v3 golden matches for seeds 1 and 42, full suite 2713 tests green, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain untouched
+
+### ADR-525: Wave twenty pins claim order in the canary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v3 canary sorted claimed ids so a reorder that kept the same set and dates stayed invisible while CLI and cockpit log order changed
+- **Decision**: Emit claimed ids in persisted order remove both sorted calls bump the canary algorithm to v4 and re-pin the golden with the reviewed --force flow
+- **Consequences**: A failing-first digest test failed before and passes after; the v4 golden matches seeds 1 and 42, full suite 2714 tests green, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain untouched

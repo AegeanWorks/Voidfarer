@@ -75,7 +75,7 @@ def play_seed(seed: int, steps: int, static_dir: Path) -> dict:
         "open": open_rows,
         "stats": stats,
         "codex": codex_rows,
-        "claimed_ids": sorted(str(entry_id) for entry_id in engine.state.codex.claimed),
+        "claimed_ids": [str(entry_id) for entry_id in engine.state.codex.claimed],
         "commander_xp": int(engine.state.character.xp),
     }
 

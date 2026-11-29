@@ -22,6 +22,16 @@ class CodexIdentityTest(unittest.TestCase):
             codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted)
         )
 
+    def test_claim_order_is_part_of_the_canary_identity(self):
+        base = {
+            "seed": 1, "errors": 0, "refusals": 4, "stats": {}, "open": [], "codex": [],
+            "claimed_ids": ["a", "b"], "commander_xp": 0,
+        }
+        reordered = {**base, "claimed_ids": ["b", "a"]}
+        self.assertNotEqual(
+            codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(reordered)
+        )
+
     def test_play_seed_emits_claimed_date(self):
         import inspect
 
