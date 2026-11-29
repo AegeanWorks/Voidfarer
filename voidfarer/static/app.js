@@ -2454,7 +2454,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                     ? `HULL CRITICAL // ${titanium} titanium in the hold: click to fabricate a patch kit (+25 hull).`
                     : "HULL CRITICAL // Dock for repairs, or carry titanium to fabricate patch kits.")
                 : "Hull integrity // Hits below zero destroy the command ship.";
-            this.setVitalAction(hullCard, lowHull && titanium > 0, () => this.handleFabricate("patch_kit"));
+            this.setVitalAction(hullCard, lowHull && titanium > 0, () => this.handleFabricate("patch_kit"), "Patch hull with nanite paste");
             // Docked and hurt (below 60%, out of combat): the drydock is the cheapest repair, so it wins.
             const dock = this.state.drydock || null;
             const dockRepair = hullPct <= 60 && !this.state.active_combat && Boolean(dock && dock.docked
@@ -2464,7 +2464,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             if (dockRepair) {
                 hullCard.classList.add("is-patchable");
                 hullCard.dataset.tooltip = `HULL ${hullPct}% // Docked: click to repair ${dock.repair_hp} HP at the drydock for ${dock.repair_cost} CR.`;
-                this.setVitalAction(hullCard, true, () => this.handleRepair());
+                this.setVitalAction(hullCard, true, () => this.handleRepair(), "Repair hull at dock");
             }
         }
 
@@ -2486,7 +2486,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                     ? `LOW FUEL // ${cells} fuel cell${cells === 1 ? "" : "s"} in the hold: click to burn one (+4 fuel).`
                     : "LOW FUEL // Refuel at a station, scoop a gas giant or fabricate a fuel pack.")
                 : "Quantum fuel // Spent by jumps, sublight transit and evasive burns.";
-            this.setVitalAction(fuelCard, lowFuel && cells > 0, () => this.handleBurnCells());
+            this.setVitalAction(fuelCard, lowFuel && cells > 0, () => this.handleBurnCells(), "Burn a fuel cell for emergency fuel");
             // Nothing left to burn or fabricate: the last resort is a rescue tender (ADR-255).
             const fuelTitanium = Number((ship.cargo || {}).titanium || 0);
             const rescuable = lowFuel && cells === 0 && fuelTitanium === 0
@@ -2495,7 +2495,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             const chip = document.getElementById("fuelBurnChip");
             if (chip) chip.textContent = rescuable ? "CALL RESCUE" : "BURN CELL";
             if (rescuable) {
-                this.setVitalAction(fuelCard, true, () => this.handleDistress());
+                this.setVitalAction(fuelCard, true, () => this.handleDistress(), "Call for rescue when stranded");
                 fuelCard.dataset.tooltip = "STRANDED // No fuel cells or titanium left: click to call a rescue tender (+15 fuel for up to 200 cr and a 6-tick wait).";
             }
         }
@@ -3333,6 +3333,14 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
     hideDeathOverlay() {
         if (this.deathOverlay) {
             this.deathOverlay.style.display = "none";
+        }
+    }
+
+    async claimAllCodex() {
+        const ready = ((this.state?.codex?.entries) || []).filter(entry => entry.ready);
+        if (!ready.length) return;
+        for (const entry of ready) {
+            await this.postAction("/api/codex/claim", { entry_id: entry.id }, "codex");
         }
     }
 
@@ -4791,7 +4799,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
 
     // A vital card becomes a real keyboard control (focusable button, Enter or Space) only while it
     // offers an action; the handler is bound once and always reads the current state.
-    setVitalAction(card, actionable, handler) {
+    setVitalAction(card, actionable, handler, label = "") {
         card._vitalHandler = handler;
         if (!card.dataset.vitalBound) {
             card.dataset.vitalBound = "true";
@@ -4809,9 +4817,11 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         if (actionable) {
             card.setAttribute("role", "button");
             card.tabIndex = 0;
+            if (label) card.setAttribute("aria-label", label);
         } else {
             card.removeAttribute("role");
             card.removeAttribute("tabindex");
+            card.removeAttribute("aria-label");
         }
     }
 
@@ -5869,6 +5879,16 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 ? "<strong>NEXT GOALS</strong> " + goals.map(goal =>
                     this.escapeHtml(goal.title) + " (" + goal.value + "/" + goal.target + ")").join(" // ")
                 : "<strong>NEXT GOALS</strong> All milestones discovered.";
+        }
+
+        const claimAll = document.getElementById("btnClaimAllCodex");
+        if (claimAll) {
+            claimAll.hidden = !totals.ready;
+            claimAll.textContent = "CLAIM ALL READY (" + totals.ready + ")";
+            if (!claimAll.dataset.bound) {
+                claimAll.dataset.bound = "true";
+                claimAll.addEventListener("click", () => this.claimAllCodex());
+            }
         }
 
         if (this.codexSummaryStrip) {
