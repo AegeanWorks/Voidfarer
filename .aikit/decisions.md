@@ -4590,3 +4590,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v3 canary sorted claimed ids so a reorder that kept the same set and dates stayed invisible while CLI and cockpit log order changed
 - **Decision**: Emit claimed ids in persisted order remove both sorted calls bump the canary algorithm to v4 and re-pin the golden with the reviewed --force flow
 - **Consequences**: A failing-first digest test failed before and passes after; the v4 golden matches seeds 1 and 42, full suite 2714 tests green, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain untouched
+
+### ADR-526: Wave twenty-one fixes zero-tick population and state vocabulary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: A populated world was reported as wiped out on a non-positive tick and the fleet deployed crew staffed and messages empty inspector states were undeclared in the registry
+- **Decision**: Split the population guard so non-positive ticks are a no-op returning the persisted population, and extend the messages fleet and crew machine vocabularies with their observed states and connecting transitions
+- **Consequences**: Two failing-first tests failed before and pass after; all state-machine and galaxy tests pass, full suite 2716 tests green, and the 180-step 58 families 59 successes 10 refusals pin plus six-seed 62 in 62 campaign remain untouched

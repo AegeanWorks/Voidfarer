@@ -1,7 +1,22 @@
 """Unit tests for procedural galaxy generation, hyperlane mesh, and market quotes."""
 
 import unittest
+from voidfarer.engine import SimulationEngine
 from voidfarer.galaxy import CANONICAL_COMMODITIES, GalaxyGenerator
+
+
+class TestZeroTickPopulationNoop(unittest.TestCase):
+    def test_zero_tick_dynamics_keeps_a_populated_world(self):
+        from voidfarer.galaxy import step_population_dynamics
+
+        engine = SimulationEngine(seed=42)
+        body = next(
+            candidate for candidate in engine.state.systems["sol"].bodies
+            if candidate.body_type not in ("star",) and candidate.population > 0
+        )
+        before = body.population
+        self.assertEqual(step_population_dynamics(body, 0), before)
+        self.assertEqual(step_population_dynamics(body, -1), before)
 
 
 class TestGalaxy(unittest.TestCase):

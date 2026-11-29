@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `730`
+- **Total Classes**: `732`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3807`
-- **Total Source Lines**: `81357`
+- **Total Class Methods**: `3809`
+- **Total Source Lines**: `81398`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -3271,9 +3271,11 @@
 ### [`tests/test_galaxy.py`](tests/test_galaxy.py)
 > *Unit tests for procedural galaxy generation, hyperlane mesh, and market quotes.*
 
-**Size**: `88` lines
+**Size**: `103` lines
 
 **Classes:**
+- `class TestZeroTickPopulationNoop`
+  - Method `.test_zero_tick_dynamics_keeps_a_populated_world()`
 - `class TestGalaxy`
   - Method `.test_galaxy_generation_determinism()`
   - Method `.test_hyperlane_connectivity()`
@@ -5360,9 +5362,11 @@
 ### [`tests/test_state_machines.py`](tests/test_state_machines.py)
 > *Canonical state-machine registry, inspector, gate and surface tests.*
 
-**Size**: `440` lines
+**Size**: `457` lines
 
 **Classes:**
+- `class TestVocabularyMembership`
+  - Method `.test_inspected_states_are_declared_in_the_registry()`
 - `class TestRegistryContract`
   - Method `.test_machines_are_unique_and_well_formed()`
   - Method `.test_surface_gates_match_the_wired_layers()`
@@ -7546,7 +7550,7 @@
 ### [`voidfarer/galaxy.py`](voidfarer/galaxy.py)
 > *Procedural galaxy generator, celestial orbital mechanics, and market economy.*
 
-**Size**: `1389` lines
+**Size**: `1392` lines
 
 **Classes:**
 - `class GalaxyGenerator` - *Generates deterministic star systems, celestial bodies, and hyperlane corridors.*
@@ -8101,7 +8105,7 @@
 ### [`voidfarer/state_machines.py`](voidfarer/state_machines.py)
 > *Canonical contract for VoidFarer's implicit state machines.*
 
-**Size**: `1111` lines
+**Size**: `1117` lines
 
 **Classes:**
 - `class Transition` - *One named edge in a state machine.*

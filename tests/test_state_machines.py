@@ -115,6 +115,23 @@ def _decision() -> DecisionEvent:
     )
 
 
+class TestVocabularyMembership(unittest.TestCase):
+    def test_inspected_states_are_declared_in_the_registry(self):
+        from voidfarer.engine import SimulationEngine
+        from voidfarer.state_machines import MACHINE_BY_ID, inspect_state
+
+        for seed in (42, 7):
+            rows = inspect_state(SimulationEngine(seed=seed).state)
+            for machine_id, row in rows.items():
+                machine = MACHINE_BY_ID.get(str(machine_id))
+                if machine is None:
+                    continue
+                self.assertIn(
+                    str(row.get("state", "")), machine.states,
+                    f"{machine.id}: {row.get('state')} is not declared",
+                )
+
+
 class TestRegistryContract(unittest.TestCase):
     def test_machines_are_unique_and_well_formed(self):
         ids = [machine.id for machine in MACHINES]

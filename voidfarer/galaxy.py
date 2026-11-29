@@ -810,8 +810,11 @@ def get_colony_tier(population: int) -> str:
 
 def step_population_dynamics(body: CelestialBody, num_ticks: int = 1, stability: float = 50.0) -> int:
     """Advance population with capacity, technology, devastation and civil-order limits."""
-    if body.population <= 0 or num_ticks <= 0:
+    if body.population <= 0:
         return 0
+    if num_ticks <= 0:
+        # A non-positive tick is a no-op, not a wiped colony (ADR-168 parity).
+        return int(body.population)
     capacity = body.population_capacity
     if capacity <= 0:
         capacity = compute_population_capacity(
