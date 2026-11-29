@@ -4576,3 +4576,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The canary hashed only stats and open entries because play_seed never emitted codex records, so a reward or target edit on a completed entry could pass every verification rung
 - **Decision**: Return per-entry codex identity claimed ids and commander XP from play_seed, hash them unconditionally in the fingerprint, bump the algorithm tag to v2 and require an explicit reviewed --force re-pin for an older golden
 - **Consequences**: The stale golden is refused until deliberately re-recorded, the v2 golden matches for seeds 1 and 42, the full suite is green at 2711 tests and the 180-step 58 families 59 successes 10 refusals pin plus six-seed 62 in 62 campaign remain untouched
+
+### ADR-524: Wave nineteen pins claimed dates in the codex canary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v2 canary hashed reward identity but play_seed omitted the persisted claimed_date field, leaving one deterministic per-save value able to drift silently
+- **Decision**: Emit claimed_date in every codex row from play_seed, bump the canary algorithm to v3 and re-pin the golden with the reviewed --force flow, with a failing-first emission test
+- **Consequences**: The stale v2 golden is refused until deliberately re-recorded, the v3 golden matches for seeds 1 and 42, full suite 2713 tests green, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain untouched

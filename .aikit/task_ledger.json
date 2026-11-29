@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795993467.13912,
-    "completed_head": "8f692c6e78ab9f172e1cac2f2ca8f1d1bf827675",
-    "completed_tree": "3960f8b84d8a0733fa447f741c3e9d25278fbf5e",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796000572.5361,
+    "lease_until": 1796001365.75581,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave18-codex-identity",
-    "updated_at": 1795993372.5361,
+    "status": "in_progress",
+    "task_id": "wave19-claim-date-pin",
+    "updated_at": 1795994165.75581,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Slot hardening shipped, 2699 tests green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave12-slot-hardening",
-      "timestamp": 1795987514.0264,
-      "timestamp_str": "2026-11-30 00:25:14",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave12-slot-hardening' completed successfully.",
-      "head": "3e02c1fd15089ef90ca135a8ca7b893bfc533b94",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave12-slot-hardening",
-      "timestamp": 1795987545.56424,
-      "timestamp_str": "2026-11-30 00:25:45"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: validate RNG state at the load boundary",
@@ -408,6 +370,48 @@
       "task_id": "wave18-codex-identity",
       "timestamp": 1795993467.13912,
       "timestamp_str": "2026-11-30 02:04:27"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: pin claimed_date in the codex canary",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The canary now covers every deterministic per-entry identity field",
+        "mitigation": "Failing-first emission test, reviewed v3 golden re-pin, full suite and all six gates",
+        "risks": "contract: sweep output and golden schema; dependency: none; concurrency: none; state: none",
+        "why": "A persisted per-save date could drift without changing any existing fingerprint"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "bfc5d5d24d436545ed76ccd1455e12a8bc6cc83c51fd4841cdea4d7f3623e615",
+      "status": "in_progress",
+      "task_id": "wave19-claim-date-pin",
+      "timestamp": 1795994162.41651,
+      "timestamp_str": "2026-11-30 02:16:02",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Claimed-date pin shipped, 2713 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave19-claim-date-pin",
+      "timestamp": 1795994165.75581,
+      "timestamp_str": "2026-11-30 02:16:05",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

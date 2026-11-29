@@ -22,6 +22,33 @@ class CodexIdentityTest(unittest.TestCase):
             codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted)
         )
 
+    def test_play_seed_emits_claimed_date(self):
+        import inspect
+
+        from tools import codex_sweep
+
+        source = inspect.getsource(codex_sweep.play_seed)
+        self.assertIn('"claimed_date"', source)
+
+    def test_claimed_date_is_part_of_the_canary_identity(self):
+        from pathlib import Path
+        from unittest import mock
+
+        base = {
+            "seed": 1, "steps": 600, "errors": 0, "refusals": 4,
+            "completed": 62, "total": 62, "open": [], "stats": {},
+            "codex": [{"id": "first_light", "reward_xp": 100,
+                       "claimed": True, "claimed_date": 42}],
+            "claimed_ids": ["first_light"], "commander_xp": 0,
+        }
+        with mock.patch.object(codex_fingerprint, "play_seed", return_value=base):
+            measured = codex_fingerprint.measure(Path("."))
+        self.assertEqual(measured["results"]["1"]["codex"][0]["claimed_date"], 42)
+        drifted = {**base, "codex": [{**base["codex"][0], "claimed_date": 99}]}
+        self.assertNotEqual(
+            codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted)
+        )
+
     def test_measure_pins_per_entry_codex_identity(self):
         from pathlib import Path
         from unittest import mock

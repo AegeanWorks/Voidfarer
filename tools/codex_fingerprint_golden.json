@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v2",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v3",
   "seeds": [
     1,
     42
@@ -9,7 +9,7 @@
   "steps": 600,
   "results": {
     "1": {
-      "fingerprint": "015de6a8cd1d7c917212432915fcb14a11969dfb3f2218e9cce230d2e158733e",
+      "fingerprint": "9f72988cd4a078ea7cbbc14da69f85a2a96eb89f328aaddd1d0ec16535d41e5b",
       "completed": 49,
       "total": 62,
       "open": [
@@ -103,7 +103,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 150,
-          "reward_xp": 50
+          "reward_xp": 50,
+          "claimed_date": "09.01.3042"
         },
         {
           "id": "pathfinder",
@@ -113,7 +114,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 300,
-          "reward_xp": 100
+          "reward_xp": 100,
+          "claimed_date": "29.01.3042"
         },
         {
           "id": "cartographer",
@@ -123,7 +125,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 600,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": "04.02.3042"
         },
         {
           "id": "surveyor",
@@ -133,7 +136,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 250,
-          "reward_xp": 100
+          "reward_xp": 100,
+          "claimed_date": "11.02.3042"
         },
         {
           "id": "deep_survey",
@@ -143,7 +147,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 800,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": "17.03.3042"
         },
         {
           "id": "system_surveyor",
@@ -153,7 +158,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 400,
-          "reward_xp": 120
+          "reward_xp": 120,
+          "claimed_date": ""
         },
         {
           "id": "sector_cartographer",
@@ -163,7 +169,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1200,
-          "reward_xp": 350
+          "reward_xp": 350,
+          "claimed_date": ""
         },
         {
           "id": "bootprint",
@@ -173,7 +180,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 200,
-          "reward_xp": 75
+          "reward_xp": 75,
+          "claimed_date": "06.02.3042"
         },
         {
           "id": "wreck_diver",
@@ -183,7 +191,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 800,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": ""
         },
         {
           "id": "fuel_rat",
@@ -193,7 +202,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 150,
-          "reward_xp": 50
+          "reward_xp": 50,
+          "claimed_date": ""
         },
         {
           "id": "field_team",
@@ -203,7 +213,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 500,
-          "reward_xp": 160
+          "reward_xp": 160,
+          "claimed_date": ""
         },
         {
           "id": "corsair_bane",
@@ -213,7 +224,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 240
+          "reward_xp": 240,
+          "claimed_date": ""
         },
         {
           "id": "freight_baron",
@@ -223,7 +235,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1200,
-          "reward_xp": 300
+          "reward_xp": 300,
+          "claimed_date": ""
         },
         {
           "id": "surface_pioneer",
@@ -233,7 +246,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 600,
-          "reward_xp": 180
+          "reward_xp": 180,
+          "claimed_date": "08.02.3042"
         },
         {
           "id": "decision_maker",
@@ -243,7 +257,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 750,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "helium_harvester",
@@ -253,7 +268,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "megastructure",
@@ -263,7 +279,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 300
+          "reward_xp": 300,
+          "claimed_date": ""
         },
         {
           "id": "ancient_engineer",
@@ -273,7 +290,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1500,
-          "reward_xp": 450
+          "reward_xp": 450,
+          "claimed_date": ""
         },
         {
           "id": "event_horizon",
@@ -283,7 +301,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": ""
         },
         {
           "id": "xenobiologist",
@@ -293,7 +312,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "first_crew",
@@ -303,7 +323,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 200,
-          "reward_xp": 75
+          "reward_xp": 75,
+          "claimed_date": ""
         },
         {
           "id": "skeleton_crew",
@@ -313,7 +334,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 800,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": ""
         },
         {
           "id": "veteran_crew",
@@ -323,7 +345,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 600,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "decorated_crew",
@@ -333,7 +356,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 260
+          "reward_xp": 260,
+          "claimed_date": ""
         },
         {
           "id": "escort",
@@ -343,7 +367,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 500,
-          "reward_xp": 150
+          "reward_xp": 150,
+          "claimed_date": ""
         },
         {
           "id": "squadron",
@@ -353,7 +378,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1200,
-          "reward_xp": 350
+          "reward_xp": 350,
+          "claimed_date": ""
         },
         {
           "id": "fleet_captain",
@@ -363,7 +389,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 600,
-          "reward_xp": 180
+          "reward_xp": 180,
+          "claimed_date": ""
         },
         {
           "id": "captain_corps",
@@ -373,7 +400,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1400,
-          "reward_xp": 380
+          "reward_xp": 380,
+          "claimed_date": ""
         },
         {
           "id": "outpost",
@@ -383,7 +411,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 500,
-          "reward_xp": 150
+          "reward_xp": 150,
+          "claimed_date": ""
         },
         {
           "id": "industrialist",
@@ -393,7 +422,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1500,
-          "reward_xp": 450
+          "reward_xp": 450,
+          "claimed_date": ""
         },
         {
           "id": "outpost_specialist",
@@ -403,7 +433,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "outpost_warden",
@@ -413,7 +444,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "scholar",
@@ -423,7 +455,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 400,
-          "reward_xp": 120
+          "reward_xp": 120,
+          "claimed_date": ""
         },
         {
           "id": "technologist",
@@ -433,7 +466,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1200,
-          "reward_xp": 350
+          "reward_xp": 350,
+          "claimed_date": ""
         },
         {
           "id": "first_trade",
@@ -443,7 +477,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 100,
-          "reward_xp": 40
+          "reward_xp": 40,
+          "claimed_date": ""
         },
         {
           "id": "merchant",
@@ -453,7 +488,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "tycoon",
@@ -463,7 +499,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 2000,
-          "reward_xp": 500
+          "reward_xp": 500,
+          "claimed_date": ""
         },
         {
           "id": "contractor",
@@ -473,7 +510,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "shipbreaker",
@@ -483,7 +521,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 800,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "quantum_broker",
@@ -493,7 +532,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 280
+          "reward_xp": 280,
+          "claimed_date": ""
         },
         {
           "id": "bondholder",
@@ -503,7 +543,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 260
+          "reward_xp": 260,
+          "claimed_date": ""
         },
         {
           "id": "first_blood",
@@ -513,7 +554,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 250,
-          "reward_xp": 90
+          "reward_xp": 90,
+          "claimed_date": ""
         },
         {
           "id": "ace",
@@ -523,7 +565,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 300
+          "reward_xp": 300,
+          "claimed_date": ""
         },
         {
           "id": "warlord",
@@ -533,7 +576,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 2500,
-          "reward_xp": 600
+          "reward_xp": 600,
+          "claimed_date": ""
         },
         {
           "id": "privateer",
@@ -543,7 +587,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 260
+          "reward_xp": 260,
+          "claimed_date": ""
         },
         {
           "id": "anomaly",
@@ -553,7 +598,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 250,
-          "reward_xp": 80
+          "reward_xp": 80,
+          "claimed_date": ""
         },
         {
           "id": "first_contact",
@@ -563,7 +609,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 300,
-          "reward_xp": 100
+          "reward_xp": 100,
+          "claimed_date": ""
         },
         {
           "id": "envoy",
@@ -573,7 +620,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "diplomat",
@@ -583,7 +631,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": ""
         },
         {
           "id": "ambassador",
@@ -593,7 +642,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1200,
-          "reward_xp": 320
+          "reward_xp": 320,
+          "claimed_date": ""
         },
         {
           "id": "trade_envoy",
@@ -603,7 +653,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 600,
-          "reward_xp": 180
+          "reward_xp": 180,
+          "claimed_date": ""
         },
         {
           "id": "science_envoy",
@@ -613,7 +664,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 800,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "rebuilder",
@@ -623,7 +675,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1400,
-          "reward_xp": 350
+          "reward_xp": 350,
+          "claimed_date": ""
         },
         {
           "id": "relief_runner",
@@ -633,7 +686,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 280
+          "reward_xp": 280,
+          "claimed_date": ""
         },
         {
           "id": "signal",
@@ -643,7 +697,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 300,
-          "reward_xp": 100
+          "reward_xp": 100,
+          "claimed_date": ""
         },
         {
           "id": "network",
@@ -653,7 +708,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": ""
         },
         {
           "id": "cipher",
@@ -663,7 +719,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 2000,
-          "reward_xp": 600
+          "reward_xp": 600,
+          "claimed_date": ""
         },
         {
           "id": "relic_hunter",
@@ -673,7 +730,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 280
+          "reward_xp": 280,
+          "claimed_date": ""
         },
         {
           "id": "relic_resonance",
@@ -683,7 +741,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 500,
-          "reward_xp": 150
+          "reward_xp": 150,
+          "claimed_date": ""
         },
         {
           "id": "relic_master",
@@ -693,7 +752,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 2000,
-          "reward_xp": 600
+          "reward_xp": 600,
+          "claimed_date": ""
         },
         {
           "id": "curator",
@@ -703,7 +763,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 300
+          "reward_xp": 300,
+          "claimed_date": ""
         },
         {
           "id": "completionist",
@@ -713,7 +774,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 3000,
-          "reward_xp": 800
+          "reward_xp": 800,
+          "claimed_date": ""
         }
       ],
       "claimed_ids": [
@@ -728,7 +790,7 @@
       "commander_xp": 6
     },
     "42": {
-      "fingerprint": "c43dd313914a97b1968782ecd48318e63faf7ec5ddf3632bc37d18e39799436a",
+      "fingerprint": "9241bd03fdbd06d45f22df38e7341fe9673df8adc9a7fd3ba0c31f52d68168a8",
       "completed": 46,
       "total": 62,
       "open": [
@@ -840,7 +902,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 150,
-          "reward_xp": 50
+          "reward_xp": 50,
+          "claimed_date": "07.01.3042"
         },
         {
           "id": "pathfinder",
@@ -850,7 +913,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 300,
-          "reward_xp": 100
+          "reward_xp": 100,
+          "claimed_date": "29.01.3042"
         },
         {
           "id": "cartographer",
@@ -860,7 +924,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 600,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": "03.02.3042"
         },
         {
           "id": "surveyor",
@@ -870,7 +935,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 250,
-          "reward_xp": 100
+          "reward_xp": 100,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "deep_survey",
@@ -880,7 +946,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 800,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "system_surveyor",
@@ -890,7 +957,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 400,
-          "reward_xp": 120
+          "reward_xp": 120,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "sector_cartographer",
@@ -900,7 +968,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 1200,
-          "reward_xp": 350
+          "reward_xp": 350,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "bootprint",
@@ -910,7 +979,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 200,
-          "reward_xp": 75
+          "reward_xp": 75,
+          "claimed_date": "06.02.3042"
         },
         {
           "id": "wreck_diver",
@@ -920,7 +990,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 800,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "fuel_rat",
@@ -930,7 +1001,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 150,
-          "reward_xp": 50
+          "reward_xp": 50,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "field_team",
@@ -940,7 +1012,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 500,
-          "reward_xp": 160
+          "reward_xp": 160,
+          "claimed_date": ""
         },
         {
           "id": "corsair_bane",
@@ -950,7 +1023,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 240
+          "reward_xp": 240,
+          "claimed_date": ""
         },
         {
           "id": "freight_baron",
@@ -960,7 +1034,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 1200,
-          "reward_xp": 300
+          "reward_xp": 300,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "surface_pioneer",
@@ -970,7 +1045,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 600,
-          "reward_xp": 180
+          "reward_xp": 180,
+          "claimed_date": "09.02.3042"
         },
         {
           "id": "decision_maker",
@@ -980,7 +1056,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 750,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "helium_harvester",
@@ -990,7 +1067,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 700,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "megastructure",
@@ -1000,7 +1078,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 1000,
-          "reward_xp": 300
+          "reward_xp": 300,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "ancient_engineer",
@@ -1010,7 +1089,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1500,
-          "reward_xp": 450
+          "reward_xp": 450,
+          "claimed_date": ""
         },
         {
           "id": "event_horizon",
@@ -1020,7 +1100,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 900,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "xenobiologist",
@@ -1030,7 +1111,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 700,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "first_crew",
@@ -1040,7 +1122,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 200,
-          "reward_xp": 75
+          "reward_xp": 75,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "skeleton_crew",
@@ -1050,7 +1133,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 800,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "veteran_crew",
@@ -1060,7 +1144,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 600,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": "10.03.3042"
         },
         {
           "id": "decorated_crew",
@@ -1070,7 +1155,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 260
+          "reward_xp": 260,
+          "claimed_date": ""
         },
         {
           "id": "escort",
@@ -1080,7 +1166,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 500,
-          "reward_xp": 150
+          "reward_xp": 150,
+          "claimed_date": "11.03.3042"
         },
         {
           "id": "squadron",
@@ -1090,7 +1177,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1200,
-          "reward_xp": 350
+          "reward_xp": 350,
+          "claimed_date": ""
         },
         {
           "id": "fleet_captain",
@@ -1100,7 +1188,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 600,
-          "reward_xp": 180
+          "reward_xp": 180,
+          "claimed_date": "11.03.3042"
         },
         {
           "id": "captain_corps",
@@ -1110,7 +1199,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1400,
-          "reward_xp": 380
+          "reward_xp": 380,
+          "claimed_date": ""
         },
         {
           "id": "outpost",
@@ -1120,7 +1210,8 @@
           "completed": true,
           "claimed": true,
           "reward_credits": 500,
-          "reward_xp": 150
+          "reward_xp": 150,
+          "claimed_date": "11.03.3042"
         },
         {
           "id": "industrialist",
@@ -1130,7 +1221,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1500,
-          "reward_xp": 450
+          "reward_xp": 450,
+          "claimed_date": ""
         },
         {
           "id": "outpost_specialist",
@@ -1140,7 +1232,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "outpost_warden",
@@ -1150,7 +1243,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 200
+          "reward_xp": 200,
+          "claimed_date": ""
         },
         {
           "id": "scholar",
@@ -1160,7 +1254,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 400,
-          "reward_xp": 120
+          "reward_xp": 120,
+          "claimed_date": ""
         },
         {
           "id": "technologist",
@@ -1170,7 +1265,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1200,
-          "reward_xp": 350
+          "reward_xp": 350,
+          "claimed_date": ""
         },
         {
           "id": "first_trade",
@@ -1180,7 +1276,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 100,
-          "reward_xp": 40
+          "reward_xp": 40,
+          "claimed_date": ""
         },
         {
           "id": "merchant",
@@ -1190,7 +1287,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "tycoon",
@@ -1200,7 +1298,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 2000,
-          "reward_xp": 500
+          "reward_xp": 500,
+          "claimed_date": ""
         },
         {
           "id": "contractor",
@@ -1210,7 +1309,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "shipbreaker",
@@ -1220,7 +1320,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 800,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "quantum_broker",
@@ -1230,7 +1331,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 280
+          "reward_xp": 280,
+          "claimed_date": ""
         },
         {
           "id": "bondholder",
@@ -1240,7 +1342,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 260
+          "reward_xp": 260,
+          "claimed_date": ""
         },
         {
           "id": "first_blood",
@@ -1250,7 +1353,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 250,
-          "reward_xp": 90
+          "reward_xp": 90,
+          "claimed_date": ""
         },
         {
           "id": "ace",
@@ -1260,7 +1364,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 300
+          "reward_xp": 300,
+          "claimed_date": ""
         },
         {
           "id": "warlord",
@@ -1270,7 +1375,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 2500,
-          "reward_xp": 600
+          "reward_xp": 600,
+          "claimed_date": ""
         },
         {
           "id": "privateer",
@@ -1280,7 +1386,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 260
+          "reward_xp": 260,
+          "claimed_date": ""
         },
         {
           "id": "anomaly",
@@ -1290,7 +1397,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 250,
-          "reward_xp": 80
+          "reward_xp": 80,
+          "claimed_date": ""
         },
         {
           "id": "first_contact",
@@ -1300,7 +1408,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 300,
-          "reward_xp": 100
+          "reward_xp": 100,
+          "claimed_date": ""
         },
         {
           "id": "envoy",
@@ -1310,7 +1419,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 700,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "diplomat",
@@ -1320,7 +1430,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": ""
         },
         {
           "id": "ambassador",
@@ -1330,7 +1441,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1200,
-          "reward_xp": 320
+          "reward_xp": 320,
+          "claimed_date": ""
         },
         {
           "id": "trade_envoy",
@@ -1340,7 +1452,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 600,
-          "reward_xp": 180
+          "reward_xp": 180,
+          "claimed_date": ""
         },
         {
           "id": "science_envoy",
@@ -1350,7 +1463,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 800,
-          "reward_xp": 220
+          "reward_xp": 220,
+          "claimed_date": ""
         },
         {
           "id": "rebuilder",
@@ -1360,7 +1474,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1400,
-          "reward_xp": 350
+          "reward_xp": 350,
+          "claimed_date": ""
         },
         {
           "id": "relief_runner",
@@ -1370,7 +1485,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 280
+          "reward_xp": 280,
+          "claimed_date": ""
         },
         {
           "id": "signal",
@@ -1380,7 +1496,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 300,
-          "reward_xp": 100
+          "reward_xp": 100,
+          "claimed_date": ""
         },
         {
           "id": "network",
@@ -1390,7 +1507,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 250
+          "reward_xp": 250,
+          "claimed_date": ""
         },
         {
           "id": "cipher",
@@ -1400,7 +1518,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 2000,
-          "reward_xp": 600
+          "reward_xp": 600,
+          "claimed_date": ""
         },
         {
           "id": "relic_hunter",
@@ -1410,7 +1529,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 900,
-          "reward_xp": 280
+          "reward_xp": 280,
+          "claimed_date": ""
         },
         {
           "id": "relic_resonance",
@@ -1420,7 +1540,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 500,
-          "reward_xp": 150
+          "reward_xp": 150,
+          "claimed_date": ""
         },
         {
           "id": "relic_master",
@@ -1430,7 +1551,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 2000,
-          "reward_xp": 600
+          "reward_xp": 600,
+          "claimed_date": ""
         },
         {
           "id": "curator",
@@ -1440,7 +1562,8 @@
           "completed": true,
           "claimed": false,
           "reward_credits": 1000,
-          "reward_xp": 300
+          "reward_xp": 300,
+          "claimed_date": ""
         },
         {
           "id": "completionist",
@@ -1450,7 +1573,8 @@
           "completed": false,
           "claimed": false,
           "reward_credits": 3000,
-          "reward_xp": 800
+          "reward_xp": 800,
+          "claimed_date": ""
         }
       ],
       "claimed_ids": [

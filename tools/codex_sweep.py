@@ -61,6 +61,7 @@ def play_seed(seed: int, steps: int, static_dir: Path) -> dict:
             "target": row["target"], "completed": row["completed"],
             "claimed": row["claimed"], "reward_credits": row["reward_credits"],
             "reward_xp": row["reward_xp"],
+            "claimed_date": row["claimed_date"],
         }
         for row in records
     ]
