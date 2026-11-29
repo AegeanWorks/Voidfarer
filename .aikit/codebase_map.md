@@ -10,7 +10,7 @@
 - **Total Classes**: `718`
 - **Total Top-Level Functions**: `647`
 - **Total Class Methods**: `3774`
-- **Total Source Lines**: `80725`
+- **Total Source Lines**: `80729`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`309` module(s))
@@ -6182,7 +6182,7 @@
 ### [`tests/test_wave5_fixes.py`](tests/test_wave5_fixes.py)
 > *Wave-5 design fixes: catalog fields, secrecy, one pill sync, gauge, XP and streak.*
 
-**Size**: `82` lines
+**Size**: `88` lines
 
 **Classes:**
 - `class AgentCatalogTest`
@@ -6195,7 +6195,7 @@
 - `class GaugeTest`
   - Method `.test_weapons_gauge_uses_absolute_damage()`
 - `class PromiseTest`
-  - Method `.test_contract_xp_reaches_the_commander_track()`
+  - Method `.test_contract_xp_reaches_the_documented_pilot_track()`
   - Method `.test_the_advertised_streak_ceiling_is_reachable()`
 
 ---
@@ -7004,7 +7004,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11658` lines
+**Size**: `11656` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

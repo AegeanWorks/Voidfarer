@@ -8128,7 +8128,6 @@ class SimulationEngine:
 
             new_credits = self.state.ship.credits + found.reward_credits
             new_mastery, xp_logs = self._award_pilot_xp(found.reward_xp, self.state.ship.mastery)
-            new_character, _, _ = award_character_xp(self.state.character, found.reward_xp)
 
             # Roll relic if tier specified
             relic = None
@@ -8196,8 +8195,7 @@ class SimulationEngine:
             )
             new_completed = tuple((list(self.state.completed_quests) + [completed_quest])[-50:])
             self.state = self._clone_state(
-                ship=new_ship, stats=stats, completed_quests=new_completed,
-                character=new_character,
+                ship=new_ship, stats=stats, completed_quests=new_completed
             )
 
             return True, f"Claimed {found.title}: +{found.reward_credits} cr, +{found.reward_xp} XP.{relic_msg} New contract: [{new_contract.title}].", {

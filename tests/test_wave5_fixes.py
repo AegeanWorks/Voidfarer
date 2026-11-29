@@ -59,9 +59,14 @@ class GaugeTest(unittest.TestCase):
 
 
 class PromiseTest(unittest.TestCase):
-    def test_contract_xp_reaches_the_commander_track(self):
+    def test_contract_xp_reaches_the_documented_pilot_track(self):
+        # README and CLI promise contracts pay Pilot XP (Talent Points), not
+        # commander levels. Double-paying the commander track also shifts the
+        # pinned six-seed codex campaign, so the documented single track is
+        # the one this test protects.
         engine = SimulationEngine(seed=42)
-        before = engine.state.character.xp
+        pilot_before = engine.state.ship.mastery.xp
+        commander_before = engine.state.character.xp
         contract = engine.state.ship.active_contracts[0]
         engine.state = engine._clone_state(
             ship=engine._clone_ship(active_contracts=tuple(
@@ -71,7 +76,8 @@ class PromiseTest(unittest.TestCase):
         )
         ok, _, _ = engine.claim_contract(contract.id)
         self.assertTrue(ok)
-        self.assertGreater(engine.state.character.xp, before)
+        self.assertGreater(engine.state.ship.mastery.xp, pilot_before)
+        self.assertEqual(engine.state.character.xp, commander_before)
 
     def test_the_advertised_streak_ceiling_is_reachable(self):
         self.assertEqual(STREAK_TUNING["cap"], 1.5)

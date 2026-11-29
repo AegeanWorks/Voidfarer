@@ -1363,3 +1363,7 @@ Ten more subagents returned implementation-ready designs and six shipped with fa
 ### One-hundred-and-fifth pass - wave seven closes false promises
 
 Ten more subagents audited the remaining deferred items and found three visible false promises plus one missing projection. Four fixes shipped with failing-first tests: the REPL now dispatches the documented odds and chain commands, the AGGRESSIVE stance hint and cockpit docs no longer promise an evasion penalty the engine does not apply, follow-up messages get a provenance only via label from the shipped from_choice_id, and the state snapshot forwards the research locked and next fields the report already computes (ADR-511). Full suite 2683 tests green, baseline unchanged at 58/59/10. The REST batch, trade telemetry, crew projections, modal work and seeded postcards stay in the triage report.
+
+### One-hundred-and-sixth pass - restore the six-seed invariant
+
+The wave-six confirming sweep found seed 1 at 61/62 with decorated_crew crew_medals 1/2. Bisection with detached worktrees showed 599d8f6 at 62/62 and af8fdb2 at 61/62; reverting max_streak alone did not help, but removing the wave-five extra award_character_xp on contract claims restored 62/62. The extra XP produced commander skill points that changed training outcomes and shifted the whole 6,000-step decision path, while CLI and README already document contracts as Pilot XP. A stronger replacement test now pins both tracks (ADR-512). All six seeds are 62/62 at 6,000 steps with zero errors and the 180-step baseline remains 58/59/10.

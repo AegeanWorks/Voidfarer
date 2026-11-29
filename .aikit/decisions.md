@@ -4491,3 +4491,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Ten subagents audited deferred items; four low-risk truth fixes were chosen that leave RNG saves and pinned baselines untouched
 - **Decision**: Dispatch odds and chain in the REPL, correct the AGGRESSIVE evasion hint, add a provenance only via label for follow ups, and forward research locked and next fields into the snapshot
 - **Consequences**: Four failing-first tests failed before and pass after; full suite 2683 tests green; 180-step baseline stays at 58 families 59 successes 10 refusals
+
+### ADR-512: Restore documented pilot XP on contract claims to protect the six-seed invariant
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Bisection of the wave-six codex sweep showed seed 1 at 61/62 with decorated_crew crew_medals 1 in 2; worktrees at 599d8f6 passed, af8fdb2 failed, and removing only the extra award_character_xp restored 62 in 62
+- **Decision**: Remove the wave-five extra award_character_xp from claim_contract so reward_xp pays only the Pilot Mastery track the CLI and README promise; replace the wave-five test with a stronger assertion that pilot XP rises and commander XP does not
+- **Consequences**: All six benchmark seeds are back to 62 in 62 at 6000 steps with zero errors; the replacement test is strictly stronger because it pins both tracks, the 180-step baseline stays at 58 families 59 successes 10 refusals, and the catalogue message and cap fixes from waves five and six remain intact
