@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795994975.87751,
+    "completed_head": "a5ea172f0b2be2058211341270a7121ebafb5cf0",
+    "completed_tree": "6d7f5ecc81398e8bcb63daa3c13ff23547c659a8",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796002137.60504,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave20-claim-order-pin",
     "updated_at": 1795994937.60504,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: add a fast codex identity canary for seeds 1 and 42",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A reviewed fast fingerprint fails before an identity regression lands",
-        "mitigation": "Failing-first canonical digest test, full suite and all six gates",
-        "risks": "contract: new developer tool and golden file; dependency: reuses play_seed; concurrency: none; state: none",
-        "why": "A count-based 180-step gate missed a 6,000-step codex identity regression"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "662dd973948ad5aefa38e7349bdee2ee53fb7516a44180850ed0d388be344204",
-      "status": "in_progress",
-      "task_id": "wave14-codex-canary",
-      "timestamp": 1795989586.57732,
-      "timestamp_str": "2026-11-30 00:59:46",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave20-claim-order-pin' completed successfully.",
+      "head": "a5ea172f0b2be2058211341270a7121ebafb5cf0",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave20-claim-order-pin",
+      "timestamp": 1795994975.87751,
+      "timestamp_str": "2026-11-30 02:29:35"
     }
   ],
   "version": 1
