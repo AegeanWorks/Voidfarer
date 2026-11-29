@@ -4484,3 +4484,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Ten design subagents returned implementation-ready fixes; six low-risk items shipped that leave the RNG stream, codex count and pinned 180-step baseline untouched
 - **Decision**: Cap the outpost research/trade yield multiplier at 1.60 and the megastructure output bonus at 1.50, record message branch provenance with a backward-compatible from_choice_id, derive a four-state First Harbour expedition, expose locked research projects and a next hint, and quarantine corrupt saves without ever deleting the only copy using collision-proof names
 - **Consequences**: Six failing-first tests failed before the changes and pass after; the full suite is green at 2679 tests and the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The real-Edge cockpit audit reports 0 errors, 0 hscroll, 0 tiny text and a clean 212-control click map (ui-review/wave6-fixes/). No save field except a defaulted provenance key, no RNG call and no codex entry changed
+
+### ADR-511: Wave seven fixes false promises and research visibility
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Ten subagents audited deferred items; four low-risk truth fixes were chosen that leave RNG saves and pinned baselines untouched
+- **Decision**: Dispatch odds and chain in the REPL, correct the AGGRESSIVE evasion hint, add a provenance only via label for follow ups, and forward research locked and next fields into the snapshot
+- **Consequences**: Four failing-first tests failed before and pass after; full suite 2683 tests green; 180-step baseline stays at 58 families 59 successes 10 refusals

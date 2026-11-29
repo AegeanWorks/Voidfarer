@@ -8988,7 +8988,7 @@ class SimulationEngine:
                     for aid, info in ABILITY_CATALOG.items()
                 },
                 "research": {
-                    **self.state.research.to_dict(),
+                    **self.get_research_report(),
                     "bonuses": self._research_bonuses(),
                     "active_project": (get_research_project(self.state.research.active_project_id).to_dict() if self.state.research.active_project_id and get_research_project(self.state.research.active_project_id) else None),
                     "queued": [

@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795971656.8499,
-    "completed_head": "255c8c92a049a38c9e60426a26845262d4daeaac",
-    "completed_tree": "549798ee694e6b51211aa9af8706dc59b618d508",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795978780.92219,
+    "lease_until": 1795982523.73815,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave6-caps-visibility",
-    "updated_at": 1795971580.92219,
+    "status": "in_progress",
+    "task_id": "wave7-promise-truth",
+    "updated_at": 1795975323.73815,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Switch action shipped, 2657-test suite green, six seeds at 62/62, real-Edge click verified and UI task closed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "weapon-rack",
-      "timestamp": 1795931896.93081,
-      "timestamp_str": "2026-11-29 08:58:16",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'weapon-rack' completed successfully.",
-      "head": "40795be87a9fef8ffc6693ffb31e2d53b48a314f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "weapon-rack",
-      "timestamp": 1795933060.22776,
-      "timestamp_str": "2026-11-29 09:17:40"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: ship seven low-risk fixes from the graphics, gameplay, UI and fun review reports",
@@ -408,6 +370,48 @@
       "task_id": "wave6-caps-visibility",
       "timestamp": 1795971656.8499,
       "timestamp_str": "2026-11-29 20:00:56"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: REPL commands, honest stance hint, via labels and research snapshot forwarding",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Truthful help and visible research progression",
+        "mitigation": "Four failing-first tests, pinned baseline and all six delivery gates before commit",
+        "risks": "contract: REPL dispatch, static text and snapshot fields; dependency: none; concurrency: none; state: none",
+        "why": "The audit found documented commands that failed and a hint that promised an evasion penalty the engine does not apply"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b6abc8e131c8280c150ca11dbb244f8f156338709e70770c52ee498df3a56644",
+      "status": "in_progress",
+      "task_id": "wave7-promise-truth",
+      "timestamp": 1795975321.52704,
+      "timestamp_str": "2026-11-29 21:02:01",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Fixes shipped, 2683-test suite green, baseline unchanged",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave7-promise-truth",
+      "timestamp": 1795975323.73815,
+      "timestamp_str": "2026-11-29 21:02:03",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

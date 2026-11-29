@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `308`
-- **Total Classes**: `714`
-- **Total Top-Level Functions**: `646`
-- **Total Class Methods**: `3770`
-- **Total Source Lines**: `80661`
+- **Total Python Modules**: `309`
+- **Total Classes**: `718`
+- **Total Top-Level Functions**: `647`
+- **Total Class Methods**: `3774`
+- **Total Source Lines**: `80725`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`308` module(s))
+- **Indexed**: python (`309` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -6220,6 +6220,23 @@
 
 ---
 
+### [`tests/test_wave7_fixes.py`](tests/test_wave7_fixes.py)
+> *Wave-7 fixes: REPL promises, honest stance hint, VIA labels, research visibility.*
+
+**Size**: `55` lines
+
+**Classes:**
+- `class ReplTest`
+  - Method `.test_documented_repl_commands_are_dispatched()`
+- `class StanceTest`
+  - Method `.test_aggressive_no_longer_promises_an_evasion_penalty()`
+- `class ViaTest`
+  - Method `.test_via_label_uses_provenance_only()`
+- `class ResearchVisibilityTest`
+  - Method `.test_snapshot_forwards_locked_and_next_research()`
+
+---
+
 ### [`tests/test_wave8_fixbatch.py`](tests/test_wave8_fixbatch.py)
 > *Wave 8 fix-batch: failing-first regressions for swarm-verified defects.*
 
@@ -6723,7 +6740,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5103` lines
+**Size**: `5107` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7575,7 +7592,7 @@
 ### [`voidfarer/messaging.py`](voidfarer/messaging.py)
 > *Branching quantum message trees and their consequences.*
 
-**Size**: `336` lines
+**Size**: `341` lines
 
 **Classes:**
 - `class MessageNode`
@@ -7585,6 +7602,7 @@
 **Functions:**
 - `def tree_root_message(tree_id, tick, message_id)`
 - `def follow_up_message(tree_id, node_id, tick, parent_id, choice_id)`
+- `def via_label(choice_id)` - *Provenance-only label for a follow-up; never exposes an outcome.*
 - `def choice_by_id(message, choice_id)`
 - `def quantum_offer_for_standing(standings, existing_messages, tick)` - *Offer the Collective compact once standing first reaches the threshold.*
 - `def refugee_messages_for_new_wars(old_war_ids, new_wars, existing_messages, tick)` - *Queue one refugee-fleet plea when fresh wars break out.*

@@ -269,6 +269,11 @@ def follow_up_message(
     )
 
 
+def via_label(choice_id: str | None) -> str:
+    """Provenance-only label for a follow-up; never exposes an outcome."""
+    return "VIA " + str(choice_id).replace("_", " ").upper() if choice_id else ""
+
+
 def choice_by_id(message: QuantumMessage, choice_id: str) -> MessageChoice | None:
     return next((c for c in message.choices if c.id == choice_id), None)
 

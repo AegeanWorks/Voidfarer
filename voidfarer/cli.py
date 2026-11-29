@@ -3877,6 +3877,10 @@ def cmd_repl(engine: SimulationEngine, storage: StorageManager) -> int:
             cmd_encounter(engine, storage, parts)
         elif cmd in ("state-machines", "statemachines", "machines"):
             cmd_state_machines(engine)
+        elif cmd == "odds":
+            cmd_odds()
+        elif cmd == "chain":
+            cmd_chain(engine)
         elif cmd in ("quantum", "freight"):
             cmd_quantum(engine, storage, parts)
         elif cmd in ("surface", "landing"):
