@@ -426,6 +426,12 @@ class MessageChoice:
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
+    def public_choice(self) -> dict[str, Any]:
+        """Wire projection: the branch label is visible, its reward is not."""
+        data = self.to_dict()
+        data.pop("outcome", None)
+        return data
+
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> MessageChoice:
         return cls(

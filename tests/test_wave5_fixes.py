@@ -7,6 +7,7 @@ from pathlib import Path
 
 from voidfarer.agent_api import build_action_catalog
 from voidfarer.engine import SimulationEngine
+from voidfarer.messaging import tree_catalog
 from voidfarer.models import MessageChoice, QuantumMessage
 from voidfarer.retention import STREAK_TUNING, streak_multiplier
 from voidfarer.server import VoidFarerHandler
@@ -44,9 +45,30 @@ class SecrecyTest(unittest.TestCase):
             self.assertTrue("public_message" in text, path)
 
 
+    def test_tree_catalog_never_leaks_choice_outcomes(self):
+        for tree in tree_catalog():
+            for node in tree["nodes"]:
+                for choice in node["choices"]:
+                    self.assertNotIn("outcome", choice, (tree["id"], node["id"], choice["id"]))
+
+
 class PillTest(unittest.TestCase):
     def test_exactly_one_pill_count_assignment(self):
         self.assertEqual(JS.count("commsPillCount.textContent ="), 1)
+
+
+class SixSeedGuardTest(unittest.TestCase):
+    def test_contract_claims_never_pay_commander_xp(self):
+        # ADR-512: extra commander XP created skill points that changed the
+        # 6,000-step decision path and cost seed 1 a codex entry. Guard the
+        # exact method so the regression cannot be reintroduced silently.
+        import inspect
+
+        from voidfarer.engine import SimulationEngine
+
+        source = inspect.getsource(SimulationEngine.claim_contract)
+        self.assertNotIn("award_character_xp", source)
+        self.assertNotIn("character=new_character", source)
 
 
 class GaugeTest(unittest.TestCase):

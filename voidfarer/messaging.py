@@ -39,7 +39,7 @@ TREES: dict[str, MessageTree] = {
                 subject="A signal beneath the noise",
                 body=(
                     "Commander, a carrier wave is repeating beneath the quantum noise. "
-                    "It predates every known civilization by eleven thousand years. "
+                    "It predates every known civilization by a hundred thousand stellar cycles. "
                     "We can decode it, sell the coordinates, or answer it directly."
                 ),
                 choices=(
@@ -332,7 +332,7 @@ def tree_catalog() -> list[dict[str, Any]]:
                     "sender": node.sender,
                     "subject": node.subject,
                     "body": node.body,
-                    "choices": [choice.to_dict() for choice in node.choices],
+                    "choices": [choice.public_choice() for choice in node.choices],
                 }
                 for node in tree.nodes.values()
             ],

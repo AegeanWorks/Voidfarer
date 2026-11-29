@@ -4506,3 +4506,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Ten design subagents returned implementation-ready findings; the safest truth fixes were chosen that add no save field, no RNG call and no XP track change
 - **Decision**: Expose net sell price, net margin and sale factor in trade tips while ranking on the unchanged gross margin, render the net figure in the cockpit with a fallback, and correct README commands world counts and suite timing to match the real binary and generated galaxy
 - **Consequences**: Four failing-first tests pinned the new keys, label and docs truth; the full suite is green at 2686 tests, the real-Edge cockpit audit is clean and the pinned 58 families 59 successes 10 refusals baseline and six-seed 62 in 62 campaign remain untouched
+
+### ADR-514: Wave nine closes message tree spoilers and pins the XP invariant
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Nine design auditors returned fresh findings; the lowest-risk truth and protection fixes were chosen without touching save schema RNG or XP tracks
+- **Decision**: Strip choice outcomes from the message tree catalog with a public_choice projection, align the gate count and Precursor age across narrative strings, add a fast structural guard that contract claims never pay commander XP, and strengthen the six-seed guard in the secrecy tests
+- **Consequences**: Failing-first tests failed before and pass after; the full suite is green at 2689 tests and the 180-step baseline and six-seed campaign remain untouched

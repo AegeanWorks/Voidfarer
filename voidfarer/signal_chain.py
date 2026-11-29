@@ -70,7 +70,7 @@ FRAGMENTS: tuple[SignalFragment, ...] = (
         transcript=(
             "The index calls the pulse a waypoint, not a warning: one of nine "
             "markers left to guide a vessel home after the stars went dark. "
-            "Three gates are listed. Two are still listening."
+            "Nine gates are listed. Two are still listening."
         ),
     ),
     SignalFragment(

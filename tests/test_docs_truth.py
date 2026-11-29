@@ -17,6 +17,19 @@ GUIDE = (ROOT / "voidfarer" / "static" / "index.html").read_text(
 BASELINE = json.loads((ROOT / "tools" / "mechanics_baseline.json").read_text(encoding="utf-8"))
 
 
+class NarrativeTruthTest(unittest.TestCase):
+    def test_story_and_chain_agree_on_gate_count_and_age(self):
+        from voidfarer.messaging import TREES
+
+        story = (ROOT / "voidfarer" / "story.py").read_text(encoding="utf-8")
+        signal = (ROOT / "voidfarer" / "signal_chain.py").read_text(encoding="utf-8")
+        corpus = story + signal + repr(TREES)
+        self.assertNotIn("eleven thousand years", corpus)
+        self.assertNotIn("Three gates are listed", corpus)
+        self.assertIn("hundred thousand stellar cycles", corpus)
+        self.assertIn("Nine gates are listed", corpus)
+
+
 class DocsTruthTest(unittest.TestCase):
     def test_the_baseline_literals_are_pinned(self):
         self.assertEqual(len(BASELINE["families"]), 58)

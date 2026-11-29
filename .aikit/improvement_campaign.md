@@ -1371,3 +1371,7 @@ The wave-six confirming sweep found seed 1 at 61/62 with decorated_crew crew_med
 ### One-hundred-and-seventh pass - wave eight net trade truth and real commands
 
 Ten more subagents delivered designs for the remaining deferred items. Four low-risk fixes shipped with failing-first tests: trade tips now quote the net sell price a sale actually pays while keeping the gross ranking so seeded runs choose the same route; the cockpit tip label uses that net figure with a fallback; and README now points at the real AIKit binary, the generated 7-10 world counts and the measured suite time. The REST claim-all batch, crew projections, combat telemetry, modal traps, seeded postcards, research and harbour rendering, and recovery promotion stay in the triage report. Full suite 2686 tests green, real-Edge cockpit audit clean at both viewports, baseline unchanged at 58/59/10 (ADR-513).
+
+### One-hundred-and-eighth pass - wave nine seals narrative spoilers
+
+Nine design auditors produced fresh findings. Four truth and protection fixes shipped with failing-first tests: the message tree catalog now uses a public_choice projection so branch rewards stay hidden until the player decides (extending ADR-465), the Precursor age and gate count agree across story and signal-chain text, a fast structural guard pins ADR-512 by asserting contract claims never pay commander XP, and the secrecy tests cover the tree catalog. Full suite 2689 tests green. The quality perf accessibility save-edge state economy testgap and fun designs stay in the triage report.

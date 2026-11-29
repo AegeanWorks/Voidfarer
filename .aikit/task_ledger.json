@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795982513.76458,
-    "completed_head": "110fb9057210b46167f520c6e539fdc906380a54",
-    "completed_tree": "52664e61fc8fce195ca55fc7e3a0ec2546c2ac70",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795989694.64408,
+    "lease_until": 1795990698.7373,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave8-net-trade-truth",
-    "updated_at": 1795982494.64408,
+    "status": "in_progress",
+    "task_id": "wave9-narrative-secrecy",
+    "updated_at": 1795983498.7373,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Claim-all, flair and accessible labels shipped; 2652-test suite green, baseline unchanged, live Edge claim probe passed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "claim-cascade",
-      "timestamp": 1795954874.13161,
-      "timestamp_str": "2026-11-29 15:21:14",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'claim-cascade' completed successfully.",
-      "head": "21197d42da19da2d26c1c76a422be0e0436bd57b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "claim-cascade",
-      "timestamp": 1795955876.40779,
-      "timestamp_str": "2026-11-29 15:37:56"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: ship wave-three CLI aliases, keyboard fixes, voice fields, endgame projections and a literal baseline pin",
@@ -408,6 +370,48 @@
       "task_id": "wave8-net-trade-truth",
       "timestamp": 1795982513.76458,
       "timestamp_str": "2026-11-29 23:01:53"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: seal tree catalog spoilers, align lore and guard the XP invariant",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Secrecy parity and a cheap permanent regression tripwire",
+        "mitigation": "Failing-first tests, full suite and all six gates before commit",
+        "risks": "contract: tree catalog payload and narrative strings; dependency: none; concurrency: none; state: none",
+        "why": "The tree catalog published branch rewards before the choice and the exact ADR-512 regression had no fast guard"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b3116c428c83fa8c44d2ea1cd5d082b72007e3337d99336c7226ddc35feaafcd",
+      "status": "in_progress",
+      "task_id": "wave9-narrative-secrecy",
+      "timestamp": 1795983495.40538,
+      "timestamp_str": "2026-11-29 23:18:15",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Four truth fixes shipped, 2689 tests green and baseline unchanged",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave9-narrative-secrecy",
+      "timestamp": 1795983498.7373,
+      "timestamp_str": "2026-11-29 23:18:18",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
