@@ -2840,9 +2840,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             const brdgVal = document.getElementById("subsystemValBrdg");
 
             if (wepFill && wepVal) {
-                const wepPct = Math.min(100, Math.round((c.enemy_damage / Math.max(1, c.enemy_damage >= 25 ? c.enemy_damage : 30)) * 100));
+                const wepPct = Math.min(100, Math.round(Number(c.enemy_damage || 0)));
                 wepFill.style.width = `${wepPct}%`;
-                wepVal.textContent = wepPct < 80 ? "▲ DAMAGED" : "● 100%";
+                wepVal.textContent = Math.round(Number(c.enemy_damage || 0)) + " DMG/TURN";
             }
             if (engFill && engVal) {
                 const enginesDisabled = Boolean(c.enemy_engines_disabled);
@@ -3122,17 +3122,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             }
         }
 
-        if (this.messagesBadge) {
-            const unread = (this.state.messages || []).filter(m => !m.read).length;
-            this.messagesBadge.textContent = String(unread);
-            this.messagesBadge.style.display = unread > 0 ? "inline-block" : "none";
-            if (this.commsPill && this.commsPillCount) {
-                const storyPending = this.storyBadge && this.storyBadge.style.display !== "none" ? 1 : 0;
-                const pending = storyPending + unread;
-                this.commsPillCount.textContent = String(pending);
-                this.commsPill.hidden = pending === 0;
-            }
-        }
+        this.syncCommsPill();
 
         // Render Active Tab Content
         if (this.terminalBusy()) {
