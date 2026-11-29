@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `309`
-- **Total Classes**: `720`
+- **Total Classes**: `721`
 - **Total Top-Level Functions**: `647`
-- **Total Class Methods**: `3784`
-- **Total Source Lines**: `80823`
+- **Total Class Methods**: `3786`
+- **Total Source Lines**: `80859`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`309` module(s))
@@ -2249,7 +2249,7 @@
 ### [`tests/test_economy.py`](tests/test_economy.py)
 > *Unit tests for the dynamic galactic economy, stockpiles, events, and trade routes.*
 
-**Size**: `270` lines
+**Size**: `292` lines
 
 **Classes:**
 - `class TestInitialEconomy` - *Verify baseline economy generation across the galaxy.*
@@ -2280,6 +2280,9 @@
 - `class CargoVolumeSnapshotTest` - *The state snapshot carries real cargo volume so clients stop guessing (ADR-343).*
   - Method `.test_snapshot_ship_reports_used_and_free_volume()`
   - Method `.test_snapshot_free_volume_never_goes_negative()`
+- `class TestGalacticRouteTruth`
+  - Method `.test_cli_and_snapshot_expose_a_net_column()`
+  - Method `.test_routes_quote_the_net_price_a_sale_pays()`
 
 ---
 
@@ -6751,7 +6754,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5107` lines
+**Size**: `5110` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6953,7 +6956,7 @@
 ### [`voidfarer/economy.py`](voidfarer/economy.py)
 > *Dynamic Global Economy, supply/demand simulation, economic events, and galactic trade network.*
 
-**Size**: `509` lines
+**Size**: `518` lines
 
 **Functions:**
 - `def generate_initial_economy(systems, rng)` - *Construct baseline economy state with localized stockpiles and initial macroeconomic conditions.*
@@ -6961,7 +6964,7 @@
 - `def tick_global_economy(state, num_ticks, systems, rng)` - *Advance economic simulation: update stockpiles, decrement event clocks, spawn emergent news.*
 - `def faction_standing_price_factor(faction_standing)` - *Return the single diplomatic price multiplier for a faction standing value.*
 - `def calculate_dynamic_market_quote(system, body, commodity, economy, faction_standing, trade_pact)` - *Compute precision localized pricing reflecting global stockpile supply/demand and macroeconomic events.*
-- `def get_galactic_trade_routes(systems, economy)` - *Compute the most profitable interstellar trade routes across all explored star systems.*
+- `def get_galactic_trade_routes(systems, economy, net_seller)` - *Compute the most profitable interstellar trade routes across all explored star systems.*
 
 ---
 
@@ -7015,7 +7018,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11662` lines
+**Size**: `11664` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

@@ -4513,3 +4513,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Nine design auditors returned fresh findings; the lowest-risk truth and protection fixes were chosen without touching save schema RNG or XP tracks
 - **Decision**: Strip choice outcomes from the message tree catalog with a public_choice projection, align the gate count and Precursor age across narrative strings, add a fast structural guard that contract claims never pay commander XP, and strengthen the six-seed guard in the secrecy tests
 - **Consequences**: Failing-first tests failed before and pass after; the full suite is green at 2689 tests and the 180-step baseline and six-seed campaign remain untouched
+
+### ADR-515: Wave ten quotes net profit on galactic arbitrage routes
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Ten design agents returned implementation-ready plans; the galactic route table was the last major trade surface still advertising gross profit while sales pay the capped net price
+- **Decision**: Pass the engine net-sell helper into get_galactic_trade_routes as an optional callable, publish net sell price net profit net margin and sale factor additively, keep the gross profit ranking and gross fallback, and show net columns in the CLI economy table
+- **Consequences**: Two failing-first tests failed before and pass after; the optional callable keeps direct callers backward compatible, the 180-step baseline and six-seed 62 in 62 campaign remain untouched and no XP track save field or RNG call changed

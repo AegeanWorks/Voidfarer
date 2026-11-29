@@ -592,11 +592,14 @@ def cmd_economy(engine: SimulationEngine) -> int:
     if not routes:
         print(f"  {DIM}No trade routes found.{RESET}")
     else:
-        print(f"  {'COMMODITY':<20} {'BUY FROM':<22} {'SELL TO':<22} {'PROFIT/U':>10} {'MARGIN':>8}")
-        print(f"  {'-' * 86}")
+        print(f"  {'COMMODITY':<20} {'BUY FROM':<22} {'SELL TO':<22} {'NET/U':>10} {'NET MARGIN':>10}")
+        print(f"  {'-' * 88}")
         for r in routes[:6]:
-            print(f"  {BOLD}{r['commodity_name']:<20}{RESET} {GREEN}{r['buy_system_name']} ({r['buy_price']} cr){RESET:<22} {YELLOW}{r['sell_system_name']} ({r['sell_price']} cr){RESET:<22} {GREEN}+{r['profit_per_unit']} cr{RESET:>10} {CYAN}{r['profit_margin_pct']}%{RESET:>8}")
-        print(f"  {'-' * 86}")
+            net = r.get("sell_price_net", r["sell_price"])
+            net_profit = r.get("profit_per_unit_net", r["profit_per_unit"])
+            net_margin = r.get("profit_margin_pct_net", r["profit_margin_pct"])
+            print(f"  {BOLD}{r['commodity_name']:<20}{RESET} {GREEN}{r['buy_system_name']} ({r['buy_price']} cr){RESET:<22} {YELLOW}{r['sell_system_name']} ({net} cr){RESET:<22} {GREEN}+{net_profit} cr{RESET:>10} {CYAN}{net_margin}%{RESET:>10}")
+        print(f"  {'-' * 88}")
     return 0
 
 

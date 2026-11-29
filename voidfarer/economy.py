@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 import random
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
 from voidfarer.models import (
     CelestialBody,
@@ -452,6 +452,7 @@ def calculate_dynamic_market_quote(
 def get_galactic_trade_routes(
     systems: dict[str, StarSystem],
     economy: GlobalEconomyState,
+    net_seller: Callable[[str, int], int] | None = None,
 ) -> list[dict[str, Any]]:
     """Compute the most profitable interstellar trade routes across all explored star systems."""
     from voidfarer.galaxy import CANONICAL_COMMODITIES
@@ -492,6 +493,8 @@ def get_galactic_trade_routes(
             profit = max_sell - min_buy
             margin_pct = round((profit / float(min_buy)) * 100.0, 1) if min_buy > 0 else 0.0
             if profit > 0:
+                net_sell = net_seller(comm.id, max_sell) if net_seller else max_sell
+                net_profit = net_sell - min_buy
                 routes.append({
                     "commodity_id": comm.id,
                     "commodity_name": comm.name,
@@ -503,6 +506,12 @@ def get_galactic_trade_routes(
                     "sell_price": max_sell,
                     "profit_per_unit": profit,
                     "profit_margin_pct": margin_pct,
+                    "sell_price_net": net_sell,
+                    "profit_per_unit_net": net_profit,
+                    "profit_margin_pct_net": (
+                        round((net_profit / float(min_buy)) * 100.0, 1) if min_buy > 0 else 0.0
+                    ),
+                    "sale_factor": round(net_sell / max_sell, 3) if max_sell else 1.0,
                 })
 
     routes.sort(key=lambda r: r["profit_per_unit"], reverse=True)

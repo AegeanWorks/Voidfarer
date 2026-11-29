@@ -9079,7 +9079,9 @@ class SimulationEngine:
                 },
                 "economy": self.state.economy.to_dict(),
                 "inventory_manifest": get_inventory_manifest(self.state.ship.cargo),
-                "trade_routes": get_galactic_trade_routes(self.state.systems, self.state.economy),
+                "trade_routes": get_galactic_trade_routes(
+                self.state.systems, self.state.economy, self.net_sell_price
+            ),
                 "available_chassis": [c.to_dict() for c in get_available_chassis(self.current_chassis_id)],
                 "ai_captains": [c.to_dict() for c in self.state.ai_captains],
                 "depots": [

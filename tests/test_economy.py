@@ -266,5 +266,27 @@ class CargoVolumeSnapshotTest(unittest.TestCase):
         self.assertEqual(engine.get_status_snapshot()["ship"]["cargo_free_volume"], 0)
 
 
+class TestGalacticRouteTruth(unittest.TestCase):
+    def test_cli_and_snapshot_expose_a_net_column(self):
+        from pathlib import Path
+
+        cli = (Path(__file__).resolve().parents[1] / "voidfarer" / "cli.py").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("NET/U", cli)
+        self.assertIn("profit_per_unit_net", cli)
+
+    def test_routes_quote_the_net_price_a_sale_pays(self):
+        engine = SimulationEngine(seed=42)
+        routes = engine.get_status_snapshot()["trade_routes"]
+        self.assertTrue(routes)
+        for route in routes:
+            expected = engine.net_sell_price(route["commodity_id"], route["sell_price"])
+            self.assertEqual(route["sell_price_net"], expected)
+            self.assertEqual(route["profit_per_unit_net"], expected - route["buy_price"])
+            # The published ranking key stays gross, so seeded runs do not move.
+            self.assertEqual(route["profit_per_unit"], route["sell_price"] - route["buy_price"])
+
+
 if __name__ == "__main__":
     unittest.main()

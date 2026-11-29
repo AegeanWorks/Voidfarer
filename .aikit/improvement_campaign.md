@@ -1375,3 +1375,7 @@ Ten more subagents delivered designs for the remaining deferred items. Four low-
 ### One-hundred-and-eighth pass - wave nine seals narrative spoilers
 
 Nine design auditors produced fresh findings. Four truth and protection fixes shipped with failing-first tests: the message tree catalog now uses a public_choice projection so branch rewards stay hidden until the player decides (extending ADR-465), the Precursor age and gate count agree across story and signal-chain text, a fast structural guard pins ADR-512 by asserting contract claims never pay commander XP, and the secrecy tests cover the tree catalog. Full suite 2689 tests green. The quality perf accessibility save-edge state economy testgap and fun designs stay in the triage report.
+
+### One-hundred-and-ninth pass - wave ten net galactic routes
+
+Ten design agents returned implementation-ready plans for the remaining deferred work. The galactic arbitrage table was the last trade surface still quoting gross profit while sales pay the capped net price, so get_galactic_trade_routes now takes an optional net-sell callable from the engine, publishes net sell price, net profit, net margin and sale factor additively, keeps the gross ranking and gross fallback, and the CLI economy table shows net columns (ADR-515). Two failing-first tests pin the payload and the CLI. The REST batch, modal traps, crew projections, slots, hull precedence, postcards, cache and invariant pins stay in the triage report.
