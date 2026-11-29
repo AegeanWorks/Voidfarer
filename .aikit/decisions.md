@@ -4548,3 +4548,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The 180-step mechanics gate stayed green through the ADR-512 regression that cost seed 1 a codex entry, and the six-seed 6,000-step sweep is too slow for a pre-commit check
 - **Decision**: Add tools/codex_fingerprint.py, which reuses codex_sweep.play_seed for a 600-step seeds 1 and 42 pair and pins a canonical sha256 identity fingerprint in tools/codex_fingerprint_golden.json, with a reviewed-only --write-golden flow and a failing-first test
 - **Consequences**: The canary is a developer pre-commit step, not a commit gate and not a baseline refresh; it fails on engine errors or identity drift while leaving open codex entries informational at 600 steps, and the full suite stays green with no engine save RNG XP or route change
+
+### ADR-520: Wave fifteen guards golden re-pinning and strengthens the XP tripwire
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The wave fourteen canary recorded a golden with no clean-run or review guard, and the fast XP tripwire only scanned two literal source substrings so a helper-based regression could slip through
+- **Decision**: Require a clean run and an existing reviewed pin before --write-golden can overwrite, add a postcondition test that the whole commander DTO is unchanged by a contract claim, and document the canary command in README
+- **Consequences**: Two failing-first golden discipline tests failed before and pass after; the tool refuses to re-pin from an erroring run or silently over an existing golden, the canary still matches for seeds 1 and 42 and the full suite is green at 2705 tests with no engine save RNG XP or route change

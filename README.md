@@ -412,6 +412,7 @@ fires random legal actions with optional save/reload;
 python tools/ai_play.py --steps 180           # human-readable mechanic coverage
 python tools/ai_play.py --steps 180 --json    # machine-readable report
 python tools/mechanics_gate.py                # both proofs vs the committed baseline
+python tools/codex_fingerprint.py            # canary
 python tools/chaos_fuzz.py --seed 3 --seed 7 --actions 2000   # invariant fuzz
 python tools/endurance_check.py --seed 3 --segment 500 --segments 20
 ```

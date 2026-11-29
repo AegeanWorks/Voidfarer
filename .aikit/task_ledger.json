@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795989725.96323,
-    "completed_head": "d9565656d2569a91c5429ff71fe544e01535a2ca",
-    "completed_tree": "9e1050f84adb49a6d5189413e4ccaa88f008bf2b",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795996789.0147,
+    "lease_until": 1795997691.7152,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave14-codex-canary",
-    "updated_at": 1795989589.0147,
+    "status": "in_progress",
+    "task_id": "wave15-golden-discipline",
+    "updated_at": 1795990491.7152,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Four truth fixes shipped, 2689 tests green and baseline unchanged",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave9-narrative-secrecy",
-      "timestamp": 1795983498.7373,
-      "timestamp_str": "2026-11-29 23:18:18",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave9-narrative-secrecy' completed successfully.",
-      "head": "f050cc9bd1a778b5967777d604a8852daf099aae",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave9-narrative-secrecy",
-      "timestamp": 1795983842.82599,
-      "timestamp_str": "2026-11-29 23:24:02"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: correct decision count click map and shipyard refit claims",
@@ -408,6 +370,48 @@
       "task_id": "wave14-codex-canary",
       "timestamp": 1795989725.96323,
       "timestamp_str": "2026-11-30 01:02:05"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: guard golden re-pins and strengthen the XP tripwire",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Reviewed golden changes and stronger regression detection",
+        "mitigation": "Two failing-first golden discipline tests and all six gates",
+        "risks": "contract: developer tool and tests; dependency: none; concurrency: none; state: none",
+        "why": "A golden could be re-pinned from a dirty run and the XP guard scanned literals only"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "cbba43e2d85673997dcd7434d32169852424f7b416be44b195c854caaaf177ac",
+      "status": "in_progress",
+      "task_id": "wave15-golden-discipline",
+      "timestamp": 1795990491.03692,
+      "timestamp_str": "2026-11-30 01:14:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Golden guards shipped, 2705 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave15-golden-discipline",
+      "timestamp": 1795990491.7152,
+      "timestamp_str": "2026-11-30 01:14:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

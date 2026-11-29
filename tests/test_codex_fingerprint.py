@@ -7,6 +7,30 @@ import unittest
 from tools import codex_fingerprint
 
 
+class GoldenDisciplineTest(unittest.TestCase):
+    def test_write_golden_refuses_a_run_with_engine_errors(self):
+        dirty = {
+            "results": {
+                "1": {"errors": 3, "fingerprint": "a"},
+                "42": {"errors": 0, "fingerprint": "b"},
+            }
+        }
+        ok, reason = codex_fingerprint.can_write_golden(dirty, None)
+        self.assertFalse(ok)
+        self.assertIn("errors", reason)
+
+    def test_write_golden_requires_review_of_an_existing_pin(self):
+        clean = {
+            "results": {
+                "1": {"errors": 0, "fingerprint": "a"},
+                "42": {"errors": 0, "fingerprint": "b"},
+            }
+        }
+        ok, reason = codex_fingerprint.can_write_golden(clean, {"results": {}})
+        self.assertFalse(ok)
+        self.assertIn("review", reason.lower())
+
+
 class CodexFingerprintTest(unittest.TestCase):
     def test_fast_pair_is_exactly_seeds_1_and_42(self):
         self.assertEqual(codex_fingerprint.FAST_PAIR, (1, 42))

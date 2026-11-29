@@ -68,6 +68,16 @@ def measure(static_dir: Path) -> dict[str, Any]:
     }
 
 
+def can_write_golden(measured: dict[str, Any], existing: dict[str, Any] | None) -> tuple[bool, str]:
+    """A golden may only be recorded from a clean run, and never silently over an old pin."""
+    errored = [seed for seed, row in measured["results"].items() if row["errors"]]
+    if errored:
+        return False, f"engine errors on seeds {errored}; record a golden only from a clean run"
+    if existing is not None:
+        return False, "existing golden requires a reviewed diff and explicit confirmation"
+    return True, ""
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-golden", action="store_true",
@@ -77,6 +87,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     measured = measure(PROJECT_DIR / "voidfarer" / "static")
     if args.write_golden:
+        existing = json.loads(GOLDEN.read_text(encoding="utf-8")) if GOLDEN.exists() else None
+        ok, reason = can_write_golden(measured, existing)
+        if not ok:
+            print(f"Why: {reason}.")
+            print("Fix: reproduce a clean run and record an reviewed change explicitly; never re-pin to hide drift.")
+            return 1
         GOLDEN.write_text(json.dumps(measured, indent=2) + "\n", encoding="utf-8")
         print(f"[OK] golden fingerprint written to {GOLDEN.name}")
         return 0

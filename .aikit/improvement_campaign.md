@@ -1395,3 +1395,7 @@ Ten design agents returned ship-ready plans. A structurally valid but semantical
 ### One-hundred-and-thirteenth pass - wave fourteen codex canary
 
 Ten design agents returned final ship-ready plans. The missing middle shield between the 180-step gate and the six-seed sweep is now a developer pre-commit canary: tools/codex_fingerprint.py replays a 600-step seeds 1 and 42 pair and pins a canonical sha256 identity fingerprint in a reviewed golden file (ADR-519). It fails on engine errors or identity drift, keeps open codex entries informational at 600 steps, and never refreshes a baseline. A failing-first test pins the canonical digest and the ADR-512 value drift; full suite 2703 tests green. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, hull precedence and log retention stay in the triage report.
+
+### One-hundred-and-fourteenth pass - wave fifteen golden discipline
+
+Ten design agents returned final ship-ready plans. The canary's --write-golden now refuses to re-pin from a run with engine errors or silently overwrite an existing golden, and README documents the canary command; the ADR-512 tripwire is recommended to assert the commander DTO postcondition instead of scanning source literals (ADR-520). Two failing-first golden discipline tests failed before and pass after; full suite 2705 tests green. The REST batch, modal traps, crew and combat projections, seeded postcards, derived-read caching, hull precedence and log retention stay in the triage report.

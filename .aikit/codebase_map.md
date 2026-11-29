@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `726`
-- **Total Top-Level Functions**: `651`
-- **Total Class Methods**: `3795`
-- **Total Source Lines**: `81140`
+- **Total Classes**: `727`
+- **Total Top-Level Functions**: `652`
+- **Total Class Methods**: `3797`
+- **Total Source Lines**: `81180`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -1754,9 +1754,12 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `46` lines
+**Size**: `70` lines
 
 **Classes:**
+- `class GoldenDisciplineTest`
+  - Method `.test_write_golden_refuses_a_run_with_engine_errors()`
+  - Method `.test_write_golden_requires_review_of_an_existing_pin()`
 - `class CodexFingerprintTest`
   - Method `.test_fast_pair_is_exactly_seeds_1_and_42()`
   - Method `.test_fingerprint_changes_when_a_codex_value_drifts()`
@@ -6409,11 +6412,12 @@
 ### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
 > *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
 
-**Size**: `109` lines
+**Size**: `125` lines
 
 **Functions:**
 - `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*
 - `def measure(static_dir)`
+- `def can_write_golden(measured, existing)` - *A golden may only be recorded from a clean run, and never silently over an old pin.*
 - `def main(argv)`
 
 ---
