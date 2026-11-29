@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1795993467.13912,
+    "completed_head": "8f692c6e78ab9f172e1cac2f2ca8f1d1bf827675",
+    "completed_tree": "3960f8b84d8a0733fa447f741c3e9d25278fbf5e",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796000572.5361,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave18-codex-identity",
     "updated_at": 1795993372.5361,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: harden reserved save slots and malformed summaries",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Safer saves and a visible slot list on every surface",
-        "mitigation": "Two failing-first storage tests, full suite and all six gates",
-        "risks": "contract: save slot normalization and summary parsing; dependency: none; concurrency: write lock; state: none",
-        "why": "Windows case variants could hijack the checkpoint safety net and one bad numeric field could hide every save slot"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "8a99417f794e59f9e45a9f2b431ff0dddfb9f9fba9e29da24c0cd6329ba06939",
-      "status": "in_progress",
-      "task_id": "wave12-slot-hardening",
-      "timestamp": 1795987513.46133,
-      "timestamp_str": "2026-11-30 00:25:13",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave18-codex-identity' completed successfully.",
+      "head": "8f692c6e78ab9f172e1cac2f2ca8f1d1bf827675",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave18-codex-identity",
+      "timestamp": 1795993467.13912,
+      "timestamp_str": "2026-11-30 02:04:27"
     }
   ],
   "version": 1
