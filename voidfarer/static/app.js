@@ -6062,7 +6062,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         const stance = String(fleet.battle_stance || this.state.ship.battle_stance || "balanced").toLowerCase();
         const stanceHints = {
             balanced: "Even damage and evasion.",
-            aggressive: "+20% damage, -30% evasion.",
+            aggressive: "+20% damage, evasion unchanged.",
             defensive: "-30% damage, +35% evasion.",
         };
         if (this.fleetStanceHint) {
