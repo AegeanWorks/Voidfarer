@@ -3,12 +3,12 @@
     "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795990698.7373,
+    "lease_until": 1795991068.15107,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "status": "in_progress",
-    "task_id": "wave9-narrative-secrecy",
-    "updated_at": 1795983498.7373,
+    "task_id": "wave9-doc-truth",
+    "updated_at": 1795983868.15107,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -17,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: ship wave-three CLI aliases, keyboard fixes, voice fields, endgame projections and a literal baseline pin",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Canonical commands work, keyboard controls match the documented hints, characters have voices and completed campaigns have forward goals",
-        "mitigation": "Eight failing-first tests, pinned baseline, live CLI runs, real-Edge cockpit audit, scoped UI task and six gates before commit",
-        "risks": "contract: CLI choices, static DOM, catalog fields and report projections; dependency: none; concurrency: engine lock; state: defaulted fields only",
-        "why": "Reviewers found shipped actions unreachable from the CLI, mouse-only keyboard affordances and a dangling endgame promise"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b2818acdce69002eb740d05c02c56ba63ca15cb14dcf4f84b27017324167f728",
-      "status": "in_progress",
-      "task_id": "wave3-parity-fixes",
-      "timestamp": 1795960324.12865,
-      "timestamp_str": "2026-11-29 16:52:04",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Fixes shipped, targeted tests green, baseline unchanged and cockpit audit clean",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave3-parity-fixes",
-      "timestamp": 1795960324.50715,
-      "timestamp_str": "2026-11-29 16:52:04",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave3-parity-fixes' completed successfully.",
-      "head": "2551f314139de71936ea0ff518941e015412e22f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave3-parity-fixes",
-      "timestamp": 1795960826.73578,
-      "timestamp_str": "2026-11-29 17:00:26"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: ship wave-four telegraph, perk, badge, COMMS pill and resume fixes",
@@ -406,6 +347,65 @@
       "task_id": "wave9-narrative-secrecy",
       "timestamp": 1795983498.7373,
       "timestamp_str": "2026-11-29 23:18:18",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave9-narrative-secrecy' completed successfully.",
+      "head": "f050cc9bd1a778b5967777d604a8852daf099aae",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave9-narrative-secrecy",
+      "timestamp": 1795983842.82599,
+      "timestamp_str": "2026-11-29 23:24:02"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: correct decision count click map and shipyard refit claims",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Accurate cold-start documentation and cockpit expectations",
+        "mitigation": "Three failing-first docs-truth tests and the full suite before delivery",
+        "risks": "contract: static docs only; dependency: none; concurrency: none; state: none",
+        "why": "Three README and cockpit guide numbers disagreed with the committed engine and latest cockpit audit"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "73dba45b183ed87d1796a210e17ff2d4534b3b794122a2c6742909f7ba1d3003",
+      "status": "in_progress",
+      "task_id": "wave9-doc-truth",
+      "timestamp": 1795983867.16232,
+      "timestamp_str": "2026-11-29 23:24:27",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Doc fixes shipped, 2692 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave9-doc-truth",
+      "timestamp": 1795983868.15107,
+      "timestamp_str": "2026-11-29 23:24:28",
       "workspaces": [
         {
           "name": "voidfarer",
