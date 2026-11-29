@@ -8328,6 +8328,23 @@ class SimulationEngine:
                     "flags": dict(story.flags),
                     "reputation": dict(story.reputation),
                     "transmissions": len(story.transmission_log),
+                    "post_campaign": [
+                        {
+                            "id": "signal_chain",
+                            "title": "Recover the three Precursor fragments",
+                            "done": self.state.signal_chain.completed,
+                        },
+                        {
+                            "id": "megastructures",
+                            "title": "Bring every ancient structure back online",
+                            "done": megastructure_progress(self.state)["all_restored"],
+                        },
+                        {
+                            "id": "codex",
+                            "title": "Close the discovery codex",
+                            "done": len(self.state.codex.claimed) >= 62,
+                        },
+                    ],
                 }
             chapter = story.chapters[story.current_chapter_index]
             unmet = self._story_unmet_requirements(chapter.requirements, chapter=chapter)

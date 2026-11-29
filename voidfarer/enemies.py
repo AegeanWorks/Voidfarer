@@ -26,6 +26,7 @@ class EnemyArchetype:
     salvage_commodity: str
     rep_rewards: dict[str, int]
     ai_profile: str = "aggressive"
+    challenge: str = ""
 
 
 ENEMY_ARCHETYPES: dict[str, EnemyArchetype] = {
@@ -43,6 +44,7 @@ ENEMY_ARCHETYPES: dict[str, EnemyArchetype] = {
         salvage_commodity="fuel_cells",
         rep_rewards={"sol_coalition": 4, "outlaw_corsairs": -6},
         ai_profile="aggressive",
+        challenge="Corsair paint still warm from the kiln - they want your hold more than your hull.",
     ),
     "syndicate_marauder": EnemyArchetype(
         id="syndicate_marauder",
@@ -58,6 +60,7 @@ ENEMY_ARCHETYPES: dict[str, EnemyArchetype] = {
         salvage_commodity="titanium",
         rep_rewards={"sol_coalition": 6, "vanguard_syndicate": -8},
         ai_profile="opportunist",
+        challenge="Syndicate colors. They smell profit and never walk away from one.",
     ),
     "corporate_enforcer": EnemyArchetype(
         id="corporate_enforcer",
@@ -73,6 +76,7 @@ ENEMY_ARCHETYPES: dict[str, EnemyArchetype] = {
         salvage_commodity="microchips",
         rep_rewards={"outlaw_corsairs": 6, "hyperion_dynamics": -10},
         ai_profile="defensive",
+        challenge="Concord hull, clean lines. They will hold the lane until you blink first.",
     ),
     "precursor_sentinel": EnemyArchetype(
         id="precursor_sentinel",
@@ -88,6 +92,7 @@ ENEMY_ARCHETYPES: dict[str, EnemyArchetype] = {
         salvage_commodity="xenoliths",
         rep_rewards={"precursor_watch": -8, "outlaw_corsairs": 4},
         ai_profile="adaptive",
+        challenge="Ashen Choir silence on the comms. Something is listening to your reactor.",
     ),
     "warlord_dreadnought": EnemyArchetype(
         id="warlord_dreadnought",
@@ -103,6 +108,7 @@ ENEMY_ARCHETYPES: dict[str, EnemyArchetype] = {
         salvage_commodity="xenoliths",
         rep_rewards={"sol_coalition": 15, "nebula_collective": 12, "vanguard_syndicate": 10, "outlaw_corsairs": -25},
         ai_profile="warlord",
+        challenge="A dreadnought shadow with a warlord banner. This one remembers names.",
     ),
 }
 

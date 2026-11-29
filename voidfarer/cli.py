@@ -1732,7 +1732,7 @@ def cmd_fleet(engine: SimulationEngine, storage: StorageManager, parts: list[str
         if ok:
             storage.save(engine.state)
         return 0 if ok else 1
-    if sub in ("repair_escorts", "repair_ships"):
+    if sub in ("repair_escorts", "repair_ships", "repair"):
         amount = 60
         if len(parts) > 2:
             try:
@@ -1770,7 +1770,7 @@ def cmd_fleet(engine: SimulationEngine, storage: StorageManager, parts: list[str
         storage.save(engine.state)
         return 0 if ok else 1
 
-    elif sub == "buy":
+    elif sub in ("buy", "buy_drone"):
         if len(parts) < 3:
             print(f"{RED}Usage:{RESET} fleet buy <mining|scout|combat_escort> [assigned_system]")
             return 1
@@ -3152,6 +3152,12 @@ def cmd_outpost(engine: SimulationEngine, storage: StorageManager, parts: list[s
         if ok:
             storage.save(engine.state)
         return 0 if ok else 1
+    if sub == "repair_all":
+        ok, msg = engine.repair_all_outposts()
+        print((GREEN if ok else RED) + msg + RESET)
+        if ok:
+            storage.save(engine.state)
+        return 0 if ok else 1
     if sub in ("repair", "fix"):
         if len(parts) < 3:
             print(f"{RED}Usage:{RESET} outpost repair <outpost_id>")
@@ -4304,6 +4310,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         # The help text names drones, escorts, mercenaries and alliances, so the
         # plurals must work (ADR-494).
         "report", "escorts", "manager", "recruit_escort", "train_escort",
+        "buy_drone", "repair",
         "drones", "mercenaries", "alliances",
         "assign_captain", "recall", "squadron", "repair_ships", "decommission",
         "sell", "collect",
@@ -4544,7 +4551,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     research_p.add_argument("project_id", nargs="?", help="Research project id")
 
     outpost_p = subparsers.add_parser("outpost", help="Found and upgrade planetary outposts")
-    outpost_p.add_argument("action", nargs="?", default="list", choices=["list", "build", "upgrade", "repair", "module", "specialize", "crew", "recall", "link", "unlink"])
+    outpost_p.add_argument("action", nargs="?", default="list", choices=["list", "build", "upgrade", "repair", "repair_all", "module", "specialize", "crew", "recall", "link", "unlink"])
     outpost_p.add_argument("outpost_type", nargs="?", help="Outpost type or outpost id")
     outpost_p.add_argument("body_id", nargs="?", help="Body id for construction")
 

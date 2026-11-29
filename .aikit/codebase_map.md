@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `304`
-- **Total Classes**: `698`
+- **Total Python Modules**: `305`
+- **Total Classes**: `703`
 - **Total Top-Level Functions**: `644`
-- **Total Class Methods**: `3741`
-- **Total Source Lines**: `80257`
+- **Total Class Methods**: `3750`
+- **Total Source Lines**: `80377`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`304` module(s))
+- **Indexed**: python (`305` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -2209,10 +2209,11 @@
 ### [`tests/test_docs_truth.py`](tests/test_docs_truth.py)
 > *The numbers the docs state match the code and the committed baseline (ADR-497).*
 
-**Size**: `40` lines
+**Size**: `46` lines
 
 **Classes:**
 - `class DocsTruthTest`
+  - Method `.test_the_baseline_literals_are_pinned()`
   - Method `.test_the_map_sizes_match_the_engine()`
   - Method `.test_the_mechanic_counts_match_the_committed_baseline()`
   - Method `.test_the_guide_milestone_count_matches_the_codex()`
@@ -6138,6 +6139,28 @@
 
 ---
 
+### [`tests/test_wave3_fixes.py`](tests/test_wave3_fixes.py)
+> *Wave-3 subagent findings: parity, keyboard, voice, endgame and guard pins.*
+
+**Size**: `80` lines
+
+**Classes:**
+- `class CliParityTest`
+  - Method `.test_outpost_and_fleet_accept_canonical_action_names()`
+- `class KeyboardTest`
+  - Method `.test_shift_enter_sets_max_trade()`
+  - Method `.test_tab_cycling_scrolls_the_active_button_into_view()`
+- `class VoiceTest`
+  - Method `.test_crew_roles_have_a_shipboard_quip()`
+  - Method `.test_enemy_archetypes_have_a_challenge_line()`
+- `class EndgameTest`
+  - Method `.test_chain_report_exposes_the_harbour_projection()`
+  - Method `.test_completed_story_reports_forward_goals()`
+- `class GuardTest`
+  - Method `.test_the_baseline_numbers_are_literally_pinned()`
+
+---
+
 ### [`tests/test_wave8_fixbatch.py`](tests/test_wave8_fixbatch.py)
 > *Wave 8 fix-batch: failing-first regressions for swarm-verified defects.*
 
@@ -6641,7 +6664,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5096` lines
+**Size**: `5103` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6758,7 +6781,7 @@
 ### [`voidfarer/crew.py`](voidfarer/crew.py)
 > *Crew roles, recruiting, portraits, and crew-derived ship bonuses.*
 
-**Size**: `331` lines
+**Size**: `333` lines
 
 **Classes:**
 - `class CrewRole`
@@ -6890,7 +6913,7 @@
 ### [`voidfarer/enemies.py`](voidfarer/enemies.py)
 > *Hostile Enemy Archetypes, Tactical Combat AI, and Procedural Intercept Generation.*
 
-**Size**: `291` lines
+**Size**: `297` lines
 
 **Classes:**
 - `class EnemyArchetype` - *Blueprint for procedural hostile intercepts across galactic territories.*
@@ -6905,7 +6928,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11615` lines
+**Size**: `11632` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7900,7 +7923,7 @@
 ### [`voidfarer/signal_chain.py`](voidfarer/signal_chain.py)
 > *The Precursor signal chain: an opt-in investigation thread across anomalies.*
 
-**Size**: `199` lines
+**Size**: `201` lines
 
 **Classes:**
 - `class SignalFragment` - *One recoverable fragment and the anomaly choice that yields it.*

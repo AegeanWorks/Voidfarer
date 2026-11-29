@@ -18,6 +18,12 @@ BASELINE = json.loads((ROOT / "tools" / "mechanics_baseline.json").read_text(enc
 
 
 class DocsTruthTest(unittest.TestCase):
+    def test_the_baseline_literals_are_pinned(self):
+        self.assertEqual(len(BASELINE["families"]), 58)
+        self.assertEqual(len(BASELINE["succeeded"]), 59)
+        self.assertEqual(BASELINE["attempted_count"], 69)
+        self.assertEqual(BASELINE["refusal_count"], 10)
+
     def test_the_map_sizes_match_the_engine(self):
         state = SimulationEngine(seed=42).state
         self.assertIn(f"{len(state.systems)} systems", README)

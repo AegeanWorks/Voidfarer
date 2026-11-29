@@ -17,6 +17,7 @@ class CrewRole:
     cost: int
     wage: int
     specialty: str
+    quip: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -26,16 +27,17 @@ class CrewRole:
             "cost": self.cost,
             "wage": self.wage,
             "specialty": self.specialty,
+            "quip": self.quip,
         }
 
 
 CREW_ROLES: tuple[CrewRole, ...] = (
-    CrewRole("pilot", "Flight Pilot", "Improves evasion and fuel discipline.", 900, 30, "evasion"),
-    CrewRole("engineer", "Reactor Engineer", "Improves cooling and damage control.", 1100, 35, "engineering"),
-    CrewRole("scientist", "Science Officer", "Improves scans and research generation.", 1200, 38, "science"),
-    CrewRole("medic", "Medical Officer", "Improves hull repair and crew morale.", 800, 28, "medical"),
-    CrewRole("marine", "Marine Sergeant", "Improves boarding defense and weapon damage.", 1000, 32, "combat"),
-    CrewRole("quartermaster", "Quartermaster", "Improves trade margins and cargo discipline.", 850, 26, "trade"),
+    CrewRole("pilot", "Flight Pilot", "Improves evasion and fuel discipline.", 900, 30, "evasion", "Hands steady, heading locked - I can put her where you point."),
+    CrewRole("engineer", "Reactor Engineer", "Improves cooling and damage control.", 1100, 35, "engineering", "Core is singing. Keep it that way and we all go home."),
+    CrewRole("scientist", "Science Officer", "Improves scans and research generation.", 1200, 38, "science", "One more sweep. The dark always keeps a few secrets."),
+    CrewRole("medic", "Medical Officer", "Improves hull repair and crew morale.", 800, 28, "medical", "Patch the hull, patch the crew - same ship either way."),
+    CrewRole("marine", "Marine Sergeant", "Improves boarding defense and weapon damage.", 1000, 32, "combat", "Boarding party ready. I prefer them breathing."),
+    CrewRole("quartermaster", "Quartermaster", "Improves trade margins and cargo discipline.", 850, 26, "trade", "Every hold has a price. I know this one by heart."),
 )
 
 CREW_ROLE_MAP: dict[str, CrewRole] = {r.id: r for r in CREW_ROLES}

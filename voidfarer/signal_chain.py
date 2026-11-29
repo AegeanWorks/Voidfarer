@@ -144,6 +144,8 @@ def chain_report(state: GameState) -> dict[str, Any]:
         "total": len(FRAGMENTS),
         "count": len(found),
         "completed": chain.completed,
+        "harbour_ready": chain.completed,
+        "harbour_system_id": "first_harbour" if chain.completed else "",
         "fragments": rows,
         "next_hint": (
             "Investigate the " + next_fragment.source_title + " with a deep scan."
