@@ -17,6 +17,27 @@ GUIDE = (ROOT / "voidfarer" / "static" / "index.html").read_text(
 BASELINE = json.loads((ROOT / "tools" / "mechanics_baseline.json").read_text(encoding="utf-8"))
 
 
+class BaselineIdentityTruthTest(unittest.TestCase):
+    def test_both_baseline_identities_are_pinned(self):
+        lifecycle = json.loads(
+            (ROOT / "tools" / "mechanics_lifecycle_baseline.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            (BASELINE["schema"], BASELINE["steps"], BASELINE["seed"],
+             len(BASELINE["families"]), len(BASELINE["succeeded"]),
+             BASELINE["attempted_count"], BASELINE["refusal_count"],
+             BASELINE["refusal_allowance"], BASELINE["error_count"]),
+            (1, 180, 42, 58, 59, 69, 10, 8, 0),
+        )
+        self.assertEqual(
+            (lifecycle["schema"], lifecycle["steps"], lifecycle["seed"],
+             len(lifecycle["families"]), len(lifecycle["succeeded"]),
+             lifecycle["attempted_count"], lifecycle["refusal_count"],
+             lifecycle["refusal_allowance"], lifecycle["error_count"]),
+            (1, 2000, 42, 103, 99, 99, 22, 8, 0),
+        )
+
+
 class NarrativeTruthTest(unittest.TestCase):
     def test_story_and_chain_agree_on_gate_count_and_age(self):
         from voidfarer.messaging import TREES

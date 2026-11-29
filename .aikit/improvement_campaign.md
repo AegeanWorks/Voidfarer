@@ -1379,3 +1379,7 @@ Nine design auditors produced fresh findings. Four truth and protection fixes sh
 ### One-hundred-and-ninth pass - wave ten net galactic routes
 
 Ten design agents returned implementation-ready plans for the remaining deferred work. The galactic arbitrage table was the last trade surface still quoting gross profit while sales pay the capped net price, so get_galactic_trade_routes now takes an optional net-sell callable from the engine, publishes net sell price, net profit, net margin and sale factor additively, keeps the gross ranking and gross fallback, and the CLI economy table shows net columns (ADR-515). Two failing-first tests pin the payload and the CLI. The REST batch, modal traps, crew projections, slots, hull precedence, postcards, cache and invariant pins stay in the triage report.
+
+### One-hundred-and-tenth pass - wave eleven protects the pins
+
+Ten design agents returned ship-ready plans for the remaining deferred work. The mechanics gate now pins error_count 0 in both committed baselines, rejects engine errors above that pin and asserts the exact 180-step and 2,000-step identity tuples, so the ADR-512 class of silent codex regression can no longer hide behind a green 58/59/10 gate (ADR-516). Two failing-first tests failed before and pass after. The REST batch, modal traps, crew and combat projections, save-slot hardening, seeded postcards, derived-read caching and hull precedence stay in the triage report.

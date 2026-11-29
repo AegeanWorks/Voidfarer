@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `309`
-- **Total Classes**: `721`
+- **Total Classes**: `723`
 - **Total Top-Level Functions**: `647`
-- **Total Class Methods**: `3786`
-- **Total Source Lines**: `80859`
+- **Total Class Methods**: `3789`
+- **Total Source Lines**: `80905`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`309` module(s))
@@ -2211,9 +2211,11 @@
 ### [`tests/test_docs_truth.py`](tests/test_docs_truth.py)
 > *The numbers the docs state match the code and the committed baseline (ADR-497).*
 
-**Size**: `72` lines
+**Size**: `93` lines
 
 **Classes:**
+- `class BaselineIdentityTruthTest`
+  - Method `.test_both_baseline_identities_are_pinned()`
 - `class NarrativeTruthTest`
   - Method `.test_story_and_chain_agree_on_gate_count_and_age()`
   - Method `.test_the_decision_count_matches_the_engine()`
@@ -3674,9 +3676,12 @@
 ### [`tests/test_mechanics_gate.py`](tests/test_mechanics_gate.py)
 > *The mechanics gate runs both proofs and enforces a success baseline (ADR-422, ADR-462).*
 
-**Size**: `448` lines
+**Size**: `468` lines
 
 **Classes:**
+- `class BaselineTruthTest`
+  - Method `.test_both_baselines_pin_zero_engine_errors()`
+  - Method `.test_compare_baseline_rejects_engine_errors()`
 - `class _Completed`
   - Method `.__init__(returncode, stdout, stderr)`
 - `class MechanicsGateTest`
@@ -6422,7 +6427,7 @@
 ### [`tools/mechanics_gate.py`](tools/mechanics_gate.py)
 > *The project's Phase 4 mechanics proof: campaign coverage plus invariant fuzz.*
 
-**Size**: `254` lines
+**Size**: `259` lines
 
 **Functions:**
 - `def run_capture(label, command, timeout)` - *Run one proof command; return passed, a one-line summary and raw stdout.*

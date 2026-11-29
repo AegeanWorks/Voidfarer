@@ -77,6 +77,10 @@ def compare_baseline(report: dict, baseline: dict) -> list[str]:
     budget = int(baseline.get("refusal_count") or 0) + allowance
     if refusals > budget:
         problems.append(f"refusals rose to {refusals} (baseline budget {budget})")
+    pinned_errors = int(baseline.get("error_count") or 0)
+    errors = int(report.get("error_count") or 0)
+    if errors > pinned_errors:
+        problems.append(f"engine errors rose to {errors} (baseline {pinned_errors})")
     gaps = report.get("coverage_gaps") or []
     if gaps:
         problems.append(f"coverage gaps: {', '.join(gaps[:5])}")
@@ -94,6 +98,7 @@ def build_baseline(report: dict) -> dict:
         "attempted_count": int(report.get("attempted_count") or 0),
         "refusal_count": int(report.get("refusal_count") or 0),
         "refusal_allowance": REFUSAL_ALLOWANCE,
+        "error_count": int(report.get("error_count") or 0),
     }
 
 

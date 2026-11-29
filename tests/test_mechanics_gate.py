@@ -11,6 +11,26 @@ from unittest import mock
 from tools import mechanics_gate
 
 
+class BaselineTruthTest(unittest.TestCase):
+    def test_both_baselines_pin_zero_engine_errors(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ("mechanics_baseline.json", "mechanics_lifecycle_baseline.json"):
+            data = json.loads((root / "tools" / name).read_text(encoding="utf-8"))
+            self.assertEqual(data.get("error_count"), 0, name)
+
+    def test_compare_baseline_rejects_engine_errors(self):
+        baseline = {
+            "families": {},
+            "succeeded": [],
+            "attempted_count": 0,
+            "refusal_count": 0,
+            "refusal_allowance": 0,
+            "error_count": 0,
+        }
+        problems = mechanics_gate.compare_baseline({"error_count": 3}, baseline)
+        self.assertTrue(any("error" in problem.lower() for problem in problems))
+
+
 class _Completed:
     def __init__(self, returncode=0, stdout="", stderr=""):
         self.returncode = returncode

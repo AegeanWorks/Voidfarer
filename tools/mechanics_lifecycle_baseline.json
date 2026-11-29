@@ -210,5 +210,6 @@
   ],
   "attempted_count": 99,
   "refusal_count": 22,
-  "refusal_allowance": 8
+  "refusal_allowance": 8,
+  "error_count": 0
 }

@@ -4520,3 +4520,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Ten design agents returned implementation-ready plans; the galactic route table was the last major trade surface still advertising gross profit while sales pay the capped net price
 - **Decision**: Pass the engine net-sell helper into get_galactic_trade_routes as an optional callable, publish net sell price net profit net margin and sale factor additively, keep the gross profit ranking and gross fallback, and show net columns in the CLI economy table
 - **Consequences**: Two failing-first tests failed before and pass after; the optional callable keeps direct callers backward compatible, the 180-step baseline and six-seed 62 in 62 campaign remain untouched and no XP track save field or RNG call changed
+
+### ADR-516: Wave eleven pins engine errors and baseline identities
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The 180-step coverage pin stayed green through the ADR-512 regression that cost seed 1 a codex entry, because neither baseline recorded engine errors and the docs tests pinned counts rather than identities
+- **Decision**: Add error_count 0 to both committed mechanics baselines, emit it from build_baseline, fail compare_baseline when engine errors exceed the pin, and assert the exact 180-step and 2,000-step baseline identity tuples
+- **Consequences**: Two failing-first tests failed before and pass after; a campaign with engine errors can no longer pass the mechanics gate and a silent baseline refresh becomes visible, while the 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign remain unchanged
