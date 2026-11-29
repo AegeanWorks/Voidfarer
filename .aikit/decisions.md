@@ -3,6 +3,7 @@
 Why this project is built the way it is, oldest first. One entry per decision that changes a
 contract, a dependency, a data format or the architecture; IDs are consecutive and never reused.
 
+## Register
 
 ### ADR-001: Architecture, Storage Schema, and Zero-Dependency Simulation Engine for VoidFarer
 - **Date**: 2026-10-18
