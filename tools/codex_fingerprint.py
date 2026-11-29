@@ -1,0 +1,109 @@
+""""Fast codex identity canary for seeds 1 and 42 (ADR-512 class).
+
+The 180-step mechanics gate pins coverage counts, not the 6,000-step codex
+identity. A regression once cost seed 1 a codex entry while every commit gate
+stayed green. This tool plays a short deterministic pair and fingerprints the
+resulting stats; it is a developer pre-commit check, never a replacement for
+tools/codex_sweep.py or a commit gate.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+from typing import Any, Optional, Sequence
+
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+if str(PROJECT_DIR) not in sys.path:
+    sys.path.insert(0, str(PROJECT_DIR))
+
+from tools.codex_sweep import play_seed  # noqa: E402
+
+FAST_PAIR = (1, 42)
+STEPS = 600
+GOLDEN = Path(__file__).resolve().parent / "codex_fingerprint_golden.json"
+ALGO = "sha256|voidfarer-codex-canary-v1"
+
+
+def fingerprint(row: dict[str, Any]) -> str:
+    """Canonical digest of one deterministic run; key order must not matter."""
+    payload = {
+        "seed": int(row.get("seed", 0)),
+        "errors": int(row.get("errors", 0)),
+        "refusals": int(row.get("refusals", 0)),
+        "stats": {str(k): v for k, v in sorted((row.get("stats") or {}).items())},
+        "open": row.get("open") or [],
+    }
+    if row.get("codex") is not None:
+        payload["codex"] = sorted(
+            (dict(entry) for entry in row["codex"]),
+            key=lambda entry: str(entry.get("id", "")),
+        )
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def measure(static_dir: Path) -> dict[str, Any]:
+    results: dict[str, Any] = {}
+    for seed in FAST_PAIR:
+        row = play_seed(seed, STEPS, static_dir)
+        results[str(seed)] = {
+            "fingerprint": fingerprint(row),
+            "completed": row["completed"],
+            "total": row["total"],
+            "open": row["open"],
+            "errors": row["errors"],
+            "refusals": row["refusals"],
+        }
+    return {
+        "schema": 1,
+        "tool": "codex_fingerprint",
+        "fingerprint_algo": ALGO,
+        "seeds": list(FAST_PAIR),
+        "steps": STEPS,
+        "results": results,
+    }
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-golden", action="store_true",
+                        help="Record the current run as the golden fingerprint")
+    parser.add_argument("--json", action="store_true", help="Print the measured report")
+    args = parser.parse_args(argv)
+
+    measured = measure(PROJECT_DIR / "voidfarer" / "static")
+    if args.write_golden:
+        GOLDEN.write_text(json.dumps(measured, indent=2) + "\n", encoding="utf-8")
+        print(f"[OK] golden fingerprint written to {GOLDEN.name}")
+        return 0
+    if not GOLDEN.exists():
+        print("Why: no golden fingerprint exists.")
+        print("Fix: review a clean run, then run python tools/codex_fingerprint.py --write-golden")
+        return 2
+    golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
+    drifted = [
+        seed for seed, row in measured["results"].items()
+        if row["fingerprint"] != golden.get("results", {}).get(seed, {}).get("fingerprint")
+    ]
+    # At 600 steps the fast pair deliberately has open codex entries; they are
+    # informational. Only engine errors and fingerprint drift fail the canary.
+    errored = [
+        seed for seed, row in measured["results"].items() if row["errors"]
+    ]
+    if args.json:
+        print(json.dumps(measured, indent=2))
+    if drifted or errored:
+        print(f"Why: codex identity drifted on seeds {drifted or 'none'}; errors/open on {errored or 'none'}.")
+        print("Fix: reproduce with python tools/codex_sweep.py --seeds <n>, add a failing test,")
+        print("    and only then record a reviewed golden via --write-golden.")
+        return 1
+    print(f"OK: fast-pair codex fingerprint matches for seeds {', '.join(map(str, FAST_PAIR))}.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

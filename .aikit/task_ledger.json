@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795988432.31011,
-    "completed_head": "27dc01c5190800ea137a09f88e8b283878f614c1",
-    "completed_tree": "edcbcfa80724e4f922e657c76745320243239bb7",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1795995609.63353,
+    "lease_until": 1795996789.0147,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave13-rng-validation",
-    "updated_at": 1795988409.63353,
+    "status": "in_progress",
+    "task_id": "wave14-codex-canary",
+    "updated_at": 1795989589.0147,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Wave-eight truth fixes shipped, 2686 tests green and baseline unchanged",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave8-net-trade-truth",
-      "timestamp": 1795982494.64408,
-      "timestamp_str": "2026-11-29 23:01:34",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave8-net-trade-truth' completed successfully.",
-      "head": "110fb9057210b46167f520c6e539fdc906380a54",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave8-net-trade-truth",
-      "timestamp": 1795982513.76458,
-      "timestamp_str": "2026-11-29 23:01:53"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: seal tree catalog spoilers, align lore and guard the XP invariant",
@@ -408,6 +370,48 @@
       "task_id": "wave13-rng-validation",
       "timestamp": 1795988432.31011,
       "timestamp_str": "2026-11-30 00:40:32"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: add a fast codex identity canary for seeds 1 and 42",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A reviewed fast fingerprint fails before an identity regression lands",
+        "mitigation": "Failing-first canonical digest test, full suite and all six gates",
+        "risks": "contract: new developer tool and golden file; dependency: reuses play_seed; concurrency: none; state: none",
+        "why": "A count-based 180-step gate missed a 6,000-step codex identity regression"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "662dd973948ad5aefa38e7349bdee2ee53fb7516a44180850ed0d388be344204",
+      "status": "in_progress",
+      "task_id": "wave14-codex-canary",
+      "timestamp": 1795989586.57732,
+      "timestamp_str": "2026-11-30 00:59:46",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Canary shipped, 2703 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave14-codex-canary",
+      "timestamp": 1795989589.0147,
+      "timestamp_str": "2026-11-30 00:59:49",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

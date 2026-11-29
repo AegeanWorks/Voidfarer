@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `309`
-- **Total Classes**: `725`
-- **Total Top-Level Functions**: `648`
-- **Total Class Methods**: `3792`
-- **Total Source Lines**: `80985`
+- **Total Python Modules**: `311`
+- **Total Classes**: `726`
+- **Total Top-Level Functions**: `651`
+- **Total Class Methods**: `3795`
+- **Total Source Lines**: `81140`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`309` module(s))
+- **Indexed**: python (`311` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1748,6 +1748,19 @@
 - `def _engine()`
 - `def _member_id(engine)`
 - `def _dock(engine)`
+
+---
+
+### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
+> *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
+
+**Size**: `46` lines
+
+**Classes:**
+- `class CodexFingerprintTest`
+  - Method `.test_fast_pair_is_exactly_seeds_1_and_42()`
+  - Method `.test_fingerprint_changes_when_a_codex_value_drifts()`
+  - Method `.test_fingerprint_is_canonical_regardless_of_key_order()`
 
 ---
 
@@ -6389,6 +6402,18 @@
 - `def choose_structural(engine, rng)` - *Pick one structural action (fleet, outposts, mods, research) (ADR-416).*
 - `def round_trip(engine, temp_dir, findings, action)` - *Save, reload and verify the universe is unchanged; return the resumed engine.*
 - `def run_seed(seed, actions, findings, save_every)`
+- `def main(argv)`
+
+---
+
+### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
+> *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
+
+**Size**: `109` lines
+
+**Functions:**
+- `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*
+- `def measure(static_dir)`
 - `def main(argv)`
 
 ---

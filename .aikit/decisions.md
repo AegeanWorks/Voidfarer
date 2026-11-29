@@ -4541,3 +4541,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: A structurally valid but semantically malformed rng_state was stored on GameState and only failed at reconstruction, where the engine silently reseeded from galaxy_seed or raised OverflowError
 - **Decision**: Validate the version numeric gauss tail and 32-bit internal values in _parse_rng_state with a setstate probe, so malformed saved streams degrade to the documented None fallback at load time
 - **Consequences**: A failing-first test failed before and passes after; all rng checkpoint tests pass, the full suite is green at 2700 tests, the 180-step baseline stays at 58 families 59 successes 10 refusals and no save schema route RNG call or XP track changed
+
+### ADR-519: Wave fourteen adds a fast codex identity canary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The 180-step mechanics gate stayed green through the ADR-512 regression that cost seed 1 a codex entry, and the six-seed 6,000-step sweep is too slow for a pre-commit check
+- **Decision**: Add tools/codex_fingerprint.py, which reuses codex_sweep.play_seed for a 600-step seeds 1 and 42 pair and pins a canonical sha256 identity fingerprint in tools/codex_fingerprint_golden.json, with a reviewed-only --write-golden flow and a failing-first test
+- **Consequences**: The canary is a developer pre-commit step, not a commit gate and not a baseline refresh; it fails on engine errors or identity drift while leaving open codex entries informational at 600 steps, and the full suite stays green with no engine save RNG XP or route change

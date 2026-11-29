@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "tool": "codex_fingerprint",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v1",
+  "seeds": [
+    1,
+    42
+  ],
+  "steps": 600,
+  "results": {
+    "1": {
+      "fingerprint": "2302b6362a4d45a55fd165563f02ba2fda97e796baaa0a54b6d47214bf4a7292",
+      "completed": 49,
+      "total": 62,
+      "open": [
+        {
+          "id": "field_team",
+          "metric": "away_missions",
+          "value": 1,
+          "target": 5
+        },
+        {
+          "id": "corsair_bane",
+          "metric": "pirates_fought",
+          "value": 2,
+          "target": 5
+        },
+        {
+          "id": "ancient_engineer",
+          "metric": "megastructures_restored",
+          "value": 0,
+          "target": 1
+        },
+        {
+          "id": "decorated_crew",
+          "metric": "crew_medals",
+          "value": 0,
+          "target": 2
+        },
+        {
+          "id": "outpost_warden",
+          "metric": "outposts_repaired",
+          "value": 0,
+          "target": 1
+        },
+        {
+          "id": "technologist",
+          "metric": "research",
+          "value": 1,
+          "target": 4
+        },
+        {
+          "id": "merchant",
+          "metric": "trades",
+          "value": 16,
+          "target": 25
+        },
+        {
+          "id": "tycoon",
+          "metric": "credits_earned",
+          "value": 33453,
+          "target": 50000
+        },
+        {
+          "id": "bondholder",
+          "metric": "war_bond_payouts",
+          "value": 0,
+          "target": 2000
+        },
+        {
+          "id": "ace",
+          "metric": "combat_victories",
+          "value": 4,
+          "target": 5
+        },
+        {
+          "id": "warlord",
+          "metric": "combat_victories",
+          "value": 4,
+          "target": 15
+        },
+        {
+          "id": "curator",
+          "metric": "codex_claimed",
+          "value": 7,
+          "target": 10
+        },
+        {
+          "id": "completionist",
+          "metric": "codex_claimed",
+          "value": 7,
+          "target": 25
+        }
+      ],
+      "errors": 0,
+      "refusals": 20
+    },
+    "42": {
+      "fingerprint": "e5d953bc524d3995568141d2763658f81c4717339ea6e1626344acd98ca23607",
+      "completed": 46,
+      "total": 62,
+      "open": [
+        {
+          "id": "field_team",
+          "metric": "away_missions",
+          "value": 2,
+          "target": 5
+        },
+        {
+          "id": "corsair_bane",
+          "metric": "pirates_fought",
+          "value": 0,
+          "target": 5
+        },
+        {
+          "id": "decision_maker",
+          "metric": "decisions_resolved",
+          "value": 9,
+          "target": 10
+        },
+        {
+          "id": "ancient_engineer",
+          "metric": "megastructures_restored",
+          "value": 0,
+          "target": 1
+        },
+        {
+          "id": "decorated_crew",
+          "metric": "crew_medals",
+          "value": 0,
+          "target": 2
+        },
+        {
+          "id": "squadron",
+          "metric": "escorts",
+          "value": 2,
+          "target": 3
+        },
+        {
+          "id": "captain_corps",
+          "metric": "escort_captains",
+          "value": 1,
+          "target": 3
+        },
+        {
+          "id": "outpost_warden",
+          "metric": "outposts_repaired",
+          "value": 0,
+          "target": 1
+        },
+        {
+          "id": "technologist",
+          "metric": "research",
+          "value": 1,
+          "target": 4
+        },
+        {
+          "id": "shipbreaker",
+          "metric": "ships_sold",
+          "value": 0,
+          "target": 3
+        },
+        {
+          "id": "ace",
+          "metric": "combat_victories",
+          "value": 2,
+          "target": 5
+        },
+        {
+          "id": "warlord",
+          "metric": "combat_victories",
+          "value": 2,
+          "target": 15
+        },
+        {
+          "id": "privateer",
+          "metric": "ships_captured",
+          "value": 0,
+          "target": 1
+        },
+        {
+          "id": "rebuilder",
+          "metric": "worlds_rebuilt",
+          "value": 0,
+          "target": 5
+        },
+        {
+          "id": "relief_runner",
+          "metric": "relief_deliveries",
+          "value": 0,
+          "target": 3
+        },
+        {
+          "id": "completionist",
+          "metric": "codex_claimed",
+          "value": 22,
+          "target": 25
+        }
+      ],
+      "errors": 0,
+      "refusals": 21
+    }
+  }
+}

@@ -48,7 +48,7 @@ voidfarer/
 │   ├── codebase_map.md   <- AST-generated symbol map
 │   ├── decisions.md      <- monotonic ADR register
 │   ├── guidelines.md     <- project-specific guidelines
-│   ├── improvement_campaign.md <- cycle record: findings, proof and commands
+│   ├── improvement_campaign.md <- cycle record
 │   ├── project.json      <- stack and gate configuration
 │   ├── media.json        <- approved brand asset manifest
 │   ├── ui.json           <- committed cockpit UI surface contract
@@ -150,15 +150,17 @@ voidfarer/
 │   ├── ui_browser.py     <- real browser review and click-map proof
 │   ├── ui_inventory.py   <- cockpit inventory proof
 │   ├── ai_play.py        <- headless AI campaign with mechanic coverage
-│   ├── codex_sweep.py    <- plays galaxy seeds and grades every codex entry
-│   ├── api_type_sweep.py  <- adversarial type sweep on every POST route
+│   ├── codex_sweep.py    <- grades benchmark seeds
+│   ├── codex_fingerprint.py <- identity canary
+│   ├── codex_fingerprint_golden.json <- canary pin
+│   ├── api_type_sweep.py  <- POST type sweep
 │   ├── chaos_fuzz.py     <- random-action engine fuzz with invariant checks
 │   ├── endurance_check.py<- segmented long-run campaign with reload checks
 │   ├── mechanics_gate.py <- Phase 4 proof vs committed baseline + invariant fuzz
 │   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
 │   ├── mechanics_lifecycle_baseline.json <- the same pins for the 2,000-step run
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
-└── tests/                <- unit & integration test suite (240 suites)
+└── tests/                <- unit & integration test suite (241 suites)
 ```
 
 ---
