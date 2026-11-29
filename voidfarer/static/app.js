@@ -2206,6 +2206,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         Object.entries(tabContents).forEach(([name, content]) => {
             if (content) content.style.display = (tabName === name) ? "flex" : "none";
         });
+        if (targetButton && targetButton.scrollIntoView) {
+            targetButton.scrollIntoView({ block: "nearest" });
+        }
 
         if (tabName === "market") this.renderMarketTable();
         if (tabName === "market") this.loadQuantumFreight();
@@ -4088,6 +4091,13 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                     const isBuy = button.getAttribute("data-action") === "buy";
                     const useMax = e.shiftKey || lot === "max";
                     this.handleTrade(button.getAttribute("data-comm"), Number(button.getAttribute("data-qty")), isBuy, useMax);
+                });
+                b.addEventListener("keydown", (e) => {
+                    if (!e.shiftKey || (e.key !== "Enter" && e.key !== " ")) return;
+                    e.preventDefault();
+                    const button = e.currentTarget;
+                    const isBuy = button.getAttribute("data-action") === "buy";
+                    this.handleTrade(button.getAttribute("data-comm"), Number(button.getAttribute("data-qty")), isBuy, true);
                 });
             });
 
