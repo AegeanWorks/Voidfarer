@@ -1233,7 +1233,11 @@ class CockpitApp {
         if (masteryCard) {
             const openSkills = () => {
                 const points = Number(((this.state || {}).ship || {}).mastery?.talent_points || 0);
-                if (points > 0) this.switchRightTab("skills");
+                if (points > 0) {
+                    this.switchRightTab("skills");
+                    const perks = document.getElementById("perksDetails");
+                    if (perks) perks.hidden = false;
+                }
             };
             masteryCard.addEventListener("click", openSkills);
             masteryCard.addEventListener("keydown", (event) => {
@@ -1319,7 +1323,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         document.getElementById("btnMainMenu")?.addEventListener("click", () => this.toggleMainMenu());
         document.getElementById("btnCloseSettings")?.addEventListener("click", () => this.closeSettings());
         document.getElementById("btnMenuResume")?.addEventListener("click", () => {
-            this.closeMainMenu();
+            this.menuAction("/api/load", "Flight resumed.");
         });
         document.getElementById("btnMenuSave")?.addEventListener("click", () => this.menuAction("/api/save", "Game saved."));
         document.getElementById("btnMenuLoad")?.addEventListener("click", () => this.menuAction("/api/load", "Game loaded."));
@@ -2925,7 +2929,11 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             if (this.combatTelegraphBanner) {
                 if (c.telegraphed_action) {
                     this.combatTelegraphBanner.style.display = "flex";
-                    this.combatTelegraphText.textContent = c.telegraphed_action;
+                    const intent = String(c.enemy_intent || "").toUpperCase();
+                    const inbound = Math.round(Number(c.enemy_damage || 0) * (intent === "EXECUTE" ? 1.25 : 1));
+                    this.combatTelegraphText.textContent =
+                        c.telegraphed_action + " // INTENT " + intent
+                        + " // ~" + inbound + " DMG INBOUND";
                 } else {
                     this.combatTelegraphBanner.style.display = "none";
                 }
@@ -3336,6 +3344,20 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
     hideDeathOverlay() {
         if (this.deathOverlay) {
             this.deathOverlay.style.display = "none";
+        }
+    }
+
+    syncCommsPill() {
+        const unread = ((this.state?.messages) || []).filter(m => !m.read).length;
+        const storyPending = this.storyBadge && this.storyBadge.style.display !== "none" ? 1 : 0;
+        const pending = storyPending + unread;
+        if (this.messagesBadge) {
+            this.messagesBadge.textContent = String(unread);
+            this.messagesBadge.style.display = unread > 0 ? "inline-block" : "none";
+        }
+        if (this.commsPill && this.commsPillCount) {
+            this.commsPillCount.textContent = String(pending);
+            this.commsPill.hidden = pending === 0;
         }
     }
 
@@ -9260,7 +9282,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             ctx.fillStyle = isCurrent ? "#8fbf9f" : "#ece4d4";
             ctx.fillText(label, chosen.lx, chosen.by + 15 * nodeScale);
             if (badgeLabels.length) {
-                ctx.font = `${Math.max(9, 10 * nodeScale)}px 'Segoe UI'`;
+                ctx.font = `${Math.max(12, 10 * nodeScale)}px 'Segoe UI'`;
                 ctx.fillStyle = "#ffd98a";
                 const badgeY = chosen.by + boxH + Math.max(9, 11 * nodeScale);
                 ctx.fillText(badgeLabels.join(" \u00b7 "), chosen.lx, badgeY);
@@ -10813,14 +10835,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 choice_id: btn.getAttribute("data-msg-choice"),
             }, "messages"));
         });
-        if (this.messagesBadge) {
-            this.messagesBadge.textContent = String(unread);
-            this.messagesBadge.style.display = unread > 0 ? "inline-block" : "none";
-            if (this.commsPill && this.commsPillCount) {
-                this.commsPillCount.textContent = String(unread);
-                this.commsPill.hidden = unread === 0;
-            }
-        }
+        this.syncCommsPill();
     }
 
     async handleLandAction() {
