@@ -146,6 +146,7 @@ from voidfarer.fleet import (
 from voidfarer.megastructures import (
     apply_output_bonus,
     get_restoration,
+    megastructure_progress,
     restoration_bonuses,
 )
 from voidfarer.navigation import (
@@ -396,6 +397,7 @@ STATIC_SNAPSHOT_KEYS = (
     "outpost_catalog",
     "outpost_modules",
     "outpost_specializations",
+    "payout_odds",
     "story_chapters",
     "story_chapters_map",
     "weapons",
@@ -421,6 +423,7 @@ def static_catalogs() -> dict[str, Any]:
         "outpost_catalog": [t.to_dict() for t in OUTPOST_TYPES],
         "outpost_modules": OUTPOST_MODULE_CATALOG,
         "outpost_specializations": OUTPOST_SPECIALIZATIONS,
+        "payout_odds": payout_odds_table(),
         "story_chapters": [_public_story_chapter(c) for c in CAMPAIGN_CHAPTERS],
         "story_chapters_map": {c.id: _public_story_chapter(c) for c in CAMPAIGN_CHAPTERS},
         "weapons": weapon_catalog(),
@@ -3488,7 +3491,12 @@ class SimulationEngine:
     def get_megastructure_report(self) -> dict[str, Any]:
         body = self.orbiting_body
         if body is None:
-            return {"restorable": False, "body_id": "", "body_name": ""}
+            return {
+                "restorable": False,
+                "body_id": "",
+                "body_name": "",
+                "progress": megastructure_progress(self.state),
+            }
         entry = get_restoration(body.body_type)
         if entry is None:
             return {"restorable": False, "body_id": body.id, "body_name": body.name}
@@ -3496,6 +3504,7 @@ class SimulationEngine:
             "restorable": True,
             "body_id": body.id,
             "body_name": body.name,
+            "progress": megastructure_progress(self.state),
             "body_type": body.body_type,
             "complete": body.restoration_complete,
             "cost": int(entry["cost"]),
@@ -8248,8 +8257,11 @@ class SimulationEngine:
                         "title": ending["title"],
                         "tone": ending.get("tone", "TRIUMPHANT VICTORY"),
                         "epilogue": ending_epilogue(
-                story.ending_id, story.flags, self.state.signal_chain.completed
-            ),
+                            story.ending_id,
+                            story.flags,
+                            self.state.signal_chain.completed,
+                            megastructure_progress(self.state)["all_restored"],
+                        ),
                     },
                     "flags": dict(story.flags),
                     "reputation": dict(story.reputation),
@@ -9865,6 +9877,11 @@ class SimulationEngine:
                     heat_gain = 9.0
                     outcome = "BOARDING ACCIDENT"
                     xp_award = 25
+                    if strategy == "scientific":
+                        # A failed sensor pass still recovers telemetry, so the
+                        # high-risk strategy is not a strict trap (second swarm).
+                        research_gain = 8
+                        outcome += " // telemetry recovered"
 
             # Variable-ratio magnitude on success (unpredictable magnitude AND
             # timing; deterministic stream, live RNG untouched).
@@ -9916,6 +9933,7 @@ class SimulationEngine:
             )
             stats = dict(self.state.stats)
             stats["salvage"] = stats.get("salvage", 0) + 1
+            stats["salvage_attempts"] = stats.get("salvage_attempts", 0) + 1
             stats["credits_earned"] = stats.get("credits_earned", 0) + credits
             stats[f"payout_{payout_label}"] = int(stats.get(f"payout_{payout_label}", 0)) + 1
             stats[f"salvage_strategy_{strategy}"] = int(stats.get(f"salvage_strategy_{strategy}", 0)) + 1

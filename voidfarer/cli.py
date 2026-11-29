@@ -79,6 +79,7 @@ from voidfarer.crew import CREW_ROLES
 from voidfarer.weapons import WEAPON_CATALOG, get_weapon
 from voidfarer.fleet import ESCORT_CATALOG
 from voidfarer.frontier import MERCENARY_CATALOG
+from voidfarer.megastructures import megastructure_progress
 from voidfarer.outposts import OUTPOST_TYPES
 from voidfarer.research import RESEARCH_PROJECTS
 from voidfarer.retention import (
@@ -357,6 +358,18 @@ def cmd_chain(engine: SimulationEngine, as_json: bool = False) -> int:
         print(f"  {fragment['numeral']:<4} {fragment['title']:<24} {state}")
         if fragment["found"]:
             print(f"       {DIM}{fragment['transcript']}{RESET}")
+    return 0
+
+
+def cmd_odds() -> int:
+    """Print the payout table the engine actually rolls, with its real odds."""
+    odds = payout_odds_table()
+    print(f"{BOLD}{CYAN}PAYOUT ODDS{RESET} (salvage credits, bounties, scoop fuel)")
+    for row in odds["table"]:
+        print(
+            f"  {row['label']:<10} x{row['multiplier']:.2f}  "
+            f"{int(row['weight'] * 100)}%  {row['tag']}"
+        )
     return 0
 
 
@@ -2660,7 +2673,7 @@ def cmd_story(engine: SimulationEngine, storage: StorageManager, parts: list[str
         rep = story.faction_reputation
         print(f"║ Sol Coalition: {CYAN}{rep.get('coalition', 0):>+4}{RESET}  │  Free Spacers Syndicate: {YELLOW}{rep.get('syndicate', 0):>+4}{RESET}  │  Precursor Watch: {MAGENTA}{rep.get('precursor', 0):>+4}{RESET} ║")
         print(f"╠════ EPILOGUE ════════════════════════════════════════════════════════╣{RESET}")
-        print(f"  {ending_epilogue(ending, story.flags, engine.state.signal_chain.completed)}")
+        print(f"  {ending_epilogue(ending, story.flags, engine.state.signal_chain.completed, megastructure_progress(engine.state)['all_restored'])}")
         print(f"\n{BOLD}Archived Subspace Transmissions ({len(story.transmission_log)} total):{RESET}")
         for tx in story.transmission_log[-3:]:
             speaker_color = CYAN if "Vance" in tx.speaker else (YELLOW if "Cipher" in tx.speaker else MAGENTA)
@@ -4152,6 +4165,7 @@ def cmd_repl(engine: SimulationEngine, storage: StorageManager) -> int:
             print("  state-machines                 - Implicit state machines and their current states")
             print("  anomaly <choice_id>            - Resolve active spatial encounter")
             print("  chain                          - Precursor signal fragments recovered so far")
+            print("  odds                           - The real variable-payout odds")
             print("  repair [amt]                   - Repair hull integrity at station")
             print("  refuel [amt]                   - Replenish quantum fuel at station")
             print("  void [status|lanes|dive|emerge] - The Hollow Between void lane traversal")
@@ -4408,6 +4422,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     anom_p = subparsers.add_parser("anomaly", help=argparse.SUPPRESS)
     anom_p.add_argument("choice_id", help="Selected choice ID")
+
+    subparsers.add_parser("odds", help="Variable payout odds the engine rolls")
 
     chain_p = subparsers.add_parser("chain", help="Precursor signal chain progress")
     chain_p.add_argument("--json", action="store_true", help="Emit the progress report as JSON")
@@ -5041,6 +5057,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0 if ok else 1
     elif args.command == "chain":
         return cmd_chain(engine, as_json=args.json)
+    elif args.command == "odds":
+        return cmd_odds()
     elif args.command == "repair":
         amount = args.amount if args.amount is not None else (args.amount_pos if args.amount_pos is not None else 25)
         ok, msg = engine.repair_hull(amount)

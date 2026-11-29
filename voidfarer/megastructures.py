@@ -4,7 +4,25 @@ from __future__ import annotations
 
 from typing import Any, Iterable
 
-from voidfarer.models import CelestialBody
+from voidfarer.models import CelestialBody, GameState
+
+def megastructure_progress(state: GameState) -> dict[str, Any]:
+    """Derived restoration counts across the whole galaxy; no save field."""
+    available = 0
+    restored = 0
+    for system in state.systems.values():
+        for body in system.bodies:
+            if body.body_type in MEGASTRUCTURE_RESTORATION:
+                available += 1
+                if body.restoration_complete:
+                    restored += 1
+    return {
+        "available": available,
+        "restored": restored,
+        "remaining": available - restored,
+        "all_restored": bool(available and restored == available),
+    }
+
 
 MEGASTRUCTURE_RESTORATION: dict[str, dict[str, Any]] = {
     "dyson_sphere": {

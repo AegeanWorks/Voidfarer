@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `301`
-- **Total Classes**: `693`
-- **Total Top-Level Functions**: `641`
-- **Total Class Methods**: `3734`
-- **Total Source Lines**: `80127`
+- **Total Python Modules**: `302`
+- **Total Classes**: `696`
+- **Total Top-Level Functions**: `643`
+- **Total Class Methods**: `3739`
+- **Total Source Lines**: `80286`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`301` module(s))
+- **Indexed**: python (`302` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -5567,6 +5567,23 @@
 
 ---
 
+### [`tests/test_swarm2_fixes.py`](tests/test_swarm2_fixes.py)
+> *Second-swarm fixes: real odds, fair scientific salvage, megastructure payoff.*
+
+**Size**: `93` lines
+
+**Classes:**
+- `class OddsExposureTest`
+  - Method `.test_payout_odds_are_a_static_catalog_and_a_cli_command()`
+- `class SalvageFairnessTest`
+  - Method `.test_failed_scientific_salvage_returns_telemetry_and_counts_attempts()`
+- `class MegastructurePayoffTest`
+  - Method `.test_progress_is_derived_and_zero_at_a_fresh_start()`
+  - Method `.test_all_restored_adds_only_a_cosmetic_epilogue_stanza()`
+  - Method `.test_status_epilogue_passes_the_derived_flag()`
+
+---
+
 ### [`tests/test_swarm_fixes.py`](tests/test_swarm_fixes.py)
 > *Failing-first tests for the ten-agent swarm report's low-risk fixes.*
 
@@ -6601,7 +6618,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5065` lines
+**Size**: `5083` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -6609,6 +6626,7 @@
 - `def cmd_status(engine)` - *Display current flagship telemetry, fleet roster, and star system status.*
 - `def cmd_state_machines(engine, as_json)` - *Print the canonical state-machine registry and the current state of each.*
 - `def cmd_chain(engine, as_json)` - *Print the recovered Precursor signal fragments and how far the chain has gone.*
+- `def cmd_odds()` - *Print the payout table the engine actually rolls, with its real odds.*
 - `def cmd_time(engine, storage, argv)` - *Manage simulation cosmic time, ticks, and speed controls.*
 - `def cmd_chart(engine)` - *Print galaxy starmap and celestial bodies within current system.*
 - `def cmd_autotrade(engine, storage, parts)` - *Inspect or configure the docked buy-low/sell-high broker.*
@@ -6864,7 +6882,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11535` lines
+**Size**: `11553` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7437,9 +7455,10 @@
 ### [`voidfarer/megastructures.py`](voidfarer/megastructures.py)
 > *Ancient megastructure restoration catalog and production bonuses.*
 
-**Size**: `79` lines
+**Size**: `97` lines
 
 **Functions:**
+- `def megastructure_progress(state)` - *Derived restoration counts across the whole galaxy; no save field.*
 - `def get_restoration(body_type)`
 - `def restoration_bonuses(bodies)` - *Additive economy and jump bonuses from every restored megastructure.*
 - `def apply_output_bonus(production, bonuses)` - *Apply the shared restoration table to one outpost's per-tick yield.*
@@ -7954,13 +7973,13 @@
 ### [`voidfarer/story.py`](voidfarer/story.py)
 > *Interactive Cadet Flight Academy tutorial and branching narrative campaign systems.*
 
-**Size**: `663` lines
+**Size**: `675` lines
 
 **Functions:**
 - `def generate_initial_tutorial()` - *Construct a fresh Cadet Flight Academy tutorial state.*
 - `def _personalize_chapter(chapter, commander_name)` - *Resolve the {commander} template in a chapter's transmissions (ADR-466).*
 - `def generate_initial_story(commander_name)` - *Construct fresh narrative campaign state addressed to the chosen commander.*
-- `def ending_epilogue(ending_id, flags, harbour_open)` - *Base epilogue, the charter stanza, and the First Harbour payoff if earned.*
+- `def ending_epilogue(ending_id, flags, harbour_open, all_restored)` - *Base epilogue, the charter stanza, and optional earned payoffs.*
 - `def resolve_story_ending(story)` - *Deterministically resolve which ending variant the campaign resolves to.*
 - `def ending_transmission(ending_id, timestamp_system)` - *Build the final campaign transmission for a resolved ending.*
 - `def migrate_story_state(story, commander_name)` - *Extend a legacy campaign save into the current chapter list, preserving all resolved state.*

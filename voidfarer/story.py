@@ -572,10 +572,20 @@ FIRST_HARBOUR_STANZA = (
 )
 
 
+MEGASTRUCTURE_STANZA = (
+    "Every ancient engine you woke still turns. The structures the Precursors "
+    "left running now power the lanes you chart, and a Megastructure's light "
+    "answers the course you chose."
+)
+
+
 def ending_epilogue(
-    ending_id: str | None, flags: dict[str, bool], harbour_open: bool = False
+    ending_id: str | None,
+    flags: dict[str, bool],
+    harbour_open: bool = False,
+    all_restored: bool = False,
 ) -> str:
-    """Base epilogue, the charter stanza, and the First Harbour payoff if earned."""
+    """Base epilogue, the charter stanza, and optional earned payoffs."""
     variant = ENDING_VARIANTS.get(ending_id or "", ENDING_VARIANTS["ending_sentinel"])
     epilogue = variant["epilogue"]
     for flag, stanza in ENDING_CHARTER_STANZAS.items():
@@ -584,6 +594,8 @@ def ending_epilogue(
             break
     if harbour_open:
         epilogue = f"{epilogue} {FIRST_HARBOUR_STANZA}"
+    if all_restored:
+        epilogue = f"{epilogue} {MEGASTRUCTURE_STANZA}"
     return epilogue
 
 

@@ -4428,3 +4428,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: ADR-500 shipped derelict eligibility on dockable habitable worlds; the later six-seed codex sweep found benchmark seed 2 stuck at relic_master with relic_sets 3 of 4 at 6,000 steps, while seeds 1, 6, 8, 11 and 42 stayed at 62 of 62
 - **Decision**: Restore the blanket station_dockable exclusion in derive_derelict and drop its two swarm tests; keep the drone-yield, fitting and streak truth fixes, which the same seed-2 sweep proves still reach 62 of 62
 - **Consequences**: Failing-first evidence: seed 2 was 61 of 62 on the expanded rule and 62 of 62 after the revert, both at 6,000 steps with 0 engine errors; the three remaining swarm tests pass and the 180-step baseline stays at 58 families / 59 successes / 10 refusals. The campaign claim that all six benchmark seeds close every codex entry is restored. The rejected idea stays in the combined swarm triage for a later owner-scoped pass
+
+### ADR-503: Second swarm makes payout odds real, scientific salvage fair and restoration visible
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Ten more read-only subagents analysed deferred systems; their safe findings were chosen with explicit guards because the 180-step baseline and six 62/62 codex seeds must not shift
+- **Decision**: Expose the existing payout odds table through an odds CLI command, a static snapshot key and a GUIDE row; give failed scientific salvage an 8-point research consolation and a defaulted salvage_attempts counter; derive megastructure progress into the orbit report and append a cosmetic epilogue stanza only when all structures are restored
+- **Consequences**: Five failing-first tests failed before the fixes and pass after; the full suite is green at 2652 tests, the 180-step baseline stays at 58 families / 59 successes / 10 refusals, and all six codex seeds still finish 62/62 at 6,000 steps with 0 errors. A real Edge capture quotes the GUIDE row at 1280x720 with 0 page errors and a clean click map; the five tiny GUIDE subheads reported by the audit are pre-existing and untouched
