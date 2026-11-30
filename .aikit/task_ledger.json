@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796024980.25996,
+    "completed_head": "8310c1c6c5d603ea9e8e90ffa32862d7b3eb4a78",
+    "completed_tree": "34c8b7be9758a461fd668e84f4e52c33f186575d",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796032143.63929,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave33-step-fabrication",
     "updated_at": 1796024943.63929,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: pin pilot progression in the canary",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The canary now covers the full pilot progression identity",
-        "mitigation": "Failing-first digest test, reviewed v6 golden re-pin, full suite and all gates",
-        "risks": "contract: golden schema; dependency: none; concurrency: none; state: none",
-        "why": "Pilot level and talent points could drift without changing the v5 digest"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "befffa620986a88a589fc57e526f019d0ca0cfc5f662290b7192bcaa635780c4",
-      "status": "in_progress",
-      "task_id": "wave27-progression-pin",
-      "timestamp": 1796017594.88052,
-      "timestamp_str": "2026-11-30 08:46:34",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave33-step-fabrication' completed successfully.",
+      "head": "8310c1c6c5d603ea9e8e90ffa32862d7b3eb4a78",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave33-step-fabrication",
+      "timestamp": 1796024980.25996,
+      "timestamp_str": "2026-11-30 10:49:40"
     }
   ],
   "version": 1
