@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796031398.66579,
-    "completed_head": "024609c2705b75af897f13df74f1ce5e88ef7dc6",
-    "completed_tree": "2ebbb1f58b2ab9adeb919fc3b1ece04f12edaab7",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796038534.90014,
+    "lease_until": 1796040168.0498,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave36-commander-repair",
-    "updated_at": 1796031334.90014,
+    "status": "in_progress",
+    "task_id": "wave36-secrets-pragmas",
+    "updated_at": 1796032968.0498,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Zero-tick fix and threshold pin shipped, 244 modules green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave30-zero-tick-thresholds",
-      "timestamp": 1796020221.54801,
-      "timestamp_str": "2026-11-30 09:30:21",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave30-zero-tick-thresholds' completed successfully.",
-      "head": "41c13c3c4d031914b6196e04f31c371fd090df2d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave30-zero-tick-thresholds",
-      "timestamp": 1796020271.28599,
-      "timestamp_str": "2026-11-30 09:31:11"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: pin specialization order in the canary",
@@ -408,6 +370,48 @@
       "task_id": "wave36-commander-repair",
       "timestamp": 1796031398.66579,
       "timestamp_str": "2026-11-30 12:36:38"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: allowlist false-positive UI cache key literals",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Secret gate passes without hiding real credential patterns",
+        "mitigation": "Reviewed UI task, secret scan and all gates",
+        "risks": "contract: scanner allowlist and UI surface; dependency: none; concurrency: none; state: none",
+        "why": "The rebuilt secrets scanner flagged local cache keys and a request counter as credentials"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "388ce2dc168b997232d97706d505ec197a2e377a4f7654165906d96e9e6817cf",
+      "status": "in_progress",
+      "task_id": "wave36-secrets-pragmas",
+      "timestamp": 1796032964.20797,
+      "timestamp_str": "2026-11-30 13:02:44",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] False positives allowlisted, secret gate green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave36-secrets-pragmas",
+      "timestamp": 1796032968.0498,
+      "timestamp_str": "2026-11-30 13:02:48",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
