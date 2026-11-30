@@ -1471,3 +1471,7 @@ Ten design agents returned final ship-ready plans and a gapscan found that warti
 ### One-hundred-and-thirty-second pass - wave thirty zero-tick faction research
 
 Ten design agents returned final ship-ready plans and a gapscan found that tick_faction_economies minted research at zero ticks, while the v7 canary missed both next-level thresholds. Both are fixed and pinned under v8 (ADR-538). Two failing-first tests failed before and pass after; the suite is green across 244 modules, the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are byte-identical, and the v8 golden matches seeds 1 and 42.
+
+### One-hundred-and-thirty-third pass - wave thirty-one specialization order pin
+
+Ten design agents returned final ship-ready plans and a verification audit found that the v8 canary sorted pilot specializations, hiding a reorder of the persisted tuple. The canary now preserves that order under v9 with a reviewed golden re-pin (ADR-539). A failing-first digest test failed before and passes after; suite green across 244 modules, all pins unchanged, fast-pair digests byte-identical because each seed has one specialization.

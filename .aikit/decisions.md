@@ -4681,3 +4681,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: tick_faction_economies minted one tick of research at num_ticks zero and the v7 canary did not hash next-level thresholds
 - **Decision**: Allow zero ticks in faction research and hash both next-level thresholds in the canary under v8 with a reviewed golden re-pin
 - **Consequences**: Both failing-first tests failed before and pass after; the fix is byte-identical for positive ticks so the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign stay green, and the v8 golden matches seeds 1 and 42
+
+### ADR-539: Wave thirty-one pins specialization order in the canary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v8 canary sorted pilot specializations so a reorder of the persisted tuple was invisible unlike the claim-order fix in ADR-525
+- **Decision**: Emit specializations in persisted order remove both sorted calls bump the algorithm to v9 and re-pin the golden with the reviewed force flow
+- **Consequences**: A failing-first digest test failed before and passes after; the fast-pair digests are byte-identical because each seed has one specialization, the suite is green across 244 modules, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are unchanged

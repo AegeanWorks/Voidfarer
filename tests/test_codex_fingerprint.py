@@ -36,6 +36,19 @@ class CodexIdentityTest(unittest.TestCase):
                 f"drift in {field} must change the digest",
             )
 
+    def test_pilot_specialization_order_is_part_of_the_canary_identity(self):
+        base = {
+            "seed": 1, "errors": 0, "refusals": 4, "stats": {}, "open": [], "codex": [],
+            "claimed_ids": [], "commander_xp": 0, "pilot_xp": 498,
+            "pilot_level": 4, "pilot_talent_points": 2,
+            "pilot_specializations": ["void_cartographer", "dreadnought_tactics"],
+            "commander_next_xp": 500, "pilot_next_xp": 600,
+        }
+        reordered = {**base, "pilot_specializations": ["dreadnought_tactics", "void_cartographer"]}
+        self.assertNotEqual(
+            codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(reordered)
+        )
+
     def test_pilot_specializations_are_part_of_the_canary_identity(self):
         base = {
             "seed": 1, "errors": 0, "refusals": 4, "stats": {}, "open": [], "codex": [],

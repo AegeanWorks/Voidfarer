@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v8",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v9",
   "seeds": [
     1,
     42

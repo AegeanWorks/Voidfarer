@@ -9,8 +9,8 @@
 - **Total Python Modules**: `314`
 - **Total Classes**: `741`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3828`
-- **Total Source Lines**: `81697`
+- **Total Class Methods**: `3829`
+- **Total Source Lines**: `81710`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`314` module(s))
@@ -1756,12 +1756,13 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `197` lines
+**Size**: `210` lines
 
 **Classes:**
 - `class CodexIdentityTest`
   - Method `.test_completed_entry_reward_is_part_of_the_identity()`
   - Method `.test_next_level_thresholds_are_part_of_the_canary_identity()`
+  - Method `.test_pilot_specialization_order_is_part_of_the_canary_identity()`
   - Method `.test_pilot_specializations_are_part_of_the_canary_identity()`
   - Method `.test_pilot_progression_is_part_of_the_canary_identity()`
   - Method `.test_pilot_xp_is_part_of_the_canary_identity()`
