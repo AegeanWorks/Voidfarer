@@ -101,7 +101,7 @@ class CelestialRenderer {
 
     sprite(body, r, dpr) {
         const px = Math.max(3, Math.round(r * dpr / 4) * 4);
-        const key = `${body.id}|${body.body_type}|${px}`;
+        const key = `${body.id}|${body.body_type}|${px}`; // aikit:allow-secret -- sprite cache key from body metadata, not a credential
         let sprite = this.sprites.get(key);
         if (sprite) {
             this.sprites.delete(key);

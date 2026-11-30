@@ -7055,7 +7055,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
     // The hyperlane route to a star, cached per start system; fetched once and the card redrawn when it lands.
     routeTo(systemId) {
         const from = this.state?.current_system?.id;
-        const key = `${from}>${systemId}`;
+        const key = `${from}>${systemId}`; // aikit:allow-secret -- route cache key built from two system ids, not a credential
         this.routeCache = this.routeCache || new Map();
         const cached = this.routeCache.get(key);
         // Fuel estimates follow power routing, so a cached route older than 5 s refreshes in the background.
@@ -7420,7 +7420,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         if (this.transitPreviewBodyId === bodyId && now - this.transitPreviewAt < 1500) return;
         this.transitPreviewBodyId = bodyId;
         this.transitPreviewAt = now;
-        const token = ++this.transitPreviewToken;
+        const token = ++this.transitPreviewToken; // aikit:allow-secret -- local monotonic request counter, not a token credential
         try {
             const res = await apiFetch("/api/travel/preview", {
                 method: "POST",
