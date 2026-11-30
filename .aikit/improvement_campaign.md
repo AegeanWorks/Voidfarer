@@ -1435,3 +1435,11 @@ The wave twenty-two audit found that wave twenty one left two deploy edges from 
 ### One-hundred-and-twenty-third pass - wave twenty-three war news and quantum coverage
 
 Ten design agents returned final ship-ready plans. WAR ATTRITION and WAR ENDED are now notable so trim_log keeps them, and the quantum key reward is covered across decode, accept and drive_branch with save round-trip persistence (ADR-529). Two failing-first tests failed before and pass after; the suite is green across 241 modules. The REST batch, modal traps, medal progress, boarding odds, epithet, equipment cache, pilot-XP pin and reactor surge batch stay in the triage report.
+
+### One-hundred-and-twenty-fourth pass - wave twenty-four save and trim guards
+
+Ten design agents returned final ship-ready plans and a verification audit found two test-only gaps in wave twenty three. The quantum key test now asserts a GameState.from_dict round trip plus a legacy stats-less save, and the war news test drives trim_log through a forty-line trade burst (ADR-530). Suite green across all 241 modules; 180-step 58/59/10, six-seed 62/62 and v4 canary golden unchanged. The REST batch, modal traps, medal progress, boarding odds, epithet, equipment cache, pilot-XP pin and reactor surge batch stay in the triage report.
+
+### One-hundred-and-twenty-fifth pass - wave twenty-four population decay
+
+Ten design agents returned final ship-ready plans and a gapscan found that step_population clamped over-capacity worlds to the cap in one tick, discarding the emigration curve. The clamp now applies only at or below capacity, so devastated colonies decay gradually (ADR-531). A failing-first test failed before and passes after; suite green across 241 modules, all pins unchanged.

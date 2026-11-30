@@ -4618,3 +4618,17 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: WAR ATTRITION and WAR ENDED were emitted but not marked notable so trim_log evicted them, and only one of three quantum key branches had a behavioural test
 - **Decision**: Add the two war prefixes to NOTABLE_PREFIXES and extend the quantum key test to cover decode accept and drive_branch with save round-trip persistence
 - **Consequences**: Both failing-first tests failed before and pass after; all logbook and messaging tests pass, the suite is green across 241 modules, the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden are unchanged
+
+### ADR-530: Wave twenty-four strengthens save and trim guards
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The wave twenty three save test used to_dict but not from_dict and the war trim test only checked hand-written notable strings, leaving a load regression or retention change invisible
+- **Decision**: Assert GameState.from_dict round-trip and a legacy stats-less save in the quantum key test, and assert WAR ATTRITION and WAR ENDED survive a forty-line trade burst through trim_log
+- **Consequences**: Both guards are additive test-only assertions; the suite is green across all 241 modules, the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden remain unchanged
+
+### ADR-531: Wave twenty-four over-capacity population decays gradually
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: step_population clamped over-capacity worlds to the cap in one tick, discarding the documented emigration decline curve and snapping devastated colonies home
+- **Decision**: Apply the capacity clamp only when the population is at or below capacity, letting over-capacity worlds decay through their computed decline curve
+- **Consequences**: A failing-first test failed before and passes after; all population tests pass, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden remain unchanged

@@ -72,6 +72,14 @@ class MessageTreeTest(unittest.TestCase):
                 self.assertEqual(
                     int(saved.get("stats", {}).get("quantum_keys", 0)), before + expected
                 )
+                from voidfarer.models import GameState
+
+                restored = GameState.from_dict(saved)
+                self.assertEqual(int(restored.stats.get("quantum_keys", 0)), before + expected)
+                # A legacy save with no quantum key stat still reads as zero.
+                legacy = {k: v for k, v in saved.items() if k != "stats"}
+                legacy["stats"] = {k: v for k, v in saved["stats"].items() if k != "quantum_keys"}
+                self.assertEqual(int(GameState.from_dict(legacy).stats.get("quantum_keys", 0)), 0)
 
     def test_tree_root_is_seeded_and_has_branches(self):
         roots = [m for m in self.engine.state.messages if m.tree_id == "precursor_signal"]

@@ -46,6 +46,18 @@ class FixedZeroRng(random.Random):
         return seq[0]
 
 
+class TestOverCapacityDecay(unittest.TestCase):
+    def test_over_capacity_world_decays_gradually_not_in_one_tick(self):
+        from voidfarer.demographics import step_population
+
+        pop, cap = 2_000_000, 1_000_000
+        after_one = step_population(pop, cap, 50.0, 1, 0.0, 1)
+        after_ten = step_population(pop, cap, 50.0, 1, 0.0, 10)
+        self.assertLess(after_one, pop)
+        self.assertGreater(after_one, cap, "one tick must not snap to capacity")
+        self.assertLess(after_ten, after_one)
+
+
 class TestPopulationCapacity(unittest.TestCase):
     def test_generated_worlds_are_normalized_to_their_capacity(self):
         systems = GalaxyGenerator(seed=42).generate_galaxy()

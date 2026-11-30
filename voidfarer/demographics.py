@@ -242,4 +242,8 @@ def step_population(
         death_rate = (dev / 100.0) ** 1.5 * 0.0022
         grown *= max(0.0, 1.0 - death_rate * ticks)
 
-    return max(0, min(cap, int(round(grown))))
+    result = max(0, int(round(grown)))
+    # An over-capacity world decays toward the cap gradually; clamping here
+    # would discard that emigration curve and snap a devastated colony home in
+    # a single tick (ADR-531).
+    return min(cap, result) if pop <= cap else result

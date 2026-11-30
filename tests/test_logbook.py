@@ -48,6 +48,15 @@ class WarNewsPrefixTest(unittest.TestCase):
         self.assertTrue(is_notable("WAR ENDED: a treaty is signed"))
 
 
+class WarNewsTrimTest(unittest.TestCase):
+    def test_war_attrition_and_war_ended_survive_a_busy_tick(self):
+        news = ["WAR ATTRITION: the frontier burns", "WAR ENDED: a treaty is signed"]
+        lines = [TRADE] * 40 + news
+        kept = trim_log(lines)
+        for line in news:
+            self.assertIn(line, kept)
+
+
 class NotableNewsTest(unittest.TestCase):
     def test_war_news_is_notable(self):
         for line in (WAR, PEACE, DECLARED, ELIMINATED):
