@@ -22,6 +22,16 @@ class CodexIdentityTest(unittest.TestCase):
             codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted)
         )
 
+    def test_pilot_xp_is_part_of_the_canary_identity(self):
+        base = {
+            "seed": 1, "errors": 0, "refusals": 4, "stats": {}, "open": [], "codex": [],
+            "claimed_ids": [], "commander_xp": 0, "pilot_xp": 498,
+        }
+        drifted = {**base, "pilot_xp": 0}
+        self.assertNotEqual(
+            codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted)
+        )
+
     def test_claim_order_is_part_of_the_canary_identity(self):
         base = {
             "seed": 1, "errors": 0, "refusals": 4, "stats": {}, "open": [], "codex": [],

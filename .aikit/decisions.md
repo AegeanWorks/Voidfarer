@@ -4646,3 +4646,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: generate_void_lanes built a ring from zip anchors so non-adjacent black-hole systems needed a multi-hop detour contradicting its docstring
 - **Decision**: Replace the ring loop with itertools.combinations over all anchor pairs a byte-identical no-op at the two benchmark anchors
 - **Consequences**: A synthetic four-anchor failing-first test failed before and passes after; all void traversal tests pass, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden are unchanged
+
+### ADR-534: Wave twenty-six pins pilot XP in the canary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v4 canary hashed commander XP but play_seed never emitted pilot mastery XP, so the very track ADR-512 protects could drift invisibly
+- **Decision**: Emit pilot_xp from play_seed, hash it unconditionally in the fingerprint and bump the algorithm to v5 with a single reviewed --force golden re-pin
+- **Consequences**: A failing-first digest test failed before and passes after; the v5 golden matches seeds 1 and 42, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are unchanged

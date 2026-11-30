@@ -1451,3 +1451,7 @@ Ten design agents returned final ship-ready plans and a verification audit found
 ### One-hundred-and-twenty-seventh pass - wave twenty-six void mesh
 
 Ten design agents returned final ship-ready plans and a gapscan found that generate_void_lanes built a ring instead of the documented full mesh. All anchor pairs are now connected with itertools.combinations, a byte-identical no-op at the two benchmark anchors (ADR-533). A synthetic four-anchor failing-first test failed before and passes after; suite green across 241 modules, all pins unchanged.
+
+### One-hundred-and-twenty-eighth pass - wave twenty-six pilot XP pin
+
+Ten design agents returned final ship-ready plans and a verification audit found that the v4 canary hashed commander XP but never the pilot mastery XP that ADR-512 protects. play_seed now emits pilot_xp, the fingerprint hashes it under v5, and the golden was deliberately re-pinned under the reviewed --force flow (ADR-534). A failing-first digest test failed before and passes after; suite green across 241 modules, all pins unchanged.
