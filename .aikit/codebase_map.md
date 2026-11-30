@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `735`
+- **Total Classes**: `737`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3814`
-- **Total Source Lines**: `81481`
+- **Total Class Methods**: `3816`
+- **Total Source Lines**: `81514`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -3556,7 +3556,7 @@
 ### [`tests/test_logbook.py`](tests/test_logbook.py)
 > *Flight-log windowing: galactic news must outlive routine AI-trade chatter.*
 
-**Size**: `156` lines
+**Size**: `165` lines
 
 **Classes:**
 - `class SummarizeTradesTest`
@@ -3565,6 +3565,8 @@
   - Method `.test_lines_that_are_not_trades_pass_through()`
 - `class WarNewsPrefixTest`
   - Method `.test_war_attrition_and_war_ended_are_notable()`
+- `class WarNewsTrimTest`
+  - Method `.test_war_attrition_and_war_ended_survive_a_busy_tick()`
 - `class NotableNewsTest`
   - Method `.test_war_news_is_notable()`
   - Method `.test_routine_chatter_is_not_notable()`
@@ -3825,7 +3827,7 @@
 ### [`tests/test_messaging_crew_quantum.py`](tests/test_messaging_crew_quantum.py)
 > *Regression tests for message trees, crew, portraits, weapons, quantum tech, and megastructures.*
 
-**Size**: `352` lines
+**Size**: `360` lines
 
 **Classes:**
 - `class QuantumCompactNegotiationTest`
@@ -4253,13 +4255,15 @@
 ### [`tests/test_population_economy.py`](tests/test_population_economy.py)
 > *Population capacity, technology limits, wartime devastation and faction treasuries.*
 
-**Size**: `385` lines
+**Size**: `397` lines
 
 **Classes:**
 - `class FixedZeroRng` - *Random source that always fires the attrition roll and returns zero noise.*
   - Method `.random()`
   - Method `.uniform(low, high)`
   - Method `.choice(seq)`
+- `class TestOverCapacityDecay`
+  - Method `.test_over_capacity_world_decays_gradually_not_in_one_tick()`
 - `class TestPopulationCapacity`
   - Method `.test_generated_worlds_are_normalized_to_their_capacity()`
   - Method `.test_technology_and_habitability_raise_capacity()`
@@ -7004,7 +7008,7 @@
 ### [`voidfarer/demographics.py`](voidfarer/demographics.py)
 > *Population capacity, technology limits, and logistic growth for VoidFarer worlds.*
 
-**Size**: `245` lines
+**Size**: `249` lines
 
 **Functions:**
 - `def clamp_tech_level(tech_level)` - *Return a whole tech level in the supported 1..10 band.*
