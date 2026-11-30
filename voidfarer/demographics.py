@@ -240,7 +240,7 @@ def step_population(
     dev = max(0.0, min(100.0, float(devastation or 0.0)))
     if dev > 0:
         death_rate = (dev / 100.0) ** 1.5 * 0.0022
-        grown *= max(0.0, 1.0 - death_rate * ticks)
+        grown *= max(0.0, (1.0 - death_rate) ** ticks)
 
     result = max(0, int(round(grown)))
     # An over-capacity world decays toward the cap gradually; clamping here

@@ -1463,3 +1463,7 @@ Ten design agents returned final ship-ready plans and a verification audit found
 ### One-hundred-and-thirtieth pass - wave twenty-eight seed identity and specialization pin
 
 Ten design agents returned final ship-ready plans. Customs encounters no longer alias seed zero to forty two, and the v7 canary now hashes pilot specializations that are persisted and behaviour affecting (ADR-536). Two failing-first tests failed before and pass after; the suite is green across 242 modules, the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are bit-identical, and the v7 golden matches seeds 1 and 42.
+
+### One-hundred-and-thirty-first pass - wave twenty-nine batched devastation
+
+Ten design agents returned final ship-ready plans and a gapscan found that wartime deaths were applied linearly, so a large batched tick could wipe a devastated world in one step. Deaths now compound per tick, byte-identical at one tick (ADR-537). A failing-first test failed before and passes after; the suite is green across 243 modules, all pins unchanged.

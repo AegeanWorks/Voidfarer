@@ -4667,3 +4667,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: generate_customs_encounter aliased seed zero to forty two so two distinct saves produced identical patrols, and the v6 canary did not hash pilot specializations that are behaviour affecting
 - **Decision**: Use the real integer seed in generate_customs_encounter with a failing-first identity test, and emit and hash pilot specializations in the canary under v7 with a single reviewed golden re-pin
 - **Consequences**: Both failing-first tests failed before and pass after; the engine always passes positive seeds so the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are bit-identical, and the v7 golden matches seeds 1 and 42
+
+### ADR-537: Wave twenty-nine compounds batched devastation deaths
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: step_population applied wartime deaths as a linear multiplier that went negative for large batches and wiped devastated worlds in one tick
+- **Decision**: Compound the per-tick death factor with exponent ticks which is byte-identical at one tick
+- **Consequences**: A failing-first test failed before and passes after; the suite is green across 243 modules, the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v7 canary golden remain unchanged

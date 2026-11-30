@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `312`
-- **Total Classes**: `739`
+- **Total Python Modules**: `313`
+- **Total Classes**: `740`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3824`
-- **Total Source Lines**: `81629`
+- **Total Class Methods**: `3826`
+- **Total Source Lines**: `81652`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`312` module(s))
+- **Indexed**: python (`313` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -2153,6 +2153,18 @@
 
 **Functions:**
 - `def _block()`
+
+---
+
+### [`tests/test_devastation_batch_deaths.py`](tests/test_devastation_batch_deaths.py)
+> *Batched devastation deaths must compound, not wipe a world in one step.*
+
+**Size**: `23` lines
+
+**Classes:**
+- `class DevastationBatchTest`
+  - Method `.test_large_batch_does_not_wipe_a_devastated_world()`
+  - Method `.test_one_tick_is_unchanged_by_compounding()`
 
 ---
 
