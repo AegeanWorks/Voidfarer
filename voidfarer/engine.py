@@ -5014,6 +5014,14 @@ class SimulationEngine:
             if cargo_item:
                 cargo[str(cargo_item)] = cargo.get(str(cargo_item), 0) + int(outcome.get("cargo_qty", 1))
 
+            # A quantum key is a counted reward, not the unread float in
+            # message_bonuses: record it in the persisted stats so the
+            # advertised branch outcome actually survives the choice.
+            stats = dict(self.state.stats)
+            key_gain = int(outcome.get("quantum_key", 0))
+            if key_gain:
+                stats["quantum_keys"] = int(stats.get("quantum_keys", 0)) + key_gain
+
             bonuses = dict(ship.message_bonuses)
             bonuses.update({
                 "reactor_output": reactor_output,
@@ -5040,6 +5048,7 @@ class SimulationEngine:
                     flight_log=tuple(list(ship.flight_log[-19:]) + [f"Message branch resolved: {choice.label}."]),
                 ),
                 research=research,
+                stats=stats,
             )
 
             next_message = follow_up_message(message.tree_id, choice.next_node_id, self.state.time.tick, message.id, choice_id=choice.id) if choice.next_node_id and message.tree_id else None

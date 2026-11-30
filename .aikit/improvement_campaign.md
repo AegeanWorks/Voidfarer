@@ -1423,3 +1423,7 @@ Ten design agents returned final ship-ready plans and a verification audit found
 ### One-hundred-and-twentieth pass - wave twenty-one latent fixes
 
 Ten design agents returned final ship-ready plans. A non-positive population tick no longer wipes a populated world, and the fleet deployed, crew staffed and messages empty inspector states are now declared in their machine registries with connecting transitions (ADR-526). Two failing-first tests failed before and pass after; full suite 2716 tests green. The REST batch, modal traps, log retention, medal progress, boarding odds, epithet, equipment cache and pilot-XP canary pin stay in the triage report.
+
+### One-hundred-and-twenty-first pass - wave twenty-two quantum key reward
+
+Ten design agents returned final ship-ready plans and a gapscan found that three message branches advertise quantum keys that were written into an unread float. Resolving such a branch now increments a persisted quantum_keys stat, with a behavioural test replacing the presence-only assertion (ADR-527). Full suite 2717 tests green; the 180-step pin, six-seed 62/62 campaign and v4 canary golden are unchanged. The REST batch, modal traps, log retention, medal progress, boarding odds, epithet, equipment cache and pilot-XP canary pin stay in the triage report.

@@ -4597,3 +4597,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: A populated world was reported as wiped out on a non-positive tick and the fleet deployed crew staffed and messages empty inspector states were undeclared in the registry
 - **Decision**: Split the population guard so non-positive ticks are a no-op returning the persisted population, and extend the messages fleet and crew machine vocabularies with their observed states and connecting transitions
 - **Consequences**: Two failing-first tests failed before and pass after; all state-machine and galaxy tests pass, full suite 2716 tests green, and the 180-step 58 families 59 successes 10 refusals pin plus six-seed 62 in 62 campaign remain untouched
+
+### ADR-527: Wave twenty-two records the advertised quantum key reward
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: Three message tree branches promise quantum keys but the outcome was written into a float in message_bonuses that no reader consumes, and a test only checked that the outcome key existed
+- **Decision**: Increment a persisted quantum_keys stat when a resolved choice carries a quantum_key outcome and pin the observable state change with a behavioural test
+- **Consequences**: A failing-first test failed before and passes after; all messaging tests pass, the full suite is green at 2717 tests, the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden remain unchanged

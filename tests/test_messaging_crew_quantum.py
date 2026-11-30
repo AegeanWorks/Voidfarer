@@ -36,6 +36,15 @@ class MessageTreeTest(unittest.TestCase):
     def setUp(self):
         self.engine = SimulationEngine(seed=42)
 
+    def test_quantum_key_reward_is_recorded_not_discarded(self):
+        root = next(
+            m for m in self.engine.state.messages
+            if m.tree_id == "precursor_signal" and not m.resolved_choice
+        )
+        ok, _ = self.engine.resolve_message_choice(root.id, "decode")
+        self.assertTrue(ok)
+        self.assertEqual(int(self.engine.state.stats.get("quantum_keys", 0)), 1)
+
     def test_tree_root_is_seeded_and_has_branches(self):
         roots = [m for m in self.engine.state.messages if m.tree_id == "precursor_signal"]
         self.assertTrue(roots)

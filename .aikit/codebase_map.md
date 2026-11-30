@@ -9,8 +9,8 @@
 - **Total Python Modules**: `311`
 - **Total Classes**: `732`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3809`
-- **Total Source Lines**: `81398`
+- **Total Class Methods**: `3810`
+- **Total Source Lines**: `81416`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -3823,13 +3823,14 @@
 ### [`tests/test_messaging_crew_quantum.py`](tests/test_messaging_crew_quantum.py)
 > *Regression tests for message trees, crew, portraits, weapons, quantum tech, and megastructures.*
 
-**Size**: `315` lines
+**Size**: `324` lines
 
 **Classes:**
 - `class QuantumCompactNegotiationTest`
   - Method `.test_negotiating_pays_more_research_than_accepting()`
 - `class MessageTreeTest`
   - Method `.setUp()`
+  - Method `.test_quantum_key_reward_is_recorded_not_discarded()`
   - Method `.test_tree_root_is_seeded_and_has_branches()`
   - Method `.test_decode_branch_grants_research_and_follow_up()`
   - Method `.test_sell_branch_grants_credits()`
@@ -7075,7 +7076,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11669` lines
+**Size**: `11678` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

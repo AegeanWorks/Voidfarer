@@ -1,23 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795996558.13402,
-    "completed_head": "f4a0bf88ef4e1fffd708474d7323ec87cb56c611",
-    "completed_tree": "b83a908e2a0bed7de3c463554e8dbdd4f21cbccb",
+    "active_phase": 4,
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "Honest no-op and complete state contract",
-      "mitigation": "Two failing-first tests, full suite and all gates",
-      "risks": "contract: public helper and registry; dependency: none; concurrency: none; state: none",
-      "why": "A populated world could be reported wiped and inspector states were undeclared"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1796003691.80475,
+    "last_phase": "phase 4",
+    "lease_until": 1796004696.35415,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave21-latent-fixes",
-    "updated_at": 1795996491.80475,
+    "status": "in_progress",
+    "task_id": "wave22-quantum-reward",
+    "updated_at": 1795997496.35415,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -26,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Golden guards shipped, 2705 tests green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave15-golden-discipline",
-      "timestamp": 1795990491.7152,
-      "timestamp_str": "2026-11-30 01:14:51",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave15-golden-discipline' completed successfully.",
-      "head": "a317973d9141de8ae03df3dec8911a4d1efac307",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave15-golden-discipline",
-      "timestamp": 1795990516.06721,
-      "timestamp_str": "2026-11-30 01:15:16"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: replace the literal XP guard with a behavioural postcondition",
@@ -414,6 +370,48 @@
       "task_id": "wave21-latent-fixes",
       "timestamp": 1795996558.13402,
       "timestamp_str": "2026-11-30 02:55:58"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: record the advertised quantum key reward",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The advertised reward survives the choice and is observable",
+        "mitigation": "Failing-first behavioural test, full suite and all gates",
+        "risks": "contract: message resolution state; dependency: none; concurrency: none; state: additive stat key",
+        "why": "Message branches promised quantum keys that were written to an unread float"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "ffbd3397daa448aa66b3b9e30795e5b353cbef5b6bd034103c9ef00c22ca0c5b",
+      "status": "in_progress",
+      "task_id": "wave22-quantum-reward",
+      "timestamp": 1795997496.03879,
+      "timestamp_str": "2026-11-30 03:11:36",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Quantum reward shipped, 2717 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave22-quantum-reward",
+      "timestamp": 1795997496.35415,
+      "timestamp_str": "2026-11-30 03:11:36",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
