@@ -1483,3 +1483,7 @@ Ten design agents returned final ship-ready plans and audits found the v9 canary
 ### One-hundred-and-thirty-fifth pass - wave thirty-three step pin and fabrication default
 
 Ten design agents returned final ship-ready plans and audits found the v10 canary omitted executed steps while REST fabrication passed an empty blueprint where CLI used patch_kit. Steps are hashed under v11 and the blueprint defaults to patch_kit (ADR-541). Two failing-first tests failed before and pass after; suite green across 245 modules, all pinned baselines unchanged, and the v11 golden matches seeds 1 and 42.
+
+### One-hundred-and-thirty-sixth pass - wave thirty-four commander pin
+
+Ten design agents returned final ship-ready plans and a verification audit found the v11 canary missed commander level and skill points, the exact ADR-512 failure class. Both are now hashed under v12 with a reviewed golden re-pin (ADR-542). A failing-first digest test failed before and passes after; suite green across 245 modules, all pinned baselines unchanged, and the v12 golden matches seeds 1 and 42.

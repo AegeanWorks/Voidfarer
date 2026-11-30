@@ -4702,3 +4702,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v10 canary did not hash executed steps and engineering_action passed an empty blueprint on REST fabrication while CLI used patch_kit
 - **Decision**: Hash steps in the canary under v11 with a reviewed golden re-pin and default an absent blueprint to patch_kit in engineering_action
 - **Consequences**: Two failing-first tests failed before and pass after; the blueprint fix is a strict no-op for explicit blueprints so the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign stay green, and the v11 golden matches seeds 1 and 42
+
+### ADR-542: Wave thirty-four pins commander level and skill points
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v11 canary hashed commander XP but not level or skill points so a direct skill point grant that leaves XP untouched was invisible
+- **Decision**: Emit commander level and skill points from play_seed hash them in the fingerprint under v12 and re-pin the golden with the reviewed force flow
+- **Consequences**: A failing-first digest test failed before and passes after; the v12 golden matches seeds 1 and 42, the suite is green across 245 modules, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are unchanged

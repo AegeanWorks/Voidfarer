@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796024980.25996,
-    "completed_head": "8310c1c6c5d603ea9e8e90ffa32862d7b3eb4a78",
-    "completed_tree": "34c8b7be9758a461fd668e84f4e52c33f186575d",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796032143.63929,
+    "lease_until": 1796034109.99981,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave33-step-fabrication",
-    "updated_at": 1796024943.63929,
+    "status": "in_progress",
+    "task_id": "wave34-commander-pin",
+    "updated_at": 1796026909.99981,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Progression pin shipped, suite green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave27-progression-pin",
-      "timestamp": 1796017596.44474,
-      "timestamp_str": "2026-11-30 08:46:36",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave27-progression-pin' completed successfully.",
-      "head": "39eb4ddc161539457e0d22286669d52420db278b",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave27-progression-pin",
-      "timestamp": 1796017620.95731,
-      "timestamp_str": "2026-11-30 08:47:00"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: fix customs seed identity and pin specializations",
@@ -408,6 +370,48 @@
       "task_id": "wave33-step-fabrication",
       "timestamp": 1796024980.25996,
       "timestamp_str": "2026-11-30 10:49:40"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: pin commander level and skill points",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The exact ADR-512 failure class now fails the fast canary",
+        "mitigation": "Failing-first digest test and reviewed v12 golden and full suite and all gates",
+        "risks": "contract: golden schema; dependency: none; concurrency: none; state: none",
+        "why": "A direct skill point grant leaving XP untouched was invisible to the v11 canary"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "d99da8119a03ff37b61c7bce24d89f566843a151a995d4e2980dad82a8cdd07b",
+      "status": "in_progress",
+      "task_id": "wave34-commander-pin",
+      "timestamp": 1796026909.57562,
+      "timestamp_str": "2026-11-30 11:21:49",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Commander pin shipped, 245 modules green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave34-commander-pin",
+      "timestamp": 1796026909.99981,
+      "timestamp_str": "2026-11-30 11:21:49",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
