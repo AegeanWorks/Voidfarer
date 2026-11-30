@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796018489.62992,
+    "completed_head": "e58fffa3e4df07a0c18eb778a638462c4db0a373",
+    "completed_tree": "45f5caefb5451ad39d5176628d50889605636a46",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796025656.84403,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave28-identity-pins",
     "updated_at": 1796018456.84403,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: retain war news and cover quantum key branches",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Galactic news survives routine chatter and all advertised key rewards are pinned",
-        "mitigation": "Two failing-first tests, full suite and all gates",
-        "risks": "contract: log notable prefixes and test coverage; dependency: none; concurrency: none; state: none",
-        "why": "War news was evicted and two quantum key branches had no behavioural test"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "88ef91fd26fcbb7042dac875d15e3adbd98398e2689e7a5e92321b6e5e2fb8fc",
-      "status": "in_progress",
-      "task_id": "wave23-news-quantum",
-      "timestamp": 1796014307.42664,
-      "timestamp_str": "2026-11-30 07:51:47",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave28-identity-pins' completed successfully.",
+      "head": "e58fffa3e4df07a0c18eb778a638462c4db0a373",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave28-identity-pins",
+      "timestamp": 1796018489.62992,
+      "timestamp_str": "2026-11-30 09:01:29"
     }
   ],
   "version": 1
