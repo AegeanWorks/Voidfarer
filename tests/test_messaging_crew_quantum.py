@@ -45,6 +45,34 @@ class MessageTreeTest(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(int(self.engine.state.stats.get("quantum_keys", 0)), 1)
 
+    def test_quantum_key_branches_persist_their_advertised_counts(self):
+        # Precursor decode pays +1; quantum accept pays +1; drive branch pays +2.
+        for tree_id, node_id, choice_id, expected in (
+            ("precursor_signal", "root", "decode", 1),
+            ("quantum_offer", "root", "accept", 1),
+            ("quantum_offer", "accepted", "drive_branch", 2),
+        ):
+            with self.subTest(choice=choice_id):
+                from voidfarer.messaging import follow_up_message, tree_root_message
+
+                engine = SimulationEngine(seed=42)
+                if node_id == TREE_MAP[tree_id].root:
+                    message = tree_root_message(tree_id, 0)
+                else:
+                    message = follow_up_message(tree_id, node_id, 0, "synthetic")
+                engine.state = engine._clone_state(messages=(message,))
+                before = int(engine.state.stats.get("quantum_keys", 0))
+                ok, _ = engine.resolve_message_choice(message.id, choice_id)
+                self.assertTrue(ok)
+                self.assertEqual(
+                    int(engine.state.stats.get("quantum_keys", 0)) - before, expected
+                )
+                # The stat survives a save round-trip.
+                saved = engine.state.to_dict()
+                self.assertEqual(
+                    int(saved.get("stats", {}).get("quantum_keys", 0)), before + expected
+                )
+
     def test_tree_root_is_seeded_and_has_branches(self):
         roots = [m for m in self.engine.state.messages if m.tree_id == "precursor_signal"]
         self.assertTrue(roots)

@@ -1431,3 +1431,7 @@ Ten design agents returned final ship-ready plans and a gapscan found that three
 ### One-hundred-and-twenty-second pass - wave twenty-two state follow-up
 
 The wave twenty-two audit found that wave twenty one left two deploy edges from the idle fleet state and stale state rows in the canonical doc. The vector edge is now deploy_vector, new tests pin transition determinism and the zero-tick engine boundary, and the docs rows are synced (ADR-528). Full suite 2719 tests green; all pins unchanged.
+
+### One-hundred-and-twenty-third pass - wave twenty-three war news and quantum coverage
+
+Ten design agents returned final ship-ready plans. WAR ATTRITION and WAR ENDED are now notable so trim_log keeps them, and the quantum key reward is covered across decode, accept and drive_branch with save round-trip persistence (ADR-529). Two failing-first tests failed before and pass after; the suite is green across 241 modules. The REST batch, modal traps, medal progress, boarding odds, epithet, equipment cache, pilot-XP pin and reactor surge batch stay in the triage report.

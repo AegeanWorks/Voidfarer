@@ -4611,3 +4611,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The wave twenty-one vocabulary extension introduced a second deploy edge from idle and left the canonical state document showing old vocabularies
 - **Decision**: Rename the vector edge to deploy_vector so each event has one target per source state, add tests for transition determinism and the zero-tick engine boundary, and sync the messages fleet and crew state rows in the docs
 - **Consequences**: Two failing-first tests failed before and pass after; full suite 2719 tests green, 180-step pin 58 families 59 successes 10 refusals, six-seed 62 in 62 and v4 canary golden unchanged
+
+### ADR-529: Wave twenty-three records war news and pins quantum key branches
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: WAR ATTRITION and WAR ENDED were emitted but not marked notable so trim_log evicted them, and only one of three quantum key branches had a behavioural test
+- **Decision**: Add the two war prefixes to NOTABLE_PREFIXES and extend the quantum key test to cover decode accept and drive_branch with save round-trip persistence
+- **Consequences**: Both failing-first tests failed before and pass after; all logbook and messaging tests pass, the suite is green across 241 modules, the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden are unchanged

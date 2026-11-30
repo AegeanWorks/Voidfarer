@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `734`
+- **Total Classes**: `735`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3812`
-- **Total Source Lines**: `81445`
+- **Total Class Methods**: `3814`
+- **Total Source Lines**: `81481`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -3556,13 +3556,15 @@
 ### [`tests/test_logbook.py`](tests/test_logbook.py)
 > *Flight-log windowing: galactic news must outlive routine AI-trade chatter.*
 
-**Size**: `150` lines
+**Size**: `156` lines
 
 **Classes:**
 - `class SummarizeTradesTest`
   - Method `.test_two_captain_lines_become_one_summary()`
   - Method `.test_summary_keeps_the_position_of_the_first_trade_line()`
   - Method `.test_lines_that_are_not_trades_pass_through()`
+- `class WarNewsPrefixTest`
+  - Method `.test_war_attrition_and_war_ended_are_notable()`
 - `class NotableNewsTest`
   - Method `.test_war_news_is_notable()`
   - Method `.test_routine_chatter_is_not_notable()`
@@ -3823,7 +3825,7 @@
 ### [`tests/test_messaging_crew_quantum.py`](tests/test_messaging_crew_quantum.py)
 > *Regression tests for message trees, crew, portraits, weapons, quantum tech, and megastructures.*
 
-**Size**: `324` lines
+**Size**: `352` lines
 
 **Classes:**
 - `class QuantumCompactNegotiationTest`
@@ -3831,6 +3833,7 @@
 - `class MessageTreeTest`
   - Method `.setUp()`
   - Method `.test_quantum_key_reward_is_recorded_not_discarded()`
+  - Method `.test_quantum_key_branches_persist_their_advertised_counts()`
   - Method `.test_tree_root_is_seeded_and_has_branches()`
   - Method `.test_decode_branch_grants_research_and_follow_up()`
   - Method `.test_sell_branch_grants_credits()`
@@ -7613,7 +7616,7 @@
 ### [`voidfarer/logbook.py`](voidfarer/logbook.py)
 > *Flight-log windowing: notable galactic news must outlive routine chatter.*
 
-**Size**: `97` lines
+**Size**: `99` lines
 
 **Functions:**
 - `def is_notable(line)` - *True when a log line carries galactic news rather than ambient chatter.*

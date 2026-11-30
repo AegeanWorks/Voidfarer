@@ -42,6 +42,12 @@ class SummarizeTradesTest(unittest.TestCase):
         self.assertEqual(summarize_trades([WAR]), [WAR])
 
 
+class WarNewsPrefixTest(unittest.TestCase):
+    def test_war_attrition_and_war_ended_are_notable(self):
+        self.assertTrue(is_notable("WAR ATTRITION: the frontier burns"))
+        self.assertTrue(is_notable("WAR ENDED: a treaty is signed"))
+
+
 class NotableNewsTest(unittest.TestCase):
     def test_war_news_is_notable(self):
         for line in (WAR, PEACE, DECLARED, ELIMINATED):
