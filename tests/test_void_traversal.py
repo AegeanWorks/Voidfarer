@@ -34,6 +34,27 @@ class TestVoidLanes(unittest.TestCase):
         self.assertEqual(generate_void_lanes(systems, 42), generate_void_lanes(systems, 42))
         self.assertNotEqual(generate_void_lanes(systems, 42), generate_void_lanes(systems, 7))
 
+    def test_four_or_more_anchors_are_fully_meshed(self):
+        from dataclasses import replace
+
+        from voidfarer.navigation import generate_void_lanes
+
+        seed_systems = self.engine.state.systems
+        base = next(system for system in seed_systems.values()
+                    if any(body.body_type == "black_hole" for body in system.bodies))
+        systems = {}
+        for name in ("a", "b", "c", "d"):
+            bodies = tuple(
+                replace(body, id=f"{name}_{body.id}") if body.body_type == "black_hole" else body
+                for body in base.bodies
+            )
+            systems[name] = replace(base, id=name, bodies=bodies)
+        lanes = generate_void_lanes(systems, 42)
+        for first in ("a", "b", "c", "d"):
+            for second in ("a", "b", "c", "d"):
+                if first != second:
+                    self.assertIn(second, lanes[first], f"missing lane {first} to {second}")
+
     def test_anchor_mesh_connectivity(self):
         lanes = generate_void_lanes(self.engine.state.systems, 42)
         self.assertIn("golconda", lanes["cygnus_x1"])

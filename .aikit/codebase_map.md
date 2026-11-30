@@ -9,8 +9,8 @@
 - **Total Python Modules**: `311`
 - **Total Classes**: `738`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3817`
-- **Total Source Lines**: `81533`
+- **Total Class Methods**: `3818`
+- **Total Source Lines**: `81553`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -6067,13 +6067,14 @@
 ### [`tests/test_void_traversal.py`](tests/test_void_traversal.py)
 > *Unit and integration tests for the Hollow Between void traversal mechanics.*
 
-**Size**: `474` lines
+**Size**: `495` lines
 
 **Classes:**
 - `class TestVoidLanes`
   - Method `.setUp()`
   - Method `.test_anchors_are_black_hole_systems()`
   - Method `.test_lane_determinism_per_seed()`
+  - Method `.test_four_or_more_anchors_are_fully_meshed()`
   - Method `.test_anchor_mesh_connectivity()`
   - Method `.test_void_route_plan_metrics()`
   - Method `.test_void_shortest_route_symmetry()`
@@ -7912,7 +7913,7 @@
 ### [`voidfarer/navigation.py`](voidfarer/navigation.py)
 > *Navigation routing, jump planning, and black-hole hazard helpers.*
 
-**Size**: `189` lines
+**Size**: `188` lines
 
 **Functions:**
 - `def shortest_route(systems, start_id, target_id)`

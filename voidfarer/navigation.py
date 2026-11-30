@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import random
 from collections import deque
+from itertools import combinations
 from typing import Any
 
 from voidfarer.models import StarSystem
@@ -97,9 +98,7 @@ def generate_void_lanes(systems: dict[str, StarSystem], galaxy_seed: int) -> dic
     """
     anchors = void_anchor_systems(systems)
     lanes: dict[str, set[str]] = {anchor: set() for anchor in anchors}
-    for first, second in zip(anchors, anchors[1:] + anchors[:1]):
-        if first == second:
-            continue
+    for first, second in combinations(anchors, 2):
         lanes[first].add(second)
         lanes[second].add(first)
 

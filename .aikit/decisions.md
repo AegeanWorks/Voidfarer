@@ -4639,3 +4639,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: ADR-531 permits over-capacity decay but chaos fuzz still flagged that transient state as a violation, so correct behaviour could fail the fuzz gate
 - **Decision**: Remove the obsolete population_over_capacity violation branch and add a failing-first test that an over-capacity world is not reported
 - **Consequences**: The new test failed before and passes after; all chaos fuzz tests pass, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden are unchanged
+
+### ADR-533: Wave twenty-six fully meshes void lane anchors
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: generate_void_lanes built a ring from zip anchors so non-adjacent black-hole systems needed a multi-hop detour contradicting its docstring
+- **Decision**: Replace the ring loop with itertools.combinations over all anchor pairs a byte-identical no-op at the two benchmark anchors
+- **Consequences**: A synthetic four-anchor failing-first test failed before and passes after; all void traversal tests pass, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden are unchanged
