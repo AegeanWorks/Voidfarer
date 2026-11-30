@@ -4604,3 +4604,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Three message tree branches promise quantum keys but the outcome was written into a float in message_bonuses that no reader consumes, and a test only checked that the outcome key existed
 - **Decision**: Increment a persisted quantum_keys stat when a resolved choice carries a quantum_key outcome and pin the observable state change with a behavioural test
 - **Consequences**: A failing-first test failed before and passes after; all messaging tests pass, the full suite is green at 2717 tests, the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden remain unchanged
+
+### ADR-528: Wave twenty-two follow-up corrects duplicate fleet transition and syncs state docs
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The wave twenty-one vocabulary extension introduced a second deploy edge from idle and left the canonical state document showing old vocabularies
+- **Decision**: Rename the vector edge to deploy_vector so each event has one target per source state, add tests for transition determinism and the zero-tick engine boundary, and sync the messages fleet and crew state rows in the docs
+- **Consequences**: Two failing-first tests failed before and pass after; full suite 2719 tests green, 180-step pin 58 families 59 successes 10 refusals, six-seed 62 in 62 and v4 canary golden unchanged

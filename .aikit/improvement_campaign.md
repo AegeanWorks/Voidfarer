@@ -1427,3 +1427,7 @@ Ten design agents returned final ship-ready plans. A non-positive population tic
 ### One-hundred-and-twenty-first pass - wave twenty-two quantum key reward
 
 Ten design agents returned final ship-ready plans and a gapscan found that three message branches advertise quantum keys that were written into an unread float. Resolving such a branch now increments a persisted quantum_keys stat, with a behavioural test replacing the presence-only assertion (ADR-527). Full suite 2717 tests green; the 180-step pin, six-seed 62/62 campaign and v4 canary golden are unchanged. The REST batch, modal traps, log retention, medal progress, boarding odds, epithet, equipment cache and pilot-XP canary pin stay in the triage report.
+
+### One-hundred-and-twenty-second pass - wave twenty-two state follow-up
+
+The wave twenty-two audit found that wave twenty one left two deploy edges from the idle fleet state and stale state rows in the canonical doc. The vector edge is now deploy_vector, new tests pin transition determinism and the zero-tick engine boundary, and the docs rows are synced (ADR-528). Full suite 2719 tests green; all pins unchanged.

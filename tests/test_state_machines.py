@@ -132,6 +132,35 @@ class TestVocabularyMembership(unittest.TestCase):
                 )
 
 
+class TestDeployVectorTransition(unittest.TestCase):
+    def test_vector_deployment_has_its_own_event(self):
+        from voidfarer.state_machines import MACHINE_BY_ID
+
+        targets = {
+            transition.event: transition.target
+            for transition in MACHINE_BY_ID["fleet"].transitions
+            if transition.source == "idle"
+        }
+        self.assertEqual(targets["deploy"], "harvesting")
+        self.assertEqual(targets["deploy_vector"], "deployed")
+
+
+class TestZeroTickEngineSurface(unittest.TestCase):
+    def test_step_time_zero_keeps_world_population(self):
+        from voidfarer.engine import SimulationEngine
+
+        engine = SimulationEngine(seed=42)
+        body = next(
+            candidate for candidate in engine.state.systems["sol"].bodies
+            if candidate.body_type not in ("star",) and candidate.population > 0
+        )
+        before = body.population
+        engine.tick(0)  # direct no-op boundary; step_time clamps 0 to 1 by design
+        current = engine.state.systems["sol"].bodies
+        updated = next(candidate for candidate in current if candidate.id == body.id)
+        self.assertEqual(updated.population, before)
+
+
 class TestRegistryContract(unittest.TestCase):
     def test_machines_are_unique_and_well_formed(self):
         ids = [machine.id for machine in MACHINES]

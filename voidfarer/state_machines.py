@@ -430,7 +430,7 @@ MACHINES: tuple[Machine, ...] = (
             Transition("collect", "harvesting", "idle", effect="cargo/credits harvested"),
             Transition("damage", "escorting", "destroyed", guard="hull <= 0"),
             Transition("refit", "harvesting", "harvesting", effect="integrity/level"),
-            Transition("deploy", "idle", "deployed", effect="vector waypoint assumed"),
+            Transition("deploy_vector", "idle", "deployed", effect="vector waypoint assumed"),
             Transition("recall", "deployed", "idle", effect="anchor released"),
         ),
         evidence=("voidfarer/models.py:311", "voidfarer/models.py:1456",

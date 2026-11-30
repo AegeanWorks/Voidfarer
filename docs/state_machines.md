@@ -40,9 +40,9 @@ owner field is often the state (for example, `active_combat` being set means "en
 | 15 | `away` | `ship.away_missions` | idle, outbound | — | models.py:1785, engine.py:4318 |
 | 16 | `outpost` | `GameState.outposts` | operational, damaged, ruined | — | models.py:1408, engine.py:3310 |
 | 17 | `reactor` | `ship.reactor` | nominal, overheated, critical, breached | — | models.py:1280, reactor.py:49 |
-| 18 | `messages` | `GameState.messages` | unread, read, resolved | — | models.py:439, engine.py:4509 |
-| 19 | `fleet` | drones/escorts | harvesting, patrolling, idle, escorting, destroyed | — | models.py:311, models.py:1456 |
-| 20 | `crew` | `ship.crew` | active, injured, away, assigned | — | models.py:1647, crew.py:263 |
+| 18 | `messages` | `GameState.messages` | unread, read, resolved, empty | - | models.py:439, engine.py:4509 |
+| 19 | `fleet` | drones/escorts | harvesting, patrolling, idle, escorting, destroyed, deployed | - | models.py:311, models.py:1456 |
+| 20 | `crew` | `ship.crew` | active, injured, away, assigned, idle, staffed | - | models.py:1647, crew.py:263 |
 | 21 | `save` | `StorageManager` | clean, backup_recovered, corrupt_quarantined, missing | — | storage.py:80-119 |
 | 22 | `automation` | trade/quantum automation | off, armed, cooldown | — | models.py:1727, models.py:1757 |
 | 23 | `diplomacy` | `wars` + pacts | peace, war, ended | — | models.py:1549, engine.py:7968 |
