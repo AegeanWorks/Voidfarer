@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796032992.14982,
+    "completed_head": "956d6f5043a11f7d7dd2420d652afad0f1ce7fce",
+    "completed_tree": "e73ea563e02c0cbefd92d4c00d6653df85369f78",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796040168.0498,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave36-secrets-pragmas",
     "updated_at": 1796032968.0498,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: pin specialization order in the canary",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The canary now covers pilot specialization sequence",
-        "mitigation": "Failing-first digest test and reviewed v9 golden and full suite and all gates",
-        "risks": "contract: golden schema; dependency: none; concurrency: none; state: none",
-        "why": "Sorted specializations hid a persisted-order reorder"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c51b5d188dfba5b113a128da76c449564594a0453ef89af96813df692d2356af",
-      "status": "in_progress",
-      "task_id": "wave31-specialization-order",
-      "timestamp": 1796020874.9721,
-      "timestamp_str": "2026-11-30 09:41:14",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave36-secrets-pragmas' completed successfully.",
+      "head": "956d6f5043a11f7d7dd2420d652afad0f1ce7fce",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave36-secrets-pragmas",
+      "timestamp": 1796032992.14982,
+      "timestamp_str": "2026-11-30 13:03:12"
     }
   ],
   "version": 1
