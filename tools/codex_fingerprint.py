@@ -25,7 +25,7 @@ from tools.codex_sweep import play_seed  # noqa: E402
 FAST_PAIR = (1, 42)
 STEPS = 600
 GOLDEN = Path(__file__).resolve().parent / "codex_fingerprint_golden.json"
-ALGO = "sha256|voidfarer-codex-canary-v6"
+ALGO = "sha256|voidfarer-codex-canary-v7"
 
 
 def fingerprint(row: dict[str, Any]) -> str:
@@ -45,6 +45,7 @@ def fingerprint(row: dict[str, Any]) -> str:
         "pilot_xp": int(row.get("pilot_xp") or 0),
         "pilot_level": int(row.get("pilot_level") or 0),
         "pilot_talent_points": int(row.get("pilot_talent_points") or 0),
+        "pilot_specializations": sorted(str(spec) for spec in (row.get("pilot_specializations") or [])),
     }
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -67,6 +68,7 @@ def measure(static_dir: Path) -> dict[str, Any]:
             "pilot_xp": int(row.get("pilot_xp") or 0),
             "pilot_level": int(row.get("pilot_level") or 0),
             "pilot_talent_points": int(row.get("pilot_talent_points") or 0),
+            "pilot_specializations": row.get("pilot_specializations") or [],
         }
     return {
         "schema": 1,

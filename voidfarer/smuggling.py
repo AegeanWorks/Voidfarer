@@ -122,7 +122,7 @@ def generate_customs_encounter(
     seed: int = 0,
 ) -> CustomsEncounter:
     """Generate a deterministic customs inspection encounter."""
-    rng = random.Random(seed if seed != 0 else 42)
+    rng = random.Random(int(seed))
     contraband = get_contraband_in_cargo(cargo)
 
     vessel_pool = PATROL_VESSELS.get(system.faction, PATROL_VESSELS["default"])

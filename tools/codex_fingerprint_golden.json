@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v6",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v7",
   "seeds": [
     1,
     42
@@ -9,7 +9,7 @@
   "steps": 600,
   "results": {
     "1": {
-      "fingerprint": "813b94e8f89cc88fb47cfbed270a85e638c3ad331eff8567e6d65c3a793f18e9",
+      "fingerprint": "58754a06f0e83064a099b1d6ad5233af70fc2f9ac350be825e110fcfa34c8105",
       "completed": 49,
       "total": 62,
       "open": [
@@ -790,10 +790,13 @@
       "commander_xp": 6,
       "pilot_xp": 498,
       "pilot_level": 6,
-      "pilot_talent_points": 4
+      "pilot_talent_points": 4,
+      "pilot_specializations": [
+        "void_cartographer"
+      ]
     },
     "42": {
-      "fingerprint": "d5cde80218fd55977e56f6adad9505123b59de489ce2911ce3c5f3c8584c44e9",
+      "fingerprint": "1b29d5982afe8e504e784f5288b554b11a57cf8701d512fdcd93c838c7b8faa4",
       "completed": 46,
       "total": 62,
       "open": [
@@ -1607,7 +1610,10 @@
       "commander_xp": 326,
       "pilot_xp": 3227,
       "pilot_level": 7,
-      "pilot_talent_points": 5
+      "pilot_talent_points": 5,
+      "pilot_specializations": [
+        "void_cartographer"
+      ]
     }
   }
 }

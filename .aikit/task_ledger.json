@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796017620.95731,
-    "completed_head": "39eb4ddc161539457e0d22286669d52420db278b",
-    "completed_tree": "630846d36f6838be658098eb0c1379f99eb341e6",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796024796.44474,
+    "lease_until": 1796025656.84403,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave27-progression-pin",
-    "updated_at": 1796017596.44474,
+    "status": "in_progress",
+    "task_id": "wave28-identity-pins",
+    "updated_at": 1796018456.84403,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Follow-up shipped, 2719 tests green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave22-state-followup",
-      "timestamp": 1796013190.80884,
-      "timestamp_str": "2026-11-30 07:33:10",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave22-state-followup' completed successfully.",
-      "head": "2877a71fa25325093d9634beba5899734c402241",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave22-state-followup",
-      "timestamp": 1796013215.97846,
-      "timestamp_str": "2026-11-30 07:33:35"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: retain war news and cover quantum key branches",
@@ -408,6 +370,48 @@
       "task_id": "wave27-progression-pin",
       "timestamp": 1796017620.95731,
       "timestamp_str": "2026-11-30 08:47:00"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: fix customs seed identity and pin specializations",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Per-save determinism and full pilot identity in the canary",
+        "mitigation": "Two failing-first tests, reviewed v7 golden re-pin, full suite and all gates",
+        "risks": "contract: encounter seed and golden schema; dependency: none; concurrency: none; state: none",
+        "why": "Seed zero was aliased to forty two and specializations could drift invisibly"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "932ed41431fda9ffa60fdf243d94d937b306b63a25d77e74f5aa84d5c1d107ed",
+      "status": "in_progress",
+      "task_id": "wave28-identity-pins",
+      "timestamp": 1796018456.59498,
+      "timestamp_str": "2026-11-30 09:00:56",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Identity fixes shipped, 242 modules green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave28-identity-pins",
+      "timestamp": 1796018456.84403,
+      "timestamp_str": "2026-11-30 09:00:56",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

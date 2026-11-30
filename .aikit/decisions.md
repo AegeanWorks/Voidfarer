@@ -4660,3 +4660,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v5 canary hashed raw pilot XP but not pilot level or talent points, so a promotion or talent regression could drift invisibly
 - **Decision**: Emit pilot_level and pilot_talent_points from play_seed, hash them unconditionally in the fingerprint and bump the algorithm to v6 with a single reviewed --force golden re-pin
 - **Consequences**: A failing-first digest test failed before and passes after; the v6 golden matches seeds 1 and 42, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are unchanged
+
+### ADR-536: Wave twenty-eight fixes customs seed identity and pins specializations
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: generate_customs_encounter aliased seed zero to forty two so two distinct saves produced identical patrols, and the v6 canary did not hash pilot specializations that are behaviour affecting
+- **Decision**: Use the real integer seed in generate_customs_encounter with a failing-first identity test, and emit and hash pilot specializations in the canary under v7 with a single reviewed golden re-pin
+- **Consequences**: Both failing-first tests failed before and pass after; the engine always passes positive seeds so the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are bit-identical, and the v7 golden matches seeds 1 and 42

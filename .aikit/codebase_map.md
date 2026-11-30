@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `311`
-- **Total Classes**: `738`
+- **Total Python Modules**: `312`
+- **Total Classes**: `739`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3820`
-- **Total Source Lines**: `81585`
+- **Total Class Methods**: `3824`
+- **Total Source Lines**: `81629`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`311` module(s))
+- **Indexed**: python (`312` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1756,11 +1756,12 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `171` lines
+**Size**: `183` lines
 
 **Classes:**
 - `class CodexIdentityTest`
   - Method `.test_completed_entry_reward_is_part_of_the_identity()`
+  - Method `.test_pilot_specializations_are_part_of_the_canary_identity()`
   - Method `.test_pilot_progression_is_part_of_the_canary_identity()`
   - Method `.test_pilot_xp_is_part_of_the_canary_identity()`
   - Method `.test_claim_order_is_part_of_the_canary_identity()`
@@ -2106,6 +2107,19 @@
 
 **Functions:**
 - `def _engine(cargo)`
+
+---
+
+### [`tests/test_customs_seed_identity.py`](tests/test_customs_seed_identity.py)
+> *Customs encounters must be deterministic per save seed, not alias seed 0 to 42.*
+
+**Size**: `29` lines
+
+**Classes:**
+- `class CustomsSeedIdentityTest`
+  - Method `._fingerprint(seed)`
+  - Method `.test_seed_zero_is_not_aliased_to_seed_42()`
+  - Method `.test_seed_zero_is_stable()`
 
 ---
 
@@ -6446,7 +6460,7 @@
 ### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
 > *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
 
-**Size**: `149` lines
+**Size**: `151` lines
 
 **Functions:**
 - `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*
@@ -6460,7 +6474,7 @@
 ### [`tools/codex_sweep.py`](tools/codex_sweep.py)
 > *Prove the codex claim across galaxy seeds: play each seed headlessly and grade it.*
 
-**Size**: `134` lines
+**Size**: `135` lines
 
 **Functions:**
 - `def play_seed(seed, steps, static_dir)` - *Play one seed against an in-process server and grade its codex.*

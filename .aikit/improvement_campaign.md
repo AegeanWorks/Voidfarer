@@ -1459,3 +1459,7 @@ Ten design agents returned final ship-ready plans and a verification audit found
 ### One-hundred-and-twenty-ninth pass - wave twenty-seven pilot progression pin
 
 Ten design agents returned final ship-ready plans and a verification audit found that the v5 canary hashed raw pilot XP but not pilot level or talent points. play_seed now emits both, the fingerprint hashes them under v6, and the golden was deliberately re-pinned under the reviewed --force flow (ADR-535). A failing-first digest test failed before and passes after; suite green across 241 modules, all pins unchanged.
+
+### One-hundred-and-thirtieth pass - wave twenty-eight seed identity and specialization pin
+
+Ten design agents returned final ship-ready plans. Customs encounters no longer alias seed zero to forty two, and the v7 canary now hashes pilot specializations that are persisted and behaviour affecting (ADR-536). Two failing-first tests failed before and pass after; the suite is green across 242 modules, the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are bit-identical, and the v7 golden matches seeds 1 and 42.
