@@ -108,12 +108,8 @@ def check_invariants(engine: SimulationEngine, findings: Findings, action: str) 
         for body in system.bodies:
             if body.population < 0:
                 findings.violation("negative_population", body.id, action)
-            if 0 < body.population_capacity < body.population:
-                findings.violation(
-                    "population_over_capacity",
-                    f"{body.id} {body.population}/{body.population_capacity}",
-                    action,
-                )
+            # ADR-531: over-capacity worlds decay gradually toward the cap,
+            # so this is a valid transient state, not an invariant breach.
             if not -0.001 <= float(body.devastation) <= 100.001:
                 findings.violation("devastation_range", f"{body.id} {body.devastation}", action)
     for outpost in state.outposts:

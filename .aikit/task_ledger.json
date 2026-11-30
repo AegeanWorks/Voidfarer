@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796015171.29283,
-    "completed_head": "1e3ee5c9313f5fa545d7d8b6b6184fd8a29b7ebe",
-    "completed_tree": "0f2480631b63520ea65c6d38f4c48499f7b134e6",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796022354.97034,
+    "lease_until": 1796023183.8469,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave24-decay-guards",
-    "updated_at": 1796015154.97034,
+    "status": "in_progress",
+    "task_id": "wave25-chaos-alignment",
+    "updated_at": 1796015983.8469,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Claimed-date pin shipped, 2713 tests green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave19-claim-date-pin",
-      "timestamp": 1795994165.75581,
-      "timestamp_str": "2026-11-30 02:16:05",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave19-claim-date-pin' completed successfully.",
-      "head": "7d42f40df0bc28cb8d4c29add99bcdcaa926cec2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave19-claim-date-pin",
-      "timestamp": 1795994213.66861,
-      "timestamp_str": "2026-11-30 02:16:53"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: pin persisted claim order in the canary",
@@ -408,6 +370,48 @@
       "task_id": "wave24-decay-guards",
       "timestamp": 1796015171.29283,
       "timestamp_str": "2026-11-30 08:06:11"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: align chaos fuzz with gradual population decay",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Correct behaviour no longer fails the documented fuzz proof",
+        "mitigation": "Failing-first test, full suite and all gates",
+        "risks": "contract: fuzz invariant and tests; dependency: none; concurrency: none; state: none",
+        "why": "ADR-531 allowed decay but the fuzz gate still flagged it as a violation"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "aa72d58fa00ea6746664964722028acc8c4d969710d28fe75f4b3abdbd38ac05",
+      "status": "in_progress",
+      "task_id": "wave25-chaos-alignment",
+      "timestamp": 1796015982.27472,
+      "timestamp_str": "2026-11-30 08:19:42",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Chaos alignment shipped, suite green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave25-chaos-alignment",
+      "timestamp": 1796015983.8469,
+      "timestamp_str": "2026-11-30 08:19:43",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

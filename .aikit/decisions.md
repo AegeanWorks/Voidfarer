@@ -4632,3 +4632,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: step_population clamped over-capacity worlds to the cap in one tick, discarding the documented emigration decline curve and snapping devastated colonies home
 - **Decision**: Apply the capacity clamp only when the population is at or below capacity, letting over-capacity worlds decay through their computed decline curve
 - **Consequences**: A failing-first test failed before and passes after; all population tests pass, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden remain unchanged
+
+### ADR-532: Wave twenty-five aligns chaos fuzz with gradual population decay
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: ADR-531 permits over-capacity decay but chaos fuzz still flagged that transient state as a violation, so correct behaviour could fail the fuzz gate
+- **Decision**: Remove the obsolete population_over_capacity violation branch and add a failing-first test that an over-capacity world is not reported
+- **Consequences**: The new test failed before and passes after; all chaos fuzz tests pass, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v4 canary golden are unchanged

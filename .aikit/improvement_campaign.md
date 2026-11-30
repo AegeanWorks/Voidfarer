@@ -1443,3 +1443,7 @@ Ten design agents returned final ship-ready plans and a verification audit found
 ### One-hundred-and-twenty-fifth pass - wave twenty-four population decay
 
 Ten design agents returned final ship-ready plans and a gapscan found that step_population clamped over-capacity worlds to the cap in one tick, discarding the emigration curve. The clamp now applies only at or below capacity, so devastated colonies decay gradually (ADR-531). A failing-first test failed before and passes after; suite green across 241 modules, all pins unchanged.
+
+### One-hundred-and-twenty-sixth pass - wave twenty-five chaos invariant alignment
+
+Ten design agents returned final ship-ready plans and a verification audit found that chaos fuzz still flagged ADR-531's gradual over-capacity decay as a violation. The obsolete branch is gone and a failing-first test pins that an over-capacity world is valid while negative population is still caught (ADR-532). Suite green across 241 modules, all pins unchanged.

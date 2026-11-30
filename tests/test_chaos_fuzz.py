@@ -63,6 +63,30 @@ class FuzzActionCatalogTest(unittest.TestCase):
             )
 
 
+class OverCapacityInvariantTest(unittest.TestCase):
+    def test_gradual_decay_is_not_reported_as_a_violation(self):
+        from dataclasses import replace
+
+        from tools.chaos_fuzz import Findings, check_invariants
+
+        engine = SimulationEngine(seed=42)
+        sid, system = next(
+            (sid, system) for sid, system in engine.state.systems.items()
+            if any(candidate.population > 0 for candidate in system.bodies)
+        )
+        body = next(candidate for candidate in system.bodies if candidate.population > 0)
+        over = replace(body, population_capacity=max(1, body.population // 2))
+        engine.state.systems[sid] = replace(
+            system,
+            bodies=tuple(over if item.id == body.id else item for item in system.bodies),
+        )
+        findings = Findings()
+        check_invariants(engine, findings, "probe")
+        self.assertFalse(
+            any(row["kind"] == "population_over_capacity" for row in findings.violations)
+        )
+
+
 class ChaosInvariantTest(unittest.TestCase):
     def test_the_checker_catches_every_rule_class(self):
         findings = Findings()
@@ -79,7 +103,6 @@ class ChaosInvariantTest(unittest.TestCase):
             "heat_over_capacity",
             "core_integrity_bounds",
             "negative_population",
-            "population_over_capacity",
             "devastation_range",
             "outpost_level",
             "negative_depot",
