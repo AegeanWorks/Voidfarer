@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796017112.90868,
-    "completed_head": "585349645675926c69d56a436a2fe6ad13ebc80f",
-    "completed_tree": "d2cbcd73ecdfa1e8444c04164a3d0e002ebe0162",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796024299.3783,
+    "lease_until": 1796024796.44474,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave26-pilotxp-pin",
-    "updated_at": 1796017099.3783,
+    "status": "in_progress",
+    "task_id": "wave27-progression-pin",
+    "updated_at": 1796017596.44474,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Quantum reward shipped, 2717 tests green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave22-quantum-reward",
-      "timestamp": 1795997496.35415,
-      "timestamp_str": "2026-11-30 03:11:36",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave22-quantum-reward' completed successfully.",
-      "head": "419d4240214bf51a2be628859445f2f6554c57ab",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave22-quantum-reward",
-      "timestamp": 1795997521.89414,
-      "timestamp_str": "2026-11-30 03:12:01"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: correct duplicate deploy edge and sync state docs",
@@ -408,6 +370,48 @@
       "task_id": "wave26-pilotxp-pin",
       "timestamp": 1796017112.90868,
       "timestamp_str": "2026-11-30 08:38:32"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: pin pilot progression in the canary",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The canary now covers the full pilot progression identity",
+        "mitigation": "Failing-first digest test, reviewed v6 golden re-pin, full suite and all gates",
+        "risks": "contract: golden schema; dependency: none; concurrency: none; state: none",
+        "why": "Pilot level and talent points could drift without changing the v5 digest"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "befffa620986a88a589fc57e526f019d0ca0cfc5f662290b7192bcaa635780c4",
+      "status": "in_progress",
+      "task_id": "wave27-progression-pin",
+      "timestamp": 1796017594.88052,
+      "timestamp_str": "2026-11-30 08:46:34",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Progression pin shipped, suite green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave27-progression-pin",
+      "timestamp": 1796017596.44474,
+      "timestamp_str": "2026-11-30 08:46:36",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

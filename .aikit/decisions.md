@@ -4653,3 +4653,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v4 canary hashed commander XP but play_seed never emitted pilot mastery XP, so the very track ADR-512 protects could drift invisibly
 - **Decision**: Emit pilot_xp from play_seed, hash it unconditionally in the fingerprint and bump the algorithm to v5 with a single reviewed --force golden re-pin
 - **Consequences**: A failing-first digest test failed before and passes after; the v5 golden matches seeds 1 and 42, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are unchanged
+
+### ADR-535: Wave twenty-seven pins pilot progression in the canary
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v5 canary hashed raw pilot XP but not pilot level or talent points, so a promotion or talent regression could drift invisibly
+- **Decision**: Emit pilot_level and pilot_talent_points from play_seed, hash them unconditionally in the fingerprint and bump the algorithm to v6 with a single reviewed --force golden re-pin
+- **Consequences**: A failing-first digest test failed before and passes after; the v6 golden matches seeds 1 and 42, the suite is green across 241 modules, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are unchanged

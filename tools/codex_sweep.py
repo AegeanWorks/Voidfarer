@@ -78,6 +78,8 @@ def play_seed(seed: int, steps: int, static_dir: Path) -> dict:
         "claimed_ids": [str(entry_id) for entry_id in engine.state.codex.claimed],
         "commander_xp": int(engine.state.character.xp),
         "pilot_xp": int(engine.state.ship.mastery.xp),
+        "pilot_level": int(engine.state.ship.mastery.level),
+        "pilot_talent_points": int(engine.state.ship.mastery.talent_points),
     }
 
 

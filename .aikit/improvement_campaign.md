@@ -1455,3 +1455,7 @@ Ten design agents returned final ship-ready plans and a gapscan found that gener
 ### One-hundred-and-twenty-eighth pass - wave twenty-six pilot XP pin
 
 Ten design agents returned final ship-ready plans and a verification audit found that the v4 canary hashed commander XP but never the pilot mastery XP that ADR-512 protects. play_seed now emits pilot_xp, the fingerprint hashes it under v5, and the golden was deliberately re-pinned under the reviewed --force flow (ADR-534). A failing-first digest test failed before and passes after; suite green across 241 modules, all pins unchanged.
+
+### One-hundred-and-twenty-ninth pass - wave twenty-seven pilot progression pin
+
+Ten design agents returned final ship-ready plans and a verification audit found that the v5 canary hashed raw pilot XP but not pilot level or talent points. play_seed now emits both, the fingerprint hashes them under v6, and the golden was deliberately re-pinned under the reviewed --force flow (ADR-535). A failing-first digest test failed before and passes after; suite green across 241 modules, all pins unchanged.

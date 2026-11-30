@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v5",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v6",
   "seeds": [
     1,
     42
@@ -9,7 +9,7 @@
   "steps": 600,
   "results": {
     "1": {
-      "fingerprint": "337f797387ecaf4306e7747a02adeef7d44de629907f0a2d4d01add0dda1a4a2",
+      "fingerprint": "813b94e8f89cc88fb47cfbed270a85e638c3ad331eff8567e6d65c3a793f18e9",
       "completed": 49,
       "total": 62,
       "open": [
@@ -788,10 +788,12 @@
         "deep_survey"
       ],
       "commander_xp": 6,
-      "pilot_xp": 498
+      "pilot_xp": 498,
+      "pilot_level": 6,
+      "pilot_talent_points": 4
     },
     "42": {
-      "fingerprint": "98f09e2c0df61095080c95ca2848ef4fe01c3d3ac45fe083e105d8a4b703f530",
+      "fingerprint": "d5cde80218fd55977e56f6adad9505123b59de489ce2911ce3c5f3c8584c44e9",
       "completed": 46,
       "total": 62,
       "open": [
@@ -1603,7 +1605,9 @@
         "outpost"
       ],
       "commander_xp": 326,
-      "pilot_xp": 3227
+      "pilot_xp": 3227,
+      "pilot_level": 7,
+      "pilot_talent_points": 5
     }
   }
 }
