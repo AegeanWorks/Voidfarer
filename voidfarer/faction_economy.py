@@ -108,7 +108,7 @@ def compute_faction_economy(
     progress += (
         industrial_output * TECH_PROGRESS_INDUSTRY
         + new_stability * TECH_PROGRESS_ORDER
-    ) * max(1, int(num_ticks))
+    ) * max(0, int(num_ticks))
     while progress >= TECH_PROGRESS_PER_LEVEL and tech < MAX_TECH_LEVEL:
         progress -= TECH_PROGRESS_PER_LEVEL
         tech += 1

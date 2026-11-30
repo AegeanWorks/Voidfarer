@@ -4674,3 +4674,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: step_population applied wartime deaths as a linear multiplier that went negative for large batches and wiped devastated worlds in one tick
 - **Decision**: Compound the per-tick death factor with exponent ticks which is byte-identical at one tick
 - **Consequences**: A failing-first test failed before and passes after; the suite is green across 243 modules, the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v7 canary golden remain unchanged
+
+### ADR-538: Wave thirty fixes zero-tick faction research and pins progression thresholds
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: tick_faction_economies minted one tick of research at num_ticks zero and the v7 canary did not hash next-level thresholds
+- **Decision**: Allow zero ticks in faction research and hash both next-level thresholds in the canary under v8 with a reviewed golden re-pin
+- **Consequences**: Both failing-first tests failed before and pass after; the fix is byte-identical for positive ticks so the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign stay green, and the v8 golden matches seeds 1 and 42

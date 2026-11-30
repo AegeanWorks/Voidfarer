@@ -1467,3 +1467,7 @@ Ten design agents returned final ship-ready plans. Customs encounters no longer 
 ### One-hundred-and-thirty-first pass - wave twenty-nine batched devastation
 
 Ten design agents returned final ship-ready plans and a gapscan found that wartime deaths were applied linearly, so a large batched tick could wipe a devastated world in one step. Deaths now compound per tick, byte-identical at one tick (ADR-537). A failing-first test failed before and passes after; the suite is green across 243 modules, all pins unchanged.
+
+### One-hundred-and-thirty-second pass - wave thirty zero-tick faction research
+
+Ten design agents returned final ship-ready plans and a gapscan found that tick_faction_economies minted research at zero ticks, while the v7 canary missed both next-level thresholds. Both are fixed and pinned under v8 (ADR-538). Two failing-first tests failed before and pass after; the suite is green across 244 modules, the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are byte-identical, and the v8 golden matches seeds 1 and 42.

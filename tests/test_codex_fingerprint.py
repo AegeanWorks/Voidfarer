@@ -22,6 +22,20 @@ class CodexIdentityTest(unittest.TestCase):
             codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted)
         )
 
+    def test_next_level_thresholds_are_part_of_the_canary_identity(self):
+        base = {
+            "seed": 1, "errors": 0, "refusals": 4, "stats": {}, "open": [], "codex": [],
+            "claimed_ids": [], "commander_xp": 0, "pilot_xp": 498,
+            "pilot_level": 4, "pilot_talent_points": 2,
+            "pilot_specializations": [], "commander_next_xp": 500, "pilot_next_xp": 600,
+        }
+        for field, value in (("commander_next_xp", 501), ("pilot_next_xp", 601)):
+            drifted = {**base, field: value}
+            self.assertNotEqual(
+                codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted),
+                f"drift in {field} must change the digest",
+            )
+
     def test_pilot_specializations_are_part_of_the_canary_identity(self):
         base = {
             "seed": 1, "errors": 0, "refusals": 4, "stats": {}, "open": [], "codex": [],

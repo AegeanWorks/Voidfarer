@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `313`
-- **Total Classes**: `740`
+- **Total Python Modules**: `314`
+- **Total Classes**: `741`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3826`
-- **Total Source Lines**: `81652`
+- **Total Class Methods**: `3828`
+- **Total Source Lines**: `81697`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`313` module(s))
+- **Indexed**: python (`314` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1756,11 +1756,12 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `183` lines
+**Size**: `197` lines
 
 **Classes:**
 - `class CodexIdentityTest`
   - Method `.test_completed_entry_reward_is_part_of_the_identity()`
+  - Method `.test_next_level_thresholds_are_part_of_the_canary_identity()`
   - Method `.test_pilot_specializations_are_part_of_the_canary_identity()`
   - Method `.test_pilot_progression_is_part_of_the_canary_identity()`
   - Method `.test_pilot_xp_is_part_of_the_canary_identity()`
@@ -2756,6 +2757,17 @@
 
 **Functions:**
 - `def _pair(link)`
+
+---
+
+### [`tests/test_faction_zero_tick_research.py`](tests/test_faction_zero_tick_research.py)
+> *A zero-tick faction economy update must not mint research progress.*
+
+**Size**: `25` lines
+
+**Classes:**
+- `class FactionZeroTickResearchTest`
+  - Method `.test_zero_ticks_leaves_tech_progress_unchanged()`
 
 ---
 
@@ -6472,7 +6484,7 @@
 ### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
 > *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
 
-**Size**: `151` lines
+**Size**: `155` lines
 
 **Functions:**
 - `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*
@@ -6486,7 +6498,7 @@
 ### [`tools/codex_sweep.py`](tools/codex_sweep.py)
 > *Prove the codex claim across galaxy seeds: play each seed headlessly and grade it.*
 
-**Size**: `135` lines
+**Size**: `137` lines
 
 **Functions:**
 - `def play_seed(seed, steps, static_dir)` - *Play one seed against an in-process server and grade its codex.*

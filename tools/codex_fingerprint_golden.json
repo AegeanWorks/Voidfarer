@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v7",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v8",
   "seeds": [
     1,
     42
@@ -9,7 +9,7 @@
   "steps": 600,
   "results": {
     "1": {
-      "fingerprint": "58754a06f0e83064a099b1d6ad5233af70fc2f9ac350be825e110fcfa34c8105",
+      "fingerprint": "8679e15c54065e96ff730e414206ca5338ca62a4de268f523bf3eec1365c47b7",
       "completed": 49,
       "total": 62,
       "open": [
@@ -793,10 +793,12 @@
       "pilot_talent_points": 4,
       "pilot_specializations": [
         "void_cartographer"
-      ]
+      ],
+      "commander_next_xp": 540,
+      "pilot_next_xp": 3795
     },
     "42": {
-      "fingerprint": "1b29d5982afe8e504e784f5288b554b11a57cf8701d512fdcd93c838c7b8faa4",
+      "fingerprint": "a0edd48719ea5ad8d1a41b8d4a151b098ab8d98f7d8840808ca72e929d0c111e",
       "completed": 46,
       "total": 62,
       "open": [
@@ -1613,7 +1615,9 @@
       "pilot_talent_points": 5,
       "pilot_specializations": [
         "void_cartographer"
-      ]
+      ],
+      "commander_next_xp": 400,
+      "pilot_next_xp": 5692
     }
   }
 }
