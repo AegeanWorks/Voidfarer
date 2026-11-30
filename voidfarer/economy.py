@@ -221,6 +221,9 @@ def tick_global_economy(
         tick_count = 1
     if tick_count <= 0:
         return state, []
+    # Use the validated integer everywhere below; a raw numeric string or float
+    # would crash production math or write a fractional save clock (ADR-543).
+    num_ticks = tick_count
 
     news_logs: list[str] = []
     updated_markets = dict(state.markets)

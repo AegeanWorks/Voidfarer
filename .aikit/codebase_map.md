@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `315`
-- **Total Classes**: `743`
+- **Total Classes**: `744`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3835`
-- **Total Source Lines**: `81823`
+- **Total Class Methods**: `3836`
+- **Total Source Lines**: `81843`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`315` module(s))
@@ -2309,7 +2309,7 @@
 ### [`tests/test_economy.py`](tests/test_economy.py)
 > *Unit tests for the dynamic galactic economy, stockpiles, events, and trade routes.*
 
-**Size**: `292` lines
+**Size**: `309` lines
 
 **Classes:**
 - `class TestInitialEconomy` - *Verify baseline economy generation across the galaxy.*
@@ -2340,6 +2340,8 @@
 - `class CargoVolumeSnapshotTest` - *The state snapshot carries real cargo volume so clients stop guessing (ADR-343).*
   - Method `.test_snapshot_ship_reports_used_and_free_volume()`
   - Method `.test_snapshot_free_volume_never_goes_negative()`
+- `class EconomyTickCoercionTest`
+  - Method `.test_string_tick_count_matches_integer_tick_count()`
 - `class TestGalacticRouteTruth`
   - Method `.test_cli_and_snapshot_expose_a_net_column()`
   - Method `.test_routes_quote_the_net_price_a_sale_pays()`
@@ -7086,7 +7088,7 @@
 ### [`voidfarer/economy.py`](voidfarer/economy.py)
 > *Dynamic Global Economy, supply/demand simulation, economic events, and galactic trade network.*
 
-**Size**: `518` lines
+**Size**: `521` lines
 
 **Functions:**
 - `def generate_initial_economy(systems, rng)` - *Construct baseline economy state with localized stockpiles and initial macroeconomic conditions.*

@@ -1487,3 +1487,7 @@ Ten design agents returned final ship-ready plans and audits found the v10 canar
 ### One-hundred-and-thirty-sixth pass - wave thirty-four commander pin
 
 Ten design agents returned final ship-ready plans and a verification audit found the v11 canary missed commander level and skill points, the exact ADR-512 failure class. Both are now hashed under v12 with a reviewed golden re-pin (ADR-542). A failing-first digest test failed before and passes after; suite green across 245 modules, all pinned baselines unchanged, and the v12 golden matches seeds 1 and 42.
+
+### One-hundred-and-thirty-seventh pass - wave thirty-five economy tick coercion
+
+Ten design agents returned final ship-ready plans, and the verification audit confirmed the v12 canary has no unpinned deterministic field. A gapscan found tick_global_economy validated its tick count but used the raw parameter, so numeric strings crashed and floats wrote fractional clocks; the validated integer is now used throughout (ADR-543). A failing-first test failed before and passes after; suite green across 245 modules, all pinned baselines unchanged.

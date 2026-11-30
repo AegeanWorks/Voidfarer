@@ -4709,3 +4709,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v11 canary hashed commander XP but not level or skill points so a direct skill point grant that leaves XP untouched was invisible
 - **Decision**: Emit commander level and skill points from play_seed hash them in the fingerprint under v12 and re-pin the golden with the reviewed force flow
 - **Consequences**: A failing-first digest test failed before and passes after; the v12 golden matches seeds 1 and 42, the suite is green across 245 modules, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are unchanged
+
+### ADR-543: Wave thirty-five uses validated tick count in economy
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: tick_global_economy validated num_ticks into tick_count but used the raw parameter so numeric strings crashed and floats wrote fractional clocks
+- **Decision**: Use the validated integer tick_count throughout tick_global_economy and pin the behavior with a failing-first string-versus-integer equivalence test
+- **Consequences**: The test failed before and passes after; all economy tests pass, the suite is green across 245 modules, and the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v12 canary golden are unchanged

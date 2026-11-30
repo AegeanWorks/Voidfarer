@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796026948.36478,
-    "completed_head": "138555ddebda793fb1a516d3c903f23bb044fdd0",
-    "completed_tree": "f40dd64c9e8d4a2635574beba78bb48b6259a6e3",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796034109.99981,
+    "lease_until": 1796035322.7357,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave34-commander-pin",
-    "updated_at": 1796026909.99981,
+    "status": "in_progress",
+    "task_id": "wave35-economy-tick",
+    "updated_at": 1796028122.7357,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Identity fixes shipped, 242 modules green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave28-identity-pins",
-      "timestamp": 1796018456.84403,
-      "timestamp_str": "2026-11-30 09:00:56",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave28-identity-pins' completed successfully.",
-      "head": "e58fffa3e4df07a0c18eb778a638462c4db0a373",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave28-identity-pins",
-      "timestamp": 1796018489.62992,
-      "timestamp_str": "2026-11-30 09:01:29"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: compound batched devastation deaths",
@@ -408,6 +370,48 @@
       "task_id": "wave34-commander-pin",
       "timestamp": 1796026948.36478,
       "timestamp_str": "2026-11-30 11:22:28"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: use validated tick count in economy",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Batched economy calls honor the same validation as the rest of the engine",
+        "mitigation": "Failing-first equivalence test, full suite and all gates",
+        "risks": "contract: economy helper; dependency: none; concurrency: none; state: none",
+        "why": "Raw numeric strings crashed and floats wrote fractional clocks"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c1e6c20135a55d710350f39dd2c923561c8bef02683a8b5d7f9916cf797d490c",
+      "status": "in_progress",
+      "task_id": "wave35-economy-tick",
+      "timestamp": 1796028122.48802,
+      "timestamp_str": "2026-11-30 11:42:02",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Economy tick fix shipped, 245 modules green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave35-economy-tick",
+      "timestamp": 1796028122.7357,
+      "timestamp_str": "2026-11-30 11:42:02",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
