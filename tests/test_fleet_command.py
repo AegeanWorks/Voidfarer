@@ -56,6 +56,16 @@ class TestFleetReport(unittest.TestCase):
         self.assertIn("counts", snapshot["fleet"])
 
 
+class FleetRepairAmountGuardTest(unittest.TestCase):
+    def test_malformed_and_boolean_amounts_get_clean_rejection(self):
+        engine = SimulationEngine(seed=42)
+        for bad in ("oops", True, 0, -5):
+            with self.subTest(amount=bad):
+                ok, message = fleet_action(engine, "repair", amount=bad)
+                self.assertFalse(ok)
+                self.assertEqual(message, "Repair amount must be a positive integer.")
+
+
 class TestFleetActions(unittest.TestCase):
     def test_buy_deploy_collect_refit_and_dismiss_drone(self):
         engine = _engine()

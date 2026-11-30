@@ -1491,3 +1491,7 @@ Ten design agents returned final ship-ready plans and a verification audit found
 ### One-hundred-and-thirty-seventh pass - wave thirty-five economy tick coercion
 
 Ten design agents returned final ship-ready plans, and the verification audit confirmed the v12 canary has no unpinned deterministic field. A gapscan found tick_global_economy validated its tick count but used the raw parameter, so numeric strings crashed and floats wrote fractional clocks; the validated integer is now used throughout (ADR-543). A failing-first test failed before and passes after; suite green across 245 modules, all pinned baselines unchanged.
+
+### One-hundred-and-thirty-eighth pass - wave thirty-six commander and repair pin
+
+Ten design agents returned final ship-ready plans. The v13 canary now hashes commander skills abilities and age with golden metadata validation, and fleet repair amounts are validated by the engine so malformed or boolean input gets one clean rejection across CLI REST and cockpit (ADR-544). Two failing-first tests failed before and pass after; suite green across 245 modules, all pinned baselines unchanged.

@@ -4716,3 +4716,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: tick_global_economy validated num_ticks into tick_count but used the raw parameter so numeric strings crashed and floats wrote fractional clocks
 - **Decision**: Use the validated integer tick_count throughout tick_global_economy and pin the behavior with a failing-first string-versus-integer equivalence test
 - **Consequences**: The test failed before and passes after; all economy tests pass, the suite is green across 245 modules, and the 180-step 58 families 59 successes 10 refusals pin, six-seed 62 in 62 campaign and v12 canary golden are unchanged
+
+### ADR-544: Wave thirty-six pins commander trained fields and fixes fleet repair validation
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v12 canary omitted commander skills abilities and age and fleet_command coerced the repair amount before the engine could reject malformed values
+- **Decision**: Emit and hash commander trained fields under v13 with reviewed golden re-pin and metadata validation and pass the raw repair amount to the engine for one clean rejection across surfaces
+- **Consequences**: Two failing-first tests failed before and pass after; the suite is green across 245 modules and the 180-step 58 families 59 successes 10 refusals pin six-seed 62 in 62 campaign and v13 golden remain unchanged

@@ -84,6 +84,9 @@ def play_seed(seed: int, steps: int, static_dir: Path) -> dict:
         "commander_next_xp": int(engine.state.character.next_level_xp),
         "commander_level": int(engine.state.character.level),
         "commander_skill_points": int(engine.state.character.skill_points),
+        "commander_skills": {str(k): int(v) for k, v in sorted(engine.state.character.skills.items())},
+        "commander_abilities": [str(a) for a in engine.state.character.abilities],
+        "commander_age": int(engine.state.character.age),
         "pilot_next_xp": int(engine.state.ship.mastery.next_level_xp),
     }
 

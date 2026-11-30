@@ -25,7 +25,7 @@ from tools.codex_sweep import play_seed  # noqa: E402
 FAST_PAIR = (1, 42)
 STEPS = 600
 GOLDEN = Path(__file__).resolve().parent / "codex_fingerprint_golden.json"
-ALGO = "sha256|voidfarer-codex-canary-v12"
+ALGO = "sha256|voidfarer-codex-canary-v13"
 
 
 def fingerprint(row: dict[str, Any]) -> str:
@@ -47,6 +47,9 @@ def fingerprint(row: dict[str, Any]) -> str:
         "commander_next_xp": int(row.get("commander_next_xp") or 0),
         "commander_level": int(row.get("commander_level") or 0),
         "commander_skill_points": int(row.get("commander_skill_points") or 0),
+        "commander_skills": {str(k): int(v) for k, v in sorted((row.get("commander_skills") or {}).items())},
+        "commander_abilities": [str(a) for a in (row.get("commander_abilities") or [])],
+        "commander_age": int(row.get("commander_age") or 0),
         "pilot_next_xp": int(row.get("pilot_next_xp") or 0),
     }
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
@@ -74,6 +77,9 @@ def measure(static_dir: Path) -> dict[str, Any]:
             "commander_next_xp": int(row.get("commander_next_xp") or 0),
             "commander_level": int(row.get("commander_level") or 0),
             "commander_skill_points": int(row.get("commander_skill_points") or 0),
+            "commander_skills": row.get("commander_skills") or {},
+            "commander_abilities": row.get("commander_abilities") or [],
+            "commander_age": int(row.get("commander_age") or 0),
             "pilot_next_xp": int(row.get("pilot_next_xp") or 0),
         }
     return {
@@ -90,6 +96,8 @@ def can_use_golden(golden: dict[str, Any]) -> tuple[bool, str]:
     """A golden from an older algorithm must be deliberately re-reviewed."""
     if golden.get("fingerprint_algo") != ALGO:
         return False, f"golden uses algorithm {golden.get('fingerprint_algo')!r}, expected {ALGO!r}"
+    if golden.get("steps") != STEPS or list(golden.get("seeds") or []) != list(FAST_PAIR):
+        return False, f"golden metadata mismatch: steps {golden.get('steps')}, seeds {golden.get('seeds')}"
     return True, ""
 
 

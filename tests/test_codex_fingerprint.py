@@ -36,6 +36,32 @@ class CodexIdentityTest(unittest.TestCase):
                 f"drift in {field} must change the digest",
             )
 
+    def test_commander_trained_fields_are_part_of_the_canary_identity(self):
+        base = {
+            "seed": 1, "errors": 0, "refusals": 4, "steps": 600, "stats": {}, "open": [],
+            "codex": [], "claimed_ids": [], "commander_xp": 0, "pilot_xp": 498,
+            "pilot_level": 4, "pilot_talent_points": 2, "pilot_specializations": [],
+            "commander_next_xp": 500, "pilot_next_xp": 600,
+            "commander_level": 2, "commander_skill_points": 1,
+            "commander_skills": {"piloting": 1}, "commander_abilities": ["aim"],
+            "commander_age": 25,
+        }
+        for field, value in (
+            ("commander_skills", {"piloting": 5}),
+            ("commander_abilities", ["aim", "overcharge"]),
+            ("commander_age", 26),
+        ):
+            drifted = {**base, field: value}
+            self.assertNotEqual(
+                codex_fingerprint.fingerprint(base), codex_fingerprint.fingerprint(drifted),
+                f"drift in {field} must change the digest",
+            )
+
+    def test_golden_metadata_must_match(self):
+        self.assertFalse(codex_fingerprint.can_use_golden({
+            "fingerprint_algo": codex_fingerprint.ALGO, "steps": 1, "seeds": [1, 42],
+        })[0])
+
     def test_commander_level_and_skill_points_are_part_of_the_canary_identity(self):
         base = {
             "seed": 1, "errors": 0, "refusals": 4, "steps": 600, "stats": {}, "open": [],

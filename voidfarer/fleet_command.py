@@ -171,7 +171,9 @@ def fleet_action(engine: Any, action: str, **kwargs: Any) -> tuple[bool, str]:
     if action == "recall_captain":
         return engine.recall_fleet_captain(_text(kwargs.get("ship_id")))
     if action in ("repair", "repair_escorts"):
-        return engine.repair_escorts(int(kwargs.get("amount", 60)))
+        # Let the engine validate the amount so CLI, REST and cockpit all get
+        # the same clean rejection for malformed or boolean values.
+        return engine.repair_escorts(kwargs.get("amount", 60))
     if action == "sell":
         return engine.sell_escort(_text(kwargs.get("ship_id")))
     if action == "dismiss_escort":

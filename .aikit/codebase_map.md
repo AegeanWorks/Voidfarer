@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `315`
-- **Total Classes**: `744`
+- **Total Classes**: `745`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3836`
-- **Total Source Lines**: `81843`
+- **Total Class Methods**: `3839`
+- **Total Source Lines**: `81892`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`315` module(s))
@@ -1756,12 +1756,14 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `250` lines
+**Size**: `276` lines
 
 **Classes:**
 - `class CodexIdentityTest`
   - Method `.test_completed_entry_reward_is_part_of_the_identity()`
   - Method `.test_next_level_thresholds_are_part_of_the_canary_identity()`
+  - Method `.test_commander_trained_fields_are_part_of_the_canary_identity()`
+  - Method `.test_golden_metadata_must_match()`
   - Method `.test_commander_level_and_skill_points_are_part_of_the_canary_identity()`
   - Method `.test_executed_step_count_is_part_of_the_canary_identity()`
   - Method `.test_codex_entry_order_is_part_of_the_canary_identity()`
@@ -2866,13 +2868,15 @@
 ### [`tests/test_fleet_command.py`](tests/test_fleet_command.py)
 > *Unified fleet report/action, REST and CLI tests.*
 
-**Size**: `208` lines
+**Size**: `218` lines
 
 **Classes:**
 - `class TestFleetReport`
   - Method `.test_report_normalizes_every_asset_kind()`
   - Method `.test_summary_is_compact()`
   - Method `.test_snapshot_carries_fleet_counts()`
+- `class FleetRepairAmountGuardTest`
+  - Method `.test_malformed_and_boolean_amounts_get_clean_rejection()`
 - `class TestFleetActions`
   - Method `.test_buy_deploy_collect_refit_and_dismiss_drone()`
   - Method `.test_buy_assign_role_train_and_sell_escort()`
@@ -6504,7 +6508,7 @@
 ### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
 > *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
 
-**Size**: `157` lines
+**Size**: `165` lines
 
 **Functions:**
 - `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*
@@ -6518,7 +6522,7 @@
 ### [`tools/codex_sweep.py`](tools/codex_sweep.py)
 > *Prove the codex claim across galaxy seeds: play each seed headlessly and grade it.*
 
-**Size**: `139` lines
+**Size**: `142` lines
 
 **Functions:**
 - `def play_seed(seed, steps, static_dir)` - *Play one seed against an in-process server and grade its codex.*
@@ -7580,7 +7584,7 @@
 ### [`voidfarer/fleet_command.py`](voidfarer/fleet_command.py)
 > *One report and action surface for every fleet asset.*
 
-**Size**: `182` lines
+**Size**: `184` lines
 
 **Functions:**
 - `def _drone_rows(state)`

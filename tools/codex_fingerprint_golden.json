@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v12",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v13",
   "seeds": [
     1,
     42
@@ -9,7 +9,7 @@
   "steps": 600,
   "results": {
     "1": {
-      "fingerprint": "544a13edbc81f7d5044eb89f7911baab64963d7b58aa0deea650a62a09c63ff1",
+      "fingerprint": "0d0b186a6264e02a4a17b198beb1b30f14e5945914a5fc8682f31285e10217f1",
       "completed": 49,
       "total": 62,
       "open": [
@@ -797,10 +797,25 @@
       "commander_next_xp": 540,
       "commander_level": 2,
       "commander_skill_points": 0,
+      "commander_skills": {
+        "combat": 1,
+        "diplomacy": 1,
+        "engineering": 1,
+        "piloting": 2,
+        "science": 1,
+        "trade": 1
+      },
+      "commander_abilities": [
+        "overclock",
+        "emergency_repair",
+        "battle_focus",
+        "science_burst"
+      ],
+      "commander_age": 31,
       "pilot_next_xp": 3795
     },
     "42": {
-      "fingerprint": "c584cb0a8058fedec8c3607cc1d140438c08067246d69011bb3b8ea7f7377fc9",
+      "fingerprint": "5e7390768e8cf0c833cb4be8cd7fc0754b5f20a3885034b57eb859d8da3204b0",
       "completed": 46,
       "total": 62,
       "open": [
@@ -1621,6 +1636,21 @@
       "commander_next_xp": 400,
       "commander_level": 1,
       "commander_skill_points": 0,
+      "commander_skills": {
+        "combat": 1,
+        "diplomacy": 1,
+        "engineering": 1,
+        "piloting": 1,
+        "science": 1,
+        "trade": 1
+      },
+      "commander_abilities": [
+        "overclock",
+        "emergency_repair",
+        "battle_focus",
+        "science_burst"
+      ],
+      "commander_age": 31,
       "pilot_next_xp": 5692
     }
   }
