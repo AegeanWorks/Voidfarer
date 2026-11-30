@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `314`
-- **Total Classes**: `741`
+- **Total Python Modules**: `315`
+- **Total Classes**: `742`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3829`
-- **Total Source Lines**: `81710`
+- **Total Class Methods**: `3832`
+- **Total Source Lines**: `81778`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`314` module(s))
+- **Indexed**: python (`315` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1756,12 +1756,13 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `210` lines
+**Size**: `223` lines
 
 **Classes:**
 - `class CodexIdentityTest`
   - Method `.test_completed_entry_reward_is_part_of_the_identity()`
   - Method `.test_next_level_thresholds_are_part_of_the_canary_identity()`
+  - Method `.test_codex_entry_order_is_part_of_the_canary_identity()`
   - Method `.test_pilot_specialization_order_is_part_of_the_canary_identity()`
   - Method `.test_pilot_specializations_are_part_of_the_canary_identity()`
   - Method `.test_pilot_progression_is_part_of_the_canary_identity()`
@@ -6219,6 +6220,18 @@
 
 ---
 
+### [`tests/test_war_zero_tick.py`](tests/test_war_zero_tick.py)
+> *Zero-tick war updates must be strict no-ops.*
+
+**Size**: `49` lines
+
+**Classes:**
+- `class WarZeroTickTest`
+  - Method `.setUp()`
+  - Method `.test_zero_tick_war_helpers_change_nothing()`
+
+---
+
 ### [`tests/test_warlord_hunt.py`](tests/test_warlord_hunt.py)
 > *The post-story captain hunts pirates in the riskiest lane for Warlord (ADR-451).*
 
@@ -6485,7 +6498,7 @@
 ### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
 > *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
 
-**Size**: `155` lines
+**Size**: `152` lines
 
 **Functions:**
 - `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*
@@ -7450,7 +7463,7 @@
 ### [`voidfarer/faction_state.py`](voidfarer/faction_state.py)
 > *Dynamic faction leaders, behaviors, war resolution, and elimination.*
 
-**Size**: `624` lines
+**Size**: `633` lines
 
 **Functions:**
 - `def leader_voice(leader, occasion)` - *Deterministic voiced line for a leader and occasion; stable per save seed.*

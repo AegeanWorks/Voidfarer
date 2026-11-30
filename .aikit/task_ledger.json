@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796020906.22857,
-    "completed_head": "593eb90f1ebfd9f6ec9d6c63abf1d1124b47ddd9",
-    "completed_tree": "958719cf49b05ac25706e158ba54be54cf3c0c79",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796028075.75641,
+    "lease_until": 1796030556.19499,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave31-specialization-order",
-    "updated_at": 1796020875.75641,
+    "status": "in_progress",
+    "task_id": "wave32-order-war",
+    "updated_at": 1796023356.19499,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Void mesh shipped, suite green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave26-void-mesh",
-      "timestamp": 1796016575.31851,
-      "timestamp_str": "2026-11-30 08:29:35",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave26-void-mesh' completed successfully.",
-      "head": "e7dead8f3b35a4cdd0b4a014f4f1d51d6035f028",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave26-void-mesh",
-      "timestamp": 1796016613.80648,
-      "timestamp_str": "2026-11-30 08:30:13"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: pin pilot XP in the canary",
@@ -408,6 +370,48 @@
       "task_id": "wave31-specialization-order",
       "timestamp": 1796020906.22857,
       "timestamp_str": "2026-11-30 09:41:46"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: pin codex order and guard zero-tick war helpers",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Full canary identity and honest war batching",
+        "mitigation": "Two failing-first tests and reviewed v10 golden and full suite and all gates",
+        "risks": "contract: golden schema and war helpers; dependency: none; concurrency: none; state: none",
+        "why": "Sorted codex rows hid display-order reorder and zero ticks minted war side effects"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3eb183fa796d4370175fdaa78e4504379fc473855ca7a2e27c029f2c2f4f74c7",
+      "status": "in_progress",
+      "task_id": "wave32-order-war",
+      "timestamp": 1796023352.04159,
+      "timestamp_str": "2026-11-30 10:22:32",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Order pin and war guards shipped, 245 modules green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave32-order-war",
+      "timestamp": 1796023356.19499,
+      "timestamp_str": "2026-11-30 10:22:36",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

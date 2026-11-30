@@ -1475,3 +1475,7 @@ Ten design agents returned final ship-ready plans and a gapscan found that tick_
 ### One-hundred-and-thirty-third pass - wave thirty-one specialization order pin
 
 Ten design agents returned final ship-ready plans and a verification audit found that the v8 canary sorted pilot specializations, hiding a reorder of the persisted tuple. The canary now preserves that order under v9 with a reviewed golden re-pin (ADR-539). A failing-first digest test failed before and passes after; suite green across 244 modules, all pins unchanged, fast-pair digests byte-identical because each seed has one specialization.
+
+### One-hundred-and-thirty-fourth pass - wave thirty-two zero-tick war and codex order
+
+Ten design agents returned final ship-ready plans and audits found the v9 canary sorted codex rows while three war helpers coerced zero ticks into a full step. Codex order is now pinned under v10 and zero-tick war calls are strict no-ops (ADR-540). Two failing-first tests failed before and pass after; suite green across 245 modules, all pinned baselines unchanged, and the v10 golden matches seeds 1 and 42.

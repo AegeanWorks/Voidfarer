@@ -307,6 +307,9 @@ def apply_war_devastation(
     num_ticks: int = 1,
 ) -> tuple[dict[str, StarSystem], list[str]]:
     """Bombard both sides of every active front: civilians die and devastation accumulates."""
+    if int(num_ticks) <= 0:
+        return dict(systems), []
+
     updated = dict(systems)
     total_lost = 0
     total_devastation = 0.0
@@ -449,6 +452,9 @@ def resolve_wars(
     A batched tick resolves the same number of steps as the ticks it stands for, so a
     fast-forward is not a single strategic turn.
     """
+    if int(num_ticks) <= 0:
+        return tuple(wars), dict(systems), tuple(eliminated), []
+
     logs: list[str] = []
     updated_wars: list[WarState] = []
     updated_systems = dict(systems)
@@ -533,6 +539,9 @@ def simulate_faction_behaviors(
     non_aggression_pairs: frozenset[frozenset[str]] = frozenset(),
 ) -> tuple[tuple[WarState, ...], dict[str, StarSystem], tuple[str, ...], list[str]]:
     """Apply leader archetypes: declare wars, then resolve active fronts."""
+    if int(num_ticks) <= 0:
+        return tuple(wars), dict(systems), tuple(eliminated), []
+
     logs: list[str] = []
     # Active wars and recent treaties both block a new declaration between the same pair.
     active_pairs = {

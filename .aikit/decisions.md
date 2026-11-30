@@ -4688,3 +4688,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v8 canary sorted pilot specializations so a reorder of the persisted tuple was invisible unlike the claim-order fix in ADR-525
 - **Decision**: Emit specializations in persisted order remove both sorted calls bump the algorithm to v9 and re-pin the golden with the reviewed force flow
 - **Consequences**: A failing-first digest test failed before and passes after; the fast-pair digests are byte-identical because each seed has one specialization, the suite is green across 244 modules, and the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign are unchanged
+
+### ADR-540: Wave thirty-two pins codex order and fixes zero-tick war helpers
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v9 canary sorted codex rows hiding a display-order reorder and three war helpers coerced zero ticks into a full step
+- **Decision**: Emit codex rows in persisted order under v10 with a reviewed golden re-pin and add early zero-tick no-op guards to the war helpers
+- **Consequences**: Two failing-first tests failed before and pass after; the guards are strict no-ops for positive ticks so the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign stay green, and the v10 golden matches seeds 1 and 42
