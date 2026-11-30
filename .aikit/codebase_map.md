@@ -9,8 +9,8 @@
 - **Total Python Modules**: `311`
 - **Total Classes**: `738`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3818`
-- **Total Source Lines**: `81553`
+- **Total Class Methods**: `3819`
+- **Total Source Lines**: `81566`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -1756,11 +1756,12 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `148` lines
+**Size**: `158` lines
 
 **Classes:**
 - `class CodexIdentityTest`
   - Method `.test_completed_entry_reward_is_part_of_the_identity()`
+  - Method `.test_pilot_xp_is_part_of_the_canary_identity()`
   - Method `.test_claim_order_is_part_of_the_canary_identity()`
   - Method `.test_play_seed_emits_claimed_date()`
   - Method `.test_claimed_date_is_part_of_the_canary_identity()`
@@ -6444,7 +6445,7 @@
 ### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
 > *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
 
-**Size**: `143` lines
+**Size**: `145` lines
 
 **Functions:**
 - `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*
@@ -6458,7 +6459,7 @@
 ### [`tools/codex_sweep.py`](tools/codex_sweep.py)
 > *Prove the codex claim across galaxy seeds: play each seed headlessly and grade it.*
 
-**Size**: `131` lines
+**Size**: `132` lines
 
 **Functions:**
 - `def play_seed(seed, steps, static_dir)` - *Play one seed against an in-process server and grade its codex.*
