@@ -63,6 +63,17 @@ class TestEngineeringReport(unittest.TestCase):
         self.assertIn("engineering", snapshot)
 
 
+class EngineeringBlueprintDefaultTest(unittest.TestCase):
+    def test_rest_fabricate_without_blueprint_uses_default(self):
+        engine = SimulationEngine(seed=42)
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(cargo={"titanium": 3}, hull=50)
+        )
+        ok, message = engineering_action(engine, "fabricate")
+        self.assertTrue(ok)
+        self.assertNotIn("Unknown fabrication blueprint", message)
+
+
 class TestEngineeringActions(unittest.TestCase):
     def test_power_routing(self):
         engine = _base()

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tool": "codex_fingerprint",
-  "fingerprint_algo": "sha256|voidfarer-codex-canary-v10",
+  "fingerprint_algo": "sha256|voidfarer-codex-canary-v11",
   "seeds": [
     1,
     42
@@ -9,7 +9,7 @@
   "steps": 600,
   "results": {
     "1": {
-      "fingerprint": "9b1b4e31f61b567d993a31ab1c9621a489759ad42cce76a8423c9fd9a4c66be4",
+      "fingerprint": "2e7c21b3c387ecd184935d78c639892acac201f4daeac4d748071f9e17989c98",
       "completed": 49,
       "total": 62,
       "open": [
@@ -798,7 +798,7 @@
       "pilot_next_xp": 3795
     },
     "42": {
-      "fingerprint": "1b6e00bd5a6c27f15e5791ff7b531de17cede3a20735ccac31dd3d474ee6285f",
+      "fingerprint": "5fbc1349a73ca1a3ef019877983d25ab41fc932ab1736e4bed7f4f0454e5941e",
       "completed": 46,
       "total": 62,
       "open": [

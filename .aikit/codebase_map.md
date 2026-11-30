@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `315`
-- **Total Classes**: `742`
+- **Total Classes**: `743`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3832`
-- **Total Source Lines**: `81778`
+- **Total Class Methods**: `3834`
+- **Total Source Lines**: `81802`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`315` module(s))
@@ -1756,12 +1756,13 @@
 ### [`tests/test_codex_fingerprint.py`](tests/test_codex_fingerprint.py)
 > *The codex fingerprint canary pins seeds 1 and 42 identity (ADR-512 class).*
 
-**Size**: `223` lines
+**Size**: `235` lines
 
 **Classes:**
 - `class CodexIdentityTest`
   - Method `.test_completed_entry_reward_is_part_of_the_identity()`
   - Method `.test_next_level_thresholds_are_part_of_the_canary_identity()`
+  - Method `.test_executed_step_count_is_part_of_the_canary_identity()`
   - Method `.test_codex_entry_order_is_part_of_the_canary_identity()`
   - Method `.test_pilot_specialization_order_is_part_of_the_canary_identity()`
   - Method `.test_pilot_specializations_are_part_of_the_canary_identity()`
@@ -2635,13 +2636,15 @@
 ### [`tests/test_engineering.py`](tests/test_engineering.py)
 > *Unified engineering report/action, REST and CLI tests.*
 
-**Size**: `175` lines
+**Size**: `186` lines
 
 **Classes:**
 - `class TestEngineeringReport`
   - Method `.test_report_has_every_section()`
   - Method `.test_counts_track_hull_and_power()`
   - Method `.test_summary_and_snapshot()`
+- `class EngineeringBlueprintDefaultTest`
+  - Method `.test_rest_fabricate_without_blueprint_uses_default()`
 - `class TestEngineeringActions`
   - Method `.test_power_routing()`
   - Method `.test_reactor_mode()`
@@ -6498,7 +6501,7 @@
 ### [`tools/codex_fingerprint.py`](tools/codex_fingerprint.py)
 > *"Fast codex identity canary for seeds 1 and 42 (ADR-512 class).*
 
-**Size**: `152` lines
+**Size**: `153` lines
 
 **Functions:**
 - `def fingerprint(row)` - *Canonical digest of one deterministic run; key order must not matter.*

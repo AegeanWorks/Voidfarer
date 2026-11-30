@@ -4695,3 +4695,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v9 canary sorted codex rows hiding a display-order reorder and three war helpers coerced zero ticks into a full step
 - **Decision**: Emit codex rows in persisted order under v10 with a reviewed golden re-pin and add early zero-tick no-op guards to the war helpers
 - **Consequences**: Two failing-first tests failed before and pass after; the guards are strict no-ops for positive ticks so the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign stay green, and the v10 golden matches seeds 1 and 42
+
+### ADR-541: Wave thirty-three pins step count and fixes REST fabrication default
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: The v10 canary did not hash executed steps and engineering_action passed an empty blueprint on REST fabrication while CLI used patch_kit
+- **Decision**: Hash steps in the canary under v11 with a reviewed golden re-pin and default an absent blueprint to patch_kit in engineering_action
+- **Consequences**: Two failing-first tests failed before and pass after; the blueprint fix is a strict no-op for explicit blueprints so the 180-step 58 families 59 successes 10 refusals pin and six-seed 62 in 62 campaign stay green, and the v11 golden matches seeds 1 and 42

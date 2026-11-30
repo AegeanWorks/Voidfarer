@@ -115,7 +115,7 @@ def engineering_action(engine: Any, action: str, **kwargs: Any) -> tuple[bool, s
     if action == "overhaul":
         return engine.overhaul_ship()
     if action == "fabricate":
-        return engine.fabricate_munitions(_text(kwargs.get("blueprint")))
+        return engine.fabricate_munitions(_text(kwargs.get("blueprint")) or "patch_kit")
     if action == "salvage":
         ok, message, _report = engine.salvage_derelict(
             strategy=_text(kwargs.get("strategy")) or "balanced"

@@ -1479,3 +1479,7 @@ Ten design agents returned final ship-ready plans and a verification audit found
 ### One-hundred-and-thirty-fourth pass - wave thirty-two zero-tick war and codex order
 
 Ten design agents returned final ship-ready plans and audits found the v9 canary sorted codex rows while three war helpers coerced zero ticks into a full step. Codex order is now pinned under v10 and zero-tick war calls are strict no-ops (ADR-540). Two failing-first tests failed before and pass after; suite green across 245 modules, all pinned baselines unchanged, and the v10 golden matches seeds 1 and 42.
+
+### One-hundred-and-thirty-fifth pass - wave thirty-three step pin and fabrication default
+
+Ten design agents returned final ship-ready plans and audits found the v10 canary omitted executed steps while REST fabrication passed an empty blueprint where CLI used patch_kit. Steps are hashed under v11 and the blueprint defaults to patch_kit (ADR-541). Two failing-first tests failed before and pass after; suite green across 245 modules, all pinned baselines unchanged, and the v11 golden matches seeds 1 and 42.
