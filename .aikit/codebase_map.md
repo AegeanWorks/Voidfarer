@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `737`
+- **Total Classes**: `738`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3816`
-- **Total Source Lines**: `81514`
+- **Total Class Methods**: `3817`
+- **Total Source Lines**: `81533`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -966,11 +966,13 @@
 ### [`tests/test_chaos_fuzz.py`](tests/test_chaos_fuzz.py)
 > *The chaos fuzz tool must catch every rule class it claims to check (ADR-414).*
 
-**Size**: `162` lines
+**Size**: `185` lines
 
 **Classes:**
 - `class FuzzActionCatalogTest`
   - Method `.test_every_fuzz_combat_action_is_a_real_engine_verb()`
+- `class OverCapacityInvariantTest`
+  - Method `.test_gradual_decay_is_not_reported_as_a_violation()`
 - `class ChaosInvariantTest`
   - Method `.test_the_checker_catches_every_rule_class()`
   - Method `.test_the_checker_catches_negative_heat()`
@@ -6418,7 +6420,7 @@
 ### [`tools/chaos_fuzz.py`](tools/chaos_fuzz.py)
 > *Chaos-fuzz the engine with random valid actions and check state invariants.*
 
-**Size**: `404` lines
+**Size**: `400` lines
 
 **Classes:**
 - `class Findings` - *Collect crashes and invariant breaches once per distinct signature.*
