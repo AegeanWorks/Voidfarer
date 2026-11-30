@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796014380.18748,
+    "completed_head": "6352703bbf65bee3a1aefecbe5ce127d518bfeaa",
+    "completed_tree": "c024f690be1877c4b6b94e060b6e86b0b2dba391",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796021514.97255,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave23-news-quantum",
     "updated_at": 1796014314.97255,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: pin full codex identity in the canary",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The golden now covers per-entry rewards targets claims and commander XP",
-        "mitigation": "Failing-first tests, reviewed --force golden re-pin, full suite and all six gates",
-        "risks": "contract: sweep result shape and golden schema; dependency: none; concurrency: none; state: none",
-        "why": "A reward edit on a completed entry passed all four verification rungs"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "f9d7c4cc8181579916f482fc4e0f09226ab49f81ffb956a8f8b21f8ee653fd56",
-      "status": "in_progress",
-      "task_id": "wave18-codex-identity",
-      "timestamp": 1795993370.10466,
-      "timestamp_str": "2026-11-30 02:02:50",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -412,6 +391,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "opencode:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave23-news-quantum' completed successfully.",
+      "head": "6352703bbf65bee3a1aefecbe5ce127d518bfeaa",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave23-news-quantum",
+      "timestamp": 1796014380.18748,
+      "timestamp_str": "2026-11-30 07:53:00"
     }
   ],
   "version": 1
