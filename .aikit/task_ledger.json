@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1795997521.89414,
-    "completed_head": "419d4240214bf51a2be628859445f2f6554c57ab",
-    "completed_tree": "d444fcda2671e307bdd2e91258f32f5d516240cc",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796004696.35415,
+    "lease_until": 1796020390.80884,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "status": "completed",
-    "task_id": "wave22-quantum-reward",
-    "updated_at": 1795997496.35415,
+    "status": "in_progress",
+    "task_id": "wave22-state-followup",
+    "updated_at": 1796013190.80884,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] XP postcondition shipped, 2706 tests green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave16-xp-postcondition",
-      "timestamp": 1795991277.32507,
-      "timestamp_str": "2026-11-30 01:27:57",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave16-xp-postcondition' completed successfully.",
-      "head": "34b98a695e92bea4b93507a63afb3b3365a71f55",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave16-xp-postcondition",
-      "timestamp": 1795991307.1863,
-      "timestamp_str": "2026-11-30 01:28:27"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: block wreck repairs and correct fitting affordability",
@@ -408,6 +370,48 @@
       "task_id": "wave22-quantum-reward",
       "timestamp": 1795997521.89414,
       "timestamp_str": "2026-11-30 03:12:01"
+    },
+    {
+      "agent": "opencode:goal",
+      "description": "[1/2] Plan: correct duplicate deploy edge and sync state docs",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Deterministic registry and honest canonical docs",
+        "mitigation": "Two failing-first tests, full suite and all gates",
+        "risks": "contract: registry and docs; dependency: none; concurrency: none; state: none",
+        "why": "Wave twenty one left two deploy transitions and stale doc rows"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "524cddd67d94e021d63712584b2fb11271085645020a072710885150ab159a2d",
+      "status": "in_progress",
+      "task_id": "wave22-state-followup",
+      "timestamp": 1796013189.48951,
+      "timestamp_str": "2026-11-30 07:33:09",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:goal",
+      "checklists": "passed",
+      "description": "[2/2] Follow-up shipped, 2719 tests green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave22-state-followup",
+      "timestamp": 1796013190.80884,
+      "timestamp_str": "2026-11-30 07:33:10",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

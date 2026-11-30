@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `311`
-- **Total Classes**: `732`
+- **Total Classes**: `734`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3810`
-- **Total Source Lines**: `81416`
+- **Total Class Methods**: `3812`
+- **Total Source Lines**: `81445`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`311` module(s))
@@ -5363,11 +5363,15 @@
 ### [`tests/test_state_machines.py`](tests/test_state_machines.py)
 > *Canonical state-machine registry, inspector, gate and surface tests.*
 
-**Size**: `457` lines
+**Size**: `486` lines
 
 **Classes:**
 - `class TestVocabularyMembership`
   - Method `.test_inspected_states_are_declared_in_the_registry()`
+- `class TestDeployVectorTransition`
+  - Method `.test_vector_deployment_has_its_own_event()`
+- `class TestZeroTickEngineSurface`
+  - Method `.test_step_time_zero_keeps_world_population()`
 - `class TestRegistryContract`
   - Method `.test_machines_are_unique_and_well_formed()`
   - Method `.test_surface_gates_match_the_wired_layers()`
