@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796138889.19465,
+    "completed_head": "181d1c4a58644107c4035cb2d6cbe82b1d4c1fc1",
+    "completed_tree": "f26ea67455e1e83f3bbfe641e9b39fb5c61c982f",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796146028.05939,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave45-append-log-adapter",
     "updated_at": 1796138828.05939,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave40-boarding-odds-ui' completed successfully.",
-      "head": "75d2ce9c56a7275cb4e2bb381fed1d9326042718",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave40-boarding-odds-ui",
-      "timestamp": 1796130442.95937,
-      "timestamp_str": "2026-12-01 16:07:22"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: trap Tab inside the topmost open modal by highest computed z-index so keyboard focus cannot reach the cabin controls behind a dialog",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave45-append-log-adapter' completed successfully.",
+      "head": "181d1c4a58644107c4035cb2d6cbe82b1d4c1fc1",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave45-append-log-adapter",
+      "timestamp": 1796138889.19465,
+      "timestamp_str": "2026-12-01 18:28:09"
     }
   ],
   "version": 1
