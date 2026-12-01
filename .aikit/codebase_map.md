@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `325`
-- **Total Classes**: `766`
+- **Total Classes**: `767`
 - **Total Top-Level Functions**: `676`
-- **Total Class Methods**: `3935`
-- **Total Source Lines**: `83421`
+- **Total Class Methods**: `3939`
+- **Total Source Lines**: `83446`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`325` module(s))
@@ -5354,13 +5354,18 @@
 ### [`tests/test_settings_controls.py`](tests/test_settings_controls.py)
 > *Settings overlay controls: real checkmarks and themed sliders instead of browser defaults.*
 
-**Size**: `76` lines
+**Size**: `101` lines
 
 **Classes:**
 - `class TestSettingsControls`
   - Method `.test_range_inputs_drop_native_appearance_so_the_theme_applies()`
   - Method `.test_checked_box_draws_a_checkmark_not_crossed_diagonals()`
   - Method `.test_keyboard_focus_is_visible_on_both_controls()`
+- `class TestSettingsCadetRecovery` - *The academy can be replayed from Settings, where the lock cannot hide it (ADR-558).*
+  - Method `._gameplay()`
+  - Method `.test_the_recovery_button_sits_in_the_gameplay_group()`
+  - Method `.test_the_button_is_wired_to_the_existing_reset_handler()`
+  - Method `.test_the_story_row_is_kept()`
 - `class TestSettingsGuide` - *A plain-language glossary for the terms the cockpit uses (ADR-474).*
   - Method `._guide()`
   - Method `.test_the_guide_is_reachable_from_the_settings_nav()`

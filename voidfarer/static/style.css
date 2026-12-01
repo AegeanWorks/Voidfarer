@@ -3349,6 +3349,10 @@ body.void-transit::after {
 .game-window-body { padding: 16px; display: grid; gap: 10px; }
 .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: rgba(127, 183, 201, 0.03); border: 1px solid var(--border-subtle); border-radius: 4px; font-family: var(--font-mono); font-size: 0.76rem; }
 .setting-row input[type="range"] { width: 180px; }
+/* A settings recovery action must look pressable and clear the 24px target goal (ADR-558). */
+.setting-action { min-height: 24px; padding: 2px 10px; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; color: var(--console-gold-bright); background: rgba(201, 163, 90, 0.08); border: 1px solid rgba(201, 163, 90, 0.4); border-radius: 3px; cursor: pointer; }
+.setting-action:hover { background: rgba(201, 163, 90, 0.16); }
+.setting-action:focus-visible { outline: 1px solid var(--console-gold); outline-offset: 1px; }
 .perks-branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .perk-branch { border: 1px solid var(--border-subtle); border-radius: 4px; padding: 10px; background: rgba(127, 183, 201, 0.03); }
 .perk-branch h4 { color: var(--neon-cyan); font-size: 0.78rem; margin-bottom: 8px; letter-spacing: 1px; }

@@ -9,6 +9,7 @@ from pathlib import Path
 STATIC = Path(__file__).resolve().parent.parent / "voidfarer" / "static"
 CSS = (STATIC / "style.css").read_text(encoding="utf-8").replace("\r\n", "\n")
 HTML = (STATIC / "index.html").read_text(encoding="utf-8").replace("\r\n", "\n")
+JS = (STATIC / "app.js").read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
 def _last_rule(selector: str) -> str:
@@ -31,6 +32,30 @@ class TestSettingsControls(unittest.TestCase):
     def test_keyboard_focus_is_visible_on_both_controls(self) -> None:
         self.assertRegex(CSS, r'#settingsOverlay input\[type="checkbox"\]:focus-visible')
         self.assertRegex(CSS, r'#settingsOverlay input\[type="range"\]:focus-visible')
+
+
+class TestSettingsCadetRecovery(unittest.TestCase):
+    """The academy can be replayed from Settings, where the lock cannot hide it (ADR-558)."""
+
+    def _gameplay(self) -> str:
+        start = HTML.index('id="settingsGameplay"')
+        end = HTML.index("</section>", start)
+        return HTML[start:end]
+
+    def test_the_recovery_button_sits_in_the_gameplay_group(self) -> None:
+        block = self._gameplay()
+        self.assertIn('id="btnRetakeAcademy"', block)
+        self.assertIn('data-testid="setting-retake-academy"', block)
+        self.assertIn("RETAKE CADET ACADEMY", block)
+
+    def test_the_button_is_wired_to_the_existing_reset_handler(self) -> None:
+        self.assertIn('"btnRetakeAcademy"', JS)
+        self.assertIn("handleResetCadet", JS)
+        self.assertIn(".handleResetCadet()", JS)
+
+    def test_the_story_row_is_kept(self) -> None:
+        self.assertIn("RETAKE CADET ACADEMY", HTML)
+        self.assertGreaterEqual(HTML.count("RETAKE CADET ACADEMY"), 2)
 
 
 class TestSettingsGuide(unittest.TestCase):

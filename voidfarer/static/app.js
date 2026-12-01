@@ -1411,6 +1411,12 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         if (this.btnResetCadetAcademy) {
             this.btnResetCadetAcademy.addEventListener("click", () => this.handleResetCadet());
         }
+        // The STORY-tab row is locked away while the academy is active, so Settings
+        // carries a second entry point to the same reset (ADR-558).
+        document.getElementById("btnRetakeAcademy")?.addEventListener("click", () => {
+            this.handleResetCadet();
+            this.closeSettings?.();
+        });
 
         // Character Creation Functions (defined before use)
         this.setupCharacterCreation = function() {

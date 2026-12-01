@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796145670.18413,
-    "completed_head": "1b5ee8657194cc86572cad94cf351d166646f452",
-    "completed_tree": "7d20e3bb834b1e6cb4c5e7dd7579aac08351c8ff",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796152770.45244,
+    "lease_until": 1796154872.61749,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave49-log-empty",
-    "updated_at": 1796145570.45244,
+    "status": "in_progress",
+    "task_id": "wave50-settings-retake",
+    "updated_at": 1796147672.61749,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: add logbook.append_log as the one flight-log append adapter and migrate the 52 exact single-line tuple(list(log[-19:]) + [x]) sites to it, leaving multi-line builders alone",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One capped append helper, one import, and 52 sites that can no longer drift; the multi-line builders keep their existing shape",
-        "mitigation": "Five failing-first helper tests including equivalence with the legacy idiom; full suite plus the mechanics baseline, which replays 180 steps and the canary digest, and all six gates",
-        "risks": "contract: none, return type stays tuple; dependency: none; concurrency: none; state: no save field or RNG change",
-        "why": "The wave-thirty-six triage lists the append_log adapter as open; the 20-line ring-buffer append is hand-rolled in about ninety engine sites with three slightly different spellings, so a new call can pick a different cap"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "a519c6b727e458ab0a4ccf0a3807c6de9dccba5d63e473c3fd11fcc77c069337",
-      "status": "in_progress",
-      "task_id": "wave45-append-log-adapter",
-      "timestamp": 1796138707.71732,
-      "timestamp_str": "2026-12-01 18:25:07",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] logbook.append_log added and 52 single-line append sites migrated; five failing-first helper tests",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave45-append-log-adapter",
-      "timestamp": 1796138827.79574,
-      "timestamp_str": "2026-12-01 18:27:07",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 251 modules green, mechanics baseline and canary digest unchanged, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave45-append-log-adapter",
-      "timestamp": 1796138828.05939,
-      "timestamp_str": "2026-12-01 18:27:08",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave49-log-empty",
       "timestamp": 1796145670.18413,
       "timestamp_str": "2026-12-01 20:21:10"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: add a RETAKE CADET ACADEMY button to SETTINGS GAMEPLAY wired to the existing reset, so the recovery action is reachable while the academy lock hides its terminal tab",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One reachable, keyboard-usable recovery control with no new backend work; the STORY row is untouched",
+        "mitigation": "Three failing-first pins, a real-Edge click probe at both viewports, the UI task contract, full suite and all six gates",
+        "risks": "contract: one settings row plus one JS wiring line; dependency: none; concurrency: none; state: no engine or save change",
+        "why": "The Nov-29 onboarding report finds the only reset control sits in a tab the cadet lock hides, so a cadet who skips the academy cannot recover"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e86c07004cf673a0c51852f45bb7915dc579b3bc58a115940840c8d227cf9b6c",
+      "status": "in_progress",
+      "task_id": "wave50-settings-retake",
+      "timestamp": 1796147623.01396,
+      "timestamp_str": "2026-12-01 20:53:43",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] btnRetakeAcademy added to SETTINGS GAMEPLAY with .setting-action styling, wired to handleResetCadet plus closeSettings; three failing-first pins",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave50-settings-retake",
+      "timestamp": 1796147672.38901,
+      "timestamp_str": "2026-12-01 20:54:32",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 253 modules green, real-Edge click at both viewports restarts the academy at Milestone 1/6 with a clean console, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave50-settings-retake",
+      "timestamp": 1796147672.61749,
+      "timestamp_str": "2026-12-01 20:54:32",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

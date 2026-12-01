@@ -4680,5 +4680,57 @@
     "surface": "cockpit",
     "surface_digest": "2177f2a4a5b479e64114f8b5f3e6da21e95aabdf092ff19eacb4481b52509965",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_settings_controls.py",
+        "reason": "pins the settings retake-academy row, its reset wiring and that the STORY row survives"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the Settings academy replay control"
+      }
+    ],
+    "baseline_commit": "e2010d43b5f30b88ca630f7ec8b2caed79dfd868",
+    "baseline_digest": "2177f2a4a5b479e64114f8b5f3e6da21e95aabdf092ff19eacb4481b52509965",
+    "changed_paths": [
+      "docs/COCKPIT.md",
+      "tests/test_settings_controls.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "21402fba333814a801b684479280adc1fe14a7a357f6892cc4e42d0f9c852770",
+    "final_snapshot_entries": 1446,
+    "finished_at": 1796147310.26226,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796147310.25688,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "abca3ab2457bb3bd7ac91022df6733b282f39a71a6f9a7a38ce429ec5d08fbe9",
+      "scoped_paths": [
+        "docs/COCKPIT.md",
+        "tests/test_settings_controls.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "21402fba333814a801b684479280adc1fe14a7a357f6892cc4e42d0f9c852770",
+      "snapshot_entries": 1446,
+      "surface": "cockpit",
+      "surface_digest": "094625b1a020655cb21ca3e7b2aab69f6dac62720d3b04ec381e879524d27dcb",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796145993.53113,
+    "strikes": 1,
+    "surface": "cockpit",
+    "surface_digest": "094625b1a020655cb21ca3e7b2aab69f6dac62720d3b04ec381e879524d27dcb",
+    "visual_change": true
   }
 ]
