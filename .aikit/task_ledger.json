@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796130442.95937,
+    "completed_head": "75d2ce9c56a7275cb4e2bb381fed1d9326042718",
+    "completed_tree": "4470f009db84eb7f3d3ff3f35f4970450d619023",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796137593.81945,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave40-boarding-odds-ui",
     "updated_at": 1796130393.81945,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave36-commander-repair' completed successfully.",
-      "head": "024609c2705b75af897f13df74f1ce5e88ef7dc6",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave36-commander-repair",
-      "timestamp": 1796031398.66579,
-      "timestamp_str": "2026-11-30 12:36:38"
-    },
     {
       "agent": "opencode:goal",
       "description": "[1/2] Plan: allowlist false-positive UI cache key literals",
@@ -435,6 +421,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave40-boarding-odds-ui' completed successfully.",
+      "head": "75d2ce9c56a7275cb4e2bb381fed1d9326042718",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave40-boarding-odds-ui",
+      "timestamp": 1796130442.95937,
+      "timestamp_str": "2026-12-01 16:07:22"
     }
   ],
   "version": 1
