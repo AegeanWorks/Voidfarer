@@ -15,6 +15,17 @@ from typing import Iterable, List, Sequence
 
 LOG_LIMIT = 20
 
+
+def append_log(
+    entries: Sequence[str], *lines: str, limit: int = LOG_LIMIT
+) -> tuple[str, ...]:
+    """Append flight-log lines and keep the newest ``limit`` entries.
+
+    One adapter replaces the hand-rolled ``tuple(list(log[-19:]) + [line])`` idiom used
+    at every action site, so a new call cannot pick a different cap (ADR-553).
+    """
+    return tuple((list(entries) + list(lines))[-limit:])
+
 # Lines the player must be able to read after the fact: who fought, who won, who made
 # peace, who died out, and when a faction's science moved the galaxy forward.
 NOTABLE_PREFIXES = (

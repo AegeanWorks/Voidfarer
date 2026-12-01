@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `321`
-- **Total Classes**: `756`
-- **Total Top-Level Functions**: `665`
-- **Total Class Methods**: `3890`
-- **Total Source Lines**: `82793`
+- **Total Python Modules**: `322`
+- **Total Classes**: `757`
+- **Total Top-Level Functions**: `666`
+- **Total Class Methods**: `3895`
+- **Total Source Lines**: `82845`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`321` module(s))
+- **Indexed**: python (`322` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -592,6 +592,21 @@
   - Method `.test_sweep_passes_when_every_route_refuses()`
   - Method `.test_an_unreadable_catalog_fails_the_sweep()`
   - Method `.test_json_mode_reports_the_verdict()`
+
+---
+
+### [`tests/test_append_log.py`](tests/test_append_log.py)
+> *append_log is the one flight-log append adapter (ADR-553).*
+
+**Size**: `41` lines
+
+**Classes:**
+- `class TestAppendLog`
+  - Method `.test_appends_in_order()`
+  - Method `.test_accepts_several_lines_at_once()`
+  - Method `.test_keeps_the_newest_lines_at_the_limit()`
+  - Method `.test_matches_the_legacy_inline_idiom()`
+  - Method `.test_an_empty_log_starts_with_the_new_line()`
 
 ---
 
@@ -7810,9 +7825,10 @@
 ### [`voidfarer/logbook.py`](voidfarer/logbook.py)
 > *Flight-log windowing: notable galactic news must outlive routine chatter.*
 
-**Size**: `99` lines
+**Size**: `110` lines
 
 **Functions:**
+- `def append_log(entries, *lines, limit)` - *Append flight-log lines and keep the newest ``limit`` entries.*
 - `def is_notable(line)` - *True when a log line carries galactic news rather than ambient chatter.*
 - `def summarize_trades(lines)` - *Collapse one trade line per captain into a single per-tick summary.*
 - `def trim_log(lines, limit)` - *Keep the newest half of the log plus the most recent galactic news.*

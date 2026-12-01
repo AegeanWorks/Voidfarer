@@ -4779,3 +4779,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: land_on_body refused with prose the player only saw after committing, and surface list showed landable= without the transit, orbit or already-landed reason, so the wave-thirty-six triage listed a landing authorization projection as open.
 - **Decision**: Add surface_ops.survey_reward and surface_ops.landing_authorization, which re-run the land_on_body gates in the same order using the engine's own action and transit lock reasons, and have the engine expose landing_report() in the status snapshot as landing plus one surface list line. land_on_body now takes its reward from the same survey_reward helper.
 - **Consequences**: Eight failing-first tests failed before and pass after: authorization with the first-survey reward, reward parity with a real landing, the already-landed, no-orbit, unknown-body and in-transit refusals, snapshot parity and the CLI line. No save field, RNG draw or balance number changes; the full suite is green across 250 modules and all six gates pass.
+
+### ADR-553: Wave forty-five centralizes flight-log appends
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: The wave-thirty-six triage lists an append_log adapter as open: the 20-line flight-log ring buffer was hand-rolled at about ninety engine sites in three spellings, so a new action could apply a different cap or forget it.
+- **Decision**: Add logbook.append_log(entries, *lines, limit=LOG_LIMIT) returning a capped tuple, and migrate the 52 exact single-line tuple(list(owner.flight_log[-19:]) + [expr]) sites to flight_log=append_log(owner.flight_log, expr); multi-line builders and notable-line trimming keep trim_log.
+- **Consequences**: Five failing-first helper tests pin order, multi-line appends, the 20 cap, empty logs and equivalence with the legacy idiom across sizes 0 to 40. The mechanics baseline replays 180 steps and the canary digest unchanged, so the rewrite is behaviour-identical; the full suite is green across 251 modules and all six gates pass.

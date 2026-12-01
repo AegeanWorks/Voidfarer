@@ -243,7 +243,7 @@ from voidfarer.reactor import (
     vent_reactor,
 )
 from voidfarer.weapons import WEAPON_MAP, get_weapon, weapon_catalog
-from voidfarer.logbook import is_notable, summarize_trades, trim_log
+from voidfarer.logbook import append_log, is_notable, summarize_trades, trim_log
 from voidfarer.shipmods import (
     CATALOG_SHIP_MODS,
     SHIP_MOD_SLOTS,
@@ -2570,7 +2570,7 @@ class SimulationEngine:
                 hull=self.state.ship.hull - hull_loss,
                 landed_body_id=None,
                 travel=travel,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log_entry]),
+                flight_log=append_log(self.state.ship.flight_log, log_entry),
             )
             new_time = replace(self.state.time, is_paused=False) if self.state.time.is_paused else self.state.time
             self.state = self._clone_state(ship=new_ship, time=new_time, events=tuple(new_events))
@@ -3184,7 +3184,7 @@ class SimulationEngine:
             ok, character, msg = train_skill(self.state.character, skill)
             if not ok:
                 return False, msg
-            new_ship = self._clone_ship(flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [msg]))
+            new_ship = self._clone_ship(flight_log=append_log(self.state.ship.flight_log, msg))
             self.state = self._clone_state(ship=new_ship, character=character)
             return True, msg
 
@@ -3438,7 +3438,7 @@ class SimulationEngine:
             )
             new_ship = self._clone_ship(
                 credits=self.state.ship.credits - cost,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             self.state = self._clone_state(ship=new_ship, outposts=outposts)
             return True, line
@@ -3502,7 +3502,7 @@ class SimulationEngine:
                 f"(+{int(OUTPOST_SUPPLY_LINK_BONUS * 100)}% output)."
             )
             new_ship = self._clone_ship(
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             self.state = self._clone_state(ship=new_ship, outposts=outposts)
             return True, line
@@ -3524,7 +3524,7 @@ class SimulationEngine:
             )
             line = f"SUPPLY LINK SEVERED: {outpost.name} is back on local reserves."
             new_ship = self._clone_ship(
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             self.state = self._clone_state(ship=new_ship, outposts=outposts)
             return True, line
@@ -3616,7 +3616,7 @@ class SimulationEngine:
             )
             new_ship = self._clone_ship(
                 credits=self.state.ship.credits - cost,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             self.state = self._clone_state(
                 ship=new_ship, systems=systems, stats=stats
@@ -3654,7 +3654,7 @@ class SimulationEngine:
             line = f"OUTPOST REPAIR: {outpost.name} restored to 100% integrity for {cost} cr."
             new_ship = self._clone_ship(
                 credits=self.state.ship.credits - cost,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             stats = dict(self.state.stats)
             stats["outposts_repaired"] = int(stats.get("outposts_repaired", 0)) + 1
@@ -3738,7 +3738,7 @@ class SimulationEngine:
             )
             new_ship = self._clone_ship(
                 fleet_ships=fleet_ships,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             stats = dict(self.state.stats)
             # A recall empties the roster entry, so the assignment is also a lifetime
@@ -3767,7 +3767,7 @@ class SimulationEngine:
             line = f"ESCORT CAPTAIN: {name} recalled from {ship.name}."
             new_ship = self._clone_ship(
                 fleet_ships=fleet_ships,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, line
@@ -3853,7 +3853,7 @@ class SimulationEngine:
                 f"(output x{multiplier:.2f})."
             )
             new_ship = self._clone_ship(
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line])
+                flight_log=append_log(self.state.ship.flight_log, line)
             )
             self.state = self._clone_state(ship=new_ship, outposts=outposts)
             return True, line
@@ -3877,7 +3877,7 @@ class SimulationEngine:
             )
             line = f"OUTPOST CREW: {name} recalled from {outpost.name}."
             new_ship = self._clone_ship(
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line])
+                flight_log=append_log(self.state.ship.flight_log, line)
             )
             self.state = self._clone_state(ship=new_ship, outposts=outposts)
             return True, line
@@ -4082,7 +4082,7 @@ class SimulationEngine:
                 line = f"TRADE PACT: {faction_name} opens its markets to your flag.{self._leader_voice_line(faction_id, 'pact')}"
                 new_ship = self._clone_ship(
                     trade_pacts=pacts,
-                    flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                    flight_log=append_log(self.state.ship.flight_log, line),
                 )
                 self.state = self._clone_state(ship=new_ship)
                 return True, line
@@ -4107,7 +4107,7 @@ class SimulationEngine:
                 )
                 new_ship = self._clone_ship(
                     research_pacts=pacts,
-                    flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                    flight_log=append_log(self.state.ship.flight_log, line),
                 )
                 self.state = self._clone_state(ship=new_ship)
                 return True, line
@@ -4142,7 +4142,7 @@ class SimulationEngine:
                 )
                 new_ship = self._clone_ship(
                     non_aggression_until=pacts,
-                    flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                    flight_log=append_log(self.state.ship.flight_log, line),
                 )
                 self.state = self._clone_state(ship=new_ship)
                 return True, line
@@ -4155,7 +4155,7 @@ class SimulationEngine:
                 line = f"ALLIANCE FORMED: {CANONICAL_FACTIONS[faction_id].name} joins your coalition.{self._leader_voice_line(faction_id, 'pact')}"
                 new_ship = self._clone_ship(
                     allies=allies,
-                    flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                    flight_log=append_log(self.state.ship.flight_log, line),
                 )
                 self.state = self._clone_state(ship=new_ship)
                 return True, line
@@ -4185,9 +4185,9 @@ class SimulationEngine:
                 if roll >= chance:
                     self.state = self._clone_state(
                         ship=self._clone_ship(
-                            flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [
+                            flight_log=append_log(self.state.ship.flight_log, 
                                 f"CEASEFIRE PETITION: {faction_name} refuses your envoy."
-                            ]),
+                            ),
                         ),
                     )
                     return (
@@ -4208,7 +4208,7 @@ class SimulationEngine:
                     ship=self._clone_ship(
                         credits=self.state.ship.credits - self.CEASEFIRE_ENVOY_COST,
                         faction_standings=standings,
-                        flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                        flight_log=append_log(self.state.ship.flight_log, line),
                     ),
                     wars=wars,
                 )
@@ -4304,7 +4304,7 @@ class SimulationEngine:
             line = f"SQUADRON ROLE: {target.name} set to {label}."
             new_ship = self._clone_ship(
                 fleet_ships=fleet_ships,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, line
@@ -4367,7 +4367,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 credits=self.state.ship.credits - cost,
                 fleet_ships=fleet_ships,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line]),
+                flight_log=append_log(self.state.ship.flight_log, line),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, line
@@ -4432,7 +4432,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 fleet_ships=remaining,
                 credits=self.state.ship.credits + value,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log]),
+                flight_log=append_log(self.state.ship.flight_log, log),
             )
             self.state = self._clone_state(ship=new_ship, stats=stats)
             return True, log
@@ -4541,7 +4541,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 credits=self.state.ship.credits - role.cost,
                 crew=self.state.ship.crew + (member,),
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [f"Recruited {member.name} as {role.name}."]),
+                flight_log=append_log(self.state.ship.flight_log, f"Recruited {member.name} as {role.name}."),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, f"Recruited {member.name} ({role.name}, skill {member.skill}) for {role.cost} cr."
@@ -4591,7 +4591,7 @@ class SimulationEngine:
             msg = f"{member.name} ({member.role.capitalize()}, Skill {member.skill}) {action_desc}"
             new_ship = self._clone_ship(
                 crew=tuple(updated_crew),
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [f"Duty assignment: {msg}"]),
+                flight_log=append_log(self.state.ship.flight_log, f"Duty assignment: {msg}"),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, msg
@@ -4621,7 +4621,7 @@ class SimulationEngine:
             msg = "AUTO-STAFF: " + ("; ".join(seated) if seated else "stations cleared of mismatched officers") + "."
             new_ship = self._clone_ship(
                 crew=updated,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [msg]),
+                flight_log=append_log(self.state.ship.flight_log, msg),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, msg
@@ -4884,7 +4884,7 @@ class SimulationEngine:
             self.state = self._clone_state(
                 ship=self._clone_ship(
                     away_missions=ship.away_missions + (mission,),
-                    flight_log=tuple(list(ship.flight_log[-19:]) + [log]),
+                    flight_log=append_log(ship.flight_log, log),
                 )
             )
             return True, (
@@ -4906,7 +4906,7 @@ class SimulationEngine:
             self.state = self._clone_state(
                 ship=self._clone_ship(
                     away_missions=remaining,
-                    flight_log=tuple(list(ship.flight_log[-19:]) + [log]),
+                    flight_log=append_log(ship.flight_log, log),
                 )
             )
             return True, log
@@ -4966,7 +4966,7 @@ class SimulationEngine:
                 credits=self.state.ship.credits - weapon.cost,
                 weapons=self.state.ship.weapons + (weapon_id,),
                 primary_weapon=weapon_id,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [f"Installed weapon: {weapon.name}."]),
+                flight_log=append_log(self.state.ship.flight_log, f"Installed weapon: {weapon.name}."),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, f"Installed {weapon.name} for {weapon.cost} cr and selected it as primary."
@@ -5085,7 +5085,7 @@ class SimulationEngine:
                     cargo=cargo,
                     faction_standings=standings,
                     message_bonuses=bonuses,
-                    flight_log=tuple(list(ship.flight_log[-19:]) + [f"Message branch resolved: {choice.label}."]),
+                    flight_log=append_log(ship.flight_log, f"Message branch resolved: {choice.label}."),
                 ),
                 research=research,
                 stats=stats,
@@ -5428,7 +5428,7 @@ class SimulationEngine:
         self.state = self._clone_state(
             quantum_automation=updated,
             ship=self._clone_ship(
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [line])
+                flight_log=append_log(self.state.ship.flight_log, line)
             ),
         )
 
@@ -5878,7 +5878,7 @@ class SimulationEngine:
                 cargo=cargo,
                 cargo_cost=cargo_cost,
                 trade_orders=self.state.ship.trade_orders + (order,),
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log]),
+                flight_log=append_log(self.state.ship.flight_log, log),
             )
             self.state = self._clone_state(ship=new_ship, stats=stats)
             return True, log
@@ -6287,7 +6287,7 @@ class SimulationEngine:
 
             new_ship = self._clone_ship(
                 fleet_drones=tuple(updated_drones),
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [f"Drone {drone_id} redeployed to {target_system_id}."]),
+                flight_log=append_log(self.state.ship.flight_log, f"Drone {drone_id} redeployed to {target_system_id}."),
             )
 
             self.state = self._clone_state(ship=new_ship)
@@ -6571,7 +6571,7 @@ class SimulationEngine:
             log_entry = f"Relic fusion: 3 {source_rarity} relics forged into {new_relic.name} ({target_rarity})."
             new_ship = self._clone_ship(
                 relics=tuple(remaining),
-                flight_log=tuple(list(ship.flight_log[-19:]) + [log_entry]),
+                flight_log=append_log(ship.flight_log, log_entry),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, f"Fused 3 {source_rarity} relics into {new_relic.name} ({target_rarity}).", {"relic": new_relic.to_dict()}
@@ -7030,7 +7030,7 @@ class SimulationEngine:
                     return False, "Insufficient fuel for emergency jump (8 units required)."
                 new_fuel = self.state.ship.fuel - 8
                 msg = "Emergency hyperspace micro-jump executed. Safely disengaged from hostile sector (expedition streak reset)."
-                new_ship = self._clone_ship(hull=new_hull, shield=new_shield, fuel=new_fuel, streak=1, tactical_combo=0, flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [msg]))
+                new_ship = self._clone_ship(hull=new_hull, shield=new_shield, fuel=new_fuel, streak=1, tactical_combo=0, flight_log=append_log(self.state.ship.flight_log, msg))
                 self.state = self._clone_state(ship=new_ship, active_combat=None)
                 return True, msg
 
@@ -7619,7 +7619,7 @@ class SimulationEngine:
                 log = f"CARGO JETTISONED: Purged {dumped_units} units of contraband into the void. Customs scanner reads clean; released without citation."
                 new_ship = self._clone_ship(
                     cargo=new_cargo,
-                    flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log]),
+                    flight_log=append_log(self.state.ship.flight_log, log),
                 )
                 self.state = self._clone_state(ship=new_ship, active_customs=None, stats=stats)
                 return True, log
@@ -7636,7 +7636,7 @@ class SimulationEngine:
                     cargo=new_cargo,
                     credits=new_credits,
                     faction_standings=standings,
-                    flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log]),
+                    flight_log=append_log(self.state.ship.flight_log, log),
                 )
                 self.state = self._clone_state(ship=new_ship, active_customs=None, stats=stats)
                 return True, log
@@ -7657,7 +7657,7 @@ class SimulationEngine:
                     new_ship = self._clone_ship(
                         fuel=new_fuel,
                         faction_standings=standings,
-                        flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log]),
+                        flight_log=append_log(self.state.ship.flight_log, log),
                     )
                     self.state = self._clone_state(ship=new_ship, active_customs=None, stats=stats)
                     return True, log
@@ -7674,7 +7674,7 @@ class SimulationEngine:
                         cargo=new_cargo,
                         credits=new_credits,
                         faction_standings=standings,
-                        flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log]),
+                        flight_log=append_log(self.state.ship.flight_log, log),
                     )
                     self.state = self._clone_state(ship=new_ship, active_customs=None, stats=stats)
                     return True, log
@@ -7698,7 +7698,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 wear=0.0,
                 credits=self.state.ship.credits - cost,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [f"Drydock overhaul completed: {wear:.1f}% wear restored for {cost} cr."]),
+                flight_log=append_log(self.state.ship.flight_log, f"Drydock overhaul completed: {wear:.1f}% wear restored for {cost} cr."),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, f"Structural overhaul completed: {wear:.1f}% wear scrubbed for {cost} cr."
@@ -7767,7 +7767,7 @@ class SimulationEngine:
                 hull=self.state.ship.hull + actual,
                 credits=self.state.ship.credits - cost,
                 wear=max(0.0, self.state.ship.wear - actual * 0.2),
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [f"Drydock repair: +{actual} HP for {cost} cr."]),
+                flight_log=append_log(self.state.ship.flight_log, f"Drydock repair: +{actual} HP for {cost} cr."),
             )
 
             self.state = self._clone_state(ship=new_ship)
@@ -7798,7 +7798,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 fuel=self.state.ship.fuel + actual,
                 credits=self.state.ship.credits - cost,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [f"Refueled +{actual} quantum fuel for {cost} cr."]),
+                flight_log=append_log(self.state.ship.flight_log, f"Refueled +{actual} quantum fuel for {cost} cr."),
             )
 
             self.state = self._clone_state(ship=new_ship)
@@ -7828,7 +7828,7 @@ class SimulationEngine:
                 new_ship = self._clone_ship(
                     hull=new_hull,
                     cargo=new_cargo,
-                    flight_log=tuple(list(ship.flight_log[-19:]) + [msg]),
+                    flight_log=append_log(ship.flight_log, msg),
                 )
                 self.state = self._clone_state(ship=new_ship)
                 return True, msg
@@ -7846,7 +7846,7 @@ class SimulationEngine:
                 new_ship = self._clone_ship(
                     fuel=new_fuel,
                     cargo=new_cargo,
-                    flight_log=tuple(list(ship.flight_log[-19:]) + [msg]),
+                    flight_log=append_log(ship.flight_log, msg),
                 )
                 self.state = self._clone_state(ship=new_ship)
                 return True, msg
@@ -7912,7 +7912,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 fuel=ship.fuel + gained,
                 credits=ship.credits - fee,
-                flight_log=tuple(list(ship.flight_log[-19:]) + [msg]),
+                flight_log=append_log(ship.flight_log, msg),
             )
             self.state = self._clone_state(ship=new_ship)
             self.tick(self.RESCUE_WAIT_TICKS)
@@ -8057,7 +8057,7 @@ class SimulationEngine:
                 landed_body_id=None,
                 travel=None,
                 void_traversal=None,
-                flight_log=tuple(list(ship.flight_log[-19:]) + [msg]),
+                flight_log=append_log(ship.flight_log, msg),
             )
             self.state = self._clone_state(ship=new_ship, active_combat=None)
             return True, msg
@@ -8093,7 +8093,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 fuel=new_fuel,
                 cargo=new_cargo,
-                flight_log=tuple(list(ship.flight_log[-19:]) + [msg]),
+                flight_log=append_log(ship.flight_log, msg),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, msg
@@ -8165,7 +8165,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 credits=self.state.ship.credits - self.CONTRACT_REFRESH_COST,
                 active_contracts=new_contracts,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log]),
+                flight_log=append_log(self.state.ship.flight_log, log),
             )
             self.state = self._clone_state(ship=new_ship)
             return True, log
@@ -9283,7 +9283,7 @@ class SimulationEngine:
                 ship=self._clone_ship(
                     credits=ship.credits - credits,
                     faction_standings=standings,
-                    flight_log=tuple(list(ship.flight_log[-19:]) + [msg]),
+                    flight_log=append_log(ship.flight_log, msg),
                 ),
             )
             return True, msg
@@ -9731,7 +9731,7 @@ class SimulationEngine:
                     if first_survey
                     else self.state.ship.surveyed_bodies
                 ),
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log_entry]),
+                flight_log=append_log(self.state.ship.flight_log, log_entry),
             )
             self.state = self._clone_state(ship=new_ship, stats=stats)
             if self.allow_decision_events:
@@ -9845,7 +9845,7 @@ class SimulationEngine:
                 cargo=cargo,
                 crew=crew,
                 faction_standings=standings,
-                flight_log=tuple(list(ship.flight_log[-19:]) + [log]),
+                flight_log=append_log(ship.flight_log, log),
             )
             self.state = self._clone_state(
                 ship=new_ship,
@@ -9935,7 +9935,7 @@ class SimulationEngine:
                 crew=crew,
                 active_contracts=new_contracts,
                 surface_used=self.state.ship.surface_used + (key,),
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log]),
+                flight_log=append_log(self.state.ship.flight_log, log),
             )
             self.state = self._clone_state(ship=new_ship, research=research, stats=stats)
             if self.allow_decision_events:
@@ -10209,7 +10209,7 @@ class SimulationEngine:
             new_ship = self._clone_ship(
                 fuel=new_fuel,
                 reactor=new_reactor,
-                flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log_entry]),
+                flight_log=append_log(self.state.ship.flight_log, log_entry),
             )
             stats = dict(self.state.stats)
             stats["scoops"] = stats.get("scoops", 0) + 1
@@ -10543,7 +10543,7 @@ class SimulationEngine:
             stats["last_decision_tick"] = self.state.time.tick
             log = f"DECISION REQUIRED: {event.title}."
             self.state = self._clone_state(
-                ship=self._clone_ship(flight_log=tuple(list(self.state.ship.flight_log[-19:]) + [log])),
+                ship=self._clone_ship(flight_log=append_log(self.state.ship.flight_log, log)),
                 stats=stats,
                 pending_decision=event,
             )
@@ -10637,7 +10637,7 @@ class SimulationEngine:
                 reactor=reactor,
                 faction_standings=standings,
                 active_contracts=active_contracts,
-                flight_log=tuple(list(ship.flight_log[-19:]) + [log]),
+                flight_log=append_log(ship.flight_log, log),
             )
             stats = dict(self.state.stats)
             stats["decisions_resolved"] = int(stats.get("decisions_resolved", 0)) + 1

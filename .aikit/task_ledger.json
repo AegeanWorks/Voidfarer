@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796137630.8274,
-    "completed_head": "fc7694b40e8c9dca41f947e1b725e56c6163bd4c",
-    "completed_tree": "db3a50d2bef806da8ffbbf51b3a9399a9b9ac47b",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796144734.87788,
+    "lease_until": 1796146028.05939,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave44-landing-authorization",
-    "updated_at": 1796137534.87788,
+    "status": "in_progress",
+    "task_id": "wave45-append-log-adapter",
+    "updated_at": 1796138828.05939,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: show the published boarding chance in the cockpit button label and tooltip, with a real-Edge boarding capture and a vision review",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The player sees the exact success chance before committing a marine, matching the engine, CLI and API",
-        "mitigation": "Failing-first cockpit static pin, the boarding ui_browser scenario with on-screen quotes, mandatory visual review, full suite and all six gates",
-        "risks": "contract: cockpit button text and tooltip only; dependency: none; concurrency: none; state: no engine or save change",
-        "why": "Wave thirty-nine published the odds to the snapshot, state machine and REPL, but the cockpit still gates BOARD & CAPTURE without showing the chance the marine actually rolls"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1f0d4b5ef17464168a54a18844d19bf1923af679b242170da8f45ac8941f690c",
-      "status": "in_progress",
-      "task_id": "wave40-boarding-odds-ui",
-      "timestamp": 1796128966.40506,
-      "timestamp_str": "2026-12-01 15:42:46",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] CockpitApp.renderBoardButton reads state.boarding and prints BOARD & CAPTURE (N%) with the injury-cost tooltip; the extraction keeps renderCombat inside its pinned window",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave40-boarding-odds-ui",
-      "timestamp": 1796130393.58969,
-      "timestamp_str": "2026-12-01 16:06:33",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: real-Edge captures at 1920x1080 and 1280x720 show 81% with no wrap, overflow or console errors; fast and snapshot proofs pass, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave40-boarding-odds-ui",
-      "timestamp": 1796130393.81945,
-      "timestamp_str": "2026-12-01 16:06:33",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave44-landing-authorization",
       "timestamp": 1796137630.8274,
       "timestamp_str": "2026-12-01 18:07:10"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: add logbook.append_log as the one flight-log append adapter and migrate the 52 exact single-line tuple(list(log[-19:]) + [x]) sites to it, leaving multi-line builders alone",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One capped append helper, one import, and 52 sites that can no longer drift; the multi-line builders keep their existing shape",
+        "mitigation": "Five failing-first helper tests including equivalence with the legacy idiom; full suite plus the mechanics baseline, which replays 180 steps and the canary digest, and all six gates",
+        "risks": "contract: none, return type stays tuple; dependency: none; concurrency: none; state: no save field or RNG change",
+        "why": "The wave-thirty-six triage lists the append_log adapter as open; the 20-line ring-buffer append is hand-rolled in about ninety engine sites with three slightly different spellings, so a new call can pick a different cap"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "a519c6b727e458ab0a4ccf0a3807c6de9dccba5d63e473c3fd11fcc77c069337",
+      "status": "in_progress",
+      "task_id": "wave45-append-log-adapter",
+      "timestamp": 1796138707.71732,
+      "timestamp_str": "2026-12-01 18:25:07",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] logbook.append_log added and 52 single-line append sites migrated; five failing-first helper tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave45-append-log-adapter",
+      "timestamp": 1796138827.79574,
+      "timestamp_str": "2026-12-01 18:27:07",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 251 modules green, mechanics baseline and canary digest unchanged, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave45-append-log-adapter",
+      "timestamp": 1796138828.05939,
+      "timestamp_str": "2026-12-01 18:27:08",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
