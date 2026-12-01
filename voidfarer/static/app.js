@@ -2871,27 +2871,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             }
 
             if (this.btnCombatBoard) {
-                const crew = ship.crew || [];
-                const hasMarine = crew.some(
-                    member => member.role === "marine" && member.status === "active"
-                        && Number(member.injury_ticks || 0) === 0
-                );
-                const hurtMarine = !hasMarine && crew.some(
-                    member => member.role === "marine" && member.status === "active"
-                        && Number(member.injury_ticks || 0) > 0
-                );
-                const crippledAt = Math.max(1, Math.floor(c.enemy_max_hull * 0.30));
-                const boardable = c.enemy_shield <= 0 && c.enemy_hull <= crippledAt && hasMarine;
-                this.btnCombatBoard.disabled = !boardable;
-                this.btnCombatBoard.title = !hasMarine
-                    ? (hurtMarine
-                        ? "Marine party injured — let them recover first"
-                        : "Recruit a marine before boarding")
-                    : c.enemy_shield > 0
-                        ? "Collapse enemy shields first"
-                        : c.enemy_hull > crippledAt
-                            ? `Board only below ${crippledAt} hull`
-                            : "Send the marine party across";
+                this.renderBoardButton(c, ship);
             }
             if (this.btnCombatDecoy) {
                 const decoys = Number((ship.cargo || {}).decoy_countermeasure || 0);
@@ -7201,6 +7181,40 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         } catch (e) {
             this.appendLog(`[ERROR] Sell all failed: ${e.message}`, "hazard");
         }
+    }
+
+    // The engine publishes the exact boarding chance it will roll (ADR-547); the
+    // button quotes that number instead of re-deriving the formula here.
+    renderBoardButton(c, ship) {
+        const crew = ship.crew || [];
+        const hasMarine = crew.some(
+            member => member.role === "marine" && member.status === "active"
+                && Number(member.injury_ticks || 0) === 0
+        );
+        const hurtMarine = !hasMarine && crew.some(
+            member => member.role === "marine" && member.status === "active"
+                && Number(member.injury_ticks || 0) > 0
+        );
+        const crippledAt = Math.max(1, Math.floor(c.enemy_max_hull * 0.30));
+        const boardable = c.enemy_shield <= 0 && c.enemy_hull <= crippledAt && hasMarine;
+        const boarding = this.state && this.state.boarding;
+        const odds = boarding && boarding.chance != null
+            ? Math.round(Number(boarding.chance) * 100) : null;
+        this.btnCombatBoard.disabled = !boardable;
+        this.btnCombatBoard.textContent = boardable && odds != null
+            ? `⌁ BOARD & CAPTURE (${odds}%)`
+            : "⌁ BOARD & CAPTURE";
+        this.btnCombatBoard.title = !hasMarine
+            ? (hurtMarine
+                ? "Marine party injured — let them recover first"
+                : "Recruit a marine before boarding")
+            : c.enemy_shield > 0
+                ? "Collapse enemy shields first"
+                : c.enemy_hull > crippledAt
+                    ? `Board only below ${crippledAt} hull`
+                    : odds != null
+                        ? `Send the marine party across — ${odds}% success; a failed breach injures the marine`
+                        : "Send the marine party across";
     }
 
     renderEncounter() {

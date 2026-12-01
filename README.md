@@ -641,7 +641,7 @@ python -m voidfarer.cli combat vent
 # With an active marine aboard, send the boarding party across
 python -m voidfarer.cli combat board
 ```
-A successful boarding ends the fight and takes the crippled hull as a fleet prize: it keeps its remaining hull, half its weapon damage and 8% evasion, but pays no full bounty or salvage. A failed boarding injures the lead marine, costs crew morale, resets the tactical combo and lets the enemy counter-attack. The combat card gates `BOARD & CAPTURE` on shields down, hull below 30% and an active marine; the Privateer codex milestone tracks the first prize. A drive-manifold strike disables enemy impulse thrusters for the rest of the encounter: the hostile can no longer jink out of your firing solutions, and the DRIVES gauge reads CRIPPLED. At a drydock, `fleet sell_escort <id>` sells escorts; the Shipbreaker milestone tracks sales.
+A successful boarding ends the fight and takes the crippled hull as a fleet prize: it keeps its remaining hull, half its weapon damage and 8% evasion, but pays no bounty or salvage. A failed boarding injures the lead marine, costs morale, resets the combo and lets the enemy counter-attack. The combat card gates `BOARD & CAPTURE` on shields down, hull below 30% and an active marine, quoting the odds; the Privateer codex milestone tracks the first prize. A drive-manifold strike disables enemy impulse thrusters for the rest of the encounter: the hostile can no longer jink out of your firing solutions, and the DRIVES gauge reads CRIPPLED. At a drydock, `fleet sell_escort <id>` sells escorts; the Shipbreaker milestone tracks sales.
 
 ### 18e. Fleet Deployment & Patrols
 ```bash

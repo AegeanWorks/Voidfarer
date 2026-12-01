@@ -9,8 +9,8 @@
 - **Total Python Modules**: `316`
 - **Total Classes**: `749`
 - **Total Top-Level Functions**: `658`
-- **Total Class Methods**: `3854`
-- **Total Source Lines**: `82186`
+- **Total Class Methods**: `3855`
+- **Total Source Lines**: `82191`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`316` module(s))
@@ -1173,7 +1173,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3585` lines
+**Size**: `3590` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1640,6 +1640,7 @@
   - Method `.setUpClass()`
   - Method `.test_combat_card_holds_a_board_button()`
   - Method `.test_board_button_is_gated_by_shields_hull_and_marine()`
+  - Method `.test_board_button_quotes_the_published_odds()`
   - Method `.test_browser_review_prepares_a_boarding_action()`
 - `class TestFleetPrizeCockpit` - *Captured prizes must be sellable from the fleet manager.*
   - Method `.setUpClass()`

@@ -2990,6 +2990,11 @@ class TestBoardingCockpit(unittest.TestCase):
         for marker in ("enemy_shield <= 0", "enemy_hull <= crippledAt", 'member.role === "marine"'):
             self.assertIn(marker, self.js)
 
+    def test_board_button_quotes_the_published_odds(self):
+        self.assertIn("this.state.boarding", self.js, "the cockpit must read the snapshot's boarding report")
+        self.assertIn("BOARD & CAPTURE (", self.js, "the boardable label must show the chance")
+        self.assertIn("failed breach injures the marine", self.js, "the tooltip must state the failure cost")
+
     def test_browser_review_prepares_a_boarding_action(self):
         tool = (STATIC_DIR.parent.parent / "tools" / "ui_browser.py").read_text(encoding="utf-8")
         self.assertIn('"boarding"', tool)

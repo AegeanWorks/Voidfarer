@@ -4462,5 +4462,59 @@
     "surface": "cockpit",
     "surface_digest": "5794bf20a8d61ea12b6426afd1df753a84e4b202140423705342add1d701d960",
     "visual_change": false
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "pins the cockpit boarding-odds label and tooltip"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the quoted boarding chance"
+      },
+      {
+        "path": "README.md",
+        "reason": "documents the quoted boarding chance in the boarding paragraph"
+      }
+    ],
+    "baseline_commit": "0e1264678a12e6815ff3deca09586c2f5428d281",
+    "baseline_digest": "5794bf20a8d61ea12b6426afd1df753a84e4b202140423705342add1d701d960",
+    "changed_paths": [
+      "README.md",
+      "docs/COCKPIT.md",
+      "tests/test_cockpit_layout.py",
+      "voidfarer/static/app.js"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "0c7dc8bde916738bbc60d0a4cfbb538aed7a648b64519abaaa27f0630f8abf13",
+    "final_snapshot_entries": 1441,
+    "finished_at": 1796130267.41073,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796130267.40675,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "ac0464fa57a63ba16ed4cc1491d33a177b4fbf5c9bb1ded651f057270c499ef5",
+      "scoped_paths": [
+        "README.md",
+        "docs/COCKPIT.md",
+        "tests/test_cockpit_layout.py",
+        "voidfarer/static/app.js"
+      ],
+      "snapshot_digest": "0c7dc8bde916738bbc60d0a4cfbb538aed7a648b64519abaaa27f0630f8abf13",
+      "snapshot_entries": 1441,
+      "surface": "cockpit",
+      "surface_digest": "97db3e463c1ac3871fc05f60ef3c55e219da45ce825f5e592f4b0528a8c5a97f",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796129021.27467,
+    "strikes": 1,
+    "surface": "cockpit",
+    "surface_digest": "97db3e463c1ac3871fc05f60ef3c55e219da45ce825f5e592f4b0528a8c5a97f",
+    "visual_change": true
   }
 ]
