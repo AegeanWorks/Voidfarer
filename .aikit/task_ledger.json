@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796105578.25677,
+    "completed_head": "49b87a48ec7d568161584761480cbd15f4fc5af2",
+    "completed_tree": "f292354f5f552aee4e20e0720e2fd2e3b1afa4ae",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796112658.66625,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave38-codex-claim-batch",
     "updated_at": 1796105458.66625,
     "workspaces": [
@@ -17,30 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: pin commander level and skill points",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The exact ADR-512 failure class now fails the fast canary",
-        "mitigation": "Failing-first digest test and reviewed v12 golden and full suite and all gates",
-        "risks": "contract: golden schema; dependency: none; concurrency: none; state: none",
-        "why": "A direct skill point grant leaving XP untouched was invisible to the v11 canary"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "d99da8119a03ff37b61c7bce24d89f566843a151a995d4e2980dad82a8cdd07b",
-      "status": "in_progress",
-      "task_id": "wave34-commander-pin",
-      "timestamp": 1796026909.57562,
-      "timestamp_str": "2026-11-30 11:21:49",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -433,6 +412,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave38-codex-claim-batch' completed successfully.",
+      "head": "49b87a48ec7d568161584761480cbd15f4fc5af2",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave38-codex-claim-batch",
+      "timestamp": 1796105578.25677,
+      "timestamp_str": "2026-12-01 09:12:58"
     }
   ],
   "version": 1
