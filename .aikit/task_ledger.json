@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796143735.53529,
+    "completed_head": "874b5623fb6141ceb3c0c7b8aa8ced46afdc36b9",
+    "completed_tree": "48e6e4eefa6ab5a006a926f18c16ba30c3625650",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796150885.17111,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave48-weapon-resale",
     "updated_at": 1796143685.17111,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave43-equipment-cache' completed successfully.",
-      "head": "64392064ba59ae34d04bdf3888517f67e4175392",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave43-equipment-cache",
-      "timestamp": 1796135973.63857,
-      "timestamp_str": "2026-12-01 17:39:33"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: publish a landing authorization projection (authorized, reason, first-survey payout) from the same gates land_on_body enforces, shared with the survey reward, and print it in surface list",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave48-weapon-resale' completed successfully.",
+      "head": "874b5623fb6141ceb3c0c7b8aa8ced46afdc36b9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave48-weapon-resale",
+      "timestamp": 1796143735.53529,
+      "timestamp_str": "2026-12-01 19:48:55"
     }
   ],
   "version": 1
