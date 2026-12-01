@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796141108.26522,
+    "completed_head": "447308fd7ba7a3f46e1c6cce567550d4eced3c72",
+    "completed_tree": "9cffef36ab1c2c64ea18c88e7fe1303061f4c4c2",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796148274.4798,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave46-epithets",
     "updated_at": 1796141074.4798,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave41-modal-focus-trap' completed successfully.",
-      "head": "9ef8c9b8710674dc17fdef98a47f402f2d92239e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave41-modal-focus-trap",
-      "timestamp": 1796132086.08767,
-      "timestamp_str": "2026-12-01 16:34:46"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: promote the two medal constants into a shared medals.py catalog, make award_service_medals read it, and add an additive medals block to both progress payloads plus progress medals in the CLI, with no new route",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave46-epithets' completed successfully.",
+      "head": "447308fd7ba7a3f46e1c6cce567550d4eced3c72",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave46-epithets",
+      "timestamp": 1796141108.26522,
+      "timestamp_str": "2026-12-01 19:05:08"
     }
   ],
   "version": 1
