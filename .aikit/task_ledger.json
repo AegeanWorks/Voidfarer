@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796128779.75567,
+    "completed_head": "1f6640c7793e794f05b046cb4746f2fae0d83b77",
+    "completed_tree": "a9a197da0fdf5e7e07b7144caf7f5d497736b8ec",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796135953.53594,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave39-boarding-odds",
     "updated_at": 1796128753.53594,
     "workspaces": [
@@ -17,24 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Economy tick fix shipped, 245 modules green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave35-economy-tick",
-      "timestamp": 1796028122.7357,
-      "timestamp_str": "2026-11-30 11:42:02",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "delivery": {
@@ -436,6 +421,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave39-boarding-odds' completed successfully.",
+      "head": "1f6640c7793e794f05b046cb4746f2fae0d83b77",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave39-boarding-odds",
+      "timestamp": 1796128779.75567,
+      "timestamp_str": "2026-12-01 15:39:39"
     }
   ],
   "version": 1
