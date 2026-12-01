@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `316`
-- **Total Classes**: `749`
+- **Total Python Modules**: `317`
+- **Total Classes**: `750`
 - **Total Top-Level Functions**: `658`
-- **Total Class Methods**: `3855`
-- **Total Source Lines**: `82191`
+- **Total Class Methods**: `3860`
+- **Total Source Lines**: `82245`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`316` module(s))
+- **Indexed**: python (`317` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -3954,6 +3954,21 @@
   - Method `.test_offer_fires_at_threshold_only()`
   - Method `.test_prior_copy_suppresses_redelivery()`
   - Method `.test_tick_delivers_offer_on_crossing()`
+
+---
+
+### [`tests/test_modal_focus_trap.py`](tests/test_modal_focus_trap.py)
+> *Tab must stay inside an open modal overlay (ADR-549).*
+
+**Size**: `54` lines
+
+**Classes:**
+- `class TestModalFocusTrap`
+  - Method `.test_the_overlay_ids_are_declared_once()`
+  - Method `.test_the_trap_is_installed()`
+  - Method `.test_tab_wraps_between_the_first_and_last_focusable()`
+  - Method `.test_the_trap_ignores_disabled_and_hidden_controls()`
+  - Method `.test_the_topmost_overlay_wins()`
 
 ---
 

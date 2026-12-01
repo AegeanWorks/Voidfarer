@@ -4751,3 +4751,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Wave thirty-nine published boarding.available/chance/marine/reason to the REST snapshot and REPL, but the cockpit's BOARD & CAPTURE button still gated the action silently, so the one surface most players use never showed the chance the marine actually rolls.
 - **Decision**: Move the button projection into a small CockpitApp.renderBoardButton helper that reads state.boarding and prints BOARD & CAPTURE (N%) with a tooltip stating the failure cost, instead of re-deriving the formula in the browser. The helper keeps renderCombat inside the 9000-character window its focus-restoration test pins.
 - **Consequences**: A static pin and a real-Edge capture prove the label at 1920x1080 and 1280x720: buttons quote 81% for a 20/100 hull with a skill-4 marine, no wrap, no horizontal overflow, no console errors, and the label hides behind the collapsed tactics drawer exactly as the other tactical buttons do. The fast proof and snapshot proof pass, and no engine, save or RNG code changed.
+
+### ADR-549: Wave forty-one traps Tab inside the topmost modal
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: Seven cockpit surfaces declare role=dialog or alertdialog, but nothing stopped Tab from leaving an open settings or decision dialog and moving focus into the cabin controls painted behind it, so keyboard and switch users lost their place and could trigger hidden actions.
+- **Decision**: Add MODAL_OVERLAY_IDS plus CockpitApp.initModalFocusTrap, a capture-phase Tab handler that resolves the topmost visible overlay by highest computed z-index (settings is raised to 10100 over the menu's 10000 at runtime) and cycles focus across its visible, enabled controls; Shift+Tab wraps backwards and focus is pulled in when it is outside.
+- **Consequences**: Five failing-first static pins failed before and pass after. A real-Edge probe at 1280x720 holds focus inside the settings dialog for 24 forward and 8 reverse Tabs, Escape still closes it, and no overlay reopens afterwards. The fast proof, the snapshot proof and all six gates pass; no engine, save or RNG code changed.

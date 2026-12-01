@@ -4516,5 +4516,53 @@
     "surface": "cockpit",
     "surface_digest": "97db3e463c1ac3871fc05f60ef3c55e219da45ce825f5e592f4b0528a8c5a97f",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_modal_focus_trap.py",
+        "reason": "pins the modal Tab trap, its overlay list and the z-index topmost rule"
+      },
+      {
+        "path": "README.md",
+        "reason": "keeps the pinned suite count accurate"
+      }
+    ],
+    "baseline_commit": "0b81d7537732a900783cb2e9e84726f4d87a2796",
+    "baseline_digest": "97db3e463c1ac3871fc05f60ef3c55e219da45ce825f5e592f4b0528a8c5a97f",
+    "changed_paths": [
+      "README.md",
+      "voidfarer/static/app.js",
+      "tests/test_modal_focus_trap.py"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "7ae1d2d79ff578e6e31ef625fc659362676d70c755945018b752177d49588638",
+    "final_snapshot_entries": 1442,
+    "finished_at": 1796131875.42255,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796131875.41944,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "7d4e58811a5f90b69fe40e0982458baab28ca360d28116ed1304389a56aff98e",
+      "scoped_paths": [
+        "README.md",
+        "voidfarer/static/app.js",
+        "tests/test_modal_focus_trap.py"
+      ],
+      "snapshot_digest": "7ae1d2d79ff578e6e31ef625fc659362676d70c755945018b752177d49588638",
+      "snapshot_entries": 1442,
+      "surface": "cockpit",
+      "surface_digest": "cc898d5e6b1fe94a37681154e65d79ca531f1fb2c70c962b56b5daa17db40f29",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796131818.30849,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "cc898d5e6b1fe94a37681154e65d79ca531f1fb2c70c962b56b5daa17db40f29",
+    "visual_change": true
   }
 ]

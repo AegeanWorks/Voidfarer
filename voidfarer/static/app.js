@@ -13,6 +13,16 @@ const DEVASTATION_CAPACITY_LOSS = 0.65;
 const RECONSTRUCTION_CREDIT_COST = 600;
 const RELIEF_CARGO = [["medicines", 2], ["hydroponics", 2], ["fuel_cells", 1]];
 
+// Every blocking surface declared role="dialog"/"alertdialog", priority-ordered:
+// the first visible one owns Tab (ADR-549).
+const MODAL_OVERLAY_IDS = [
+    "mainMenuOverlay", "settingsOverlay", "characterCreationOverlay", "deathOverlay",
+    "decisionOverlay", "combatCard", "anomalyCard",
+];
+const MODAL_FOCUSABLE = [
+    "button", "a[href]", "input", "select", "textarea", "[tabindex]",
+].map(selector => selector + ":not([tabindex='-1'])").join(", ");
+
 const BODY_TYPE_LABELS = {
     dyson_sphere: "DYSON SWARM",
     ring_world: "RING WORLD",
@@ -591,6 +601,7 @@ class CockpitApp {
         this.initDOMElements();
         this.bindEvents();
         this.initTooltips();
+        this.initModalFocusTrap();
         this.initDeckScrollHint();
         this.initDialogFocus();
         this.openInitialTerminalTab();
@@ -7215,6 +7226,52 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                     : odds != null
                         ? `Send the marine party across — ${odds}% success; a failed breach injures the marine`
                         : "Send the marine party across";
+    }
+
+    // Tab must stay inside the topmost open modal overlay instead of escaping to the
+    // cabin controls behind it (ADR-549). Visibility uses getClientRects() because the
+    // overlays are position:fixed, where offsetParent is always null. "Topmost" is the
+    // highest computed z-index, since the app raises a dialog (settings over the menu)
+    // without changing the declaration order.
+    initModalFocusTrap() {
+        const modalFocusTarget = () => {
+            let top = null;
+            let topZ = -Infinity;
+            for (const id of MODAL_OVERLAY_IDS) {
+                const overlay = document.getElementById(id);
+                if (!overlay || overlay.classList.contains("hidden")) continue;
+                const style = window.getComputedStyle(overlay);
+                if (style.display === "none" || style.visibility === "hidden") continue;
+                if (!overlay.getClientRects().length) continue;
+                const z = Number.parseInt(style.zIndex, 10) || 0;
+                if (z >= topZ) {
+                    top = overlay;
+                    topZ = z;
+                }
+            }
+            return top;
+        };
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Tab") return;
+            const modal = modalFocusTarget();
+            if (!modal) return;
+            const focusables = Array.from(modal.querySelectorAll(MODAL_FOCUSABLE))
+                .filter(el => !el.disabled && el.getClientRects().length > 0);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const active = document.activeElement;
+            if (!modal.contains(active)) {
+                event.preventDefault();
+                first.focus();
+            } else if (event.shiftKey && active === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && active === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }, true);
     }
 
     renderEncounter() {

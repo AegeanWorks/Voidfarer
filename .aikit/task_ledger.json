@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796130442.95937,
-    "completed_head": "75d2ce9c56a7275cb4e2bb381fed1d9326042718",
-    "completed_tree": "4470f009db84eb7f3d3ff3f35f4970450d619023",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796137593.81945,
+    "lease_until": 1796139256.23637,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave40-boarding-odds-ui",
-    "updated_at": 1796130393.81945,
+    "status": "in_progress",
+    "task_id": "wave41-modal-focus-trap",
+    "updated_at": 1796132056.23637,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: allowlist false-positive UI cache key literals",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Secret gate passes without hiding real credential patterns",
-        "mitigation": "Reviewed UI task, secret scan and all gates",
-        "risks": "contract: scanner allowlist and UI surface; dependency: none; concurrency: none; state: none",
-        "why": "The rebuilt secrets scanner flagged local cache keys and a request counter as credentials"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "388ce2dc168b997232d97706d505ec197a2e377a4f7654165906d96e9e6817cf",
-      "status": "in_progress",
-      "task_id": "wave36-secrets-pragmas",
-      "timestamp": 1796032964.20797,
-      "timestamp_str": "2026-11-30 13:02:44",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] False positives allowlisted, secret gate green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave36-secrets-pragmas",
-      "timestamp": 1796032968.0498,
-      "timestamp_str": "2026-11-30 13:02:48",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave36-secrets-pragmas' completed successfully.",
-      "head": "956d6f5043a11f7d7dd2420d652afad0f1ce7fce",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave36-secrets-pragmas",
-      "timestamp": 1796032992.14982,
-      "timestamp_str": "2026-11-30 13:03:12"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: make the pirate evade odds honest from one tuning constant and add the missing REST codex claim-all parity",
@@ -438,6 +376,65 @@
       "task_id": "wave40-boarding-odds-ui",
       "timestamp": 1796130442.95937,
       "timestamp_str": "2026-12-01 16:07:22"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: trap Tab inside the topmost open modal by highest computed z-index so keyboard focus cannot reach the cabin controls behind a dialog",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One document-level handler keeps Tab and Shift+Tab inside any blocked surface, matching the alertdialog semantics already declared on those elements",
+        "mitigation": "Failing-first static pins, a real-Edge keyboard probe across 32 key presses, full suite and all six gates",
+        "risks": "contract: none beyond static JS; dependency: none; concurrency: none; state: no engine or save change",
+        "why": "The wave-thirty-six triage lists seven overlays and no Tab trap; keyboard users can Tab from an open settings or decision dialog straight into the cockpit controls hidden behind it"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "0a5f7b71461750419343424f3b500fd7ca911e096c3dad6e767a5eb844e8863f",
+      "status": "in_progress",
+      "task_id": "wave41-modal-focus-trap",
+      "timestamp": 1796131885.72047,
+      "timestamp_str": "2026-12-01 16:31:25",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] MODAL_OVERLAY_IDS plus initModalFocusTrap trap Tab and Shift+Tab in the topmost visible dialog by computed z-index; docs record the behaviour",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave41-modal-focus-trap",
+      "timestamp": 1796132055.34816,
+      "timestamp_str": "2026-12-01 16:34:15",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 247 modules green, real-Edge probe keeps focus inside the settings dialog for 32 key presses, fast and snapshot proofs pass, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave41-modal-focus-trap",
+      "timestamp": 1796132056.23637,
+      "timestamp_str": "2026-12-01 16:34:16",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
