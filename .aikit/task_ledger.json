@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796145670.18413,
+    "completed_head": "1b5ee8657194cc86572cad94cf351d166646f452",
+    "completed_tree": "7d20e3bb834b1e6cb4c5e7dd7579aac08351c8ff",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796152770.45244,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave49-log-empty",
     "updated_at": 1796145570.45244,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave44-landing-authorization' completed successfully.",
-      "head": "fc7694b40e8c9dca41f947e1b725e56c6163bd4c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave44-landing-authorization",
-      "timestamp": 1796137630.8274,
-      "timestamp_str": "2026-12-01 18:07:10"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: add logbook.append_log as the one flight-log append adapter and migrate the 52 exact single-line tuple(list(log[-19:]) + [x]) sites to it, leaving multi-line builders alone",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave49-log-empty' completed successfully.",
+      "head": "1b5ee8657194cc86572cad94cf351d166646f452",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave49-log-empty",
+      "timestamp": 1796145670.18413,
+      "timestamp_str": "2026-12-01 20:21:10"
     }
   ],
   "version": 1
