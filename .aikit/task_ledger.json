@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796135973.63857,
+    "completed_head": "64392064ba59ae34d04bdf3888517f67e4175392",
+    "completed_tree": "0c89d9699da9a85b24d1b7499a2cb10170764380",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796143142.14841,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave43-equipment-cache",
     "updated_at": 1796135942.14841,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave38-codex-claim-batch' completed successfully.",
-      "head": "49b87a48ec7d568161584761480cbd15f4fc5af2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave38-codex-claim-batch",
-      "timestamp": 1796105578.25677,
-      "timestamp_str": "2026-12-01 09:12:58"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: publish the exact boarding chance from one shared formula across engine roll, state machine, snapshot and CLI, with the cockpit label following in a bounded UI wave",
@@ -406,6 +392,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave43-equipment-cache' completed successfully.",
+      "head": "64392064ba59ae34d04bdf3888517f67e4175392",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave43-equipment-cache",
+      "timestamp": 1796135973.63857,
+      "timestamp_str": "2026-12-01 17:39:33"
     }
   ],
   "version": 1
