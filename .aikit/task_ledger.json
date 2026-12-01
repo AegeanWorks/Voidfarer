@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796147728.81321,
+    "completed_head": "2571c20d51c27fa642eac9a5eb684b3403bde257",
+    "completed_tree": "a046f45ad9aa7efbea70e06e43db46632c5c0405",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796154872.61749,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave50-settings-retake",
     "updated_at": 1796147672.61749,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave45-append-log-adapter' completed successfully.",
-      "head": "181d1c4a58644107c4035cb2d6cbe82b1d4c1fc1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave45-append-log-adapter",
-      "timestamp": 1796138889.19465,
-      "timestamp_str": "2026-12-01 18:28:09"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: add epithets.py with a ranked service-title catalog over existing stats, a pure epithet_report projection, an additive epithet in progress_summary and an epithets block in progress_report, shown by the progress status line",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave50-settings-retake' completed successfully.",
+      "head": "2571c20d51c27fa642eac9a5eb684b3403bde257",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave50-settings-retake",
+      "timestamp": 1796147728.81321,
+      "timestamp_str": "2026-12-01 20:55:28"
     }
   ],
   "version": 1
