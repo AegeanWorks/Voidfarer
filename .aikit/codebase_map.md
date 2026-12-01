@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `315`
-- **Total Classes**: `745`
+- **Total Classes**: `746`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3839`
-- **Total Source Lines**: `81892`
+- **Total Class Methods**: `3841`
+- **Total Source Lines**: `81934`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`315` module(s))
@@ -2485,7 +2485,7 @@
 ### [`tests/test_encounters.py`](tests/test_encounters.py)
 > *Unified blocking-encounter payload, resolver, REST and CLI tests.*
 
-**Size**: `356` lines
+**Size**: `388` lines
 
 **Classes:**
 - `class TestAnomalyCheckReadiness` - *Anomaly actions say whether their power check passes with the ship's real output.*
@@ -2499,6 +2499,9 @@
   - Method `.test_pirate_payload_reports_costs_and_disabled_actions()`
   - Method `.test_customs_payload_reports_fine_bribe_and_fuel()`
   - Method `.test_anomaly_and_decision_expose_their_choices()`
+- `class TestPirateEvadeOdds` - *The encounter card states the same clean/damage split the engine rolls (ADR-545).*
+  - Method `.test_card_states_the_real_clean_and_damage_odds()`
+  - Method `.test_engine_roll_matches_the_stated_split()`
 - `class TestEncounterResolver`
   - Method `.test_pirate_pay_matches_the_legacy_resolver()`
   - Method `.test_customs_bribe_matches_the_legacy_resolver()`
@@ -7122,7 +7125,7 @@
 ### [`voidfarer/encounters.py`](voidfarer/encounters.py)
 > *Unified view and resolver for VoidFarer's blocking encounters.*
 
-**Size**: `238` lines
+**Size**: `240` lines
 
 **Functions:**
 - `def _action(action_id, label, detail, *, cost, disabled, reason)`
@@ -7154,7 +7157,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11678` lines
+**Size**: `11682` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -8022,7 +8025,7 @@
 ### [`voidfarer/pirates.py`](voidfarer/pirates.py)
 > *Pirate bands, toll encounters, and deterministic raid generation.*
 
-**Size**: `118` lines
+**Size**: `122` lines
 
 **Classes:**
 - `class PirateRisk`

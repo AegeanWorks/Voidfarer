@@ -1495,3 +1495,7 @@ Ten design agents returned final ship-ready plans, and the verification audit co
 ### One-hundred-and-thirty-eighth pass - wave thirty-six commander and repair pin
 
 Ten design agents returned final ship-ready plans. The v13 canary now hashes commander skills abilities and age with golden metadata validation, and fleet repair amounts are validated by the engine so malformed or boolean input gets one clean rejection across CLI REST and cockpit (ADR-544). Two failing-first tests failed before and pass after; suite green across 245 modules, all pinned baselines unchanged.
+
+### One-hundred-and-thirty-ninth pass - wave thirty-seven honest pirate evade odds
+
+The unified encounter card said CLEAN EVADE 40% while the engine damages the hull on exactly 40% of burn-clear rolls, so the card now states CLEAN EVADE 60% // HULL RISK 40% from one PIRATE_EVADE_DAMAGE_CHANCE constant shared with the roll (ADR-545). Two failing-first tests failed before and pass after, the engine boundary stays pinned to the same constant, the full suite is green across 245 modules, and no seeded route, RNG draw, save field or balance number changed.

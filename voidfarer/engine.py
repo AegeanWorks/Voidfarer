@@ -67,7 +67,11 @@ from voidfarer.character import (
 )
 from voidfarer.codex import build_codex_report, get_codex_entry
 from voidfarer.decisions import eligible_decisions, make_decision_event
-from voidfarer.pirates import generate_pirate_encounter, pirate_risk
+from voidfarer.pirates import (
+    PIRATE_EVADE_DAMAGE_CHANCE,
+    generate_pirate_encounter,
+    pirate_risk,
+)
 from voidfarer.archetypes import (
     ARCHETYPES,
     MERCHANT_EXTRA_HOLD,
@@ -7525,7 +7529,7 @@ class SimulationEngine:
             if action in ("evade", "flee", "burn"):
                 fuel_cost = 6 + pirate.threat
                 hull_damage = 0
-                if self.rng.random() < 0.40:
+                if self.rng.random() < PIRATE_EVADE_DAMAGE_CHANCE:
                     hull_damage = 5 + pirate.threat * 3
                 log = (
                     f"PIRATE EVASION: Burned clear of {pirate.band_name} "

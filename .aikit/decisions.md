@@ -4723,3 +4723,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The v12 canary omitted commander skills abilities and age and fleet_command coerced the repair amount before the engine could reject malformed values
 - **Decision**: Emit and hash commander trained fields under v13 with reviewed golden re-pin and metadata validation and pass the raw repair amount to the engine for one clean rejection across surfaces
 - **Consequences**: Two failing-first tests failed before and pass after; the suite is green across 245 modules and the 180-step 58 families 59 successes 10 refusals pin six-seed 62 in 62 campaign and v13 golden remain unchanged
+
+### ADR-545: Wave thirty-seven states the real pirate evade odds
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: The unified blocking-encounter card told players CLEAN EVADE 40% while resolve_pirate_encounter damaged the hull on exactly 40% of burn-clear rolls, so the stated odds were inverted. The card is the shared surface for the cockpit, CLI and API, so every one of them repeated the false promise.
+- **Decision**: State clean evade and hull risk from one PIRATE_EVADE_DAMAGE_CHANCE constant used by both the engine roll and the encounter detail, so the displayed split cannot drift from the roll again.
+- **Consequences**: Two failing-first tests failed before and pass after: the card now reads CLEAN EVADE 60% // HULL RISK 40%, and a boundary test pins the engine to the same constant at 0.40. No save schema, RNG draw, seeded route or balance number changes; the full suite is green across 245 modules and all six gates pass.

@@ -10,6 +10,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from voidfarer import cli
 from voidfarer.encounters import active_encounter, encounter_report, resolve
@@ -24,6 +25,7 @@ from voidfarer.models import (
     ShipPower,
     TravelState,
 )
+from voidfarer.pirates import PIRATE_EVADE_DAMAGE_CHANCE
 from voidfarer.server import ThreadedHTTPServer, VoidFarerHandler
 from voidfarer.storage import StorageManager
 
@@ -202,6 +204,36 @@ class TestEncounterPayload(unittest.TestCase):
         decision = active_encounter(engine.state)
         self.assertEqual(decision["kind"], "decision")
         self.assertEqual([a["id"] for a in decision["actions"]], ["help"])
+
+
+class TestPirateEvadeOdds(unittest.TestCase):
+    """The encounter card states the same clean/damage split the engine rolls (ADR-545)."""
+
+    def test_card_states_the_real_clean_and_damage_odds(self):
+        engine = _engine()
+        engine.state = engine._clone_state(active_pirate=_pirate())
+        detail = active_encounter(engine.state)["detail"]
+        clean = round((1.0 - PIRATE_EVADE_DAMAGE_CHANCE) * 100)
+        risk = round(PIRATE_EVADE_DAMAGE_CHANCE * 100)
+        self.assertIn(f"CLEAN EVADE {clean}%", detail)
+        self.assertIn(f"HULL RISK {risk}%", detail)
+        self.assertNotIn("CLEAN EVADE 40%", detail)
+
+    def test_engine_roll_matches_the_stated_split(self):
+        engine = _engine()
+        before = engine.state.ship.hull
+        engine.state = engine._clone_state(active_pirate=_pirate())
+        with patch.object(engine.rng, "random", return_value=PIRATE_EVADE_DAMAGE_CHANCE - 0.001):
+            ok, _ = engine.resolve_pirate_encounter("evade")
+        self.assertTrue(ok)
+        self.assertLess(engine.state.ship.hull, before)
+
+        engine.state = engine._clone_state(active_pirate=_pirate())
+        before_second = engine.state.ship.hull
+        with patch.object(engine.rng, "random", return_value=PIRATE_EVADE_DAMAGE_CHANCE):
+            ok, _ = engine.resolve_pirate_encounter("evade")
+        self.assertTrue(ok)
+        self.assertEqual(engine.state.ship.hull, before_second)
 
 
 class TestEncounterResolver(unittest.TestCase):

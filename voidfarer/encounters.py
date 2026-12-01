@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 from voidfarer.models import GameState
+from voidfarer.pirates import PIRATE_EVADE_DAMAGE_CHANCE
 from voidfarer.signal_chain import anomaly_detail
 
 ENCOUNTER_KINDS = ("decision", "pirate", "customs", "anomaly")
@@ -71,7 +72,8 @@ def _pirate(state: GameState) -> dict[str, Any]:
         "detail": (
             f"DEMAND: {pirate.toll_credits} CREDITS // "
             f"THREAT {pirate.threat} // {pirate.system_name} // "
-            "CLEAN EVADE 40%"
+            f"CLEAN EVADE {round((1.0 - PIRATE_EVADE_DAMAGE_CHANCE) * 100)}% // "
+            f"HULL RISK {round(PIRATE_EVADE_DAMAGE_CHANCE * 100)}%"
         ),
         "actions": [
             _action(

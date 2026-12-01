@@ -41,6 +41,10 @@ PIRATE_HAVENS: frozenset[str] = frozenset({"rift_station", "cygnus_x1", "golcond
 # Pirate tuning (Stage 3 balance: DATA the game reads).
 PIRATE_HAVEN_BONUS = 0.20
 TOLL_CAP_BY_THREAT: dict[int, int] = {1: 220, 2: 320, 3: 420, 4: 520, 5: 620}
+# One burn-clear roll: below this the raider lands a parting shot, at or above it
+# the burn is clean. The encounter card states both sides from this constant so a
+# displayed odd can never drift from the roll (ADR-545).
+PIRATE_EVADE_DAMAGE_CHANCE = 0.40
 
 
 @dataclass(frozen=True)
