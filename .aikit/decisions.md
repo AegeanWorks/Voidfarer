@@ -4730,3 +4730,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The unified blocking-encounter card told players CLEAN EVADE 40% while resolve_pirate_encounter damaged the hull on exactly 40% of burn-clear rolls, so the stated odds were inverted. The card is the shared surface for the cockpit, CLI and API, so every one of them repeated the false promise.
 - **Decision**: State clean evade and hull risk from one PIRATE_EVADE_DAMAGE_CHANCE constant used by both the engine roll and the encounter detail, so the displayed split cannot drift from the roll again.
 - **Consequences**: Two failing-first tests failed before and pass after: the card now reads CLEAN EVADE 60% // HULL RISK 40%, and a boundary test pins the engine to the same constant at 0.40. No save schema, RNG draw, seeded route or balance number changes; the full suite is green across 245 modules and all six gates pass.
+
+### ADR-546: Wave thirty-eight batches REST codex claims behind the all flag
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: POST /api/codex/claim required one entry id per call while the CLI and cockpit already claim every ready milestone in one action, and the triage report listed the REST claim-all batch as the last missing claim surface.
+- **Decision**: Add an optional all=true mode to the existing claim route that delegates to claim_all_ready_codex and returns ok, count, messages, message and state; a false or absent flag keeps the exact single-entry contract.
+- **Consequences**: One failing-first test failed before and passes after: a jump's ready set is claimed in one request, a repeat reports zero, and a non-boolean all is rejected with 400 while the existing missing-entry 400 and single-claim tests stay green. No new route, save field, RNG draw or AI coverage exemption; the full suite is green across 245 modules and all six gates pass.

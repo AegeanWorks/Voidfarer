@@ -1026,6 +1026,40 @@ class TestServer(unittest.TestCase):
         st_missing, _ = self._post("/api/codex/claim", {})
         self.assertEqual(st_missing, 400)
 
+    def test_codex_claim_all_flag_batches_ready_milestones(self):
+        st_jump, _ = self._post("/api/jump", {"target": "alpha_centauri"})
+        self.assertEqual(st_jump, 200)
+        st_state, data_state = self._get("/api/state")
+        self.assertEqual(st_state, 200)
+        before = json.loads(data_state.decode("utf-8"))["data"]["codex"]
+        ready = [entry for entry in before["entries"] if entry["ready"]]
+        self.assertGreaterEqual(len(ready), 1)
+
+        st_claim, data_claim = self._post("/api/codex/claim", {"all": True})
+        self.assertEqual(st_claim, 200)
+        payload = json.loads(data_claim.decode("utf-8"))
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["count"], len(ready))
+        self.assertEqual(len(payload["messages"]), len(ready))
+        self.assertEqual(
+            payload["state"]["codex"]["totals"]["claimed"],
+            before["totals"]["claimed"] + len(ready),
+        )
+
+        st_again, data_again = self._post("/api/codex/claim", {"all": True})
+        self.assertEqual(st_again, 200)
+        again = json.loads(data_again.decode("utf-8"))
+        self.assertTrue(again["ok"])
+        self.assertEqual(again["count"], 0)
+        self.assertEqual(again["messages"], [])
+        self.assertEqual(
+            again["state"]["codex"]["totals"]["claimed"],
+            before["totals"]["claimed"] + len(ready),
+        )
+
+        st_bad, _ = self._post("/api/codex/claim", {"all": "yes"})
+        self.assertEqual(st_bad, 400)
+
     def test_customs_resolve_endpoint(self):
         from voidfarer.models import CustomsEncounter
         engine = VoidFarerHandler.engine

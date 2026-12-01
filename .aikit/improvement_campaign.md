@@ -1499,3 +1499,7 @@ Ten design agents returned final ship-ready plans. The v13 canary now hashes com
 ### One-hundred-and-thirty-ninth pass - wave thirty-seven honest pirate evade odds
 
 The unified encounter card said CLEAN EVADE 40% while the engine damages the hull on exactly 40% of burn-clear rolls, so the card now states CLEAN EVADE 60% // HULL RISK 40% from one PIRATE_EVADE_DAMAGE_CHANCE constant shared with the roll (ADR-545). Two failing-first tests failed before and pass after, the engine boundary stays pinned to the same constant, the full suite is green across 245 modules, and no seeded route, RNG draw, save field or balance number changed.
+
+### One-hundred-and-fortieth pass - wave thirty-eight batched REST codex claims
+
+The REST claim surface still required one entry id per call while the CLI and cockpit already batch the ready set. POST /api/codex/claim now accepts all=true, delegates to claim_all_ready_codex, and returns count, messages and state; an absent or false flag keeps the single-entry contract. One failing-first server test failed before and passes after, the existing missing-entry contract stays green, and no route, save field or RNG draw was added (ADR-546).

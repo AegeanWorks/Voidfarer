@@ -4402,5 +4402,65 @@
     "surface": "cockpit",
     "surface_digest": "752f608f07402fcfbbbcc978cf3ccbd008f2b05fae2b09733537c4ce740ed0ea",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_server.py",
+        "reason": "pins the all=true batch claim contract and its invalid-flag rejection"
+      },
+      {
+        "path": ".aikit/decisions.md",
+        "reason": "records ADR-546 for the batch flag"
+      },
+      {
+        "path": ".aikit/improvement_campaign.md",
+        "reason": "records the wave thirty-eight pass"
+      },
+      {
+        "path": ".aikit/codebase_map.md",
+        "reason": "regenerated AST map after the server and test change"
+      }
+    ],
+    "baseline_commit": "f85db5009adcc69b96bfbcb05c5a2f36a03c7e4d",
+    "baseline_digest": "752f608f07402fcfbbbcc978cf3ccbd008f2b05fae2b09733537c4ce740ed0ea",
+    "changed_paths": [
+      ".aikit/codebase_map.md",
+      ".aikit/decisions.md",
+      ".aikit/improvement_campaign.md",
+      "tests/test_server.py",
+      "voidfarer/server.py"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "bedd92b68e5b1a5d827d01c4a7269e30534712be0e32d2468da696af07a480ed",
+    "final_snapshot_entries": 1440,
+    "finished_at": 1796105397.60861,
+    "mode": "backend",
+    "no_visual_reason": "backend-only all=true claim flag; no static cockpit files or visuals changed",
+    "review": {
+      "reviewed_at": 1796105397.60095,
+      "reviewer": "",
+      "scoped_digest": "534b1edc5124c5c716c37786d87522636c0b7b64a1159db19186f3b209a4f19f",
+      "scoped_paths": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        ".aikit/improvement_campaign.md",
+        "tests/test_server.py",
+        "voidfarer/server.py"
+      ],
+      "snapshot_digest": "bedd92b68e5b1a5d827d01c4a7269e30534712be0e32d2468da696af07a480ed",
+      "snapshot_entries": 1440,
+      "surface": "cockpit",
+      "surface_digest": "5794bf20a8d61ea12b6426afd1df753a84e4b202140423705342add1d701d960",
+      "visual": false
+    },
+    "reviewer": "",
+    "schema": 1,
+    "started_at": 1796105024.07602,
+    "strikes": 2,
+    "surface": "cockpit",
+    "surface_digest": "5794bf20a8d61ea12b6426afd1df753a84e4b202140423705342add1d701d960",
+    "visual_change": false
   }
 ]

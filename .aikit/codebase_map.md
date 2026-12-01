@@ -9,8 +9,8 @@
 - **Total Python Modules**: `315`
 - **Total Classes**: `746`
 - **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3841`
-- **Total Source Lines**: `81934`
+- **Total Class Methods**: `3842`
+- **Total Source Lines**: `81982`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`315` module(s))
@@ -5079,7 +5079,7 @@
 ### [`tests/test_server.py`](tests/test_server.py)
 > *Unit and integration tests for embedded HTTP server REST endpoints.*
 
-**Size**: `1089` lines
+**Size**: `1123` lines
 
 **Classes:**
 - `class TestServer`
@@ -5148,6 +5148,7 @@
   - Method `.test_save_load_delete_endpoints()`
   - Method `.test_multiple_save_slots_endpoints_and_listing()`
   - Method `.test_codex_claim_endpoint()`
+  - Method `.test_codex_claim_all_flag_batches_ready_milestones()`
   - Method `.test_customs_resolve_endpoint()`
   - Method `.test_overhaul_endpoint()`
   - Method `.test_relic_fuse_endpoint()`
@@ -8103,7 +8104,7 @@
 ### [`voidfarer/server.py`](voidfarer/server.py)
 > *Zero-dependency embedded HTTP server and REST API for the VoidFarer Web Cockpit.*
 
-**Size**: `1833` lines
+**Size**: `1847` lines
 
 **Classes:**
 - `class ThreadedHTTPServer` - *Multi-threaded HTTP server handling concurrent HUD telemetry requests.*

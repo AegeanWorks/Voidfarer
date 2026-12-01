@@ -1063,6 +1063,20 @@ class VoidFarerHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/codex/claim":
+            if _bool_field(body, "all", False):
+                count, messages = self.engine.claim_all_ready_codex()
+                self.storage.save(self.engine.state)
+                self._send_json({
+                    "ok": True,
+                    "count": count,
+                    "messages": messages,
+                    "message": (
+                        f"Claimed {count} codex milestone(s)."
+                        if count else "No codex milestones are ready to claim."
+                    ),
+                    "state": self.engine.get_status_snapshot(),
+                })
+                return
             entry_id = str(body.get("entry_id", ""))
             if not entry_id:
                 self._send_error_json("Entry ID required")
