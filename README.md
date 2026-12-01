@@ -162,7 +162,7 @@ voidfarer/
 │   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
 │   ├── mechanics_lifecycle_baseline.json <- the same pins for the 2,000-step run
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
-└── tests/                <- unit & integration test suite (252 suites)
+└── tests/                <- unit & integration test suite (253 suites)
 ```
 
 ---
@@ -307,6 +307,9 @@ python -m voidfarer.cli fabricate patch_kit
 python -m voidfarer.cli engineering burn_cells 2
 python -m voidfarer.cli engineering distress  # stranded only: tender, 15 fuel
 
+# Fit weapons, modules and hulls; sell a fitted weapon back for 60% at a dock
+python -m voidfarer.cli fitting remove weapons railgun
+
 # Galactic economy: stockpiles, market shocks, best trade routes
 python -m voidfarer.cli economy
 
@@ -322,11 +325,9 @@ python -m voidfarer.cli autotrade on fuel_cells 55 85 1
 python -m voidfarer.cli autotrade status
 python -m voidfarer.cli autotrade off
 ```
-The cockpit mirrors the same terminal in **SHIP → SUPPLY LOCKER**: buy at a docked station or
-colony, then use the held consumable anywhere in space. The `inventory shop` subcommand lists the
-same four items with their prices, effects and held counts. The ECM decoy also has its own DECOY
-button in the combat card's tactics, so a hostile lock can be broken when the 8-fuel flee is out
-of reach.
+**SHIP → SUPPLY LOCKER** mirrors the terminal: buy at a docked station or colony, then
+use the consumable anywhere in space. The ECM decoy also has its own DECOY button in the
+combat card's tactics, so a hostile lock can be broken when the 8-fuel flee is out of reach.
 Auto-trade buys below its threshold or sells above it once per 3 ticks while docked, respecting cargo, credits, stock and faction pricing. Quantum auto-freight ships surplus cargo on the best net route every 6 ticks above a chosen minimum. The Commerce tab exposes both policies below the market table behind `SHOW AUTO-TRADE` and `SHOW QUANTUM FREIGHT` disclosures, so the exchange stays the primary surface.
 
 ### 12. Cadet Flight Academy (Situated Scaffolding)
@@ -603,7 +604,7 @@ python -m voidfarer.cli away launch salvage_sweep
 python -m voidfarer.cli away recall <mission_id>
 python -m voidfarer.cli weapons install railgun
 ```
-The commander ages and trains six skills; SHIFT+1..6 fires abilities. Research unlocks reactor, scan, combat, outpost, repair and fuel tech; outposts repay in 4-9 months, stack three modules and specialize at level 3 (Logistics adds a crew slot). Outposts link to system hubs: links +5%, hubs +8%/link. Frontier Shipyards service hull, fuel, escorts and weapons. Outposts have integrity; conquest damages them, grids/marines reduce the hit, and repairs cost credits. Wars capture fronts; pledges pay 1.5x/0.8x; escorts coordinate volleys; message trees branch. Alliances need standing 70 and cut pirate risk 28%; research pacts at 60 add 5% research. Crew morale, wages and portraits react to service; unpaid crews below morale 20 risk resignation. Medals follow three victories or five away missions (+5 morale); six service counters earn a commander epithet, shown by `progress` and the pilot dossier. Away teams deploy for 5-10 ticks; surveys, salvage, xenobiology, relief and distress pay credits, research, cargo, standing and XP; failures injure specialists.
+The commander ages and trains six skills; SHIFT+1..6 fires abilities. Research unlocks reactor, scan, combat, outpost, repair and fuel tech; outposts repay in 4-9 months, stack three modules and specialize at level 3 (Logistics adds a crew slot). Outposts link to system hubs: links +5%, hubs +8%/link. Frontier Shipyards service hull, fuel, escorts and weapons. Outposts have integrity; conquest damages them, grids/marines reduce the hit, and repairs cost credits. Wars capture fronts; pledges pay 1.5x/0.8x; escorts coordinate volleys; message trees branch. Alliances need standing 70 and cut pirate risk 28%; research pacts at 60 add 5% research. Crew morale, wages and portraits react to service; unpaid crews below morale 20 risk resignation. Medals follow three victories or five away missions (+5 morale); six counters earn a commander epithet shown by `progress` and the dossier. Away teams deploy for 5-10 ticks; surveys, salvage, xenobiology, relief and distress pay credits, research, cargo, standing and XP; failures injure specialists.
 
 ### 18b. Frontier Depth: Pirates, Decisions, Freight & Surface Ops
 ```bash
@@ -616,7 +617,7 @@ python -m voidfarer.cli quantum ship titanium 2 kepler
 python -m voidfarer.cli surface
 python -m voidfarer.cli contracts refresh
 ```
-32 systems, 9 factions share the map. Pirate havens force tolls: pay, fight or evade. Customs cutters scan contraband: bribe, jettison, submit or flee. 36 decisions block time; relaxed cadence rolls once per 36-tick window. Quantum freight ships cargo for a fee. Landed teams choose from 13 operations: survey, core-sample, explore ruins, salvage, rest, tap geothermal heat, bio-prospect, recover a crash site, drill ice, tap magma, harvest reefs, scoop gas clouds, or deep-mine; environment-specific operations are offered only on matching worlds. Gas, ringed and ice giants accept aerostat landings for cloud scoops; lava and volcanic worlds accept shielded magma taps; rover-only operations stay off gas giants, and uninhabited landable claims show no government. The first landing pays its survey reward once; `surface` quotes the gates and payout. Wars leave scars.
+32 systems, 9 factions share the map. Pirate havens force tolls: pay, fight or evade. Customs cutters scan contraband: bribe, jettison, submit or flee. 36 decisions block time; relaxed cadence rolls once per 36-tick window. Quantum freight ships cargo for a fee. Landed teams choose from 13 operations: survey, core-sample, explore ruins, salvage, rest, tap geothermal heat, bio-prospect, recover a crash site, drill ice, tap magma, harvest reefs, scoop gas clouds, or deep-mine; environment-specific operations are offered only on matching worlds. Gas, ringed and ice giants accept aerostat landings for cloud scoops; lava and volcanic worlds accept shielded magma taps; rover-only operations stay off gas giants, and uninhabited landable claims show no government. The first landing pays its survey reward once; `surface` quotes the gates and payout.
 
 ### 18c. Post-War Reconstruction & Relief
 ```bash

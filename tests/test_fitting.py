@@ -130,7 +130,7 @@ class TestFittingOperations(unittest.TestCase):
         self.assertIn("required", message)
         ok, message = remove(engine, "weapons", "pulse_laser")
         self.assertFalse(ok)
-        self.assertIn("cannot be removed", message)
+        self.assertIn("last weapon", message)
 
 
 class TestFittingSurfaces(unittest.TestCase):

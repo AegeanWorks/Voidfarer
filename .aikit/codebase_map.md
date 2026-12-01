@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `324`
-- **Total Classes**: `761`
-- **Total Top-Level Functions**: `673`
-- **Total Class Methods**: `3911`
-- **Total Source Lines**: `83140`
+- **Total Python Modules**: `325`
+- **Total Classes**: `765`
+- **Total Top-Level Functions**: `676`
+- **Total Class Methods**: `3930`
+- **Total Source Lines**: `83387`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`324` module(s))
+- **Indexed**: python (`325` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -6555,6 +6555,41 @@
 
 ---
 
+### [`tests/test_weapon_resale.py`](tests/test_weapon_resale.py)
+> *Weapons can be sold back at a dock for 60% of cost (ADR-556).*
+
+**Size**: `197` lines
+
+**Classes:**
+- `class TestWeaponSellValue`
+  - Method `.test_resale_is_sixty_percent_of_cost()`
+  - Method `.test_the_free_starter_weapon_is_worth_nothing()`
+  - Method `.test_an_unknown_weapon_is_worth_nothing()`
+- `class TestSellWeapon`
+  - Method `.test_selling_refunds_the_trade_in_and_unfits_it()`
+  - Method `.test_selling_the_primary_falls_back_to_the_remaining_weapon()`
+  - Method `.test_selling_the_last_weapon_is_refused()`
+  - Method `.test_selling_an_uninstalled_weapon_is_refused()`
+  - Method `.test_selling_an_unknown_weapon_is_refused()`
+  - Method `.test_selling_away_from_a_dock_is_refused()`
+  - Method `.test_the_log_records_the_sale()`
+- `class TestFittingSurface`
+  - Method `.test_the_report_prices_every_installed_weapon()`
+  - Method `.test_remove_routes_weapons_to_resale()`
+  - Method `.test_chassis_still_refuses_removal()`
+- `class TestWeaponResaleTransport`
+  - Method `.setUp()`
+  - Method `.tearDown()`
+  - Method `._post(path, payload)`
+  - Method `.test_the_remove_action_sells_an_installed_weapon()`
+  - Method `.test_the_no_new_route_holds()`
+
+**Functions:**
+- `def _engine(credits)`
+- `def _undocked(engine)`
+
+---
+
 ### [`tests/test_weapon_switch.py`](tests/test_weapon_switch.py)
 > *The second-swarm weapon-rack finding: owned weapons must be usable in combat.*
 
@@ -7319,7 +7354,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11731` lines
+**Size**: `11765` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7461,6 +7496,7 @@
   - Method `.recall_away_mission(mission_id)` - *Abort one expedition and return its team to the ship with no reward.*
   - Method `.cash_flow()` - *Monthly credit flow: crew payroll against passive income (drones, outposts).*
   - Method `.install_weapon(weapon_id)`
+  - Method `.sell_weapon(weapon_id)` - *Sell one fitted weapon back at a service dock for 60% of its cost (ADR-556).*
   - Method `.set_primary_weapon(weapon_id)`
   - Method `.get_weapon_report()`
   - Method `.resolve_message_choice(message_id, choice_id)`
@@ -7726,7 +7762,7 @@
 ### [`voidfarer/fitting.py`](voidfarer/fitting.py)
 > *One fitting surface for every ship hardware catalog.*
 
-**Size**: `247` lines
+**Size**: `251` lines
 
 **Functions:**
 - `def _service_dock(state)`
@@ -8523,7 +8559,7 @@
 ### [`voidfarer/weapons.py`](voidfarer/weapons.py)
 > *Weapon catalog and combat modifiers.*
 
-**Size**: `56` lines
+**Size**: `68` lines
 
 **Classes:**
 - `class WeaponSpec`
@@ -8531,6 +8567,7 @@
 
 **Functions:**
 - `def get_weapon(weapon_id)`
+- `def get_weapon_sell_value(weapon_id)` - *Credit trade-in when a fitted weapon is sold back at a service dock (60% of cost).*
 - `def weapon_catalog()`
 
 ---

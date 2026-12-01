@@ -26,7 +26,7 @@ from voidfarer.upgrades import (
     get_sell_value,
     get_upgrade,
 )
-from voidfarer.weapons import WEAPON_CATALOG, get_weapon
+from voidfarer.weapons import WEAPON_CATALOG, get_weapon, get_weapon_sell_value
 
 FITTING_CATEGORIES = ("upgrades", "modules", "weapons", "chassis")
 
@@ -116,6 +116,8 @@ def _weapons(state: GameState) -> dict[str, Any]:
             "id": weapon_id,
             "name": get_weapon(weapon_id).name if get_weapon(weapon_id) else weapon_id,
             "primary": weapon_id == ship.primary_weapon,
+            "resale": get_weapon_sell_value(weapon_id),
+            "sellable": len(ship.weapons) > 1,
         }
         for weapon_id in ship.weapons
     ]
@@ -241,6 +243,8 @@ def remove(engine: Any, category: str, target: str) -> tuple[bool, str]:
         return engine.sell_upgrade(target)
     if category == "modules":
         return engine.remove_ship_mod(target)
+    if category == "weapons":
+        return engine.sell_weapon(target)
     return False, (
         f"{category.title()} cannot be removed once fitted; "
         "install or buy a replacement instead."

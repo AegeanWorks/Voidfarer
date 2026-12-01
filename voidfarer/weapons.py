@@ -52,5 +52,17 @@ def get_weapon(weapon_id: str) -> WeaponSpec | None:
     return WEAPON_MAP.get(weapon_id)
 
 
+def get_weapon_sell_value(weapon_id: str) -> int:
+    """Credit trade-in when a fitted weapon is sold back at a service dock (60% of cost).
+
+    No floor: the free starter Pulse Laser is worth nothing, so selling it and
+    re-installing it can never mint credits (ADR-556).
+    """
+    weapon = get_weapon(weapon_id)
+    if not weapon:
+        return 0
+    return max(0, int(weapon.cost * 0.60))
+
+
 def weapon_catalog() -> list[dict[str, Any]]:
     return [w.to_dict() for w in WEAPON_CATALOG]

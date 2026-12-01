@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796142192.83297,
-    "completed_head": "7a2e2dffa22a34570a23e12f5e44ee6ae6875bff",
-    "completed_tree": "222cf3104622f5c4796f0e5a11e28d688825ad1a",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796149312.22669,
+    "lease_until": 1796150885.17111,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave47-epithet-cockpit",
-    "updated_at": 1796142112.22669,
+    "status": "in_progress",
+    "task_id": "wave48-weapon-resale",
+    "updated_at": 1796143685.17111,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: cache the no-argument combined-equipment stack per state version behind a state property setter, so a tick computes it once instead of at every call site",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The hot path drops from 17.8us to 0.37us per call (48x) with identical values, and every full state swap invalidates automatically through one place",
-        "mitigation": "Five failing-first cache tests including invalidation, argument bypass and poison resistance; full suite, mechanics baseline and all six gates",
-        "risks": "contract: engine.state becomes a property, internal _state attribute; dependency: none; concurrency: RLock unchanged, version is an int; state: no save field, no RNG, values byte-identical",
-        "why": "The wave-thirty-six triage lists the _combined_equipment cache as open; the projection costs ~18us and runs about 20 times per tick at ~10ms/tick, and every call recreates the same dict from an immutable state"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "4092b72dd5290125d8e6b3a903126e587376fef53a873b326a0d48de1096e5b0",
-      "status": "in_progress",
-      "task_id": "wave43-equipment-cache",
-      "timestamp": 1796135556.4195,
-      "timestamp_str": "2026-12-01 17:32:36",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] engine.state is a versioned property and the no-argument equipment stack is cached per version with a defensive copy; five failing-first tests",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave43-equipment-cache",
-      "timestamp": 1796135941.68459,
-      "timestamp_str": "2026-12-01 17:39:01",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 249 modules green, mechanics baseline byte-identical, 6/6 gates green, hot path 17.8us to 0.37us per call",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave43-equipment-cache",
-      "timestamp": 1796135942.14841,
-      "timestamp_str": "2026-12-01 17:39:02",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave47-epithet-cockpit",
       "timestamp": 1796142192.83297,
       "timestamp_str": "2026-12-01 19:23:12"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: let a fitted weapon be sold back at a dock for 60% of cost through the existing fitting remove path, refusing the last weapon and safely re-pointing the primary",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Weapon purchases become reversible at a fair trade-in, the ordnance report quotes the payout, and the fitting surface gains no new route",
+        "mitigation": "Fifteen failing-first tests covering value, primary fallback, last-weapon and dock refusals, the log, report and REST; full suite, mechanics baseline and all six gates",
+        "risks": "contract: fitting remove weapons now sells instead of refusing, and the old fitting pin asserting 'cannot be removed' is re-pinned; dependency: none; concurrency: none; state: no save field or RNG change",
+        "why": "The Nov-29 mechanics report finds the eight-weapon catalog is a trap: full price, single primary, never recoverable, so every weapon after the first is dead inventory"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "3c61b266c32d5095004d872404f4437a0b74a6222d440ef94267e47f88bfeca5",
+      "status": "in_progress",
+      "task_id": "wave48-weapon-resale",
+      "timestamp": 1796143585.53224,
+      "timestamp_str": "2026-12-01 19:46:25",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] get_weapon_sell_value plus dock-gated engine.sell_weapon with primary fallback and last-weapon refusal; fitting remove and the ordnance report route through it; fifteen failing-first tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave48-weapon-resale",
+      "timestamp": 1796143684.5725,
+      "timestamp_str": "2026-12-01 19:48:04",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 253 modules green, mechanics baseline unchanged, 6/6 gates green, the old removal pin re-pinned and named in ADR-556",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave48-weapon-resale",
+      "timestamp": 1796143685.17111,
+      "timestamp_str": "2026-12-01 19:48:05",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

@@ -242,7 +242,7 @@ from voidfarer.reactor import (
     simulate_reactor_tick,
     vent_reactor,
 )
-from voidfarer.weapons import WEAPON_MAP, get_weapon, weapon_catalog
+from voidfarer.weapons import WEAPON_MAP, get_weapon, get_weapon_sell_value, weapon_catalog
 from voidfarer.logbook import append_log, is_notable, summarize_trades, trim_log
 from voidfarer.shipmods import (
     CATALOG_SHIP_MODS,
@@ -4970,6 +4970,40 @@ class SimulationEngine:
             )
             self.state = self._clone_state(ship=new_ship)
             return True, f"Installed {weapon.name} for {weapon.cost} cr and selected it as primary."
+
+    def sell_weapon(self, weapon_id: str) -> tuple[bool, str]:
+        """Sell one fitted weapon back at a service dock for 60% of its cost (ADR-556)."""
+        with self.lock:
+            ok, msg = self._require_service_dock()
+            if not ok:
+                return False, msg
+            weapon = get_weapon(weapon_id)
+            if not weapon:
+                return False, f"Unknown weapon '{weapon_id}'."
+            if weapon_id not in self.state.ship.weapons:
+                return False, f"{weapon.name} is not installed on this ship."
+            remaining = tuple(w for w in self.state.ship.weapons if w != weapon_id)
+            if not remaining:
+                return False, "Refusing to sell the last weapon; a ship must stay armed."
+            trade_in = get_weapon_sell_value(weapon_id)
+            primary = self.state.ship.primary_weapon
+            if primary == weapon_id:
+                primary = remaining[0]
+            new_ship = self._clone_ship(
+                credits=self.state.ship.credits + trade_in,
+                weapons=remaining,
+                primary_weapon=primary,
+                flight_log=append_log(
+                    self.state.ship.flight_log,
+                    f"Sold weapon: {weapon.name} for {trade_in} cr trade-in.",
+                ),
+            )
+            self.state = self._clone_state(ship=new_ship)
+            message = f"Sold {weapon.name} for {trade_in} cr trade-in value."
+            if primary != weapon_id:
+                next_weapon = get_weapon(primary)
+                message += f" Primary weapon is now {next_weapon.name if next_weapon else primary}."
+            return True, message
 
     def set_primary_weapon(self, weapon_id: str) -> tuple[bool, str]:
         with self.lock:
