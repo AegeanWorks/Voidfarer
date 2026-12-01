@@ -895,6 +895,18 @@ def cmd_progress(engine: SimulationEngine, storage: StorageManager, parts: list[
                 f"  {summary['relics']} relics | {summary['codex_claimed']} codex claims | "
                 f"{summary['medals']} medals | streak {summary['streak']}"
             )
+            epithets = report["epithets"]
+            if epithets["current"]:
+                print(
+                    f"  Epithet: {BOLD}{epithets['current']['title']}{RESET} "
+                    f"{DIM}({epithets['current']['blurb']}){RESET}"
+                )
+            elif epithets["next"]:
+                upcoming = epithets["next"]
+                print(
+                    f"  Epithet: none yet {DIM}// next {upcoming['title']} at "
+                    f"{upcoming['value']}/{upcoming['threshold']}{RESET}"
+                )
             print(
                 f"{DIM}Inspect: progress commander | skills | abilities | relics | codex | "
                 f"medals | streak{RESET}"

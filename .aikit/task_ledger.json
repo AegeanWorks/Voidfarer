@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796138889.19465,
-    "completed_head": "181d1c4a58644107c4035cb2d6cbe82b1d4c1fc1",
-    "completed_tree": "f26ea67455e1e83f3bbfe641e9b39fb5c61c982f",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796146028.05939,
+    "lease_until": 1796148274.4798,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave45-append-log-adapter",
-    "updated_at": 1796138828.05939,
+    "status": "in_progress",
+    "task_id": "wave46-epithets",
+    "updated_at": 1796141074.4798,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: trap Tab inside the topmost open modal by highest computed z-index so keyboard focus cannot reach the cabin controls behind a dialog",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "One document-level handler keeps Tab and Shift+Tab inside any blocked surface, matching the alertdialog semantics already declared on those elements",
-        "mitigation": "Failing-first static pins, a real-Edge keyboard probe across 32 key presses, full suite and all six gates",
-        "risks": "contract: none beyond static JS; dependency: none; concurrency: none; state: no engine or save change",
-        "why": "The wave-thirty-six triage lists seven overlays and no Tab trap; keyboard users can Tab from an open settings or decision dialog straight into the cockpit controls hidden behind it"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0a5f7b71461750419343424f3b500fd7ca911e096c3dad6e767a5eb844e8863f",
-      "status": "in_progress",
-      "task_id": "wave41-modal-focus-trap",
-      "timestamp": 1796131885.72047,
-      "timestamp_str": "2026-12-01 16:31:25",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] MODAL_OVERLAY_IDS plus initModalFocusTrap trap Tab and Shift+Tab in the topmost visible dialog by computed z-index; docs record the behaviour",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave41-modal-focus-trap",
-      "timestamp": 1796132055.34816,
-      "timestamp_str": "2026-12-01 16:34:15",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 247 modules green, real-Edge probe keeps focus inside the settings dialog for 32 key presses, fast and snapshot proofs pass, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave41-modal-focus-trap",
-      "timestamp": 1796132056.23637,
-      "timestamp_str": "2026-12-01 16:34:16",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave45-append-log-adapter",
       "timestamp": 1796138889.19465,
       "timestamp_str": "2026-12-01 18:28:09"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: add epithets.py with a ranked service-title catalog over existing stats, a pure epithet_report projection, an additive epithet in progress_summary and an epithets block in progress_report, shown by the progress status line",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The commander earns visible long-service identity from trades, victories, landings, prizes, anomalies and reconstructions, with the next title and its progress shown as a goal",
+        "mitigation": "Ten failing-first tests including a mutation guard, catalog ranking, current/next logic and the CLI line; full suite and all six gates",
+        "risks": "contract: additive summary key and report block plus one CLI line; dependency: none; concurrency: none; state: no save field, no RNG, no XP",
+        "why": "The wave-thirty-six triage defers a captain epithet reveal only for lack of a product decision; every counter a title needs is already tracked, so a pure projection needs no save field and cannot affect balance"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7eb9277db5071f72806d63bdf6d63d54cb6fc1584e6994b6ff8695cdba2cb4c5",
+      "status": "in_progress",
+      "task_id": "wave46-epithets",
+      "timestamp": 1796140945.19643,
+      "timestamp_str": "2026-12-01 19:02:25",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] epithets.py catalog and pure report, additive epithet in progress_summary, epithets block in progress_report and a progress status line; ten failing-first tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave46-epithets",
+      "timestamp": 1796141073.71624,
+      "timestamp_str": "2026-12-01 19:04:33",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 252 modules green, mechanics baseline unchanged, 6/6 gates green, README under the 40k cap",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave46-epithets",
+      "timestamp": 1796141074.4798,
+      "timestamp_str": "2026-12-01 19:04:34",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `322`
-- **Total Classes**: `757`
-- **Total Top-Level Functions**: `666`
-- **Total Class Methods**: `3895`
-- **Total Source Lines**: `82845`
+- **Total Python Modules**: `324`
+- **Total Classes**: `760`
+- **Total Top-Level Functions**: `672`
+- **Total Class Methods**: `3906`
+- **Total Source Lines**: `83094`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`322` module(s))
+- **Indexed**: python (`324` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -2716,6 +2716,31 @@
 **Functions:**
 - `def _base()`
 - `def _damaged()`
+
+---
+
+### [`tests/test_epithets.py`](tests/test_epithets.py)
+> *Commander epithets are a pure projection over tracked service stats (ADR-554).*
+
+**Size**: `135` lines
+
+**Classes:**
+- `class TestEpithetCatalog`
+  - Method `.test_the_catalog_is_stable_and_ranked()`
+  - Method `.test_no_service_earns_no_epithet()`
+  - Method `.test_the_highest_ranked_earned_title_wins()`
+  - Method `.test_next_reports_progress_short_of_the_threshold()`
+  - Method `.test_the_helper_returns_none_without_service()`
+- `class TestEpithetProjection`
+  - Method `.test_the_summary_carries_the_epithet()`
+  - Method `.test_the_report_carries_the_catalog_and_progress()`
+  - Method `.test_the_snapshot_quotes_progress_epithet()`
+  - Method `.test_projection_mutates_nothing()`
+  - Method `.test_the_cli_prints_the_epithet()`
+
+**Functions:**
+- `def _engine()`
+- `def _with_stats(engine, **stats)`
 
 ---
 
@@ -7022,7 +7047,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5139` lines
+**Size**: `5151` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7571,6 +7596,23 @@
 - `def _text(value)`
 - `def _int(value, default)`
 - `def engineering_action(engine, action, **kwargs)` - *Route one engineering command to its existing engine method.*
+
+---
+
+### [`voidfarer/epithets.py`](voidfarer/epithets.py)
+> *Commander epithets: earned service titles derived from counters already in the save.*
+
+**Size**: `99` lines
+
+**Classes:**
+- `class EpithetDef` - *One service title: the tracked counter it reads and the threshold that grants it.*
+  - Method `.to_dict()`
+
+**Functions:**
+- `def _value(stats, metric)`
+- `def epithets_earned(stats)` - *Every title whose tracked counter has reached its threshold, in rank order.*
+- `def commander_epithet(stats)` - *The commander's current title, or None before the first service threshold.*
+- `def epithet_report(stats)` - *Current title, the full earned list and the next title with its progress.*
 
 ---
 
@@ -8186,7 +8228,7 @@
 ### [`voidfarer/progress.py`](voidfarer/progress.py)
 > *One report and action surface for commander, pilot and collection progress.*
 
-**Size**: `103` lines
+**Size**: `106` lines
 
 **Functions:**
 - `def progress_summary(state)` - *Compact payload for /api/state.*
