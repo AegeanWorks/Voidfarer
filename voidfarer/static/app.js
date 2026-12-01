@@ -6481,6 +6481,46 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 chip.setAttribute("aria-pressed", String(active));
             });
         }
+        this._syncLogEmptyState();
+    }
+
+    // A filter with no matching lines explains itself instead of going blank, and
+    // offers the way back to ALL; the placeholder is not a .log-line, so the filter
+    // never hides it (ADR-557).
+    _syncLogEmptyState() {
+        if (!this.flightLogStream) return;
+        const filter = this.logFilter || "all";
+        const visible = Array.from(this.flightLogStream.querySelectorAll(".log-line"))
+            .filter(line => !line.hidden);
+        const existing = this.flightLogStream.querySelector("#logEmpty");
+        if (visible.length) {
+            existing?.remove();
+            return;
+        }
+        if (existing) {
+            existing.querySelector(".log-empty-label").textContent =
+                `NO ${filter.toUpperCase()} YET`;
+        } else {
+            const placeholder = document.createElement("div");
+            placeholder.id = "logEmpty";
+            placeholder.className = "log-empty";
+            placeholder.setAttribute("role", "status");
+            placeholder.dataset.testid = "log-empty";
+            placeholder.innerHTML =
+                `<span class="log-empty-label">NO ${filter.toUpperCase()} YET</span>`;
+            if (filter !== "all") {
+                const showAll = document.createElement("button");
+                showAll.type = "button";
+                showAll.className = "log-empty-reset";
+                showAll.textContent = "SHOW ALL";
+                showAll.addEventListener("click", () => this.setLogFilter("all"));
+                placeholder.appendChild(showAll);
+            }
+            this.flightLogStream.appendChild(placeholder);
+        }
+        // The strip is short at 1280x720, so the explanation and its way back must be
+        // scrolled into view instead of sitting below the fold (ADR-557).
+        this.flightLogStream.scrollTop = this.flightLogStream.scrollHeight;
     }
 
     setLogFilter(filter) {
@@ -6510,9 +6550,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             line.innerHTML = `<span class="log-time">[${timeStr}]</span><span class="log-tag tag-${tag.toLowerCase()}">[${tag}]</span> ${this.escapeHtml(text)}`;
         }
         line.dataset.category = this.logCategory(tag);
-        const filter = this.logFilter || "all";
-        line.hidden = filter !== "all" && line.dataset.category !== filter;
         this.flightLogStream.appendChild(line);
+        // Re-applying the filter also clears or keeps the empty-state placeholder.
+        this.applyLogFilter();
         this.flightLogStream.scrollTop = this.flightLogStream.scrollHeight;
     }
 

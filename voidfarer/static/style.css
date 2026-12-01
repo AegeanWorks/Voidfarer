@@ -11494,6 +11494,43 @@ body.cockpit-theme .nav-panel > .panel-header {
     outline-offset: 1px;
 }
 
+/* A filter with no matching lines explains itself and offers the way back (ADR-557). */
+/* The strip is only a couple of rows tall at 1280x720, so the explanation and its
+   way back share one non-wrapping row (ADR-557). */
+.log-empty {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 6px;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    color: var(--console-muted);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.log-empty-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.log-empty-reset {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    padding: 1px 6px;
+    border: 1px solid rgba(201, 163, 90, 0.4);
+    border-radius: 2px;
+    background: rgba(201, 163, 90, 0.08);
+    color: var(--console-gold-bright);
+    cursor: pointer;
+}
+
+.log-empty-reset:focus-visible {
+    outline: 1px solid var(--console-gold);
+    outline-offset: 1px;
+}
+
 /* A mastery card with unspent talent points is a shortcut, so it must read as one
    and be reachable by keyboard (ADR-492). */
 .mastery-card.has-talent-points {

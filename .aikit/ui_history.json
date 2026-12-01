@@ -4630,5 +4630,55 @@
     "surface": "cockpit",
     "surface_digest": "aae307e1c0d7f966bdafaf7abcdd13b1e553c71e1e7e490e174d0ee57a79d1a1",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_log_filters.py",
+        "reason": "pins the log empty state, its SHOW ALL wiring and the 0.78rem floor"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the flight-log empty state"
+      }
+    ],
+    "baseline_commit": "d82f4e3d56a12760f128c19712551ab4efbd45bb",
+    "baseline_digest": "aae307e1c0d7f966bdafaf7abcdd13b1e553c71e1e7e490e174d0ee57a79d1a1",
+    "changed_paths": [
+      "docs/COCKPIT.md",
+      "tests/test_log_filters.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "fa12c713951d80635a9647a86c81abb3a641d108863cc703d38a193b8aae680a",
+    "final_snapshot_entries": 1444,
+    "finished_at": 1796145285.39955,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796145285.39474,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "a503215899bedf769027dcd4eacc549d39e817fde3fef41fec9e35cf7f5c4c6a",
+      "scoped_paths": [
+        "docs/COCKPIT.md",
+        "tests/test_log_filters.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "fa12c713951d80635a9647a86c81abb3a641d108863cc703d38a193b8aae680a",
+      "snapshot_entries": 1444,
+      "surface": "cockpit",
+      "surface_digest": "2177f2a4a5b479e64114f8b5f3e6da21e95aabdf092ff19eacb4481b52509965",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796143945.77548,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "2177f2a4a5b479e64114f8b5f3e6da21e95aabdf092ff19eacb4481b52509965",
+    "visual_change": true
   }
 ]

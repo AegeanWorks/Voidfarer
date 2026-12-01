@@ -50,5 +50,39 @@ class FlightLogFilterTest(unittest.TestCase):
         self.assertIn("font-size: 0.78rem;", block)
 
 
+class FlightLogEmptyStateTest(unittest.TestCase):
+    """A filter with no matching lines explains itself instead of going blank (ADR-557)."""
+
+    def test_the_empty_state_names_the_filter(self):
+        self.assertIn("logEmpty", JS)
+        self.assertIn("NO ${filter.toUpperCase()} YET", JS)
+        self.assertIn('placeholder.setAttribute("role", "status")', JS)
+        self.assertIn('"log-empty"', JS)
+
+    def test_show_all_returns_to_the_full_log(self):
+        block = JS[JS.index("_syncLogEmptyState() {"):]
+        block = block[:block.index("\n    }\n", 0) + 6]
+        self.assertIn('this.setLogFilter("all")', block)
+
+    def test_the_placeholder_is_not_a_log_line(self):
+        self.assertIn('placeholder.className = "log-empty"', JS)
+        self.assertNotIn('log-empty log-line', JS)
+
+    def test_the_filter_sync_runs_after_hiding_and_after_appends(self):
+        self.assertIn("this._syncLogEmptyState();", JS)
+        apply_block = JS[JS.index("applyLogFilter() {"):]
+        self.assertLess(
+            apply_block.index("line.hidden = filter"),
+            apply_block.index("this._syncLogEmptyState();"),
+        )
+        append_block = JS[JS.index("appendLog(text"):]
+        self.assertIn("this.applyLogFilter();", append_block[:1400])
+
+    def test_the_placeholder_clears_the_text_floor(self):
+        block = CSS[CSS.index(".log-empty {"):]
+        block = block[:block.index("}")]
+        self.assertIn("font-size: 0.78rem;", block)
+
+
 if __name__ == "__main__":
     unittest.main()

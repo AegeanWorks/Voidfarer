@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `325`
-- **Total Classes**: `765`
+- **Total Classes**: `766`
 - **Total Top-Level Functions**: `676`
-- **Total Class Methods**: `3930`
-- **Total Source Lines**: `83387`
+- **Total Class Methods**: `3935`
+- **Total Source Lines**: `83421`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`325` module(s))
@@ -3712,7 +3712,7 @@
 ### [`tests/test_log_filters.py`](tests/test_log_filters.py)
 > *The flight log can be filtered by thread (ADR-489).*
 
-**Size**: `54` lines
+**Size**: `88` lines
 
 **Classes:**
 - `class FlightLogFilterTest`
@@ -3722,6 +3722,12 @@
   - Method `.test_the_filter_hides_non_matching_lines_and_persists()`
   - Method `.test_the_chips_are_styled_with_a_focus_ring()`
   - Method `.test_the_chips_clear_the_text_floor()`
+- `class FlightLogEmptyStateTest` - *A filter with no matching lines explains itself instead of going blank (ADR-557).*
+  - Method `.test_the_empty_state_names_the_filter()`
+  - Method `.test_show_all_returns_to_the_full_log()`
+  - Method `.test_the_placeholder_is_not_a_log_line()`
+  - Method `.test_the_filter_sync_runs_after_hiding_and_after_appends()`
+  - Method `.test_the_placeholder_clears_the_text_floor()`
 
 ---
 
