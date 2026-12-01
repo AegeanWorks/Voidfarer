@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `320`
-- **Total Classes**: `755`
-- **Total Top-Level Functions**: `661`
-- **Total Class Methods**: `3881`
-- **Total Source Lines**: `82611`
+- **Total Python Modules**: `321`
+- **Total Classes**: `756`
+- **Total Top-Level Functions**: `665`
+- **Total Class Methods**: `3890`
+- **Total Source Lines**: `82793`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`320` module(s))
+- **Indexed**: python (`321` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -3613,6 +3613,28 @@
 
 ---
 
+### [`tests/test_landing_authorization.py`](tests/test_landing_authorization.py)
+> *Landing authorization is published from the gates the engine actually enforces (ADR-552).*
+
+**Size**: `109` lines
+
+**Classes:**
+- `class LandingProjectionTest`
+  - Method `.test_an_orbiting_ship_is_authorized_with_the_first_survey_reward()`
+  - Method `.test_the_projection_reward_matches_what_landing_pays()`
+  - Method `.test_landing_again_is_refused_with_the_engine_reason()`
+  - Method `.test_a_body_without_orbit_is_refused()`
+  - Method `.test_an_unknown_body_is_refused()`
+  - Method `.test_in_transit_refuses_landing_before_orbit_checks()`
+  - Method `.test_the_snapshot_publishes_the_authorization()`
+  - Method `.test_the_cli_surface_list_prints_the_authorization()`
+
+**Functions:**
+- `def _base(orbiting)`
+- `def _body(engine, body_id)`
+
+---
+
 ### [`tests/test_load_preserves_live_state.py`](tests/test_load_preserves_live_state.py)
 > *Loading a save must not rewrite live universe state (ADR-406).*
 
@@ -6985,7 +7007,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5131` lines
+**Size**: `5139` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7251,7 +7273,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11718` lines
+**Size**: `11731` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7481,6 +7503,7 @@
   - Method `.deposit_cargo(item_id, quantity)`
   - Method `.withdraw_cargo(item_id, quantity)`
   - Method `.sell_from_depot(item_id, quantity)`
+  - Method `.landing_report(body_id)` - *The exact landing authorization the engine enforces, or None without a body (ADR-552).*
   - Method `.land_on_body(body_id)` - *Land on a habitable body and collect surface discovery rewards.*
   - Method `.reconstruct_world(body_id, mode)` - *Rebuild a devastated inhabited world with credits or relief cargo.*
   - Method `.get_surface_report()` - *Landing-party operations available on the currently landed body.*
@@ -8398,9 +8421,11 @@
 ### [`voidfarer/surface_ops.py`](voidfarer/surface_ops.py)
 > *One report and action surface for landing, surface operations and reconstruction.*
 
-**Size**: `102` lines
+**Size**: `154` lines
 
 **Functions:**
+- `def survey_reward(body)` - *Credits paid the first time a landable body is surveyed (ADR-552).*
+- `def landing_authorization(state, body_id, action_lock, transit_lock)` - *Whether the engine would authorize a landing, with its reason and the payout.*
 - `def _current_body(state)`
 - `def surface_summary(state)` - *Compact payload for /api/state.*
 - `def surface_report(engine)` - *Return the landing party, surface operations and reconstruction state.*

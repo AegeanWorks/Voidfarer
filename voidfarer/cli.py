@@ -3709,6 +3709,14 @@ def cmd_surface(engine: SimulationEngine, storage: StorageManager, parts: list[s
                     f"{DIM}{body['name']} is in orbit; landable={body['landable']}. "
                     f"Run: surface land {body['id']}{RESET}"
                 )
+            landing = engine.landing_report()
+            if landing is not None:
+                state = "READY" if landing["authorized"] else "BLOCKED"
+                reward = (
+                    f" (+{landing['survey_reward']} cr survey)"
+                    if landing["survey_reward"] else ""
+                )
+                print(f"{DIM}Landing: {state}{reward} // {landing['reason']}{RESET}")
         else:
             surface_body = surface["body"]
             print(f"\n{BOLD}{CYAN}=== SURFACE OPERATIONS: {surface_body['name']} ==={RESET}")

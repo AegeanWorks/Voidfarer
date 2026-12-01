@@ -361,7 +361,7 @@ from voidfarer.logistics import logistics_summary
 from voidfarer.narrative import narrative_summary
 from voidfarer.progress import progress_summary
 from voidfarer.state_machines import situation as state_machine_situation
-from voidfarer.surface_ops import surface_summary
+from voidfarer.surface_ops import landing_authorization, survey_reward, surface_summary
 from voidfarer.upgrades import (
     CATALOG_CHASSIS,
     CATALOG_DRONE_TEMPLATES,
@@ -9156,6 +9156,7 @@ class SimulationEngine:
                 "state_machines": state_machine_situation(self.state),
                 "encounter": self.encounter_report(),
                 "boarding": self.boarding_report(),
+                "landing": self.landing_report(),
                 "signal_chain": chain_report(self.state),
                 "fitting": fitting_summary(self.state),
                 "fleet": fleet_summary(self.state),
@@ -9682,6 +9683,18 @@ class SimulationEngine:
             )
             return True, f"Sold {quantity}x {item_id} from {depot.name} for {revenue} cr."
 
+    def landing_report(self, body_id: str | None = None) -> dict[str, Any] | None:
+        """The exact landing authorization the engine enforces, or None without a body (ADR-552)."""
+        target = body_id or self.state.ship.orbiting_body_id or self.state.ship.landed_body_id
+        if not target:
+            return None
+        return landing_authorization(
+            self.state,
+            target,
+            self._action_lock_reason(),
+            self._transit_lock_reason(),
+        )
+
     def land_on_body(self, body_id: str) -> tuple[bool, str]:
         """Land on a habitable body and collect surface discovery rewards."""
         with self.lock:
@@ -9701,7 +9714,7 @@ class SimulationEngine:
             if self.state.ship.landed_body_id == body_id:
                 return False, f"Already landed on {body.name}."
             first_survey = body_id not in self.state.ship.surveyed_bodies
-            reward = (150 + int(body.radius_km / 1000) * 5) if first_survey else 0
+            reward = survey_reward(body) if first_survey else 0
             stats = dict(self.state.stats)
             stats["landings"] = stats.get("landings", 0) + 1
             stats["credits_earned"] = stats.get("credits_earned", 0) + reward

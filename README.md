@@ -161,7 +161,7 @@ voidfarer/
 │   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
 │   ├── mechanics_lifecycle_baseline.json <- the same pins for the 2,000-step run
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
-└── tests/                <- unit & integration test suite (249 suites)
+└── tests/                <- unit & integration test suite (250 suites)
 ```
 
 ---
@@ -615,7 +615,7 @@ python -m voidfarer.cli quantum ship titanium 2 kepler
 python -m voidfarer.cli surface
 python -m voidfarer.cli contracts refresh
 ```
-32 systems, 9 factions share the map. Pirate havens force tolls: pay, fight, evade. Customs cutters scan contraband in high-security systems: bribe, jettison, submit or flee. 36 decisions block time; relaxed cadence rolls once per 36-tick window. Quantum freight ships cargo for a fee. Landed teams choose from 13 operations: survey, core-sample, explore ruins, salvage, rest, tap geothermal heat, bio-prospect, recover a crash site, drill ice, tap magma, harvest reefs, scoop gas clouds, or deep-mine; environment-specific operations are offered only on matching worlds. Gas, ringed and ice giants accept aerostat landings for cloud scoops; lava and volcanic worlds accept shielded magma taps; rover-only operations stay off gas giants, and uninhabited landable claims show no government. The first landing on a body pays its survey reward once; returning to an already surveyed world still opens its operations but pays no second survey bonus. War captures displace civilians and leave scars.
+32 systems, 9 factions share the map. Pirate havens force tolls: pay, fight, evade. Customs cutters scan contraband in high-security systems: bribe, jettison, submit or flee. 36 decisions block time; relaxed cadence rolls once per 36-tick window. Quantum freight ships cargo for a fee. Landed teams choose from 13 operations: survey, core-sample, explore ruins, salvage, rest, tap geothermal heat, bio-prospect, recover a crash site, drill ice, tap magma, harvest reefs, scoop gas clouds, or deep-mine; environment-specific operations are offered only on matching worlds. Gas, ringed and ice giants accept aerostat landings for cloud scoops; lava and volcanic worlds accept shielded magma taps; rover-only operations stay off gas giants, and uninhabited landable claims show no government. The first landing pays its survey reward once; `surface` quotes the orbit and landability gates with that payout. War captures displace civilians and leave scars.
 
 ### 18c. Post-War Reconstruction & Relief
 ```bash

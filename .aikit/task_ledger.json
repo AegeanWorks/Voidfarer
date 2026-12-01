@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796135973.63857,
-    "completed_head": "64392064ba59ae34d04bdf3888517f67e4175392",
-    "completed_tree": "0c89d9699da9a85b24d1b7499a2cb10170764380",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796143142.14841,
+    "lease_until": 1796144734.87788,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave43-equipment-cache",
-    "updated_at": 1796135942.14841,
+    "status": "in_progress",
+    "task_id": "wave44-landing-authorization",
+    "updated_at": 1796137534.87788,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,75 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: publish the exact boarding chance from one shared formula across engine roll, state machine, snapshot and CLI, with the cockpit label following in a bounded UI wave",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Engine, state machine, REST snapshot and REPL quote the identical chance, so a marine's risk is visible before committing",
-        "mitigation": "Failing-first tests for the formula, snapshot, state machine, CLI and the engine roll boundary; full suite and all six gates; cockpit rendering stays a separate bounded UI task",
-        "risks": "contract: enemies helper API, snapshot gains a boarding field, CLI combat status adds a line; dependency: none; concurrency: none; state: no save schema or RNG change",
-        "why": "The boarding roll computed a success chance inline and never told the player, and the triage report lists boarding odds as unpublished; the state machine, CLI and cockpit all gated the action without the number"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c0243896070a0185d22bbedab7b460ebb40a8048897b48960d2b4f542e37d63a",
-      "status": "in_progress",
-      "task_id": "wave39-boarding-odds",
-      "timestamp": 1796128526.10433,
-      "timestamp_str": "2026-12-01 15:35:26",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] Boarding odds now come from enemies.boarding_chance/boarding_odds, the engine rolls the helper, the snapshot publishes boarding.available/chance/marine/reason, the state machine quotes the same numbers and the REPL combat card prints BOARDING ODDS",
-      "files_affected": [],
-      "measurements": [
-        {
-          "baseline": 0.0,
-          "candidate": 3.0,
-          "command": "python -m unittest tests.test_boarding_odds",
-          "metric": "published_boarding_surfaces",
-          "qualified": "no",
-          "unit": "surfaces"
-        }
-      ],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave39-boarding-odds",
-      "timestamp": 1796128728.76,
-      "timestamp_str": "2026-12-01 15:38:48",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 246 modules green, 6/6 gates green, mechanics pin unchanged; ADR-547 and the campaign entry record the published boarding odds and the deferred cockpit label",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave39-boarding-odds",
-      "timestamp": 1796128753.53594,
-      "timestamp_str": "2026-12-01 15:39:13",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -409,6 +337,65 @@
       "task_id": "wave43-equipment-cache",
       "timestamp": 1796135973.63857,
       "timestamp_str": "2026-12-01 17:39:33"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: publish a landing authorization projection (authorized, reason, first-survey payout) from the same gates land_on_body enforces, shared with the survey reward, and print it in surface list",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The CLI, the REST snapshot and the engine read one projection, and the reward is computed by one helper the action itself uses",
+        "mitigation": "Eight failing-first tests covering every refusal in engine order, reward parity with a real landing, snapshot parity and the CLI line; full suite and all six gates",
+        "risks": "contract: new snapshot key landing and one CLI line; dependency: none; concurrency: none; state: no save field or RNG change",
+        "why": "The wave-thirty-six triage lists the landing authorization projection as open; land_on_body refuses with prose the player only sees after committing, and surface list shows only landable= without the transit, orbit or already-landed reason"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c44aad84e55e60e8c56456f0087acc047a0abfa56110e34502208adbcfb388b0",
+      "status": "in_progress",
+      "task_id": "wave44-landing-authorization",
+      "timestamp": 1796137317.09413,
+      "timestamp_str": "2026-12-01 18:01:57",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] surface_ops.landing_authorization and survey_reward, engine.landing_report in the snapshot as landing, and a surface list READY/BLOCKED line with the payout; eight failing-first tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave44-landing-authorization",
+      "timestamp": 1796137534.55404,
+      "timestamp_str": "2026-12-01 18:05:34",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 250 modules green, mechanics baseline unchanged, 6/6 gates green, README at 39,945 chars",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave44-landing-authorization",
+      "timestamp": 1796137534.87788,
+      "timestamp_str": "2026-12-01 18:05:34",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

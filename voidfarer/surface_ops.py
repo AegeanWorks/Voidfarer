@@ -14,6 +14,58 @@ from voidfarer.models import GameState
 SURFACE_ACTIONS = ("land", "operation", "reconstruct")
 
 
+def survey_reward(body: Any) -> int:
+    """Credits paid the first time a landable body is surveyed (ADR-552)."""
+    return 150 + int(body.radius_km / 1000) * 5
+
+
+def landing_authorization(
+    state: GameState,
+    body_id: str,
+    action_lock: str = "",
+    transit_lock: str = "",
+) -> dict[str, Any]:
+    """Whether the engine would authorize a landing, with its reason and the payout.
+
+    The checks run in the same order as ``land_on_body``: the engine passes its own
+    lock reasons in, so the projection cannot drift from the action. ``survey_reward``
+    is the credits the landing pays when the body has never been surveyed.
+    """
+    system = state.systems.get(state.ship.current_system_id)
+    body = None
+    if system is not None:
+        body = next((candidate for candidate in system.bodies if candidate.id == body_id), None)
+    surveyed = body_id in state.ship.surveyed_bodies
+    if action_lock:
+        reason = action_lock
+    elif transit_lock:
+        reason = transit_lock
+    elif body is None:
+        reason = (
+            f"Unknown body '{body_id}' in {system.name}."
+            if system is not None else f"Unknown body '{body_id}'."
+        )
+    elif state.ship.orbiting_body_id != body_id:
+        reason = "Establish orbit around the body before landing."
+    elif not body.landable:
+        reason = f"{body.name} is not rated for habitable landing operations."
+    elif state.ship.landed_body_id == body_id:
+        reason = f"Already landed on {body.name}."
+    else:
+        reason = "ready"
+    return {
+        "body_id": body_id,
+        "body_name": body.name if body is not None else None,
+        "authorized": reason == "ready",
+        "reason": reason,
+        "first_survey": body is not None and not surveyed,
+        "survey_reward": survey_reward(body) if body is not None and not surveyed else 0,
+        "orbiting": state.ship.orbiting_body_id == body_id,
+        "landable": bool(body.landable) if body is not None else False,
+        "landed": state.ship.landed_body_id == body_id,
+    }
+
+
 def _current_body(state: GameState) -> Any:
     system = state.systems.get(state.ship.current_system_id)
     if system is None:
