@@ -1503,3 +1503,7 @@ The unified encounter card said CLEAN EVADE 40% while the engine damages the hul
 ### One-hundred-and-fortieth pass - wave thirty-eight batched REST codex claims
 
 The REST claim surface still required one entry id per call while the CLI and cockpit already batch the ready set. POST /api/codex/claim now accepts all=true, delegates to claim_all_ready_codex, and returns count, messages and state; an absent or false flag keeps the single-entry contract. One failing-first server test failed before and passes after, the existing missing-entry contract stays green, and no route, save field or RNG draw was added (ADR-546).
+
+### One-hundred-and-forty-first pass - wave thirty-nine published boarding odds
+
+The boarding roll computed its success chance inline and told the player nothing, so a marine breach carried an invisible injury risk. The formula and gates now live in enemies.boarding_chance and enemies.boarding_odds, the engine rolls that helper, the REST snapshot publishes boarding.available/chance/marine/reason, the combat and boarding state-machine details quote the same numbers, and the REPL combat card prints BOARDING ODDS with the lead marine and reason (ADR-547). Eleven failing-first tests pin the formula, the 0.92 cap, snapshot and state-machine parity, the refused reasons, the CLI line and both engine roll boundaries; the full suite is green across 246 modules and no save field, RNG draw or seeded route changed. The cockpit label and tooltip follow in a bounded UI wave.

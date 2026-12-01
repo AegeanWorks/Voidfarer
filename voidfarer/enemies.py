@@ -141,6 +141,59 @@ TACHYON_LANCE_HULL_DAMAGE = 10
 # (ADR-463).
 SHIELD_ABSORB_COOLDOWN = 3
 
+# Boarding tuning (Stage 3 balance: DATA the game reads). The engine roll, the state
+# machine, the CLI and the cockpit all read these, so a stated odd cannot drift from
+# the roll (ADR-547).
+BOARDING_BASE_CHANCE = 0.35
+BOARDING_HULL_EDGE = 0.45
+BOARDING_SKILL_CHANCE = 0.025
+BOARDING_MAX_CHANCE = 0.92
+
+
+def boarding_chance(enemy_hull: int, enemy_max_hull: int, marine_skill: int) -> float:
+    """Chance a marine party captures a crippled hull; lower hull and better marines win."""
+    hull_edge = 1.0 - max(0.0, float(enemy_hull)) / max(1.0, float(enemy_max_hull))
+    skill = max(0.0, float(marine_skill))
+    return min(
+        BOARDING_MAX_CHANCE,
+        BOARDING_BASE_CHANCE + hull_edge * BOARDING_HULL_EDGE + skill * BOARDING_SKILL_CHANCE,
+    )
+
+
+def boarding_odds(combat: CombatEncounter, crew: Any) -> dict[str, Any]:
+    """Public boarding projection from one formula, shared by engine, CLI and cockpit.
+
+    Returns availability, the exact chance the engine will roll, the lead marine and a
+    short reason when the action is refused, mirroring the engine's own gates.
+    """
+    marines = [
+        member for member in crew
+        if member.role == "marine" and member.status == "active" and member.injury_ticks == 0
+    ]
+    healthy = max(marines, key=lambda member: member.skill) if marines else None
+    crippled_at = max(1, int(combat.enemy_max_hull * 0.30))
+    if combat.enemy_shield > 0:
+        reason = "shields up"
+    elif combat.enemy_hull > crippled_at:
+        reason = f"hull too high (board below {crippled_at})"
+    elif healthy is None:
+        hurt = any(
+            member.role == "marine" and member.status == "active" and member.injury_ticks > 0
+            for member in crew
+        )
+        reason = "marine injured" if hurt else "no active marine"
+    else:
+        reason = "ready"
+    available = reason == "ready" and healthy is not None
+    return {
+        "available": available,
+        "chance": round(boarding_chance(combat.enemy_hull, combat.enemy_max_hull, healthy.skill), 3)
+        if healthy is not None else None,
+        "marine": healthy.name if healthy is not None else None,
+        "marine_skill": int(healthy.skill) if healthy is not None else None,
+        "reason": reason,
+    }
+
 
 def threat_multiplier(threat_level: int) -> float:
     """Scale generated intercept strength with the pilot's command experience.

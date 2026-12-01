@@ -4737,3 +4737,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: POST /api/codex/claim required one entry id per call while the CLI and cockpit already claim every ready milestone in one action, and the triage report listed the REST claim-all batch as the last missing claim surface.
 - **Decision**: Add an optional all=true mode to the existing claim route that delegates to claim_all_ready_codex and returns ok, count, messages, message and state; a false or absent flag keeps the exact single-entry contract.
 - **Consequences**: One failing-first test failed before and passes after: a jump's ready set is claimed in one request, a repeat reports zero, and a non-boolean all is rejected with 400 while the existing missing-entry 400 and single-claim tests stay green. No new route, save field, RNG draw or AI coverage exemption; the full suite is green across 245 modules and all six gates pass.
+
+### ADR-547: Wave thirty-nine publishes the real boarding odds
+- **Date**: 2026-12-01
+- **Status**: Accepted
+- **Context**: The boarding roll built its success chance inline in combat_action and told the player nothing, so committing a marine to a breach carried an invisible injury risk; the state machine, CLI and cockpit all gated the action without the number, and the wave-thirty-six triage lists boarding odds as unpublished.
+- **Decision**: Move the boarding formula and gates into enemies.boarding_chance and enemies.boarding_odds (base 0.35, hull-edge 0.45, skill 0.025, cap 0.92), use the helper for the engine roll, publish the projection as snapshot.boarding and in the combat/boarding state machine detail, and print it in the REPL combat status. Cockpit rendering is a separate bounded UI wave.
+- **Consequences**: Eleven failing-first tests failed before and pass after: the formula, the 0.92 cap, snapshot parity, state-machine parity, the injured/no-marine/shields-up reasons, the CLI line and both engine roll boundaries are pinned. No save schema, RNG draw, seeded route or balance number changes; the full suite is green across 246 modules and all six gates pass.

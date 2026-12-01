@@ -18,6 +18,8 @@ from voidfarer.enemies import (
     EXECUTE_DAMAGE_MULTIPLIER,
     SHIELD_ABSORB_COOLDOWN,
     TACHYON_LANCE_HULL_DAMAGE,
+    boarding_chance,
+    boarding_odds,
     choose_enemy_intent,
     generate_system_enemy,
 )
@@ -1019,6 +1021,13 @@ class SimulationEngine:
             for subsystem in ("engines", "shields", "sensors", "weapons")
         }
         return encounter_report(self.state, power)
+
+    def boarding_report(self) -> dict[str, Any] | None:
+        """The exact boarding chance the engine will roll, or None outside combat (ADR-547)."""
+        combat = self.state.active_combat
+        if combat is None:
+            return None
+        return boarding_odds(combat, self.state.ship.crew)
 
     def _recompute_caps(
         self,
@@ -6809,8 +6818,7 @@ class SimulationEngine:
                         return False, "Marine boarding party is injured and unfit to breach; let them recover first."
                     return False, "No active marine boarding party aboard."
                 marine = max(marines, key=lambda member: member.skill)
-                hull_edge = 1.0 - combat.enemy_hull / max(1, combat.enemy_max_hull)
-                chance = min(0.92, 0.35 + hull_edge * 0.45 + marine.skill * 0.025)
+                chance = boarding_chance(combat.enemy_hull, combat.enemy_max_hull, marine.skill)
                 if self.rng.random() < chance:
                     prize = FleetShip(
                         id=f"prize_{self.state.time.tick}_{len(fleet_ships) + 1}",
@@ -9120,6 +9128,7 @@ class SimulationEngine:
                 "story_recap": self.story_recap(),
                 "state_machines": state_machine_situation(self.state),
                 "encounter": self.encounter_report(),
+                "boarding": self.boarding_report(),
                 "signal_chain": chain_report(self.state),
                 "fitting": fitting_summary(self.state),
                 "fleet": fleet_summary(self.state),

@@ -2141,6 +2141,12 @@ def cmd_combat(engine: SimulationEngine, storage: StorageManager, parts: list[st
             print(f"Hostile Tech:   {MAGENTA}{c.special_ability.replace('_', ' ').title()}{RESET}")
         if c.telegraphed_action:
             print(f"Hostile Action: {YELLOW}⚠ {c.telegraphed_action}{RESET}")
+        boarding = engine.boarding_report()
+        if boarding and boarding.get("chance") is not None:
+            print(
+                f"BOARDING ODDS: {round(float(boarding['chance']) * 100)}% "
+                f"({boarding['marine']}, skill {boarding['marine_skill']}) // {boarding['reason']}"
+            )
         print(f"\n{BOLD}Tactical maneuvers:{RESET}")
         print(f"  {BOLD}combat fire{RESET}    - Fire laser battery strike")
         print(f"  {BOLD}combat drone{RESET}   - Launch kinetic drone strike / sensor burn")

@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from voidfarer.enemies import boarding_chance
 from voidfarer.megastructures import MEGASTRUCTURE_RESTORATION
 from voidfarer.models import GameState
 from voidfarer.reactor import CRITICAL_HEAT, MIN_MODE_HEAT
@@ -708,25 +709,29 @@ def _combat_state(state: GameState) -> dict[str, Any]:
         member for member in state.ship.crew
         if member.role == "marine" and member.status == "active" and member.injury_ticks == 0
     ]
+    lead = max(marines, key=lambda member: member.skill) if marines else None
     crippled_at = max(1, int(combat.enemy_max_hull * 0.30))
     boardable = bool(marines) and combat.enemy_shield <= 0 and combat.enemy_hull <= crippled_at
-    return _entry(
-        "combat",
-        "engaged",
-        enemy=combat.enemy_name,
-        enemy_hull=combat.enemy_hull,
-        enemy_max_hull=combat.enemy_max_hull,
-        enemy_shield=combat.enemy_shield,
-        enemy_max_shield=combat.enemy_max_shield,
-        intent=combat.enemy_intent,
-        boardable=boardable,
-        boarding_reason=(
+    detail = {
+        "enemy": combat.enemy_name,
+        "enemy_hull": combat.enemy_hull,
+        "enemy_max_hull": combat.enemy_max_hull,
+        "enemy_shield": combat.enemy_shield,
+        "enemy_max_shield": combat.enemy_max_shield,
+        "intent": combat.enemy_intent,
+        "boardable": boardable,
+        "boarding_reason": (
             "ready" if boardable
             else "shields up" if combat.enemy_shield > 0
             else "hull too high" if combat.enemy_hull > crippled_at
             else "no active marine"
         ),
-    )
+        "boarding_chance": round(
+            boarding_chance(combat.enemy_hull, combat.enemy_max_hull, lead.skill), 3
+        ) if lead is not None else None,
+        "boarding_marine": lead.name if lead is not None else None,
+    }
+    return _entry("combat", "engaged", **detail)
 
 
 def _encounter_state(machine_id: str, encounter: Any, label_fields: tuple[str, ...]) -> dict[str, Any]:
@@ -1003,6 +1008,8 @@ def inspect_state(state: GameState) -> dict[str, Any]:
     else:
         simulation = _entry("simulation", "running", tick=state.time.tick)
 
+    combat_state = _combat_state(state)
+    combat_detail = combat_state["detail"]
     return {
         "clock": _entry("clock", "paused" if paused else "running"),
         "simulation": simulation,
@@ -1010,11 +1017,13 @@ def inspect_state(state: GameState) -> dict[str, Any]:
         "campaign": _campaign_state(state),
         "travel": _travel_state(state),
         "void": _void_state(state),
-        "combat": _combat_state(state),
+        "combat": combat_state,
         "boarding": _entry(
             "boarding",
-            "available" if _combat_state(state)["detail"].get("boardable") else "unavailable",
-            reason=_combat_state(state)["detail"].get("boarding_reason"),
+            "available" if combat_detail.get("boardable") else "unavailable",
+            reason=combat_detail.get("boarding_reason"),
+            chance=combat_detail.get("boarding_chance"),
+            marine=combat_detail.get("boarding_marine"),
         ),
         "anomaly": _encounter_state("anomaly", anomaly, ("id", "title", "severity")),
         "pirate": _encounter_state("pirate", pirate, ("id", "band_name", "toll_credits")),

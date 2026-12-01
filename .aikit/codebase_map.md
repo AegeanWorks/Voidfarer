@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `315`
-- **Total Classes**: `746`
-- **Total Top-Level Functions**: `653`
-- **Total Class Methods**: `3842`
-- **Total Source Lines**: `81982`
+- **Total Python Modules**: `316`
+- **Total Classes**: `749`
+- **Total Top-Level Functions**: `658`
+- **Total Class Methods**: `3854`
+- **Total Source Lines**: `82186`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`315` module(s))
+- **Indexed**: python (`316` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -783,6 +783,34 @@
   - Method `.test_voidfarer_bat_uses_crlf_line_endings()`
 - `class TestLauncherMenu` - *The interactive mission menu must survive its ASCII banner and exit cleanly.*
   - Method `.test_menu_choice_zero_renders_and_exits_cleanly()`
+
+---
+
+### [`tests/test_boarding_odds.py`](tests/test_boarding_odds.py)
+> *Boarding odds are published from the same formula the engine rolls (ADR-547).*
+
+**Size**: `127` lines
+
+**Classes:**
+- `class BoardingChanceFormulaTest`
+  - Method `.test_the_formula_matches_the_engine_constants()`
+  - Method `.test_the_chance_caps_at_ninety_two_percent()`
+  - Method `.test_a_tougher_hull_lowers_the_chance()`
+- `class PublishedOddsTest`
+  - Method `.test_the_snapshot_publishes_the_same_chance()`
+  - Method `.test_the_state_machine_publishes_the_same_chance()`
+  - Method `.test_no_marine_means_no_published_chance()`
+  - Method `.test_an_injured_marine_is_named_in_the_reason()`
+  - Method `.test_shields_up_blocks_boarding()`
+  - Method `.test_the_cli_status_prints_the_published_odds()`
+- `class EngineRollTest`
+  - Method `.test_the_engine_boards_when_the_shared_chance_succeeds()`
+  - Method `.test_the_engine_is_repelled_when_the_shared_chance_fails()`
+
+**Functions:**
+- `def _combat(hull, max_hull, shield)`
+- `def _marine(skill, **fields)`
+- `def _engine(combat, crew)`
 
 ---
 
@@ -6894,7 +6922,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5110` lines
+**Size**: `5116` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7143,12 +7171,14 @@
 ### [`voidfarer/enemies.py`](voidfarer/enemies.py)
 > *Hostile Enemy Archetypes, Tactical Combat AI, and Procedural Intercept Generation.*
 
-**Size**: `297` lines
+**Size**: `350` lines
 
 **Classes:**
 - `class EnemyArchetype` - *Blueprint for procedural hostile intercepts across galactic territories.*
 
 **Functions:**
+- `def boarding_chance(enemy_hull, enemy_max_hull, marine_skill)` - *Chance a marine party captures a crippled hull; lower hull and better marines win.*
+- `def boarding_odds(combat, crew)` - *Public boarding projection from one formula, shared by engine, CLI and cockpit.*
 - `def threat_multiplier(threat_level)` - *Scale generated intercept strength with the pilot's command experience.*
 - `def choose_enemy_intent(profile, special_ability, ability_ready, enemy_hull, enemy_max_hull, enemy_shield, enemy_max_shield, player_hull, player_max_hull, player_shield, player_max_shield, player_combo, engines_disabled)` - *Pick the next hostile maneuver from hull, shield, combo, and AI profile state.*
 - `def generate_system_enemy(system_id, security, faction, seed, threat_level)` - *Generate a procedurally balanced CombatEncounter matching star system characteristics.*
@@ -7158,7 +7188,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11682` lines
+**Size**: `11691` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7182,6 +7212,7 @@
   - Method `._effective_power(subsystem, ship)` - *Allocated subsystem power after reactor mode, heat, and integrity derating.*
   - Method `.signal_chain_report()` - *Progress of the optional Precursor signal chain (ADR-498).*
   - Method `.encounter_report()` - *Encounter payload with each anomaly check judged against real output.*
+  - Method `.boarding_report()` - *The exact boarding chance the engine will roll, or None outside combat (ADR-547).*
   - Method `._recompute_caps(ship, equipped, ship_mods)` - *Recompute maximum hull, shield, cargo, and fuel from chassis, modules, and mods.*
   - Method `._grant_cargo(cargo, commodity_id, quantity)` - *Add as many units as the hold allows, returning (granted, overflow).*
   - Method `._replace_system_body(body_id, **changes)` - *Return a systems map with one body of the current system replaced.*
@@ -8188,7 +8219,7 @@
 ### [`voidfarer/state_machines.py`](voidfarer/state_machines.py)
 > *Canonical contract for VoidFarer's implicit state machines.*
 
-**Size**: `1117` lines
+**Size**: `1126` lines
 
 **Classes:**
 - `class Transition` - *One named edge in a state machine.*

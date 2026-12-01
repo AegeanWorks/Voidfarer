@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796105578.25677,
-    "completed_head": "49b87a48ec7d568161584761480cbd15f4fc5af2",
-    "completed_tree": "f292354f5f552aee4e20e0720e2fd2e3b1afa4ae",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796112658.66625,
+    "lease_until": 1796135953.53594,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave38-codex-claim-batch",
-    "updated_at": 1796105458.66625,
+    "status": "in_progress",
+    "task_id": "wave39-boarding-odds",
+    "updated_at": 1796128753.53594,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "opencode:goal",
-      "checklists": "passed",
-      "description": "[2/2] Commander pin shipped, 245 modules green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave34-commander-pin",
-      "timestamp": 1796026909.99981,
-      "timestamp_str": "2026-11-30 11:21:49",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave34-commander-pin' completed successfully.",
-      "head": "138555ddebda793fb1a516d3c903f23bb044fdd0",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave34-commander-pin",
-      "timestamp": 1796026948.36478,
-      "timestamp_str": "2026-11-30 11:22:28"
-    },
-    {
-      "agent": "opencode:goal",
-      "description": "[1/2] Plan: use validated tick count in economy",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Batched economy calls honor the same validation as the rest of the engine",
-        "mitigation": "Failing-first equivalence test, full suite and all gates",
-        "risks": "contract: economy helper; dependency: none; concurrency: none; state: none",
-        "why": "Raw numeric strings crashed and floats wrote fractional clocks"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c1e6c20135a55d710350f39dd2c923561c8bef02683a8b5d7f9916cf797d490c",
-      "status": "in_progress",
-      "task_id": "wave35-economy-tick",
-      "timestamp": 1796028122.48802,
-      "timestamp_str": "2026-11-30 11:42:02",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "opencode:goal",
       "checklists": "passed",
@@ -429,6 +367,75 @@
       "task_id": "wave38-codex-claim-batch",
       "timestamp": 1796105578.25677,
       "timestamp_str": "2026-12-01 09:12:58"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: publish the exact boarding chance from one shared formula across engine roll, state machine, snapshot and CLI, with the cockpit label following in a bounded UI wave",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Engine, state machine, REST snapshot and REPL quote the identical chance, so a marine's risk is visible before committing",
+        "mitigation": "Failing-first tests for the formula, snapshot, state machine, CLI and the engine roll boundary; full suite and all six gates; cockpit rendering stays a separate bounded UI task",
+        "risks": "contract: enemies helper API, snapshot gains a boarding field, CLI combat status adds a line; dependency: none; concurrency: none; state: no save schema or RNG change",
+        "why": "The boarding roll computed a success chance inline and never told the player, and the triage report lists boarding odds as unpublished; the state machine, CLI and cockpit all gated the action without the number"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c0243896070a0185d22bbedab7b460ebb40a8048897b48960d2b4f542e37d63a",
+      "status": "in_progress",
+      "task_id": "wave39-boarding-odds",
+      "timestamp": 1796128526.10433,
+      "timestamp_str": "2026-12-01 15:35:26",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] Boarding odds now come from enemies.boarding_chance/boarding_odds, the engine rolls the helper, the snapshot publishes boarding.available/chance/marine/reason, the state machine quotes the same numbers and the REPL combat card prints BOARDING ODDS",
+      "files_affected": [],
+      "measurements": [
+        {
+          "baseline": 0.0,
+          "candidate": 3.0,
+          "command": "python -m unittest tests.test_boarding_odds",
+          "metric": "published_boarding_surfaces",
+          "qualified": "no",
+          "unit": "surfaces"
+        }
+      ],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave39-boarding-odds",
+      "timestamp": 1796128728.76,
+      "timestamp_str": "2026-12-01 15:38:48",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 246 modules green, 6/6 gates green, mechanics pin unchanged; ADR-547 and the campaign entry record the published boarding odds and the deferred cockpit label",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave39-boarding-odds",
+      "timestamp": 1796128753.53594,
+      "timestamp_str": "2026-12-01 15:39:13",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
