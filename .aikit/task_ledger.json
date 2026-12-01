@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796134423.35458,
+    "completed_head": "9c1966d33700a238e8da078fd75a2f0f6089d649",
+    "completed_tree": "93486a2bd7099e44932a727f2b5549672c1e00d4",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796141547.62707,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave42-medal-progress",
     "updated_at": 1796134347.62707,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave37-encounter-odds' completed successfully.",
-      "head": "a1a7544f4bb6a81221d1886c59ab4177fad5d027",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave37-encounter-odds",
-      "timestamp": 1796104804.03572,
-      "timestamp_str": "2026-12-01 09:00:04"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: add an optional all=true batch mode to POST /api/codex/claim so REST can claim every ready milestone like the CLI and cockpit",
@@ -416,6 +402,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave42-medal-progress' completed successfully.",
+      "head": "9c1966d33700a238e8da078fd75a2f0f6089d649",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave42-medal-progress",
+      "timestamp": 1796134423.35458,
+      "timestamp_str": "2026-12-01 17:13:43"
     }
   ],
   "version": 1
