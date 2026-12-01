@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `319`
-- **Total Classes**: `754`
-- **Total Top-Level Functions**: `660`
-- **Total Class Methods**: `3874`
-- **Total Source Lines**: `82514`
+- **Total Python Modules**: `320`
+- **Total Classes**: `755`
+- **Total Top-Level Functions**: `661`
+- **Total Class Methods**: `3881`
+- **Total Source Lines**: `82611`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`319` module(s))
+- **Indexed**: python (`320` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -2731,6 +2731,24 @@
   - Method `.test_reactive_shield_regenerator_adds_tick_recharge()`
   - Method `._combat_after_jump(equipped)`
   - Method `.test_ecm_scrambler_reduces_pirate_encounter_chance()`
+
+---
+
+### [`tests/test_equipment_cache.py`](tests/test_equipment_cache.py)
+> *The combined-equipment projection is cached per state version (ADR-551).*
+
+**Size**: `70` lines
+
+**Classes:**
+- `class TestEquipmentCache`
+  - Method `.test_repeat_calls_within_one_state_compute_once()`
+  - Method `.test_a_state_assignment_invalidates_the_cache()`
+  - Method `.test_an_explicit_ship_argument_bypasses_the_cache()`
+  - Method `.test_mutation_of_the_returned_mapping_cannot_poison_the_cache()`
+  - Method `.test_results_match_an_uncached_recompute()`
+
+**Functions:**
+- `def _engine()`
 
 ---
 
@@ -7233,7 +7251,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11691` lines
+**Size**: `11718` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7245,9 +7263,11 @@
   - Method `._merge_fleet_ships(updated_local)` - *Apply local battle updates without dropping escorts on patrol elsewhere.*
   - Method `._clone_state(**kwargs)` - *Create a new GameState preserving time, stats, economy, and all unspecified universe fields.*
   - Method `._rng_checkpoint()` - *Snapshot the live RNG stream for the save that follows this mutation (ADR-405).*
+  - Property `.state`
+  - Method `.state(new_state)`
   - Method `._research_bonuses()`
   - Method `._skill(skill)`
-  - Method `._combined_equipment(ship)`
+  - Method `._combined_equipment(ship)` - *Effective equipment, research and crew bonuses for the flagship.*
   - Method `._clamp_reactor_heat(ship)` - *Keep core heat inside the capacity the current fit provides (ADR-417).*
   - Method `._crew_bonuses(ship)`
   - Method `._faction_stability()` - *System owner name -> its faction's civil stability (default 50 for unclaimed).*

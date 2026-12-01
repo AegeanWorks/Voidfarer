@@ -558,6 +558,11 @@ class SimulationEngine:
 
     def __init__(self, seed: int = 42, state: GameState | None = None) -> None:
         self.lock = threading.RLock()
+        # Every write to a frozen GameState goes through the state property below, which
+        # bumps this version; the combined-equipment projection is cached against it so a
+        # tick's ~20 reads compute the bonus stack once (ADR-551).
+        self._state_version = 0
+        self._equipment_cache: tuple[int, dict[str, float]] | None = None
         # A supplied state owns the seed; a legacy save without an RNG checkpoint
         # must at least reseed from its own galaxy, not the constructor default (ADR-405).
         self.seed = int(state.galaxy_seed) if state is not None else seed
@@ -892,6 +897,15 @@ class SimulationEngine:
         rng = getattr(self, "rng", None)
         return rng.getstate() if rng is not None else None
 
+    @property
+    def state(self) -> GameState:
+        return self._state
+
+    @state.setter
+    def state(self, new_state: GameState) -> None:
+        self._state = new_state
+        self._state_version = getattr(self, "_state_version", 0) + 1
+
     def _research_bonuses(self) -> dict[str, float]:
         return calculate_research_bonuses(self.state.research.completed)
 
@@ -899,6 +913,17 @@ class SimulationEngine:
         return skill_bonus(self.state.character, skill)
 
     def _combined_equipment(self, ship: ShipState | None = None) -> dict[str, float]:
+        """Effective equipment, research and crew bonuses for the flagship.
+
+        The no-argument form reads only ``self.state``, and a frozen GameState can only be
+        swapped wholesale, so the stack is cached per state version and recomputed once per
+        tick instead of at every call site (ADR-551). The result is copied out so a caller
+        cannot poison the cache, and an explicit ``ship`` always computes fresh.
+        """
+        if ship is None:
+            cached = self._equipment_cache
+            if cached is not None and cached[0] == self._state_version:
+                return dict(cached[1])
         target = ship if ship is not None else self.state.ship
         bonuses = calculate_equipment_bonuses(target)
         research = self._research_bonuses()
@@ -915,6 +940,8 @@ class SimulationEngine:
         bonuses["scan_mult"] = float(bonuses.get("scan_mult", 1.0)) * float(crew["scan_mult"])
         for stat in ("evasion", "reactor_cooling", "combat_damage", "trade_margin", "hull_repair_per_tick", "research_per_tick", "boarding_defense"):
             bonuses[stat] = float(bonuses.get(stat, 0.0)) + float(crew.get(stat, 0.0))
+        if ship is None:
+            self._equipment_cache = (self._state_version, dict(bonuses))
         return bonuses
 
     def _clamp_reactor_heat(self, ship: ShipState) -> ShipState:

@@ -161,7 +161,7 @@ voidfarer/
 │   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
 │   ├── mechanics_lifecycle_baseline.json <- the same pins for the 2,000-step run
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
-└── tests/                <- unit & integration test suite (248 suites)
+└── tests/                <- unit & integration test suite (249 suites)
 ```
 
 ---
