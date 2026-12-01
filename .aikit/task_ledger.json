@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796142192.83297,
+    "completed_head": "7a2e2dffa22a34570a23e12f5e44ee6ae6875bff",
+    "completed_tree": "222cf3104622f5c4796f0e5a11e28d688825ad1a",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796149312.22669,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave47-epithet-cockpit",
     "updated_at": 1796142112.22669,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave42-medal-progress' completed successfully.",
-      "head": "9c1966d33700a238e8da078fd75a2f0f6089d649",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave42-medal-progress",
-      "timestamp": 1796134423.35458,
-      "timestamp_str": "2026-12-01 17:13:43"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: cache the no-argument combined-equipment stack per state version behind a state property setter, so a tick computes it once instead of at every call site",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave47-epithet-cockpit' completed successfully.",
+      "head": "7a2e2dffa22a34570a23e12f5e44ee6ae6875bff",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave47-epithet-cockpit",
+      "timestamp": 1796142192.83297,
+      "timestamp_str": "2026-12-01 19:23:12"
     }
   ],
   "version": 1
