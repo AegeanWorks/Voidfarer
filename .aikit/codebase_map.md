@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `324`
-- **Total Classes**: `760`
-- **Total Top-Level Functions**: `672`
-- **Total Class Methods**: `3906`
-- **Total Source Lines**: `83094`
+- **Total Classes**: `761`
+- **Total Top-Level Functions**: `673`
+- **Total Class Methods**: `3911`
+- **Total Source Lines**: `83140`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`324` module(s))
@@ -1188,7 +1188,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3590` lines
+**Size**: `3612` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1657,6 +1657,11 @@
   - Method `.test_board_button_is_gated_by_shields_hull_and_marine()`
   - Method `.test_board_button_quotes_the_published_odds()`
   - Method `.test_browser_review_prepares_a_boarding_action()`
+- `class TestDossierEpithet` - *The pilot dossier quotes the commander's earned service title (ADR-554).*
+  - Method `.setUpClass()`
+  - Method `.test_the_dossier_holds_an_epithet_line()`
+  - Method `.test_the_line_reads_the_snapshot_projection()`
+  - Method `.test_the_next_title_is_shown_before_the_first_award()`
 - `class TestFleetPrizeCockpit` - *Captured prizes must be sellable from the fleet manager.*
   - Method `.setUpClass()`
   - Method `.test_fleet_manager_has_a_sell_control()`
@@ -2722,7 +2727,7 @@
 ### [`tests/test_epithets.py`](tests/test_epithets.py)
 > *Commander epithets are a pure projection over tracked service stats (ADR-554).*
 
-**Size**: `135` lines
+**Size**: `145` lines
 
 **Classes:**
 - `class TestEpithetCatalog`
@@ -2733,6 +2738,7 @@
   - Method `.test_the_helper_returns_none_without_service()`
 - `class TestEpithetProjection`
   - Method `.test_the_summary_carries_the_epithet()`
+  - Method `.test_the_summary_counts_down_to_the_next_title()`
   - Method `.test_the_report_carries_the_catalog_and_progress()`
   - Method `.test_the_snapshot_quotes_progress_epithet()`
   - Method `.test_projection_mutates_nothing()`
@@ -8228,10 +8234,11 @@
 ### [`voidfarer/progress.py`](voidfarer/progress.py)
 > *One report and action surface for commander, pilot and collection progress.*
 
-**Size**: `106` lines
+**Size**: `120` lines
 
 **Functions:**
 - `def progress_summary(state)` - *Compact payload for /api/state.*
+- `def _epithet_next(state)` - *The unearned title closest to its threshold, compact enough for every poll.*
 - `def progress_report(engine)` - *Return commander, pilot, abilities, relics, codex and streak in one payload.*
 - `def _text(value)`
 - `def progress_action(engine, action, **kwargs)` - *Route one progression command to its existing engine method.*

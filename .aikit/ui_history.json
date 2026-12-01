@@ -4564,5 +4564,71 @@
     "surface": "cockpit",
     "surface_digest": "cc898d5e6b1fe94a37681154e65d79ca531f1fb2c70c962b56b5daa17db40f29",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "pins the dossier epithet element and its progress.epithet source"
+      },
+      {
+        "path": "README.md",
+        "reason": "records the cockpit epithet line"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the dossier epithet line"
+      },
+      {
+        "path": "voidfarer/static/style.css",
+        "reason": "styles the dossier epithet row"
+      },
+      {
+        "path": "tests/test_epithets.py",
+        "reason": "records the epithet_next summary key the dossier reads, added with the same ADR-554 projection"
+      }
+    ],
+    "baseline_commit": "68131d63e8be1f527f9ad87eef5f2b11dc364f08",
+    "baseline_digest": "cc898d5e6b1fe94a37681154e65d79ca531f1fb2c70c962b56b5daa17db40f29",
+    "changed_paths": [
+      "tests/test_cockpit_layout.py",
+      "tests/test_epithets.py",
+      "voidfarer/progress.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e71a002b2f79abeec10ef0b75b68c46f03558720f76796154a79a3e49fa756bf",
+    "final_snapshot_entries": 1443,
+    "finished_at": 1796141920.63975,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796141920.62578,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "ad10bba176c1922c331211f03b3d3f4fab4e8fe7cb0db58696d03fd9b7b37bd4",
+      "scoped_paths": [
+        "tests/test_cockpit_layout.py",
+        "tests/test_epithets.py",
+        "voidfarer/progress.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "e71a002b2f79abeec10ef0b75b68c46f03558720f76796154a79a3e49fa756bf",
+      "snapshot_entries": 1443,
+      "surface": "cockpit",
+      "surface_digest": "aae307e1c0d7f966bdafaf7abcdd13b1e553c71e1e7e490e174d0ee57a79d1a1",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796141294.50915,
+    "strikes": 1,
+    "surface": "cockpit",
+    "surface_digest": "aae307e1c0d7f966bdafaf7abcdd13b1e553c71e1e7e490e174d0ee57a79d1a1",
+    "visual_change": true
   }
 ]

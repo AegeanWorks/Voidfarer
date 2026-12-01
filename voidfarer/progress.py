@@ -34,7 +34,21 @@ def progress_summary(state: GameState) -> dict[str, Any]:
         "codex_claimed": len(state.codex.claimed),
         "medals": sum(len(member.medals) for member in state.ship.crew),
         "epithet": commander_epithet(state.stats),
+        "epithet_next": _epithet_next(state),
         "streak": state.ship.streak,
+    }
+
+
+def _epithet_next(state: GameState) -> dict[str, Any] | None:
+    """The unearned title closest to its threshold, compact enough for every poll."""
+    upcoming = epithet_report(state.stats)["next"]
+    if upcoming is None:
+        return None
+    return {
+        "title": upcoming["title"],
+        "value": upcoming["value"],
+        "threshold": upcoming["threshold"],
+        "remaining": upcoming["remaining"],
     }
 
 

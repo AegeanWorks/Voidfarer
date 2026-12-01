@@ -1005,6 +1005,7 @@ class CockpitApp {
         this.characterPerks = document.getElementById("characterPerks");
         this.skillsGrid = document.getElementById("skillsGrid");
         this.skillsPointsAvailable = document.getElementById("skillsPointsAvailable");
+        this.commanderEpithet = document.getElementById("commanderEpithet");
         this.perksSummary = document.getElementById("perksSummary");
         this.btnTogglePerks = document.getElementById("btnTogglePerks");
         this.perksDetails = document.getElementById("perksDetails");
@@ -4644,6 +4645,18 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
 
         if (this.skillsPointsAvailable) {
             this.skillsPointsAvailable.textContent = skillPoints;
+        }
+        // The dossier quotes the earned service title, or counts down to the first one
+        // (ADR-554); both values come from state.progress, never recomputed here.
+        if (this.commanderEpithet) {
+            const progress = (this.state && this.state.progress) || {};
+            const title = progress.epithet;
+            const upcoming = progress.epithet_next;
+            this.commanderEpithet.textContent = title
+                ? `SERVICE TITLE: ${title}`
+                : upcoming
+                    ? `NO SERVICE TITLE YET // NEXT ${upcoming.title} (${upcoming.remaining} to go)`
+                    : "NO SERVICE TITLE YET";
         }
         this.renderSkillsPerks();
         this.renderRelics();

@@ -83,6 +83,16 @@ class TestEpithetProjection(unittest.TestCase):
         )
         summary = progress_summary(engine.state)
         self.assertEqual(summary["epithet"], EPITHET_CATALOG[0].title)
+        self.assertIsNotNone(summary["epithet_next"])
+
+    def test_the_summary_counts_down_to_the_next_title(self) -> None:
+        engine = _engine()
+        summary = progress_summary(engine.state)
+        first = EPITHET_CATALOG[0]
+        self.assertIsNone(summary["epithet"])
+        self.assertEqual(summary["epithet_next"]["title"], first.title)
+        self.assertEqual(summary["epithet_next"]["remaining"], first.threshold)
+        self.assertEqual(summary["epithet_next"]["remaining"], first.threshold)
 
     def test_the_report_carries_the_catalog_and_progress(self) -> None:
         report = progress_report(_engine())

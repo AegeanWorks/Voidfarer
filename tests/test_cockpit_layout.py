@@ -3001,6 +3001,28 @@ class TestBoardingCockpit(unittest.TestCase):
         self.assertIn("def _prepare_boarding(", tool)
         self.assertIn("enemy_hull=20", tool)
 
+
+class TestDossierEpithet(unittest.TestCase):
+    """The pilot dossier quotes the commander's earned service title (ADR-554)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = INDEX_HTML.read_text(encoding="utf-8")
+        cls.js = APP_JS.read_text(encoding="utf-8")
+
+    def test_the_dossier_holds_an_epithet_line(self):
+        self.assertIn('id="commanderEpithet"', self.html)
+        self.assertIn("commanderEpithet", self.js)
+
+    def test_the_line_reads_the_snapshot_projection(self):
+        self.assertIn("this.state.progress", self.js)
+        self.assertIn("epithet", self.js)
+        self.assertIn("NO SERVICE TITLE YET", self.js)
+
+    def test_the_next_title_is_shown_before_the_first_award(self):
+        self.assertIn("epithet_next", self.js)
+        self.assertIn("remaining", self.js)
+
 class TestFleetPrizeCockpit(unittest.TestCase):
     """Captured prizes must be sellable from the fleet manager."""
 
