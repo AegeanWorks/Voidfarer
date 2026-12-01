@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796137630.8274,
+    "completed_head": "fc7694b40e8c9dca41f947e1b725e56c6163bd4c",
+    "completed_tree": "db3a50d2bef806da8ffbbf51b3a9399a9b9ac47b",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796144734.87788,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave44-landing-authorization",
     "updated_at": 1796137534.87788,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave39-boarding-odds' completed successfully.",
-      "head": "1f6640c7793e794f05b046cb4746f2fae0d83b77",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave39-boarding-odds",
-      "timestamp": 1796128779.75567,
-      "timestamp_str": "2026-12-01 15:39:39"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: show the published boarding chance in the cockpit button label and tooltip, with a real-Edge boarding capture and a vision review",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave44-landing-authorization' completed successfully.",
+      "head": "fc7694b40e8c9dca41f947e1b725e56c6163bd4c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave44-landing-authorization",
+      "timestamp": 1796137630.8274,
+      "timestamp_str": "2026-12-01 18:07:10"
     }
   ],
   "version": 1
