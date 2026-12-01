@@ -6,6 +6,7 @@ import random
 from dataclasses import dataclass, replace
 from typing import Any, Sequence
 
+from voidfarer.medals import MEDAL_BY_ID, MEDAL_CATALOG
 from voidfarer.models import CrewMember
 
 
@@ -42,18 +43,18 @@ CREW_ROLES: tuple[CrewRole, ...] = (
 
 CREW_ROLE_MAP: dict[str, CrewRole] = {r.id: r for r in CREW_ROLES}
 
-COMBAT_VETERAN_MEDAL = "Combat Veteran"
-DEEP_EXPLORER_MEDAL = "Deep Explorer"
+COMBAT_VETERAN_MEDAL = MEDAL_BY_ID["combat_veteran"].name
+DEEP_EXPLORER_MEDAL = MEDAL_BY_ID["deep_explorer"].name
 CREW_MEDAL_MORALE = 5.0
 
 
 def award_service_medals(member: CrewMember) -> tuple[CrewMember, tuple[str, ...]]:
-    """Award persistent medals once the service counters cross their thresholds."""
-    earned: list[str] = []
-    if member.battles >= 3 and COMBAT_VETERAN_MEDAL not in member.medals:
-        earned.append(COMBAT_VETERAN_MEDAL)
-    if member.away_missions >= 5 and DEEP_EXPLORER_MEDAL not in member.medals:
-        earned.append(DEEP_EXPLORER_MEDAL)
+    """Award persistent medals once the service counters cross their catalog thresholds."""
+    earned: list[str] = [
+        medal.name
+        for medal in MEDAL_CATALOG
+        if getattr(member, medal.metric) >= medal.threshold and medal.name not in member.medals
+    ]
     if not earned:
         return member, ()
     morale = min(100.0, member.morale + CREW_MEDAL_MORALE * len(earned))

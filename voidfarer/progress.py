@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from voidfarer.medals import MEDAL_CATALOG
 from voidfarer.models import GameState
 from voidfarer.retention import relic_set_bonuses, streak_multiplier
 
@@ -30,6 +31,7 @@ def progress_summary(state: GameState) -> dict[str, Any]:
         "talent_points": mastery.talent_points,
         "relics": len(state.ship.relics),
         "codex_claimed": len(state.codex.claimed),
+        "medals": sum(len(member.medals) for member in state.ship.crew),
         "streak": state.ship.streak,
     }
 
@@ -50,6 +52,15 @@ def progress_report(engine: Any) -> dict[str, Any]:
             "set_bonuses": relic_set_bonuses(state.ship.relics),
         },
         "codex": codex,
+        "medals": {
+            "catalog": [medal.to_dict() for medal in MEDAL_CATALOG],
+            "earned": sorted(
+                name
+                for member in state.ship.crew
+                for name in member.medals
+            ),
+            "total": sum(len(member.medals) for member in state.ship.crew),
+        },
         "streak": {
             "count": state.ship.streak,
             "multiplier": round(streak_multiplier(state.ship.streak), 2),

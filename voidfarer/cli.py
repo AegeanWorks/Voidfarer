@@ -873,7 +873,8 @@ def cmd_progress(engine: SimulationEngine, storage: StorageManager, parts: list[
     """One progression surface: commander, pilot, skills, abilities, relics, codex, streak."""
     args = [part for part in parts[1:] if part]
     action = args[0].lower() if args else "status"
-    sections = ("status", "commander", "pilot", "skills", "abilities", "relics", "codex", "streak")
+    sections = ("status", "commander", "pilot", "skills", "abilities", "relics", "codex",
+                "medals", "streak")
 
     if action in sections:
         report = progress_report(engine)
@@ -892,9 +893,12 @@ def cmd_progress(engine: SimulationEngine, storage: StorageManager, parts: list[
             )
             print(
                 f"  {summary['relics']} relics | {summary['codex_claimed']} codex claims | "
-                f"streak {summary['streak']}"
+                f"{summary['medals']} medals | streak {summary['streak']}"
             )
-            print(f"{DIM}Inspect: progress commander | skills | abilities | relics | codex | streak{RESET}")
+            print(
+                f"{DIM}Inspect: progress commander | skills | abilities | relics | codex | "
+                f"medals | streak{RESET}"
+            )
             return 0
         if action == "commander":
             print(f"\n{BOLD}{CYAN}=== COMMANDER ==={RESET}")
@@ -932,6 +936,17 @@ def cmd_progress(engine: SimulationEngine, storage: StorageManager, parts: list[
             print(f"\n{BOLD}{CYAN}=== CODEX ==={RESET}")
             print(f"  {completed}/{len(entries)} milestones complete | "
                   f"{len(codex.get('claimed', []))} rewards claimed")
+            return 0
+        if action == "medals":
+            medals = report["medals"]
+            print(f"\n{BOLD}{CYAN}=== SERVICE MEDALS ==={RESET}")
+            for medal in medals["catalog"]:
+                print(f"  {medal['name']:<16} {medal['description']}")
+            earned = medals["earned"]
+            print(
+                f"  Earned: {len(earned)} "
+                f"({', '.join(earned) if earned else 'none'})"
+            )
             return 0
         print(f"\n{BOLD}{CYAN}=== STREAK ==={RESET}")
         print(f"  {report['streak']['count']} jumps | x{report['streak']['multiplier']}")

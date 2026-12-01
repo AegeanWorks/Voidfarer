@@ -88,6 +88,7 @@ voidfarer/
 │   ├── fleet_command.py  <- fleet facade
 │   ├── logistics.py      <- logistics facade
 │   ├── progress.py       <- progression facade
+│   ├── medals.py         <- shared service-medal catalog
 │   ├── empire.py         <- empire facade
 │   ├── crew_command.py   <- crew facade
 │   ├── intel.py          <- intel facade
@@ -160,7 +161,7 @@ voidfarer/
 │   ├── mechanics_baseline.json <- pinned families, successes, refusal budget
 │   ├── mechanics_lifecycle_baseline.json <- the same pins for the 2,000-step run
 │   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)
-└── tests/                <- unit & integration test suite (247 suites)
+└── tests/                <- unit & integration test suite (248 suites)
 ```
 
 ---
@@ -173,7 +174,7 @@ VoidFarer requires only Python 3.10+ and standard library modules.
 ```bash
 python -m voidfarer.cli status
 ```
-Displays commander dossier, vital telemetry (hull, shields, fuel), reactor power distribution, installed modules, fleet drone count, current system coordinates, and proximity hazard alerts.
+Displays commander dossier, vital telemetry (hull, shields, fuel), reactor power, installed modules, fleet drones, coordinates and proximity hazards.
 
 ### 2. Galaxy Starmap & Celestial Radar
 ```bash
@@ -601,7 +602,7 @@ python -m voidfarer.cli away launch salvage_sweep
 python -m voidfarer.cli away recall <mission_id>
 python -m voidfarer.cli weapons install railgun
 ```
-The commander ages and trains six skills; SHIFT+1..6 fires abilities. Research unlocks reactor, scan, combat, outpost, repair and fuel tech; outposts repay in 4-9 months, stack three modules, and at level 3 pick a specialization (Logistics adds a crew slot). Outposts link to system hubs: links +5%, hubs +8%/link. Frontier Shipyards service hull, fuel, escorts and weapons. Outposts have integrity; conquest damages them, grids/marines reduce the hit, and repairs cost credits. Wars capture fronts; pledges pay 1.5x/0.8x; escorts coordinate volleys; message trees branch. Alliances need standing 70 and cut pirate risk 28%; research pacts at 60 add 5% research. Crew morale, wages and portraits react to service; unpaid crews below morale 20 risk resignation. Medals follow three victories or five away missions (+5 morale). Away teams deploy for 5-10 ticks; surveys, salvage, xenobiology, relief and distress pay credits, research, cargo, standing and XP; failures injure specialists. Research queues; bulk orders walk prices.
+The commander ages and trains six skills; SHIFT+1..6 fires abilities. Research unlocks reactor, scan, combat, outpost, repair and fuel tech; outposts repay in 4-9 months, stack three modules and specialize at level 3 (Logistics adds a crew slot). Outposts link to system hubs: links +5%, hubs +8%/link. Frontier Shipyards service hull, fuel, escorts and weapons. Outposts have integrity; conquest damages them, grids/marines reduce the hit, and repairs cost credits. Wars capture fronts; pledges pay 1.5x/0.8x; escorts coordinate volleys; message trees branch. Alliances need standing 70 and cut pirate risk 28%; research pacts at 60 add 5% research. Crew morale, wages and portraits react to service; unpaid crews below morale 20 risk resignation. Medals follow three victories or five away missions (+5 morale; `progress medals` lists them). Away teams deploy for 5-10 ticks; surveys, salvage, xenobiology, relief and distress pay credits, research, cargo, standing and XP; failures injure specialists.
 
 ### 18b. Frontier Depth: Pirates, Decisions, Freight & Surface Ops
 ```bash

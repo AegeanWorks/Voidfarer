@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `317`
-- **Total Classes**: `750`
-- **Total Top-Level Functions**: `658`
-- **Total Class Methods**: `3860`
-- **Total Source Lines**: `82245`
+- **Total Python Modules**: `319`
+- **Total Classes**: `754`
+- **Total Top-Level Functions**: `660`
+- **Total Class Methods**: `3874`
+- **Total Source Lines**: `82514`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`317` module(s))
+- **Indexed**: python (`319` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -3840,6 +3840,35 @@
 
 ---
 
+### [`tests/test_medal_catalog.py`](tests/test_medal_catalog.py)
+> *One shared medal catalog feeds the award path and both progress payloads (ADR-550).*
+
+**Size**: `197` lines
+
+**Classes:**
+- `class TestMedalCatalog`
+  - Method `.test_catalog_is_shared_and_stable()`
+  - Method `.test_award_reads_the_catalog_thresholds()`
+  - Method `.test_award_stays_below_the_thresholds()`
+  - Method `.test_award_is_idempotent()`
+- `class TestMedalProjection`
+  - Method `.test_summary_has_the_additive_medal_count()`
+  - Method `.test_report_has_the_shared_medal_catalog()`
+  - Method `.test_awarding_medals_pays_no_commander_xp()`
+  - Method `.test_legacy_save_defaults_to_no_medals()`
+  - Method `.test_cli_medals_section()`
+- `class TestMedalTransport`
+  - Method `.setUp()`
+  - Method `.tearDown()`
+  - Method `._status(path)`
+  - Method `.test_rest_and_state_carry_medals_without_a_new_route()`
+
+**Functions:**
+- `def _member(**fields)`
+- `def _engine()`
+
+---
+
 ### [`tests/test_medal_rotation.py`](tests/test_medal_rotation.py)
 > *The away rotation pins a medal candidate so two medals bank (ADR-447).*
 
@@ -6938,7 +6967,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5116` lines
+**Size**: `5131` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7055,14 +7084,14 @@
 ### [`voidfarer/crew.py`](voidfarer/crew.py)
 > *Crew roles, recruiting, portraits, and crew-derived ship bonuses.*
 
-**Size**: `333` lines
+**Size**: `334` lines
 
 **Classes:**
 - `class CrewRole`
   - Method `.to_dict()`
 
 **Functions:**
-- `def award_service_medals(member)` - *Award persistent medals once the service counters cross their thresholds.*
+- `def award_service_medals(member)` - *Award persistent medals once the service counters cross their catalog thresholds.*
 - `def get_crew_role(role_id)`
 - `def recruit_crew_member(role_id, seed, current_count)`
 - `def recruit_unique_crew_member(role_id, seed, crew)` - *Recruit with an id no existing member already holds (ADR-403).*
@@ -7777,6 +7806,17 @@
 
 ---
 
+### [`voidfarer/medals.py`](voidfarer/medals.py)
+> *One shared service-medal catalog for awards, progress payloads and the cockpit.*
+
+**Size**: `45` lines
+
+**Classes:**
+- `class MedalDef` - *One service medal: the crew counter it reads and the threshold that awards it.*
+  - Method `.to_dict()`
+
+---
+
 ### [`voidfarer/megastructures.py`](voidfarer/megastructures.py)
 > *Ancient megastructure restoration catalog and production bonuses.*
 
@@ -8087,7 +8127,7 @@
 ### [`voidfarer/progress.py`](voidfarer/progress.py)
 > *One report and action surface for commander, pilot and collection progress.*
 
-**Size**: `92` lines
+**Size**: `103` lines
 
 **Functions:**
 - `def progress_summary(state)` - *Compact payload for /api/state.*
