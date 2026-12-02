@@ -112,6 +112,51 @@ FLEET_TACTICAL_ROLES: dict[str, dict[str, Any]] = {
 }
 DEFAULT_TACTICAL_ROLE = "screen"
 
+# Role compositions worth more than the sum of their hulls (ADR-568). These are data
+# the combat loop reads, so the fleet report and the volley cannot drift apart.
+COMBINED_ARMS_VOLLEY_MULT = 1.15
+RECON_PICKET_EVASION_BONUS = 0.10
+
+
+def fleet_synergy(
+    ships: tuple[FleetShip, ...], formation: str = "balanced"
+) -> dict[str, Any]:
+    """The active formation bonus from the living escorts' role mix.
+
+    Strike plus support forms combined arms, which scales the volley; two or more
+    screens form a recon picket, which raises the evasive-burn chance. Combined arms
+    outranks the picket when both apply. A single role keeps today's numbers.
+    """
+    living = [
+        normalize_fleet_role(ship.tactical_role)
+        for ship in ships
+        if ship.hull > 0 and ship.status == "escorting"
+    ]
+    roles = set(living)
+    if {"strike", "support"} <= roles:
+        return {
+            "id": "combined_arms",
+            "name": "Combined Arms",
+            "volley_mult": COMBINED_ARMS_VOLLEY_MULT,
+            "evasion_bonus": 0.0,
+            "description": "Strike hulls and a support tender cross-deck targeting (+15% volley).",
+        }
+    if living.count("screen") >= 2:
+        return {
+            "id": "recon_picket",
+            "name": "Recon Picket",
+            "volley_mult": 1.0,
+            "evasion_bonus": RECON_PICKET_EVASION_BONUS,
+            "description": "Two screen hulls sweep a burn corridor (+10% evasive burn).",
+        }
+    return {
+        "id": "none",
+        "name": "No Synergy",
+        "volley_mult": 1.0,
+        "evasion_bonus": 0.0,
+        "description": "Mix strike and support, or pair two screens, to unlock a formation.",
+    }
+
 
 def normalize_fleet_role(role: str) -> str:
     candidate = str(role or "").strip().lower()
@@ -290,7 +335,7 @@ def fleet_damage(ships: tuple[FleetShip, ...], formation: str = "balanced") -> i
                 * captain_mult
             ),
         )
-    return total
+    return int(total * float(fleet_synergy(ships, formation)["volley_mult"]))
 
 
 def fleet_evasion_bonus(ships: tuple[FleetShip, ...], formation: str = "balanced") -> float:

@@ -132,6 +132,7 @@ from voidfarer.faction_state import (
     simulate_faction_behaviors,
 )
 from voidfarer.fleet import (
+    fleet_synergy,
     CAPTAIN_VICTORY_XP,
     ESCORT_CATALOG,
     FLEET_MAX_EXPERIENCE,
@@ -6660,7 +6661,11 @@ class SimulationEngine:
         """
         gear = equipment if equipment is not None else self._combined_equipment()
         eng = self.state.ship.power.engines
-        return min(0.95, 0.50 + (eng / 25.0) * 0.20 + float(gear["evasion"]))
+        picket = fleet_synergy(self.state.ship.fleet_ships)["evasion_bonus"]
+        return min(
+            0.95,
+            0.50 + (eng / 25.0) * 0.20 + float(gear["evasion"]) + float(picket),
+        )
 
     def allocate_combat_power(self, system: str, delta: int) -> tuple[bool, str]:
         """Shift one reactor bar inside a fight: two swings, capped by reactor mode.

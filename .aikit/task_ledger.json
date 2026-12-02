@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796200585.25569,
-    "completed_head": "644256ad4f87277b7a1975876e53fc603d4843ce",
-    "completed_tree": "94c60f3e8f6b31036776ddfc696d507cbee94287",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796207664.08306,
+    "lease_until": 1796208711.65839,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave59-escape-odds",
-    "updated_at": 1796200464.08306,
+    "status": "in_progress",
+    "task_id": "wave60-fleet-synergy",
+    "updated_at": 1796201511.65839,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: add the READ TELEGRAPH button to the cockpit secondary tactics, labelling the live intent and disarming to TELEGRAPH READY once armed",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The telegraph becomes a clickable decision in the surface where most fights happen",
-        "mitigation": "Failing-first layout and surface pins, a real-Edge probe against real state, the UI contract, full suite and all six gates",
-        "risks": "contract: one combat button and one render helper; dependency: none; concurrency: none; state: no engine, save or RNG change",
-        "why": "Wave fifty-four shipped the engine and CLI action but the cockpit had no control, so mouse players could not use the new counterplay"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "494a0ca244ab22546b671382e8717e08a57e8c34396cc6e3b45b40b839fcf920",
-      "status": "in_progress",
-      "task_id": "wave55-read-telegraph",
-      "timestamp": 1796196696.41559,
-      "timestamp_str": "2026-12-02 10:31:36",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] btnCombatRead wired to read_telegraph with intent labels and the TELEGRAPH READY armed state; docs and pins added",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave55-read-telegraph",
-      "timestamp": 1796196696.59593,
-      "timestamp_str": "2026-12-02 10:31:36",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: full suite green, real-Edge probe at both viewports shows the intent label and armed state with a clean console, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave55-read-telegraph",
-      "timestamp": 1796196721.19902,
-      "timestamp_str": "2026-12-02 10:32:01",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave59-escape-odds",
       "timestamp": 1796200585.25569,
       "timestamp_str": "2026-12-02 11:36:25"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: add fleet_synergy with combined-arms volley and recon-picket evasion, apply it in fleet_damage and the burn chance, and publish it in the fleet report and summary",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Two named formations reward composition with a 15 percent volley or 10 points of burn chance, surfaced in the same payload the CLI and cockpit read",
+        "mitigation": "Nine failing-first tests including single-role equality and dead/reserve exclusions; mechanics baseline replay and all six gates",
+        "risks": "contract: fleet report gains a synergy key, volley and burn formulas move only when a formation is present; dependency: none; concurrency: none; state: no save field or RNG change",
+        "why": "The fun audit's fifth finding: escort roles are displayed but every local hull feeds one flat volley, so combining roles is never worth more than stacking the cheapest hull"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "c12a2fb93167aab1753541c4f60880d93313c1113249b0fb1796ebbac2618808",
+      "status": "in_progress",
+      "task_id": "wave60-fleet-synergy",
+      "timestamp": 1796201447.35981,
+      "timestamp_str": "2026-12-02 11:50:47",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] fleet_synergy projection, volley multiplier in fleet_damage, picket bonus in the burn chance, and report plus summary parity; nine failing-first tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave60-fleet-synergy",
+      "timestamp": 1796201510.95374,
+      "timestamp_str": "2026-12-02 11:51:50",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 261 modules green, mechanics baseline unchanged, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave60-fleet-synergy",
+      "timestamp": 1796201511.65839,
+      "timestamp_str": "2026-12-02 11:51:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

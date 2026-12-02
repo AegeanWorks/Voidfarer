@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `332`
-- **Total Classes**: `788`
-- **Total Top-Level Functions**: `696`
-- **Total Class Methods**: `4022`
-- **Total Source Lines**: `84894`
+- **Total Python Modules**: `333`
+- **Total Classes**: `790`
+- **Total Top-Level Functions**: `699`
+- **Total Class Methods**: `4031`
+- **Total Source Lines**: `85079`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`332` module(s))
+- **Indexed**: python (`333` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -3202,6 +3202,30 @@
   - Method `.test_patrol_contact_records_bounty_and_battle()`
   - Method `.test_combat_victory_counts_battle_and_kill_for_local_survivor()`
   - Method `.test_save_round_trip_keeps_service()`
+
+---
+
+### [`tests/test_fleet_synergy.py`](tests/test_fleet_synergy.py)
+> *Fleet composition pays off in combat through two named synergies (ADR-568).*
+
+**Size**: `132` lines
+
+**Classes:**
+- `class TestSynergyProjection`
+  - Method `.test_strike_plus_support_is_combined_arms()`
+  - Method `.test_two_screens_form_a_recon_picket()`
+  - Method `.test_a_single_escort_gets_no_synergy()`
+  - Method `.test_dead_and_reserve_ships_do_not_count()`
+  - Method `.test_combined_arms_outranks_the_picket()`
+- `class TestCombatPayoff`
+  - Method `.test_combined_arms_scales_the_volley()`
+  - Method `.test_a_single_strike_hull_keeps_the_flat_volley()`
+  - Method `.test_the_picket_raises_the_evasive_burn_chance()`
+  - Method `.test_the_report_publishes_the_synergy_for_every_surface()`
+
+**Functions:**
+- `def _escort(ship_id, role, damage, hull, status)`
+- `def _engine(combat, escorts)`
 
 ---
 
@@ -7557,7 +7581,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11961` lines
+**Size**: `11966` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7987,11 +8011,12 @@
 ### [`voidfarer/fleet.py`](voidfarer/fleet.py)
 > *Escort warship catalog and fleet-manager behavior.*
 
-**Size**: `365` lines
+**Size**: `410` lines
 
 **Functions:**
 - `def captain_skill_multiplier(skill)` - *Role bonuses grow 5% per skill rank above 1; skill 0 is legacy-neutral.*
 - `def _captain_multiplier(ship)`
+- `def fleet_synergy(ships, formation)` - *The active formation bonus from the living escorts' role mix.*
 - `def normalize_fleet_role(role)`
 - `def get_escort_template(escort_type)`
 - `def fleet_rank(experience)` - *Resolve veterancy rank, badge progress and cumulative combat bonuses.*
@@ -8013,7 +8038,7 @@
 ### [`voidfarer/fleet_command.py`](voidfarer/fleet_command.py)
 > *One report and action surface for every fleet asset.*
 
-**Size**: `184` lines
+**Size**: `187` lines
 
 **Functions:**
 - `def _drone_rows(state)`

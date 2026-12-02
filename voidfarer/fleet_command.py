@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 from voidfarer.fleet import (
+    fleet_synergy,
     ESCORT_CATALOG,
     escort_sale_value,
     fleet_damage,
@@ -118,6 +119,7 @@ def fleet_report(state: GameState) -> dict[str, Any]:
         "upkeep_per_month": fleet_upkeep(ships),
         "damage": fleet_damage(ships, state.ship.battle_stance),
         "evasion_bonus": round(fleet_evasion_bonus(ships, state.ship.battle_stance), 3),
+        "synergy": fleet_synergy(ships, state.ship.battle_stance),
     }
 
 
@@ -129,6 +131,7 @@ def fleet_summary(state: GameState) -> dict[str, Any]:
         "upkeep_per_month": report["upkeep_per_month"],
         "damage": report["damage"],
         "evasion_bonus": report["evasion_bonus"],
+        "synergy": report["synergy"],
         "battle_stance": report["battle_stance"],
         "campaign": report["current_system"],
     }
