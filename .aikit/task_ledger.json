@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796193360.8914,
+    "completed_head": "253d2fc6bf0760775447126a64f123804dec179c",
+    "completed_tree": "6fb06de219070c21cb50ce871e3efa06a9f341b7",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796200519.49622,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave52-guide-vocab",
     "updated_at": 1796193319.49622,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave47-epithet-cockpit' completed successfully.",
-      "head": "7a2e2dffa22a34570a23e12f5e44ee6ae6875bff",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave47-epithet-cockpit",
-      "timestamp": 1796142192.83297,
-      "timestamp_str": "2026-12-01 19:23:12"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: let a fitted weapon be sold back at a dock for 60% of cost through the existing fitting remove path, refusing the last weapon and safely re-pointing the primary",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave52-guide-vocab' completed successfully.",
+      "head": "253d2fc6bf0760775447126a64f123804dec179c",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave52-guide-vocab",
+      "timestamp": 1796193360.8914,
+      "timestamp_str": "2026-12-02 09:36:00"
     }
   ],
   "version": 1
