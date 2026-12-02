@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796201616.63328,
-    "completed_head": "0c825d881c3439f47eb85d9d275c4479f4d6148d",
-    "completed_tree": "22a1d95c4f61a061a8cf503a117de36fd8dceac4",
+    "completed_at": 1796204547.80721,
+    "completed_head": "04e41bd5f3080d04d3c6549509336cb82216c9d2",
+    "completed_tree": "254bcaff47332801f5a112f2e35d025f32940695",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796208711.65839,
+    "lease_until": 1796211747.41593,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "wave60-fleet-synergy",
-    "updated_at": 1796201511.65839,
+    "task_id": "wave61-refit-goal",
+    "updated_at": 1796204547.41593,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,82 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: add allocate_combat_power with two free swings per fight, mode-capped at 5 in economy and +2 heat in overdrive, plus one shared evasive-burn chance helper",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Reading the enemy can become a power commitment, with the burn chance quoted from the same formula the roll uses",
-        "mitigation": "Eleven failing-first tests, mechanics baseline replay, full suite and all six gates",
-        "risks": "contract: one additive CombatEncounter counter and one new action; dependency: none; concurrency: none; state: additive field defaulting 0, seeded paths change only if the action is used",
-        "why": "The fun audit's third finding: enemy class and power gates are visible pre-fight but nothing lets the player shift the four reactor bars in response"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c6852e813a1d2a25b0a23001c7f2449f456b1a6ecb120e8d237b308d2437d06f",
-      "status": "in_progress",
-      "task_id": "wave56-power-swing",
-      "timestamp": 1796197365.02957,
-      "timestamp_str": "2026-12-02 10:42:45",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] allocate_combat_power with mode caps and the shared evasive-burn helper; eleven failing-first tests and the CLI power command",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave56-power-swing",
-      "timestamp": 1796197508.52594,
-      "timestamp_str": "2026-12-02 10:45:08",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 258 modules green, mechanics baseline unchanged, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave56-power-swing",
-      "timestamp": 1796197508.80534,
-      "timestamp_str": "2026-12-02 10:45:08",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave56-power-swing' completed successfully.",
-      "head": "75112590edf9a3c58f17e0bc8dc404ae94708e4e",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave56-power-swing",
-      "timestamp": 1796197540.86913,
-      "timestamp_str": "2026-12-02 10:45:40"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: expose the two engine swings as a REACTOR SWING row in the cockpit secondary tactics, quoting the engine counter and posting through the existing combat route",
@@ -399,6 +323,82 @@
       "task_id": "wave60-fleet-synergy",
       "timestamp": 1796201616.63328,
       "timestamp_str": "2026-12-02 11:53:36"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: pin a refit upgrade or chassis as a browser-local credit goal, shown above the upgrades list with a progress meter that flips to GOAL READY when affordable",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The credit chip has a named target and visible progress without any save-schema change",
+        "mitigation": "Five failing-first pins, real-Edge captures of saved and ready states at both viewports, full suite and all six gates",
+        "risks": "contract: browser-local storage only, two-line strip above the list; dependency: none; concurrency: none; state: no save field, engine or RNG change",
+        "why": "The fun audit's third finding: two progression currencies never announce themselves, and saving for a hull is a long silent stretch"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "623b622a4012240d7dc3981e98cc538e42ecbcab307030494d88c1ed4e3cbe76",
+      "status": "in_progress",
+      "task_id": "wave61-refit-goal",
+      "timestamp": 1796204535.09613,
+      "timestamp_str": "2026-12-02 12:42:15",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] arsenalGoal strip, SET GOAL controls on upgrades and chassis, localStorage persistence, percent meter and GOAL READY state; three-line layout replaced by a two-line grid",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave61-refit-goal",
+      "timestamp": 1796204535.50602,
+      "timestamp_str": "2026-12-02 12:42:15",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 911-test run and all suites green, real-Edge captures show the 44 percent and GOAL READY states with persistence and clearing, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave61-refit-goal",
+      "timestamp": 1796204547.41593,
+      "timestamp_str": "2026-12-02 12:42:27",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave61-refit-goal' completed successfully.",
+      "head": "04e41bd5f3080d04d3c6549509336cb82216c9d2",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave61-refit-goal",
+      "timestamp": 1796204547.80721,
+      "timestamp_str": "2026-12-02 12:42:27"
     }
   ],
   "version": 1
