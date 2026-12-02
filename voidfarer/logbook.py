@@ -37,6 +37,8 @@ NOTABLE_PREFIXES = (
     "BANKRUPT PEACE:",
     "FACTION ELIMINATED:",
     "TECH BREAKTHROUGH",
+    # A campaign choice's consequence must outlive routine AI trade chatter (ADR-561).
+    "STORY DECISION:",
 )
 
 TRADE_LINE = re.compile(r"^AI TRADE: (?P<captain>.+?) moved (?P<qty>\d+)x (?P<what>\S+) to \S+\.$")

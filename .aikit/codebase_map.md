@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `327`
-- **Total Classes**: `770`
-- **Total Top-Level Functions**: `682`
-- **Total Class Methods**: `3954`
-- **Total Source Lines**: `83659`
+- **Total Python Modules**: `328`
+- **Total Classes**: `772`
+- **Total Top-Level Functions**: `684`
+- **Total Class Methods**: `3964`
+- **Total Source Lines**: `83874`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`327` module(s))
+- **Indexed**: python (`328` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -5823,6 +5823,30 @@
 
 ---
 
+### [`tests/test_story_payoffs.py`](tests/test_story_payoffs.py)
+> *Story payoffs: a bridge voice after each decision and a named ending reply (ADR-561).*
+
+**Size**: `155` lines
+
+**Classes:**
+- `class TestBridgeVoice`
+  - Method `.test_a_named_crew_member_reacts_to_the_decision()`
+  - Method `.test_an_empty_crew_keeps_the_log_clean()`
+  - Method `.test_the_voice_uses_the_first_sentence_of_the_outcome()`
+  - Method `.test_story_decisions_survive_trade_spam()`
+  - Method `.test_the_voice_is_deterministic_across_two_runs()`
+- `class TestEndingReply`
+  - Method `.test_every_ending_has_a_reply_stanza()`
+  - Method `.test_the_reply_addresses_the_commander_by_name()`
+  - Method `.test_the_default_commander_keeps_the_reply_readable()`
+  - Method `.test_the_engine_passes_the_saved_name_into_the_finale()`
+
+**Functions:**
+- `def _engine()`
+- `def _crew(member_id, name, role, morale)`
+
+---
+
 ### [`tests/test_surface_ops.py`](tests/test_surface_ops.py)
 > *Unified surface report/action, REST and CLI tests.*
 
@@ -7409,7 +7433,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11765` lines
+**Size**: `11797` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7617,6 +7641,7 @@
   - Method `.story_status()` - *Objective snapshot of the narrative campaign for CLI, REST, and cockpit parity.*
   - Method `.story_recap()` - *Summarise the last resolved chapter for the end-of-act recap (report F8).*
   - Method `.story_status_with_route()` - *Story status plus the real course and fuel estimate to its target system.*
+  - Method `._bridge_voice(crew, outcome_text)` - *One deterministic bridge reaction to a story decision (ADR-561).*
   - Method `.make_story_choice(choice_id)` - *Resolve a branching story dilemma in the active campaign chapter.*
   - Method `.skip_tutorial()` - *Skip Cadet Flight Academy and unlock unrestricted operational status.*
   - Method `.reset_tutorial()` - *Reset Cadet Flight Academy to step 1 for revision or retraining.*
@@ -7964,7 +7989,7 @@
 ### [`voidfarer/logbook.py`](voidfarer/logbook.py)
 > *Flight-log windowing: notable galactic news must outlive routine chatter.*
 
-**Size**: `110` lines
+**Size**: `112` lines
 
 **Functions:**
 - `def append_log(entries, *lines, limit)` - *Append flight-log lines and keep the newest ``limit`` entries.*
@@ -8545,7 +8570,7 @@
 ### [`voidfarer/story.py`](voidfarer/story.py)
 > *Interactive Cadet Flight Academy tutorial and branching narrative campaign systems.*
 
-**Size**: `675` lines
+**Size**: `701` lines
 
 **Functions:**
 - `def generate_initial_tutorial()` - *Construct a fresh Cadet Flight Academy tutorial state.*
@@ -8553,7 +8578,7 @@
 - `def generate_initial_story(commander_name)` - *Construct fresh narrative campaign state addressed to the chosen commander.*
 - `def ending_epilogue(ending_id, flags, harbour_open, all_restored)` - *Base epilogue, the charter stanza, and optional earned payoffs.*
 - `def resolve_story_ending(story)` - *Deterministically resolve which ending variant the campaign resolves to.*
-- `def ending_transmission(ending_id, timestamp_system)` - *Build the final campaign transmission for a resolved ending.*
+- `def ending_transmission(ending_id, timestamp_system, commander_name)` - *Build the final campaign transmission for a resolved ending.*
 - `def migrate_story_state(story, commander_name)` - *Extend a legacy campaign save into the current chapter list, preserving all resolved state.*
 
 ---

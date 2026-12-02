@@ -8549,6 +8549,28 @@ class SimulationEngine:
         status["route"] = self.plan_route(target)
         return status
 
+    @staticmethod
+    def _bridge_voice(
+        crew: tuple["CrewMember", ...], outcome_text: str
+    ) -> str:
+        """One deterministic bridge reaction to a story decision (ADR-561).
+
+        The lowest crew id speaks, so the line is stable across runs and replays; it
+        quotes the first sentence of the outcome and stays inside the log budget.
+        No crew, no line.
+        """
+        if not crew:
+            return ""
+        speaker = sorted(crew, key=lambda member: member.id)[0]
+        first_sentence = outcome_text.strip().split(". ")[0].strip()
+        if first_sentence and not first_sentence.endswith("."):
+            first_sentence += "."
+        line = (
+            f"BRIDGE: {speaker.name} ({speaker.role}) — "
+            f"\"Log it, Commander. {first_sentence}\""
+        )
+        return line[:180]
+
     def make_story_choice(self, choice_id: str) -> tuple[bool, str]:
         """Resolve a branching story dilemma in the active campaign chapter."""
         with self.lock:
@@ -8679,7 +8701,12 @@ class SimulationEngine:
                         flags=new_flags,
                     )
                 )
-                new_transmissions.append(ending_transmission(ending_id))
+                new_transmissions.append(
+                    ending_transmission(
+                        ending_id,
+                        commander_name=self.state.ship.commander_name,
+                    )
+                )
 
             new_story = StoryState(
                 campaign_title=story.campaign_title,
@@ -8698,6 +8725,11 @@ class SimulationEngine:
             celebration_crew, morale_log = apply_morale_event(self.state.ship.crew, 6.0, "campaign milestone celebrated")
             if morale_log:
                 new_log.append(morale_log)
+            bridge_voice = self._bridge_voice(
+                celebration_crew, found_choice.outcome_text
+            )
+            if bridge_voice:
+                new_log.append(bridge_voice)
 
             new_ship = self._clone_ship(
                 hull=new_hull,

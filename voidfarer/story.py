@@ -609,14 +609,40 @@ def resolve_story_ending(story: StoryState) -> str:
     return "ending_sentinel"
 
 
-def ending_transmission(ending_id: str, timestamp_system: str = "rift_station") -> StoryTransmission:
-    """Build the final campaign transmission for a resolved ending."""
+# Each ending gets one short reply that answers the final choice in the same voice and
+# addresses the commander by the name the save already carries (ADR-561).
+ENDING_REPLY_STANZAS: dict[str, str] = {
+    "ending_first_voidfarer": (
+        "No one charted the road you took, {commander}. The harbour is still out there. "
+        "When you decide to sail it, the chorus will know."
+    ),
+    "ending_sentinel": (
+        "You stayed, {commander}. That was never the easy order."
+    ),
+    "ending_shadow_broker": (
+        "Your file is thicker tonight, {commander}. We like thick files."
+    ),
+}
+
+
+def ending_transmission(
+    ending_id: str,
+    timestamp_system: str = "rift_station",
+    commander_name: str = "Astraea",
+) -> StoryTransmission:
+    """Build the final campaign transmission for a resolved ending.
+
+    The shipped variant message stays intact; the ending's reply stanza is appended and
+    its ``{commander}`` placeholder resolved from the saved commander name.
+    """
     variant = ENDING_VARIANTS.get(ending_id, ENDING_VARIANTS["ending_sentinel"])
+    reply = ENDING_REPLY_STANZAS.get(ending_id, ENDING_REPLY_STANZAS["ending_sentinel"])
+    reply = reply.replace("{commander}", commander_name or "Commander")
     return StoryTransmission(
         speaker=variant["speaker"],
         callsign="Campaign-Epilogue",
         channel="Subspace Void Broadcast",
-        message=variant["message"],
+        message=f"{variant['message']} {reply}",
         timestamp_system=timestamp_system,
     )
 

@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796193360.8914,
-    "completed_head": "253d2fc6bf0760775447126a64f123804dec179c",
-    "completed_tree": "6fb06de219070c21cb50ce871e3efa06a9f341b7",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796200519.49622,
+    "lease_until": 1796201381.91231,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave52-guide-vocab",
-    "updated_at": 1796193319.49622,
+    "status": "in_progress",
+    "task_id": "wave53-story-payoffs",
+    "updated_at": 1796194181.91231,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: let a fitted weapon be sold back at a dock for 60% of cost through the existing fitting remove path, refusing the last weapon and safely re-pointing the primary",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Weapon purchases become reversible at a fair trade-in, the ordnance report quotes the payout, and the fitting surface gains no new route",
-        "mitigation": "Fifteen failing-first tests covering value, primary fallback, last-weapon and dock refusals, the log, report and REST; full suite, mechanics baseline and all six gates",
-        "risks": "contract: fitting remove weapons now sells instead of refusing, and the old fitting pin asserting 'cannot be removed' is re-pinned; dependency: none; concurrency: none; state: no save field or RNG change",
-        "why": "The Nov-29 mechanics report finds the eight-weapon catalog is a trap: full price, single primary, never recoverable, so every weapon after the first is dead inventory"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "3c61b266c32d5095004d872404f4437a0b74a6222d440ef94267e47f88bfeca5",
-      "status": "in_progress",
-      "task_id": "wave48-weapon-resale",
-      "timestamp": 1796143585.53224,
-      "timestamp_str": "2026-12-01 19:46:25",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] get_weapon_sell_value plus dock-gated engine.sell_weapon with primary fallback and last-weapon refusal; fitting remove and the ordnance report route through it; fifteen failing-first tests",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave48-weapon-resale",
-      "timestamp": 1796143684.5725,
-      "timestamp_str": "2026-12-01 19:48:04",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 253 modules green, mechanics baseline unchanged, 6/6 gates green, the old removal pin re-pinned and named in ADR-556",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave48-weapon-resale",
-      "timestamp": 1796143685.17111,
-      "timestamp_str": "2026-12-01 19:48:05",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave52-guide-vocab",
       "timestamp": 1796193360.8914,
       "timestamp_str": "2026-12-02 09:36:00"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: close the last two story-gaps findings with a deterministic bridge voice after each campaign choice and a named ending reply stanza, plus making STORY DECISION a notable log line",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Every choice gets one stable reaction from a named officer and each ending answers in its own voice with the player's commander name, without new state",
+        "mitigation": "Nine failing-first tests including determinism, empty-crew calm, trade-spam survival and campaign finale; full suite and all six gates",
+        "risks": "contract: ending_transmission gains a commander_name default and the log gains one line; dependency: none; concurrency: none; state: no save or RNG change",
+        "why": "The Nov-29 story-gaps report finds no crew member reacts to a choice and the final transmission never addresses the created commander, while the shipped follow_up slot and epilogue logic already cover the other findings"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "73826e19e61fe1ac25c339547a535eacd1c0bb8bd90b045c2336c03ddc435c35",
+      "status": "in_progress",
+      "task_id": "wave53-story-payoffs",
+      "timestamp": 1796194082.294,
+      "timestamp_str": "2026-12-02 09:48:02",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] _bridge_voice, STORY DECISION notable prefix, ENDING_REPLY_STANZAS and the named finale; nine failing-first tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave53-story-payoffs",
+      "timestamp": 1796194181.67478,
+      "timestamp_str": "2026-12-02 09:49:41",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 256 modules green, 6/6 gates green, no save or RNG change",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave53-story-payoffs",
+      "timestamp": 1796194181.91231,
+      "timestamp_str": "2026-12-02 09:49:41",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
