@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796198420.84829,
+    "completed_head": "71617036ae4a1f6a1ec533c6cf34b0549effccbd",
+    "completed_tree": "bd04bd96097c12a03a5bf091207b83a78b915882",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796205582.75224,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave57-power-swing-ui",
     "updated_at": 1796198382.75224,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave52-guide-vocab' completed successfully.",
-      "head": "253d2fc6bf0760775447126a64f123804dec179c",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave52-guide-vocab",
-      "timestamp": 1796193360.8914,
-      "timestamp_str": "2026-12-02 09:36:00"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: close the last two story-gaps findings with a deterministic bridge voice after each campaign choice and a named ending reply stanza, plus making STORY DECISION a notable log line",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave57-power-swing-ui' completed successfully.",
+      "head": "71617036ae4a1f6a1ec533c6cf34b0549effccbd",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave57-power-swing-ui",
+      "timestamp": 1796198420.84829,
+      "timestamp_str": "2026-12-02 11:00:20"
     }
   ],
   "version": 1
