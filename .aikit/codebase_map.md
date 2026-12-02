@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `325`
-- **Total Classes**: `767`
-- **Total Top-Level Functions**: `676`
-- **Total Class Methods**: `3939`
-- **Total Source Lines**: `83446`
+- **Total Python Modules**: `326`
+- **Total Classes**: `768`
+- **Total Top-Level Functions**: `680`
+- **Total Class Methods**: `3943`
+- **Total Source Lines**: `83518`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`325` module(s))
+- **Indexed**: python (`326` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -840,6 +840,24 @@
   - Method `.test_cycler_orders_bodies_by_orbit_and_wraps()`
   - Method `.test_only_the_orbit_view_is_affected()`
   - Method `.test_the_controls_reference_documents_the_keys()`
+
+---
+
+### [`tests/test_cadet_guide_facade.py`](tests/test_cadet_guide_facade.py)
+> *The narrative facade reports the cadet guide payload without changing the pair contract (ADR-559).*
+
+**Size**: `55` lines
+
+**Classes:**
+- `class TestNarrativeReport`
+  - Method `.test_the_report_returns_the_engine_guidance()`
+  - Method `.test_the_two_tuple_contract_is_unchanged()`
+  - Method `.test_other_actions_carry_no_guidance()`
+  - Method `.test_an_unknown_action_is_refused()`
+
+**Functions:**
+- `def _engine()`
+- `def _advance_to_power(engine)`
 
 ---
 
@@ -8208,14 +8226,16 @@
 ### [`voidfarer/narrative.py`](voidfarer/narrative.py)
 > *One report and action surface for story, tutorial, quests, contracts and events.*
 
-**Size**: `123` lines
+**Size**: `140` lines
 
 **Functions:**
 - `def _rows(items)`
 - `def narrative_summary(state)` - *Compact payload for /api/state.*
 - `def narrative_report(engine)` - *Return story, tutorial, quests, contracts and events in one payload.*
 - `def _text(value)`
-- `def narrative_action(engine, action, **kwargs)` - *Route one narrative command to its existing engine method.*
+- `def narrative_action_report(engine, action, **kwargs)` - *Route one narrative command and carry its payload: the cadet guide returns the*
+- `def narrative_action(engine, action, **kwargs)` - *Route one narrative command to its existing engine method (two-value contract).*
+- `def _dispatch_narrative(engine, action, **kwargs)` - *The existing per-action dispatch, minus the guide branch that reports a payload.*
 
 ---
 

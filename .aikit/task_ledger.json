@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796147728.81321,
-    "completed_head": "2571c20d51c27fa642eac9a5eb684b3403bde257",
-    "completed_tree": "a046f45ad9aa7efbea70e06e43db46632c5c0405",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796154872.61749,
+    "impact_assessment": {
+      "benefits": "One cross-surface wave: the engine names the surface, the facade and REST carry it, and the cockpit expands and focuses the named panel with a durable guidance log line",
+      "mitigation": "Ten failing-first pins, a real-Edge probe that collapses the reactor strip first, full suite and all six gates",
+      "risks": "contract: narrative gains a three-value report behind the unchanged two-value action, REST adds a guidance key only for the guide; dependency: none; concurrency: none; state: no save or RNG change",
+      "why": "The Nov-29 onboarding report finds GUIDE ME only focuses a control, ignoring the ui_tab the engine returns, so at 720p a collapsed reactor strip makes the guidance invisible; the narrative facade also discards the payload and the static reward preview disagrees with step 1"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796199151.75197,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave50-settings-retake",
-    "updated_at": 1796147672.61749,
+    "status": "in_progress",
+    "task_id": "wave51-guide-surface",
+    "updated_at": 1796191951.75197,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,30 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: add epithets.py with a ranked service-title catalog over existing stats, a pure epithet_report projection, an additive epithet in progress_summary and an epithets block in progress_report, shown by the progress status line",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The commander earns visible long-service identity from trades, victories, landings, prizes, anomalies and reconstructions, with the next title and its progress shown as a goal",
-        "mitigation": "Ten failing-first tests including a mutation guard, catalog ranking, current/next logic and the CLI line; full suite and all six gates",
-        "risks": "contract: additive summary key and report block plus one CLI line; dependency: none; concurrency: none; state: no save field, no RNG, no XP",
-        "why": "The wave-thirty-six triage defers a captain epithet reveal only for lack of a product decision; every counter a title needs is already tracked, so a pure projection needs no save field and cannot affect balance"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7eb9277db5071f72806d63bdf6d63d54cb6fc1584e6994b6ff8695cdba2cb4c5",
-      "status": "in_progress",
-      "task_id": "wave46-epithets",
-      "timestamp": 1796140945.19643,
-      "timestamp_str": "2026-12-01 19:02:25",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "description": "[2/2] epithets.py catalog and pure report, additive epithet in progress_summary, epithets block in progress_report and a progress status line; ten failing-first tests",
@@ -399,6 +378,30 @@
       "task_id": "wave50-settings-retake",
       "timestamp": 1796147728.81321,
       "timestamp_str": "2026-12-01 20:55:28"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: carry the engine's cadet-guide payload through the narrative facade and REST reply, then land the cockpit on the named ui_tab; fix the stale reward preview",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One cross-surface wave: the engine names the surface, the facade and REST carry it, and the cockpit expands and focuses the named panel with a durable guidance log line",
+        "mitigation": "Ten failing-first pins, a real-Edge probe that collapses the reactor strip first, full suite and all six gates",
+        "risks": "contract: narrative gains a three-value report behind the unchanged two-value action, REST adds a guidance key only for the guide; dependency: none; concurrency: none; state: no save or RNG change",
+        "why": "The Nov-29 onboarding report finds GUIDE ME only focuses a control, ignoring the ui_tab the engine returns, so at 720p a collapsed reactor strip makes the guidance invisible; the narrative facade also discards the payload and the static reward preview disagrees with step 1"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "76008a761cf5182693c16a51dfd6e395935ebdda1040a85f42a227e2cec3e4a7",
+      "status": "in_progress",
+      "task_id": "wave51-guide-surface",
+      "timestamp": 1796191951.75197,
+      "timestamp_str": "2026-12-02 09:12:31",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

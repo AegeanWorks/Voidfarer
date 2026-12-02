@@ -94,18 +94,35 @@ def _text(value: Any) -> str:
     return str(value).strip() if value is not None else ""
 
 
-def narrative_action(engine: Any, action: str, **kwargs: Any) -> tuple[bool, str]:
-    """Route one narrative command to its existing engine method."""
+def narrative_action_report(
+    engine: Any, action: str, **kwargs: Any
+) -> tuple[bool, str, dict[str, Any] | None]:
+    """Route one narrative command and carry its payload: the cadet guide returns the
+    exact placement the engine chose (ui_tab, target body or system, command), which the
+    cockpit needs to land the player on the right surface (ADR-559). Every other action
+    returns None, so nothing else changes shape."""
     action = str(action).strip().lower()
+    if action == "tutorial_guide":
+        ok, message, guidance = engine.guide_tutorial()
+        return ok, message, dict(guidance)
+    ok, message = _dispatch_narrative(engine, action, **kwargs)
+    return ok, message, None
+
+
+def narrative_action(engine: Any, action: str, **kwargs: Any) -> tuple[bool, str]:
+    """Route one narrative command to its existing engine method (two-value contract)."""
+    ok, message, _guidance = narrative_action_report(engine, action, **kwargs)
+    return ok, message
+
+
+def _dispatch_narrative(engine: Any, action: str, **kwargs: Any) -> tuple[bool, str]:
+    """The existing per-action dispatch, minus the guide branch that reports a payload."""
     if action in ("story_choose", "story_choice"):
         return engine.make_story_choice(_text(kwargs.get("choice_id")))
     if action == "tutorial_skip":
         return engine.skip_tutorial()
     if action == "tutorial_reset":
         return engine.reset_tutorial()
-    if action == "tutorial_guide":
-        ok, message, _guidance = engine.guide_tutorial()
-        return ok, message
     if action == "contract_refresh":
         return engine.refresh_contracts()
     if action == "contract_claim":
