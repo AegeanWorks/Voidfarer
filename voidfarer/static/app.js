@@ -1166,6 +1166,7 @@ class CockpitApp {
 
         // Target actions
         this.btnOrbitTarget.addEventListener("click", () => this.handleTravelAction("sublight"));
+        document.getElementById("btnRouteStation")?.addEventListener("click", () => this.routeToNearestStation());
         this.btnQuantumTarget?.addEventListener("click", () => this.handleTravelAction("quantum"));
         this.btnArriveNow?.addEventListener("click", () => this.handleArriveNow());
         document.getElementById("btnCopySeed")?.addEventListener("click", () => this.copyGalaxySeed());
@@ -3167,16 +3168,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 this.noMarketMsg.style.display = "flex";
                 // No exchange: hide the dead trade controls and name where a player can actually trade.
                 this.tabContentMarket.classList.add("no-exchange");
-                const stationNames = [...((this.state.current_system || {}).bodies || [])]
-                    .filter(b => b.station_dockable)
-                    .sort((a, b) => (a.orbit_radius || 0) - (b.orbit_radius || 0))
-                    .map(b => b.name);
-                const stationLine = document.getElementById("noMarketStations");
-                if (stationLine) {
-                    const extra = stationNames.length > 3 ? ` (+${stationNames.length - 3} more)` : "";
-                    stationLine.textContent = stationNames.length
-                        ? `Stations in this system: ${stationNames.slice(0, 3).join(", ")}${extra}.` : "";
-                }
+                this.renderNoMarketStations();
                 this.marketTableBody.innerHTML = "";
                 this.marketTitle.textContent = orbBody ? orbBody.name : "DEEP SPACE";
                 this.marketArch.textContent = "UNPOPULATED";
@@ -4407,6 +4399,60 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         } catch (e) {
             this.appendLog(`[ERROR] Quantum freight failed: ${e.message}`, "hazard");
         }
+    }
+
+    // The no-exchange panel names the nearest station and offers one click to fly there,
+    // so a dead trade tab still answers "where do I make money?" (fun F4 / ADR-570).
+    nearestDockableStation() {
+        const bodies = ((this.state && this.state.current_system) || {}).bodies || [];
+        return [...bodies]
+            .filter(body => body.station_dockable)
+            .sort((a, b) => (a.orbit_radius || 0) - (b.orbit_radius || 0))[0] || null;
+    }
+
+    renderNoMarketStations() {
+        const stations = (((this.state && this.state.current_system) || {}).bodies || [])
+            .filter(body => body.station_dockable)
+            .sort((a, b) => (a.orbit_radius || 0) - (b.orbit_radius || 0));
+        const line = document.getElementById("noMarketStations");
+        const button = document.getElementById("btnRouteStation");
+        if (line) {
+            const extra = stations.length > 3 ? ` (+${stations.length - 3} more)` : "";
+            line.textContent = stations.length
+                ? `Stations in this system: ${stations.slice(0, 3).map(b => b.name).join(", ")}${extra}.`
+                : "";
+        }
+        if (!button) return;
+        const nearest = stations[0] || null;
+        const travel = (this.state && this.state.ship && this.state.ship.travel) || null;
+        const orbiting = (this.state && this.state.ship && this.state.ship.orbiting_body_id) || null;
+        const canRoute = Boolean(nearest) && !travel && nearest.id !== orbiting;
+        button.style.display = canRoute ? "inline-block" : "none";
+        if (canRoute) {
+            // The commerce panel is narrow at 1280x720, so the visible label stays short
+            // and the station name lives in the tooltip (ADR-570).
+            button.textContent = "ROUTE TO STATION";
+            button.title = `Fly to ${nearest.name.toUpperCase()} and dock`;
+            button.dataset.station = nearest.name;
+        }
+    }
+
+    async routeToNearestStation() {
+        const nearest = this.nearestDockableStation();
+        if (!nearest) return;
+        const ship = (this.state && this.state.ship) || {};
+        if (ship.travel) return;
+        this.sound?.playJump?.();
+        const fromId = ship.orbiting_body_id || null;
+        const res = await this.postAction("/api/travel", {
+            body_id: nearest.id,
+            mode: "sublight",
+        });
+        if (res && res.ok) {
+            const activeTravel = this.state?.ship?.travel || this.state?.travel || null;
+            this.startTravelAnimation(fromId, nearest.id, activeTravel);
+        }
+        this.renderNoMarketStations();
     }
 
     // A pinned refit goal is a browser-local credit target (fun F3 / ADR-569):

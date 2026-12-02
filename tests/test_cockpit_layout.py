@@ -3025,6 +3025,40 @@ class TestCombatReadTelegraph(unittest.TestCase):
         self.assertIn("exploit_next", block)
         self.assertIn(".disabled = armed", block)
 
+class TestNoMarketRoute(unittest.TestCase):
+    """The no-exchange panel routes to the nearest dockable station (fun F4, ADR-570)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = INDEX_HTML.read_text(encoding="utf-8")
+        cls.js = APP_JS.read_text(encoding="utf-8")
+
+    def test_the_empty_state_holds_a_route_button(self):
+        self.assertIn('id="btnRouteStation"', self.html)
+        self.assertIn('data-testid="route-station"', self.html)
+        panel = self.html.index('id="noMarketMsg"')
+        self.assertGreater(self.html.index('id="btnRouteStation"'), panel)
+
+    def test_the_button_routes_to_the_nearest_station(self):
+        # nearestDockableStation owns the filter; routeToNearestStation owns the post.
+        start = self.js.index("nearestDockableStation() {")
+        block = self.js[start:self.js.index("renderNoMarketStations() {")]
+        self.assertIn("station_dockable", block)
+        self.assertIn("orbit_radius", block)
+        route = self.js[self.js.index("async routeToNearestStation() {"):]
+        route = route[:route.index("\n    }\n") + 6]
+        self.assertIn("/api/travel", route)
+        self.assertIn('mode: "sublight"', route)
+        self.assertIn("ship.travel", route)
+
+    def test_the_button_names_the_station_and_hides_while_in_transit(self):
+        block = self.js[self.js.index("renderNoMarketStations() {"):]
+        block = block[:block.index("\n    }\n") + 6]
+        self.assertIn("btnRouteStation", block)
+        self.assertIn('"ROUTE TO STATION"', block)
+        self.assertIn("nearest.name.toUpperCase()", block)
+        self.assertIn("ship.travel", block)
+
 class TestRefitGoalPin(unittest.TestCase):
     """A pinned refit goal keeps its credit progress visible (fun F3, ADR-569)."""
 

@@ -27,7 +27,10 @@ class TestMarketEmptyState(unittest.TestCase):
 
     def test_the_message_names_up_to_three_stations_in_orbit_order(self) -> None:
         self.assertIn('id="noMarketStations"', HTML)
-        block = JS.split("this.noMarketMsg.style.display = \"flex\";", 1)[1][:1400]
+        # ADR-570 moved the sentence into renderNoMarketStations so the route button
+        # shares its station order; this pin follows that helper.
+        self.assertIn("this.renderNoMarketStations();", JS)
+        block = JS.split("    renderNoMarketStations() {", 1)[1][:1600]
         self.assertIn("station_dockable", block)
         self.assertIn("(a.orbit_radius || 0) - (b.orbit_radius || 0)", block)
         self.assertIn("Stations in this system:", block)

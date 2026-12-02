@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `333`
-- **Total Classes**: `791`
+- **Total Classes**: `792`
 - **Total Top-Level Functions**: `699`
-- **Total Class Methods**: `4037`
-- **Total Source Lines**: `85119`
+- **Total Class Methods**: `4041`
+- **Total Source Lines**: `85156`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`333` module(s))
@@ -1230,7 +1230,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3675` lines
+**Size**: `3709` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1704,6 +1704,11 @@
   - Method `.test_the_button_is_in_the_secondary_grid()`
   - Method `.test_the_label_names_the_intent_exploit()`
   - Method `.test_the_button_disarms_while_armed()`
+- `class TestNoMarketRoute` - *The no-exchange panel routes to the nearest dockable station (fun F4, ADR-570).*
+  - Method `.setUpClass()`
+  - Method `.test_the_empty_state_holds_a_route_button()`
+  - Method `.test_the_button_routes_to_the_nearest_station()`
+  - Method `.test_the_button_names_the_station_and_hides_while_in_transit()`
 - `class TestRefitGoalPin` - *A pinned refit goal keeps its credit progress visible (fun F3, ADR-569).*
   - Method `.setUpClass()`
   - Method `.test_the_refit_panel_holds_a_goal_strip()`
@@ -4014,7 +4019,7 @@
 ### [`tests/test_market_empty_state.py`](tests/test_market_empty_state.py)
 > *With no exchange the Commerce tab hides its dead controls, shows the explanation up top and names the stations.*
 
-**Size**: `47` lines
+**Size**: `50` lines
 
 **Classes:**
 - `class TestMarketEmptyState`

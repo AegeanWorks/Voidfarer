@@ -5006,5 +5006,65 @@
     "surface": "cockpit",
     "surface_digest": "03f2614c0cee04b5d8c9b56382abc628e8844b514c16c714f46615c0b007dc37",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "pins the no-exchange route button, its nearest-station filter, the short label and its transit hiding"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the route-to-station control"
+      },
+      {
+        "path": "README.md",
+        "reason": "keeps the pinned suite count accurate"
+      },
+      {
+        "path": "tests/test_market_empty_state.py",
+        "reason": "re-pins the station-order sentence to the renderNoMarketStations helper the route button shares"
+      }
+    ],
+    "baseline_commit": "8d4d29dbd4cccac1f169d404117997f09a4eab71",
+    "baseline_digest": "03f2614c0cee04b5d8c9b56382abc628e8844b514c16c714f46615c0b007dc37",
+    "changed_paths": [
+      "docs/COCKPIT.md",
+      "tests/test_cockpit_layout.py",
+      "tests/test_market_empty_state.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "6613b9c3a6aea9463d25d279c11ac98a24928bf60762bdd984a0a29de961d383",
+    "final_snapshot_entries": 1472,
+    "finished_at": 1796206100.7597,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796206100.755,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "e53668bc8d0dd34ca2880217b9bd87fc7d924fd6324cb005f4a4360836a4e285",
+      "scoped_paths": [
+        "docs/COCKPIT.md",
+        "tests/test_cockpit_layout.py",
+        "tests/test_market_empty_state.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html"
+      ],
+      "snapshot_digest": "6613b9c3a6aea9463d25d279c11ac98a24928bf60762bdd984a0a29de961d383",
+      "snapshot_entries": 1472,
+      "surface": "cockpit",
+      "surface_digest": "6d202833b60fbb65e32e6d0a8f1f2a38b550283afdf6e71c34d4893441f1f180",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796205621.80391,
+    "strikes": 1,
+    "surface": "cockpit",
+    "surface_digest": "6d202833b60fbb65e32e6d0a8f1f2a38b550283afdf6e71c34d4893441f1f180",
+    "visual_change": true
   }
 ]
