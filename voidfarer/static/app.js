@@ -1266,6 +1266,7 @@ class CockpitApp {
                 }
             });
         }
+        document.getElementById("btnClearGoal")?.addEventListener("click", () => this.clearRefitGoal());
         this.securityLens = false;
         document.getElementById("btnSecurityLens")?.addEventListener("click", (event) => {
             this.securityLens = !this.securityLens;
@@ -4408,7 +4409,62 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         }
     }
 
+    // A pinned refit goal is a browser-local credit target (fun F3 / ADR-569):
+    // no save-schema change, and the strip quotes the same credits the HUD shows.
+    refitGoal() {
+        try {
+            const goal = JSON.parse(localStorage.getItem("vfRefitGoal") || "null");
+            return goal && goal.name && Number(goal.cost) > 0 ? goal : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    setRefitGoal(goal) {
+        try {
+            localStorage.setItem("vfRefitGoal", JSON.stringify({
+                id: String(goal.id || ""),
+                name: String(goal.name || ""),
+                cost: Math.max(0, Number(goal.cost) || 0),
+            }));
+        } catch (e) {}
+        this.renderGoalPin();
+    }
+
+    clearRefitGoal() {
+        try { localStorage.removeItem("vfRefitGoal"); } catch (e) {}
+        this.renderGoalPin();
+    }
+
+    renderGoalPin() {
+        const strip = document.getElementById("arsenalGoal");
+        const text = document.getElementById("arsenalGoalText");
+        if (!strip || !text) return;
+        const goal = this.refitGoal();
+        if (!goal) {
+            strip.hidden = true;
+            strip.classList.remove("is-affordable");
+            return;
+        }
+        const credits = Number((this.state && this.state.ship && this.state.ship.credits) || 0);
+        const affordable = credits >= goal.cost;
+        const pct = Math.min(100, Math.round((credits / goal.cost) * 100));
+        strip.hidden = false;
+        strip.classList.toggle("is-affordable", affordable);
+        // Two short lines fit the narrow deck panel without stealing the tab height.
+        text.textContent = affordable
+            ? `GOAL READY · ${goal.name} · buy it below`
+            : `GOAL · ${goal.name} · ${credits}/${goal.cost} CR · ${pct}%`;
+        const fill = document.getElementById("arsenalGoalFill");
+        if (fill) {
+            fill.style.width = `${pct}%`;
+            fill.classList.toggle("is-affordable", affordable);
+        }
+    }
+
     renderArsenal() {
+        if (!this.state) return;
+        this.renderGoalPin();
         if (!this.state) return;
         if (this.arsenalList) {
             this.arsenalList.innerHTML = "";
@@ -4447,6 +4503,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                         </div>
                         <p class="arsenal-desc">${this.escapeHtml(u.description)}</p>
                         ${!isEquipped && installed ? `<p class="arsenal-replaces">REPLACES ${this.escapeHtml(installed.name)}</p>` : ""}
+                        <button class="btn-goal-pin" type="button" data-goal-id="${this.escapeHtml(u.id)}" data-goal-name="${this.escapeHtml(u.name)}" data-goal-cost="${u.cost}" title="Pin this refit as a credit-saving goal">
+                            ${this.refitGoal()?.id === u.id ? "◎ PINNED" : "◎ SET GOAL"}
+                        </button>
                     </div>
                     <button class="btn-upgrade-buy" ${isEquipped || credits < u.cost ? 'disabled' : ''} data-id="${this.escapeHtml(u.id)}">
                         ${isEquipped ? 'EQUIPPED' : `${u.cost} CR`}
@@ -4461,6 +4520,11 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 if (!isEquipped) {
                     btn.addEventListener("click", () => this.handleBuyUpgrade(u.id));
                 }
+                card.querySelector(".btn-goal-pin")?.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    this.setRefitGoal({ id: u.id, name: u.name, cost: u.cost });
+                    event.currentTarget.textContent = "◎ PINNED";
+                });
 
                 this.arsenalList.appendChild(card);
             });
@@ -4522,6 +4586,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                             </div>
                         </div>
                         <div class="chassis-perk">★ ${this.escapeHtml(c.specialty_perk)}</div>
+                        ${isCurrent || isStarter ? "" : `<button class="btn-goal-pin" type="button" data-goal-id="${this.escapeHtml(c.id)}" data-goal-name="${this.escapeHtml(c.name)}" data-goal-cost="${c.cost}" title="Pin this chassis as a credit-saving goal">
+                            ${this.refitGoal()?.id === c.id ? "◎ PINNED" : "◎ SET GOAL"}
+                        </button>`}
                     </div>
                     <button class="btn-upgrade-buy" ${isCurrent || isStarter || !isDocked || !canAfford ? `disabled title="${this.escapeHtml(isCurrent ? "Current chassis." : isStarter ? "The starter hull is not for sale." : !isDocked ? "Dock at a station to commission a chassis." : "Need " + (c.cost - credits) + " more credits.")}"` : ''} data-chassis="${this.escapeHtml(c.id)}">
                         ${isCurrent ? 'ACTIVE HULL' : (isStarter ? 'STARTER' : (!isDocked ? 'DRYDOCK REQ.' : `${c.cost} CR`))}
@@ -4530,6 +4597,11 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 if (!isCurrent && !isStarter && isDocked && canAfford) {
                     card.querySelector(".btn-upgrade-buy").addEventListener("click", () => this.handleCommissionChassis(c.id));
                 }
+                card.querySelector(".btn-goal-pin")?.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    this.setRefitGoal({ id: c.id, name: c.name, cost: c.cost });
+                    event.currentTarget.textContent = "◎ PINNED";
+                });
                 this.shipyardChassisList.appendChild(card);
             });
             if (this.chassisCount) {

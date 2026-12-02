@@ -1591,3 +1591,7 @@ Escape odds now answer to the build flown. pirates.pirate_evade_chances and pira
 ### One-hundred-and-sixty-second pass - wave sixty fleet role synergy
 
 Escort composition now matters. fleet.fleet_synergy defines Combined Arms for strike plus support (1.15 volley) and a Recon Picket for two screens (+0.10 evasive burn), fleet_damage applies the volley multiplier, the burn chance adds the picket bonus, and the fleet report and summary publish the active formation (ADR-568). Nine failing-first tests pin both formations, single-role equality, dead and reserve exclusions, precedence, the exact arithmetic, the burn delta and the report parity. The mechanics baseline and canary are unchanged because the pinned campaign builds no qualifying pair, and the full suite is green across 261 modules. This closes the fun audit's five findings.
+
+### One-hundred-and-sixty-third pass - wave sixty-one refit goal pin
+
+Saving for a refit had no visible goal. Every REFIT upgrade and chassis card now carries a SET GOAL control that pins id, name and cost in localStorage, and a two-line strip above the upgrades list quotes name, credits over cost and a percent meter, flipping to GOAL READY with a green meter once affordable (ADR-569). Five failing-first pins cover the markup, controls, persistence, ready state and text floor; a real-Edge probe at 1920x1080 and 1280x720 shows the 44 percent and ready states with persistence and clearing verified and a clean console, and the first three-line layout was replaced after the capture. No engine, save or RNG change.

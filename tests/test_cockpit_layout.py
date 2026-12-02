@@ -3025,6 +3025,46 @@ class TestCombatReadTelegraph(unittest.TestCase):
         self.assertIn("exploit_next", block)
         self.assertIn(".disabled = armed", block)
 
+class TestRefitGoalPin(unittest.TestCase):
+    """A pinned refit goal keeps its credit progress visible (fun F3, ADR-569)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = INDEX_HTML.read_text(encoding="utf-8")
+        cls.js = APP_JS.read_text(encoding="utf-8")
+        cls.css = STYLE_CSS.read_text(encoding="utf-8")
+
+    def test_the_refit_panel_holds_a_goal_strip(self):
+        self.assertIn('id="arsenalGoal"', self.html)
+        self.assertIn('data-testid="refit-goal"', self.html)
+        self.assertIn('id="arsenalGoalText"', self.html)
+        self.assertIn('id="btnClearGoal"', self.html)
+        panel = self.html.index('id="tabContentArsenal"')
+        self.assertGreater(self.html.index('id="arsenalGoal"'), panel)
+        self.assertLess(self.html.index('id="arsenalGoal"'), self.html.index('id="arsenalList"'))
+
+    def test_upgrade_cards_offer_a_pin_control(self):
+        self.assertIn("data-goal-id=", self.js)
+        self.assertIn("setRefitGoal", self.js)
+        self.assertIn("clearRefitGoal", self.js)
+
+    def test_the_goal_persists_browser_locally(self):
+        self.assertIn("vfRefitGoal", self.js)
+        self.assertIn("JSON.parse(localStorage.getItem(\"vfRefitGoal\")", self.js)
+        self.assertIn("localStorage.setItem(\"vfRefitGoal\"", self.js)
+
+    def test_the_goalline_names_progress_and_affordable_state(self):
+        block = self.js[self.js.index("renderGoalPin() {"):]
+        block = block[:block.index("\n    }\n") + 6]
+        self.assertIn("GOAL READY", block)
+        self.assertIn("is-affordable", block)
+        self.assertIn("Math.round", block)
+
+    def test_the_goal_line_clears_the_text_floor(self):
+        block = self.css[self.css.index(".arsenal-goal {"):]
+        block = block[:block.index("}")]
+        self.assertIn("font-size: 0.78rem;", block)
+
 class TestDossierEpithet(unittest.TestCase):
     """The pilot dossier quotes the commander's earned service title (ADR-554)."""
 

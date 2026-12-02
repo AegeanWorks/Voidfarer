@@ -4952,5 +4952,59 @@
     "surface": "cockpit",
     "surface_digest": "544ae44dfeb6b6b1ff577a3b1b3b9554d8f4a9d0525c6098d42f0c32f35c701f",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "pins the refit goal strip, its pin controls, local persistence, ready state and 0.78rem floor"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the refit goal pin"
+      },
+      {
+        "path": "README.md",
+        "reason": "keeps the pinned suite count accurate"
+      }
+    ],
+    "baseline_commit": "270b0f24d17d01e5bf4518eff4cde1010b283e26",
+    "baseline_digest": "544ae44dfeb6b6b1ff577a3b1b3b9554d8f4a9d0525c6098d42f0c32f35c701f",
+    "changed_paths": [
+      "tests/test_cockpit_layout.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "ad424be807034d5afbff3ebcf7ce5819a584198a3c9728eff04438d53869021b",
+    "final_snapshot_entries": 1467,
+    "finished_at": 1796204323.80823,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796204323.80202,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "e8ce21f45b90b70d27254f7d31b09f18238609a938354991925e064d6d992896",
+      "scoped_paths": [
+        "tests/test_cockpit_layout.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css"
+      ],
+      "snapshot_digest": "ad424be807034d5afbff3ebcf7ce5819a584198a3c9728eff04438d53869021b",
+      "snapshot_entries": 1467,
+      "surface": "cockpit",
+      "surface_digest": "03f2614c0cee04b5d8c9b56382abc628e8844b514c16c714f46615c0b007dc37",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796203936.77722,
+    "strikes": 1,
+    "surface": "cockpit",
+    "surface_digest": "03f2614c0cee04b5d8c9b56382abc628e8844b514c16c714f46615c0b007dc37",
+    "visual_change": true
   }
 ]

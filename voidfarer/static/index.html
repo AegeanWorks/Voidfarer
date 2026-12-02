@@ -602,6 +602,11 @@
                             <h2 class="panel-title">SHIP FITTING</h2>
                             <span class="fleet-optional-count" id="arsenalUpgradeCount">--</span>
                         </div>
+                        <div class="arsenal-goal" id="arsenalGoal" data-testid="refit-goal" hidden>
+                            <span class="arsenal-goal-text" id="arsenalGoalText"></span>
+                            <button class="btn-goal-clear" id="btnClearGoal" data-testid="refit-goal-clear" aria-label="Clear the pinned refit goal" title="Clear the pinned refit goal">✕</button>
+                            <div class="arsenal-goal-meter"><div class="arsenal-goal-fill" id="arsenalGoalFill"></div></div>
+                        </div>
                         <button class="fleet-disclosure-toggle" id="btnToggleArsenalUpgrades" data-label="UPGRADES" aria-expanded="false" aria-controls="arsenalUpgradeDetails" title="Show or hide station hardware upgrades">SHOW UPGRADES</button>
                         <div id="arsenalUpgradeDetails" hidden>
                             <div class="market-category-filters arsenal-filters" id="arsenalFilters" role="group" aria-label="Upgrade slot filters"></div>

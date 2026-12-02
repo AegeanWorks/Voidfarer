@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `333`
-- **Total Classes**: `790`
+- **Total Classes**: `791`
 - **Total Top-Level Functions**: `699`
-- **Total Class Methods**: `4031`
-- **Total Source Lines**: `85079`
+- **Total Class Methods**: `4037`
+- **Total Source Lines**: `85119`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`333` module(s))
@@ -1230,7 +1230,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3635` lines
+**Size**: `3675` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1704,6 +1704,13 @@
   - Method `.test_the_button_is_in_the_secondary_grid()`
   - Method `.test_the_label_names_the_intent_exploit()`
   - Method `.test_the_button_disarms_while_armed()`
+- `class TestRefitGoalPin` - *A pinned refit goal keeps its credit progress visible (fun F3, ADR-569).*
+  - Method `.setUpClass()`
+  - Method `.test_the_refit_panel_holds_a_goal_strip()`
+  - Method `.test_upgrade_cards_offer_a_pin_control()`
+  - Method `.test_the_goal_persists_browser_locally()`
+  - Method `.test_the_goalline_names_progress_and_affordable_state()`
+  - Method `.test_the_goal_line_clears_the_text_floor()`
 - `class TestDossierEpithet` - *The pilot dossier quotes the commander's earned service title (ADR-554).*
   - Method `.setUpClass()`
   - Method `.test_the_dossier_holds_an_epithet_line()`
