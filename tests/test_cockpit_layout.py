@@ -3158,7 +3158,8 @@ class TestFleetVeterancyCockpit(unittest.TestCase):
 
     def test_fleet_cards_show_patrol_cadence(self):
         self.assertIn("patrol_sweep_ticks", self.js)
-        self.assertIn("PATROL ${patrolTicks}T", self.js)
+        # ADR-571 wraps the label in the shared glossary helper; the cadence suffix stays.
+        self.assertIn('${this.glossaryTerm("PATROL")} ${patrolTicks}T', self.js)
 
     def test_fleet_cards_offer_captain_assignment(self):
         for marker in (

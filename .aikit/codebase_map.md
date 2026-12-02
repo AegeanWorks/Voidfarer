@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `333`
-- **Total Classes**: `792`
+- **Total Python Modules**: `334`
+- **Total Classes**: `793`
 - **Total Top-Level Functions**: `699`
-- **Total Class Methods**: `4041`
-- **Total Source Lines**: `85156`
+- **Total Class Methods**: `4046`
+- **Total Source Lines**: `85217`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`333` module(s))
+- **Indexed**: python (`334` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1230,7 +1230,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3709` lines
+**Size**: `3710` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -3621,6 +3621,21 @@
 - `class GalaxySeedSnapshotTest`
   - Method `.test_snapshot_reports_the_seed_the_game_was_built_from()`
   - Method `.test_a_reset_with_a_new_seed_changes_the_reported_seed_and_the_galaxy()`
+
+---
+
+### [`tests/test_glossary_terms.py`](tests/test_glossary_terms.py)
+> *High-frequency terms carry focusable dotted-underline glosses (fun F7 / ADR-571).*
+
+**Size**: `60` lines
+
+**Classes:**
+- `class TestGlossaryGlosses`
+  - Method `.test_every_high_frequency_term_has_a_one_sentence_definition()`
+  - Method `.test_the_helper_builds_a_focusable_gloss()`
+  - Method `.test_rendered_terms_use_the_helper()`
+  - Method `.test_the_static_chips_are_glossed()`
+  - Method `.test_the_gloss_style_is_dotted_and_focus_visible()`
 
 ---
 

@@ -16,7 +16,7 @@ class TestPayrollRunway(unittest.TestCase):
 
     def test_strip_renders_the_runway_after_net(self) -> None:
         net = self.js.index('NET <strong style="color:${netColor}">')
-        runway = self.js.index('RUNWAY <strong>${runway.label}</strong>')
+        runway = self.js.index('${this.glossaryTerm("RUNWAY")} <strong>${runway.label}</strong>')
         self.assertLess(net, runway)
 
     def test_runway_levels_are_defined_for_danger_warn_and_ok(self) -> None:

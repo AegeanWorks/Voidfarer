@@ -5066,5 +5066,73 @@
     "surface": "cockpit",
     "surface_digest": "6d202833b60fbb65e32e6d0a8f1f2a38b550283afdf6e71c34d4893441f1f180",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_glossary_terms.py",
+        "reason": "pins the glossary map, helper, glossed render sites, static chips and dotted focus style"
+      },
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "re-pins the fleet patrol cadence to the glossary helper"
+      },
+      {
+        "path": "tests/test_payroll_runway.py",
+        "reason": "re-pins the runway strip to the glossary helper"
+      },
+      {
+        "path": "README.md",
+        "reason": "keeps the pinned suite count accurate"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the glosses"
+      }
+    ],
+    "baseline_commit": "d33fe440b0faf08a6adde79f37826a9c57fb10c5",
+    "baseline_digest": "6d202833b60fbb65e32e6d0a8f1f2a38b550283afdf6e71c34d4893441f1f180",
+    "changed_paths": [
+      "README.md",
+      "tests/test_cockpit_layout.py",
+      "tests/test_payroll_runway.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css",
+      "tests/test_glossary_terms.py"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "06769bc989c0d7cc37c1fea825a775afe6d4591dc2da854b0a7c334d6e21e9e5",
+    "final_snapshot_entries": 1473,
+    "finished_at": 1796207852.393,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796207852.3862,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "2325c068db996fcbb518a913072b2067f3a93aafb3bc75eeb201ab76932fc6d0",
+      "scoped_paths": [
+        "README.md",
+        "tests/test_cockpit_layout.py",
+        "tests/test_payroll_runway.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css",
+        "tests/test_glossary_terms.py"
+      ],
+      "snapshot_digest": "06769bc989c0d7cc37c1fea825a775afe6d4591dc2da854b0a7c334d6e21e9e5",
+      "snapshot_entries": 1473,
+      "surface": "cockpit",
+      "surface_digest": "00eb798363498be1e0ae0fd826c783be5605ffe7cb15f8041b2967a948a36dd2",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796207575.70094,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "00eb798363498be1e0ae0fd826c783be5605ffe7cb15f8041b2967a948a36dd2",
+    "visual_change": true
   }
 ]

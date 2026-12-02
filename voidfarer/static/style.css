@@ -205,6 +205,17 @@ body.cockpit-theme {
     min-width: 128px;
 }
 
+/* Focusable dotted-underline glosses for rules terms (fun F7 / ADR-571). */
+.glossary-term {
+    border-bottom: 1px dotted rgba(201, 163, 90, 0.65);
+    cursor: help;
+}
+
+.glossary-term:focus-visible {
+    outline: 1px solid var(--console-gold);
+    outline-offset: 2px;
+}
+
 /* A pinned refit goal keeps its credit progress visible (fun F3 / ADR-569). */
 .arsenal-goal {
     display: grid;

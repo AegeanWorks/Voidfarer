@@ -13,6 +13,19 @@ const DEVASTATION_CAPACITY_LOSS = 0.65;
 const RECONSTRUCTION_CREDIT_COST = 600;
 const RELIEF_CARGO = [["medicines", 2], ["hydroponics", 2], ["fuel_cells", 1]];
 
+// Plain-English definitions for the terms that carry game rules (fun F7 / ADR-571);
+// glossed at the point of use with a focusable dotted underline.
+const GLOSSARY = {
+    "STREAK": "Consecutive clean fights raise your payout multiplier; fleeing or dying resets it to x1.00.",
+    "MASTERY": "Pilot Mastery XP earns talent points and opens the late terminals at level 3.",
+    "RUNWAY": "Months of payroll your current credits can cover before crew morale collapses.",
+    "HULL WEAR": "Wear climbs with every jump; past 60 percent, dock repair prevents structural damage.",
+    "RESONANCE": "Matching relic sets gain resonance tiers as you equip more pieces of the same set.",
+    "CUSTOMS RISK": "Chance a customs cutter scans your illicit cargo on arrival in a high-security system.",
+    "SALVAGE": "Wrecks and derelicts you can strip for materials or sell for credit value.",
+    "PATROL": "An escort posted to one system; it intercepts pirates there while it stays assigned.",
+};
+
 // Every blocking surface declared role="dialog"/"alertdialog", priority-ordered:
 // the first visible one owns Tab (ADR-549).
 const MODAL_OVERLAY_IDS = [
@@ -3730,7 +3743,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                     <span class="void-value">${traversal.storms_weathered} weathered</span>
                 </div>
                 <div class="void-transit-row">
-                    <span class="void-label">RESONANCE</span>
+                    <span class="void-label">${this.glossaryTerm("RESONANCE")}</span>
                     <span class="void-value">${Math.round(traversal.resonance || 0)} storms · ~${voidState.projected_resonance_credits || 0} cr</span>
                 </div>
                 <button class="btn-hud void-emerge-btn" id="btnVoidEmerge">⚠ EMERGENCY EMERGE</button>
@@ -4184,7 +4197,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             this.customsRiskBanner.hidden = !risk;
             if (risk) {
                 this.customsRiskBanner.textContent = risk.chance > 0
-                    ? `⚠ CONTRABAND IN HOLD (${risk.units}) · CUSTOMS RISK ${Math.round(risk.chance * 100)}% AT ${risk.system_name.toUpperCase()}`
+                    ? `⚠ CONTRABAND IN HOLD (${risk.units}) · ${this.glossaryTerm("CUSTOMS RISK")} ${Math.round(risk.chance * 100)}% AT ${risk.system_name.toUpperCase()}`
                     : `⚠ CONTRABAND IN HOLD (${risk.units}) · NO CUSTOMS CORDON NEXT DOOR`;
                 this.customsRiskBanner.title = risk.hint;
             }
@@ -4399,6 +4412,12 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         } catch (e) {
             this.appendLog(`[ERROR] Quantum freight failed: ${e.message}`, "hazard");
         }
+    }
+
+    // One focusable, dotted-underline gloss for a rules term (fun F7 / ADR-571).
+    glossaryTerm(name) {
+        const definition = GLOSSARY[name] || "";
+        return `<span class="glossary-term" tabindex="0" title="${this.escapeHtml(definition)}">${name}</span>`;
     }
 
     // The no-exchange panel names the nearest station and offers one click to fly there,
@@ -5324,7 +5343,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 <span class="cashflow-value">FLEET <strong>-${cashFlow.fleet_upkeep_per_month || 0}</strong> CR</span>
                 <span class="cashflow-value">PASSIVE <strong>+${cashFlow.passive_per_month}</strong> CR</span>
                 <span class="cashflow-value">NET <strong style="color:${netColor}">${net >= 0 ? "+" : ""}${net}</strong> CR</span>
-                <span class="cashflow-value cashflow-runway is-${runway.level}" title="${runway.title}">RUNWAY <strong>${runway.label}</strong></span>
+                <span class="cashflow-value cashflow-runway is-${runway.level}" title="${runway.title}">${this.glossaryTerm("RUNWAY")} <strong>${runway.label}</strong></span>
             `;
         }
 
@@ -6299,7 +6318,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                             : `<select data-escort-captain-select="${this.escapeHtml(ship.id)}">${captainOptions || `<option value="">No available crew</option>`}</select>
                                <button class="btn-hud btn-cyan" data-escort-captain-assign="${this.escapeHtml(ship.id)}" ${availableCaptains.length ? "" : "disabled"}>ASSIGN</button>`}
                     </div>
-                    <div class="fleet-value">${this.escapeHtml(String(ship.status || "").toUpperCase())}<br>${ship.assigned_system_id === this.state.ship.current_system_id ? "LOCAL" : `PATROL ${patrolTicks}T`}</div>
+                    <div class="fleet-value">${this.escapeHtml(String(ship.status || "").toUpperCase())}<br>${ship.assigned_system_id === this.state.ship.current_system_id ? "LOCAL" : `${this.glossaryTerm("PATROL")} ${patrolTicks}T`}</div>
                     <div class="ship-actions">
                         <button class="btn-hud btn-amber" data-escort-repair="${this.escapeHtml(ship.id)}">REPAIR</button>
                         <button class="btn-hud btn-amber" data-escort-train="${this.escapeHtml(ship.id)}" ${canTrain ? "" : "disabled"} title="${this.escapeHtml(trainTitle)}">TRAIN (${trainingCost} CR)</button>
