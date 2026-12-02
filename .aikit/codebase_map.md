@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `326`
-- **Total Classes**: `768`
-- **Total Top-Level Functions**: `680`
-- **Total Class Methods**: `3943`
-- **Total Source Lines**: `83518`
+- **Total Python Modules**: `327`
+- **Total Classes**: `770`
+- **Total Top-Level Functions**: `682`
+- **Total Class Methods**: `3952`
+- **Total Source Lines**: `83646`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`326` module(s))
+- **Indexed**: python (`327` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -854,6 +854,30 @@
   - Method `.test_the_two_tuple_contract_is_unchanged()`
   - Method `.test_other_actions_carry_no_guidance()`
   - Method `.test_an_unknown_action_is_refused()`
+
+**Functions:**
+- `def _engine()`
+- `def _advance_to_power(engine)`
+
+---
+
+### [`tests/test_cadet_guide_surface.py`](tests/test_cadet_guide_surface.py)
+> *The guide payload crosses REST and the cockpit lands on the named surface (ADR-559).*
+
+**Size**: `123` lines
+
+**Classes:**
+- `class TestGuideTransport`
+  - Method `.setUp()`
+  - Method `.tearDown()`
+  - Method `._post(path, payload)`
+  - Method `.test_the_guide_response_carries_its_guidance()`
+  - Method `.test_other_narrative_actions_carry_no_guidance_key()`
+- `class TestCockpitGuideWiring`
+  - Method `.test_the_handler_consumes_the_guidance_tab()`
+  - Method `.test_reactor_guidance_expands_and_scrolls_the_strip()`
+  - Method `.test_every_guide_press_logs_its_own_line()`
+  - Method `.test_the_static_reward_matches_step_one()`
 
 **Functions:**
 - `def _engine()`
@@ -8366,7 +8390,7 @@
 ### [`voidfarer/server.py`](voidfarer/server.py)
 > *Zero-dependency embedded HTTP server and REST API for the VoidFarer Web Cockpit.*
 
-**Size**: `1847` lines
+**Size**: `1852` lines
 
 **Classes:**
 - `class ThreadedHTTPServer` - *Multi-threaded HTTP server handling concurrent HUD telemetry requests.*

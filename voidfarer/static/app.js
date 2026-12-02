@@ -708,6 +708,7 @@ class CockpitApp {
         this.powerDetails = document.getElementById("powerDetails");
         this.panelReactor = document.getElementById("panelReactor");
         this.btnToggleReactor = document.getElementById("btnToggleReactor");
+        this.navTargetCard = document.getElementById("navTargetCard");
         this.powerDirty = false;
 
         // Log
@@ -3873,6 +3874,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
     async handleGuideCadet() {
         this.sound.init();
         this.sound.playBeep(920);
+        let guidance = null;
         try {
             const res = await apiFetch("/api/narrative/action", {
                 method: "POST",
@@ -3885,8 +3887,34 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 this.state = json.state;
                 this.renderHUD();
             }
+            guidance = json.guidance || null;
+            // Always leave a durable trace, so pressing GUIDE ME is never a silent beep.
+            if (json.message) this.appendLog(`[ACADEMY] Guidance: ${json.message}`, "system");
         } catch (e) {
             console.error("Error guiding tutorial:", e);
+        }
+        // The engine names the surface; land the player there instead of only focusing a
+        // control that may be collapsed or behind another tab (ADR-559).
+        if (guidance && guidance.ui_tab) {
+            switch (guidance.ui_tab) {
+                case "reactor":
+                    if (this.panelReactor?.classList.contains("reactor-collapsed")) {
+                        this.toggleReactorPanel();
+                    }
+                    this.panelReactor?.scrollIntoView({ block: "nearest" });
+                    break;
+                case "market":
+                case "fleet":
+                    this.switchRightTab(guidance.ui_tab);
+                    break;
+                case "galaxy":
+                    this.viewGalaxyBtn?.click();
+                    break;
+                case "radar":
+                    this.viewOrbitBtn?.click();
+                    this.navTargetCard?.scrollIntoView({ block: "nearest" });
+                    break;
+            }
         }
         const tut = this.state?.ship?.tutorial;
         const step = tut?.steps?.[tut?.current_step_index || 0];
@@ -3911,8 +3939,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             }
             this.btnScanTarget?.focus();
         } else if (step.id === "step_power") {
-            if (this.reactorPanel?.classList.contains("is-collapsed")) this.btnToggleReactor?.click();
-            this.reactorPanel?.querySelector('[data-reactor-mode="economy"]')?.focus();
+            if (this.panelReactor?.classList.contains("reactor-collapsed")) this.toggleReactorPanel();
+            this.panelReactor?.scrollIntoView({ block: "nearest" });
+            this.panelReactor?.querySelector('[data-mode="economy"]')?.focus();
         } else if (step.id === "step_trade") {
             this.switchRightTab("market");
             this.marketTableBody?.querySelector(".btn-market-buy:not([disabled])")?.focus();

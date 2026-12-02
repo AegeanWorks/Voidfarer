@@ -1,20 +1,14 @@
 {
   "active_task": {
-    "active_phase": 2,
+    "active_phase": 4,
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "One cross-surface wave: the engine names the surface, the facade and REST carry it, and the cockpit expands and focuses the named panel with a durable guidance log line",
-      "mitigation": "Ten failing-first pins, a real-Edge probe that collapses the reactor strip first, full suite and all six gates",
-      "risks": "contract: narrative gains a three-value report behind the unchanged two-value action, REST adds a guidance key only for the guide; dependency: none; concurrency: none; state: no save or RNG change",
-      "why": "The Nov-29 onboarding report finds GUIDE ME only focuses a control, ignoring the ui_tab the engine returns, so at 720p a collapsed reactor strip makes the guidance invisible; the narrative facade also discards the payload and the static reward preview disagrees with step 1"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1796199151.75197,
+    "last_phase": "phase 4",
+    "lease_until": 1796199822.33699,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "in_progress",
     "task_id": "wave51-guide-surface",
-    "updated_at": 1796191951.75197,
+    "updated_at": 1796192622.33699,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -23,41 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] epithets.py catalog and pure report, additive epithet in progress_summary, epithets block in progress_report and a progress status line; ten failing-first tests",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave46-epithets",
-      "timestamp": 1796141073.71624,
-      "timestamp_str": "2026-12-01 19:04:33",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 252 modules green, mechanics baseline unchanged, 6/6 gates green, README under the 40k cap",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave46-epithets",
-      "timestamp": 1796141074.4798,
-      "timestamp_str": "2026-12-01 19:04:34",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -396,6 +355,41 @@
       "task_id": "wave51-guide-surface",
       "timestamp": 1796191951.75197,
       "timestamp_str": "2026-12-02 09:12:31",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] REST carries guidance for the guide only, the cockpit dispatches on ui_tab with the real panelReactor/reactor-collapsed contract and logs [ACADEMY] Guidance, and the static reward preview matches step 1",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave51-guide-surface",
+      "timestamp": 1796192621.98825,
+      "timestamp_str": "2026-12-02 09:23:41",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 255 modules green, real-Edge probe reopens the collapsed strip, focuses ECONOMY and logs the line at both viewports, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave51-guide-surface",
+      "timestamp": 1796192622.33699,
+      "timestamp_str": "2026-12-02 09:23:42",
       "workspaces": [
         {
           "name": "voidfarer",

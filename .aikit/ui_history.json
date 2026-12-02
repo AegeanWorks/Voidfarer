@@ -4732,5 +4732,63 @@
     "surface": "cockpit",
     "surface_digest": "094625b1a020655cb21ca3e7b2aab69f6dac62720d3b04ec381e879524d27dcb",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cadet_guide_surface.py",
+        "reason": "pins the REST guidance key and the cockpit reactor-collapsed, focus and reward-preview contracts"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents that GUIDE ME lands on the named surface"
+      },
+      {
+        "path": "README.md",
+        "reason": "keeps the pinned suite count accurate for the new surface test"
+      }
+    ],
+    "baseline_commit": "b00e5addba03dca13d2b0cb96fa12b93165954ad",
+    "baseline_digest": "094625b1a020655cb21ca3e7b2aab69f6dac62720d3b04ec381e879524d27dcb",
+    "changed_paths": [
+      "README.md",
+      "docs/COCKPIT.md",
+      "voidfarer/server.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "tests/test_cadet_guide_surface.py"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "21402fba333814a801b684479280adc1fe14a7a357f6892cc4e42d0f9c852770",
+    "final_snapshot_entries": 1446,
+    "finished_at": 1796192514.09677,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796192514.09246,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "695e6144c6588089838eab6e5c6d18f18c40fbe54ded996581bd4402c21cd0c6",
+      "scoped_paths": [
+        "README.md",
+        "docs/COCKPIT.md",
+        "voidfarer/server.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "tests/test_cadet_guide_surface.py"
+      ],
+      "snapshot_digest": "21402fba333814a801b684479280adc1fe14a7a357f6892cc4e42d0f9c852770",
+      "snapshot_entries": 1446,
+      "surface": "cockpit",
+      "surface_digest": "63677dfa818363c26f7e5dd1294b2fa23710b79fc7962fb74c7283b5f9b0e354",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796192150.85038,
+    "strikes": 2,
+    "surface": "cockpit",
+    "surface_digest": "63677dfa818363c26f7e5dd1294b2fa23710b79fc7962fb74c7283b5f9b0e354",
+    "visual_change": true
   }
 ]

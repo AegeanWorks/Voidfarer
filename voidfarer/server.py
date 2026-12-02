@@ -24,7 +24,7 @@ from voidfarer.encounters import encounter_report, resolve as resolve_encounter
 from voidfarer.signal_chain import chain_report
 from voidfarer.engineering import engineering_action, engineering_report
 from voidfarer.intel import intel_action, intel_report
-from voidfarer.narrative import narrative_action, narrative_report
+from voidfarer.narrative import narrative_action, narrative_action_report, narrative_report
 from voidfarer.flight import flight_action, flight_report
 from voidfarer.surface_ops import surface_action, surface_report
 from voidfarer.engine import (
@@ -810,9 +810,14 @@ class VoidFarerHandler(BaseHTTPRequestHandler):
         if path == "/api/narrative/action":
             payload = dict(body or {})
             action = str(payload.pop("action", ""))
-            ok, msg = narrative_action(self.engine, action, **payload)
+            ok, msg, guidance = narrative_action_report(self.engine, action, **payload)
             self.storage.save(self.engine.state)
-            self._send_json({"ok": ok, "message": msg, "state": self.engine.get_status_snapshot()})
+            reply = {"ok": ok, "message": msg, "state": self.engine.get_status_snapshot()}
+            if guidance is not None:
+                # The cadet guide's placement payload; every other action omits the key
+                # so existing clients see the same shape (ADR-559).
+                reply["guidance"] = guidance
+            self._send_json(reply)
             return
 
         if path == "/api/comms/action":
