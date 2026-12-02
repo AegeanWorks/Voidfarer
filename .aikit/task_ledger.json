@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796199350.93189,
+    "completed_head": "675efab3f025d3f1ed1793b6310630d5fc6c4ff0",
+    "completed_tree": "c919cb43fc26c4001ed63c7437e8703a5bcfb5be",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796206459.34334,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave58-notoriety",
     "updated_at": 1796199259.34334,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave53-story-payoffs' completed successfully.",
-      "head": "d42d1943b1828c0433cf7b820e122b8aecf21c17",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave53-story-payoffs",
-      "timestamp": 1796194202.05135,
-      "timestamp_str": "2026-12-02 09:50:02"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: add a free read_telegraph action that arms one deterministic exploit against the announced intent, with the tuning table in enemies.py and a backward-compatible flag",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave58-notoriety' completed successfully.",
+      "head": "675efab3f025d3f1ed1793b6310630d5fc6c4ff0",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave58-notoriety",
+      "timestamp": 1796199350.93189,
+      "timestamp_str": "2026-12-02 11:15:50"
     }
   ],
   "version": 1
