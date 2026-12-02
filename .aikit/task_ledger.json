@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796194202.05135,
+    "completed_head": "d42d1943b1828c0433cf7b820e122b8aecf21c17",
+    "completed_tree": "0b93e16bc51276160265075f2fe1ef2eaf49767d",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796201381.91231,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave53-story-payoffs",
     "updated_at": 1796194181.91231,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave48-weapon-resale' completed successfully.",
-      "head": "874b5623fb6141ceb3c0c7b8aa8ced46afdc36b9",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave48-weapon-resale",
-      "timestamp": 1796143735.53529,
-      "timestamp_str": "2026-12-01 19:48:55"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: give the flight-log filters a one-row empty state that names the filter and offers SHOW ALL, verified in real Edge at both viewports",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave53-story-payoffs' completed successfully.",
+      "head": "d42d1943b1828c0433cf7b820e122b8aecf21c17",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave53-story-payoffs",
+      "timestamp": 1796194202.05135,
+      "timestamp_str": "2026-12-02 09:50:02"
     }
   ],
   "version": 1
