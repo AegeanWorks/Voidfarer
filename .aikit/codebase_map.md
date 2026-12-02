@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `330`
-- **Total Classes**: `782`
+- **Total Classes**: `783`
 - **Total Top-Level Functions**: `688`
-- **Total Class Methods**: `3996`
-- **Total Source Lines**: `84409`
+- **Total Class Methods**: `4000`
+- **Total Source Lines**: `84455`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`330` module(s))
@@ -1946,7 +1946,7 @@
 ### [`tests/test_combat_power_swing.py`](tests/test_combat_power_swing.py)
 > *A combat power swing is a bounded pre-fight lever (ADR-564).*
 
-**Size**: `142` lines
+**Size**: `179` lines
 
 **Classes:**
 - `class TestPowerSwing`
@@ -1961,6 +1961,11 @@
   - Method `.test_an_old_save_defaults_the_swing_counter()`
   - Method `.test_the_cli_help_and_map_cover_the_swing()`
   - Method `.test_the_cli_command_reaches_the_engine()`
+- `class TestPowerSwingCockpit` - *The cockpit exposes two clicks, not a hidden slash command (ADR-565).*
+  - Method `._static(name)`
+  - Method `.test_the_control_lives_in_the_secondary_tactics()`
+  - Method `.test_the_control_quotes_swings_left_and_posts_the_action()`
+  - Method `.test_the_engine_accepts_the_colon_action()`
 
 **Functions:**
 - `def _combat(**fields)`
@@ -7499,7 +7504,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11928` lines
+**Size**: `11937` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

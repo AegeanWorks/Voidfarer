@@ -734,6 +734,11 @@ class CockpitApp {
         this.btnCombatDecoy = document.getElementById("btnCombatDecoy");
         this.btnCombatSwitch = document.getElementById("btnCombatSwitch");
         this.btnCombatRead = document.getElementById("btnCombatRead");
+        this.combatPowerRow = document.getElementById("combatPowerRow");
+        this.combatPowerSystem = document.getElementById("combatPowerSystem");
+        this.combatPowerSwings = document.getElementById("combatPowerSwings");
+        this.btnCombatPowerDown = document.getElementById("btnCombatPowerDown");
+        this.btnCombatPowerUp = document.getElementById("btnCombatPowerUp");
         this.btnToggleCombatTactics = document.getElementById("btnToggleCombatTactics");
         this.combatTacticsDetails = document.getElementById("combatTacticsDetails");
         this.btnCombatPdc = document.getElementById("btnCombatPdc");
@@ -1618,6 +1623,12 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         }
         if (this.btnCombatRead) {
             this.btnCombatRead.addEventListener("click", () => this.handleCombat("read_telegraph"));
+        }
+        if (this.btnCombatPowerUp) {
+            this.btnCombatPowerUp.addEventListener("click", () => this.handleCombatPower(1));
+        }
+        if (this.btnCombatPowerDown) {
+            this.btnCombatPowerDown.addEventListener("click", () => this.handleCombatPower(-1));
         }
         if (this.btnCombatDecoy) {
             this.btnCombatDecoy.addEventListener("click", () => this.handleCombatItem("decoy_countermeasure"));
@@ -2898,6 +2909,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             }
             if (this.btnCombatRead) {
                 this.renderReadTelegraphButton(c);
+            }
+            if (this.combatPowerRow) {
+                this.renderCombatPower(c, ship);
             }
             if (this.btnCombatDecoy) {
                 const decoys = Number((ship.cargo || {}).decoy_countermeasure || 0);
@@ -7367,6 +7381,37 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 first.focus();
             }
         }, true);
+    }
+
+    // Two free swings per fight, capped at five points in economy mode; the engine is
+    // the authority, the row only quotes its state (ADR-565).
+    renderCombatPower(c, ship) {
+        const used = Number(c.power_swings_used || 0);
+        const left = Math.max(0, 2 - used);
+        const spent = left === 0;
+        const mode = String((ship.reactor || {}).mode || "balanced").toLowerCase();
+        const cap = (mode === "economy" || mode === "eco") ? 5 : 10;
+        this.combatPowerSwings.textContent = spent
+            ? "SWINGS SPENT"
+            : `${left} SWING${left === 1 ? "" : "S"} LEFT`;
+        this.combatPowerRow.classList.toggle("is-spent", spent);
+        if (this.combatPowerSystem) this.combatPowerSystem.disabled = spent;
+        if (this.btnCombatPowerDown) {
+            this.btnCombatPowerDown.disabled = spent;
+            this.btnCombatPowerDown.textContent = `-${cap}`;
+        }
+        if (this.btnCombatPowerUp) {
+            this.btnCombatPowerUp.disabled = spent;
+            this.btnCombatPowerUp.textContent = `+${cap}`;
+        }
+    }
+
+    handleCombatPower(sign) {
+        const system = (this.combatPowerSystem && this.combatPowerSystem.value) || "engines";
+        const ship = (this.state && this.state.ship) || {};
+        const mode = String((ship.reactor || {}).mode || "balanced").toLowerCase();
+        const cap = (mode === "economy" || mode === "eco") ? 5 : 10;
+        return this.handleCombat(`power:${system}:${sign * cap}`);
     }
 
     // The read is armed once per intent; the label names what the read will exploit and

@@ -9821,6 +9821,33 @@ body.cockpit-theme .nav-panel > .panel-header {
     border-radius: 3px;
 }
 
+/* Two free swings per fight; the row quotes the engine's own counter (ADR-565). */
+.combat-power-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: rgba(6, 9, 15, 0.7);
+    border: 1px dashed rgba(201, 163, 90, 0.35);
+    border-radius: 3px;
+}
+
+.combat-power-row.is-spent {
+    opacity: 0.62;
+}
+
+.combat-power-select {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 2px 4px;
+    background: rgba(12, 18, 28, 0.9);
+    color: var(--console-ivory);
+    border: 1px solid rgba(201, 163, 90, 0.4);
+    border-radius: 2px;
+}
+
 .subsystem-title {
     font-family: var(--font-mono);
     font-size: 12px;

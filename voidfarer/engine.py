@@ -6767,6 +6767,15 @@ class SimulationEngine:
                 )
                 self.state = self._clone_state(ship=new_ship)
                 return True, message
+            if action.startswith("power:"):
+                # REST and the cockpit post one string, so the swing rides the existing
+                # combat route instead of growing a new endpoint (ADR-565).
+                _, power_system, power_delta = action.split(":", 2)
+                try:
+                    swing = int(power_delta)
+                except ValueError:
+                    return False, "A power swing needs a whole-number delta."
+                return self.allocate_combat_power(power_system, swing)
             if action in ("read_telegraph", "read"):
                 # Reading is free like a weapon switch: it arms one exploit against the
                 # announced intent and spends no turn or RNG (ADR-562).

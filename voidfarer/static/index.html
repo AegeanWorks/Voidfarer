@@ -1259,6 +1259,17 @@
                             <button class="btn-combat btn-cyan" id="btnCombatSwitch" data-testid="combat-switch" title="Cycle to the next owned weapon without spending a turn">SWITCH WEAPON</button>
                             <button class="btn-combat btn-cyan" id="btnCombatDecoy" title="Deploy a held tactical ECM decoy to break the hostile lock. Buy one at a station terminal in SHIP → SUPPLY LOCKER.">⌁ ECM DECOY</button>
                         </div>
+                        <div class="combat-power-row" id="combatPowerRow" data-testid="combat-power-row">
+                            <span class="subsystem-title">REACTOR SWING <span id="combatPowerSwings">2 SWINGS LEFT</span></span>
+                            <select id="combatPowerSystem" class="combat-power-select" data-testid="combat-power-system" title="Subsystem to shift reactor power into">
+                                <option value="engines">ENGINES</option>
+                                <option value="shields">SHIELDS</option>
+                                <option value="sensors">SENSORS</option>
+                                <option value="weapons">WEAPONS</option>
+                            </select>
+                            <button class="btn-subsystem" id="btnCombatPowerDown" data-testid="combat-power-down" title="Move power out of the selected subsystem">-10</button>
+                            <button class="btn-subsystem" id="btnCombatPowerUp" data-testid="combat-power-up" title="Move power into the selected subsystem">+10</button>
+                        </div>
                         <div class="combat-subsystems-row" id="combatSubsystemsRow">
                             <span class="subsystem-title">PINPOINT SUBSYSTEM TARGETING:</span>
                             <button class="btn-subsystem" data-subsystem="weapons" id="btnSubsystemWeapons" title="Disable enemy fire control (-40% enemy firepower)">[ WEAPONS ]</button>

@@ -138,5 +138,42 @@ class TestPowerSwing(unittest.TestCase):
             self.assertIn("Reactor swing", buffer.getvalue())
 
 
+class TestPowerSwingCockpit(unittest.TestCase):
+    """The cockpit exposes two clicks, not a hidden slash command (ADR-565)."""
+
+    def _static(self, name: str) -> str:
+        from pathlib import Path
+
+        return (Path(__file__).resolve().parent.parent / "voidfarer" / "static" / name).read_text(
+            encoding="utf-8"
+        )
+
+    def test_the_control_lives_in_the_secondary_tactics(self) -> None:
+        html = self._static("index.html")
+        for marker in (
+            'id="combatPowerRow"',
+            'id="combatPowerSystem"',
+            'id="btnCombatPowerDown"',
+            'id="btnCombatPowerUp"',
+            'data-testid="combat-power-system"',
+        ):
+            self.assertIn(marker, html)
+        grid = html.index("combat-tactics-secondary")
+        self.assertGreater(html.index('id="combatPowerRow"'), grid)
+
+    def test_the_control_quotes_swings_left_and_posts_the_action(self) -> None:
+        js = self._static("app.js")
+        self.assertIn("combatPowerSwings", js)
+        self.assertIn("power_swings_used", js)
+        self.assertIn("power:${", js)
+
+    def test_the_engine_accepts_the_colon_action(self) -> None:
+        engine = _engine()
+        ok, message = engine.combat_action("power:engines:10")
+        self.assertTrue(ok, message)
+        self.assertEqual(engine.state.ship.power.engines, 35)
+        self.assertEqual(engine.state.active_combat.power_swings_used, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
