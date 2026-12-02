@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796194202.05135,
-    "completed_head": "d42d1943b1828c0433cf7b820e122b8aecf21c17",
-    "completed_tree": "0b93e16bc51276160265075f2fe1ef2eaf49767d",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796201381.91231,
+    "lease_until": 1796202654.64581,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave53-story-payoffs",
-    "updated_at": 1796194181.91231,
+    "status": "in_progress",
+    "task_id": "wave54-telegraph-counter",
+    "updated_at": 1796195454.64581,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: give the flight-log filters a one-row empty state that names the filter and offers SHOW ALL, verified in real Edge at both viewports",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The log explains itself and offers the way back without leaving the panel; no new state or route",
-        "mitigation": "Five failing-first pins, real-Edge captures at 1920x1080 and 1280x720, the UI task contract, full suite and all six gates",
-        "risks": "contract: DOM-only placeholder in app.js and one CSS rule set; dependency: none; concurrency: none; state: no engine or save change",
-        "why": "The Nov-29 onboarding report finds a filtered log goes blank on a fresh save, so a cadet cannot tell filtering from a broken log"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "1b76c3f584affdf7e335911bc7e4a8548b656ef7c066d9d7b0c3041cc1cab180",
-      "status": "in_progress",
-      "task_id": "wave49-log-empty",
-      "timestamp": 1796145362.88458,
-      "timestamp_str": "2026-12-01 20:16:02",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] _syncLogEmptyState added and wired into applyLogFilter and appendLog; two layouts rejected by captures before the compact single-row version",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave49-log-empty",
-      "timestamp": 1796145363.60594,
-      "timestamp_str": "2026-12-01 20:16:03",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 253 modules green, real-Edge captures at both viewports show one fully visible row, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave49-log-empty",
-      "timestamp": 1796145570.45244,
-      "timestamp_str": "2026-12-01 20:19:30",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave53-story-payoffs",
       "timestamp": 1796194202.05135,
       "timestamp_str": "2026-12-02 09:50:02"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: add a free read_telegraph action that arms one deterministic exploit against the announced intent, with the tuning table in enemies.py and a backward-compatible flag",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Reading becomes a decision: ignore the brace guard, beat the jink, halve the execute barrage or add damage, all from data and with no new RNG",
+        "mitigation": "Twelve failing-first tests, the mechanics baseline replay, the six-seed canary, full suite and all six gates",
+        "risks": "contract: one optional CombatEncounter field and one new action; dependency: none; concurrency: none; state: additive flag defaulting False, existing action paths byte-identical without a read",
+        "why": "The fun audit's highest finding: the intent is announced in CLI and cockpit but only generic PDC answers it, so the telegraph is information the player cannot use"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "bc4afebec262b3b14a4877fd8f321b823350db674af6a135f6d284cf6bc42e50",
+      "status": "in_progress",
+      "task_id": "wave54-telegraph-counter",
+      "timestamp": 1796195312.50309,
+      "timestamp_str": "2026-12-02 10:08:32",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] TELEGRAPH_EXPLOITS table, free read_telegraph arming, guard/jink/inbound exploit application and the CLI read entry; twelve failing-first tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave54-telegraph-counter",
+      "timestamp": 1796195454.4565,
+      "timestamp_str": "2026-12-02 10:10:54",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 257 modules green, mechanics baseline 58/59/10 unchanged, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave54-telegraph-counter",
+      "timestamp": 1796195454.64581,
+      "timestamp_str": "2026-12-02 10:10:54",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

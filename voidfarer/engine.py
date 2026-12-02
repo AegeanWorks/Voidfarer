@@ -18,6 +18,7 @@ from voidfarer.enemies import (
     EXECUTE_DAMAGE_MULTIPLIER,
     SHIELD_ABSORB_COOLDOWN,
     TACHYON_LANCE_HULL_DAMAGE,
+    TELEGRAPH_EXPLOITS,
     boarding_chance,
     boarding_odds,
     choose_enemy_intent,
@@ -6670,6 +6671,27 @@ class SimulationEngine:
                 )
                 self.state = self._clone_state(ship=new_ship)
                 return True, message
+            if action in ("read_telegraph", "read"):
+                # Reading is free like a weapon switch: it arms one exploit against the
+                # announced intent and spends no turn or RNG (ADR-562).
+                profile = TELEGRAPH_EXPLOITS.get(combat.enemy_intent)
+                if profile is None:
+                    return False, "The hostile is not broadcasting a readable intent."
+                if combat.exploit_next:
+                    return False, "You have already read this intent; act on it."
+                next_combat = replace(combat, exploit_next=True)
+                self.state = self._clone_state(active_combat=next_combat)
+                message = (
+                    f"Telegraph read: the hostile is committed to {combat.enemy_intent.upper()}. "
+                    "Your next strike exploits the seam."
+                )
+                self.state = self._clone_state(
+                    ship=self._clone_ship(
+                        flight_log=append_log(self.state.ship.flight_log, message)
+                    ),
+                    active_combat=next_combat,
+                )
+                return True, message
             if ship.reactor.surge_ticks > 0:
                 remaining = ship.reactor.surge_ticks - 1
                 self.state = self._clone_state(
@@ -6710,12 +6732,24 @@ class SimulationEngine:
                 intent = "fire"
             enemy_guard = 0.55 if intent == "brace" else 1.0
             damaging_actions = {"fire_lasers", "drone_strike", "target_subsystem", "target_weapons", "target_shields", "target_engines", "target_bridge", "point_defense"}
-            enemy_miss = (
-                action in damaging_actions
-                and intent == "evade"
-                and not enemy_engines_disabled
-                and self.rng.random() < 0.35
-            )
+            # One armed read turns the announced intent into a damage window (ADR-562);
+            # without a read this block is byte-identical to the old behaviour.
+            exploit = TELEGRAPH_EXPLOITS.get(intent) if combat.exploit_next else None
+            exploit_note = ""
+            if exploit is not None:
+                if exploit["ignore_guard"]:
+                    enemy_guard = 1.0
+                enemy_guard *= float(exploit["damage_mult"])
+                exploit_note = (
+                    f"[TELEGRAPH READ: {intent.upper()} exploited] "
+                )
+            if action in damaging_actions and intent == "evade" and not enemy_engines_disabled:
+                if exploit is not None and exploit["ignore_jink"]:
+                    enemy_miss = False
+                else:
+                    enemy_miss = self.rng.random() < 0.35
+            else:
+                enemy_miss = False
             weapon_miss = False
             enemy_hull_before = enemy_rem_hull
             enemy_shield_before = enemy_rem_shield
@@ -7338,6 +7372,8 @@ class SimulationEngine:
 
             # Standard counter-battery
             inbound = int(enemy_rem_damage * (EXECUTE_DAMAGE_MULTIPLIER if intent == "execute" else 1.0))
+            if exploit is not None and float(exploit["mitigate_inbound"]) > 0.0:
+                inbound = max(0, int(inbound * float(exploit["mitigate_inbound"])))
             evasion_note = ""
             if action == "point_defense":
                 inbound = max(1, int(inbound * 0.30))
@@ -7398,7 +7434,7 @@ class SimulationEngine:
                 engines_disabled=enemy_engines_disabled,
             )
 
-            msg = f"{strike_desc} Inbound counter-battery dealt {inbound} damage.{evasion_note}{ability_note} (Enemy HP: {enemy_rem_hull}/{combat.enemy_max_hull}, Shield: {enemy_rem_shield}/{combat.enemy_max_shield})"
+            msg = f"{exploit_note}{strike_desc} Inbound counter-battery dealt {inbound} damage.{evasion_note}{ability_note} (Enemy HP: {enemy_rem_hull}/{combat.enemy_max_hull}, Shield: {enemy_rem_shield}/{combat.enemy_max_shield})"
 
             new_combat = CombatEncounter(
                 id=combat.id,

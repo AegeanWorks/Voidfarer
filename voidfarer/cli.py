@@ -2186,6 +2186,7 @@ def cmd_combat(engine: SimulationEngine, storage: StorageManager, parts: list[st
         print(f"  {BOLD}combat evade{RESET}   - High-G thruster evasion")
         print(f"  {BOLD}combat flee{RESET}    - Emergency hyperspace jump (costs 8 fuel)")
         print(f"  {BOLD}combat switch [id]{RESET} - Cycle or select an owned weapon (no turn)")
+        print(f"  {BOLD}combat read{RESET}    - Read the hostile telegraph to arm one exploit (no turn)")
         return 0
 
     sub = parts[1].lower()
@@ -2233,6 +2234,8 @@ def cmd_combat(engine: SimulationEngine, storage: StorageManager, parts: list[st
         "purge": "vent_heat",
         "switch": "switch_weapon",
         "weapon": "switch_weapon",
+        "read": "read_telegraph",
+        "telegraph": "read_telegraph",
     }
     action = action_map.get(sub, sub)
     if sub in ("switch", "weapon") and target_arg:

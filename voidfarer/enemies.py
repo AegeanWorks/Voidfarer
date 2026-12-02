@@ -141,6 +141,17 @@ TACHYON_LANCE_HULL_DAMAGE = 10
 # (ADR-463).
 SHIELD_ABSORB_COOLDOWN = 3
 
+# Reading the announced intent arms one exploit against it (ADR-562): data the game
+# reads, so the counter cannot drift from the telegraph. Only the read action touches
+# these numbers, so existing seeded fights are unchanged.
+TELEGRAPH_EXPLOITS: dict[str, dict[str, float | bool]] = {
+    "fire":    {"damage_mult": 1.05, "ignore_guard": False, "ignore_jink": False, "mitigate_inbound": 0.0},
+    "brace":   {"damage_mult": 1.15, "ignore_guard": True,  "ignore_jink": False, "mitigate_inbound": 0.0},
+    "evade":   {"damage_mult": 1.10, "ignore_guard": False, "ignore_jink": True,  "mitigate_inbound": 0.0},
+    "execute": {"damage_mult": 1.20, "ignore_guard": False, "ignore_jink": False, "mitigate_inbound": 0.5},
+    "ability": {"damage_mult": 1.05, "ignore_guard": False, "ignore_jink": False, "mitigate_inbound": 0.0},
+}
+
 # Boarding tuning (Stage 3 balance: DATA the game reads). The engine roll, the state
 # machine, the CLI and the cockpit all read these, so a stated odd cannot drift from
 # the roll (ADR-547).

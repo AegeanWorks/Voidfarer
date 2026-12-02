@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `328`
-- **Total Classes**: `772`
-- **Total Top-Level Functions**: `684`
-- **Total Class Methods**: `3964`
-- **Total Source Lines**: `83874`
+- **Total Python Modules**: `329`
+- **Total Classes**: `779`
+- **Total Top-Level Functions**: `686`
+- **Total Class Methods**: `3977`
+- **Total Source Lines**: `84104`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`328` module(s))
+- **Indexed**: python (`329` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1982,6 +1982,39 @@
   - Method `.test_absorb_opens_a_recharge_and_refuses_until_it_expires()`
   - Method `.test_absorb_cannot_sustain_the_fight_forever()`
   - Method `.test_legacy_combat_payload_defaults_absorb_ready()`
+
+---
+
+### [`tests/test_combat_telegraph_counter.py`](tests/test_combat_telegraph_counter.py)
+> *Reading the enemy telegraph arms one deterministic exploit (ADR-562).*
+
+**Size**: `178` lines
+
+**Classes:**
+- `class TestTelegraphCatalog`
+  - Method `.test_every_intent_has_a_profile()`
+  - Method `.test_profiles_are_deterministic_data()`
+- `class TestReadTelegraph`
+  - Method `.test_reading_arms_the_exploit_without_spending_the_turn()`
+  - Method `.test_a_second_read_is_refused()`
+  - Method `.test_reading_outside_combat_is_refused()`
+- `class TestBraceExploit`
+  - Method `._hit(exploit)`
+  - Method `.test_the_read_ignores_the_brace_guard_and_adds_damage()`
+  - Method `.test_the_exploit_is_consumed_by_the_action()`
+- `class TestEvadeExploit`
+  - Method `.test_the_read_ignores_the_jink()`
+- `class TestExecuteExploit`
+  - Method `.test_the_read_halves_the_execute_counter_battery()`
+- `class TestExploitPersistence`
+  - Method `.test_an_old_save_without_the_field_arms_nothing()`
+  - Method `.test_the_armed_flag_round_trips()`
+- `class TestCliSurface`
+  - Method `.test_the_help_lists_the_read_maneuver()`
+
+**Functions:**
+- `def _combat(intent, **fields)`
+- `def _engine(intent, **fields)`
 
 ---
 
@@ -7167,7 +7200,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5151` lines
+**Size**: `5154` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7416,7 +7449,7 @@
 ### [`voidfarer/enemies.py`](voidfarer/enemies.py)
 > *Hostile Enemy Archetypes, Tactical Combat AI, and Procedural Intercept Generation.*
 
-**Size**: `350` lines
+**Size**: `361` lines
 
 **Classes:**
 - `class EnemyArchetype` - *Blueprint for procedural hostile intercepts across galactic territories.*
@@ -7433,7 +7466,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11797` lines
+**Size**: `11833` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -8077,7 +8110,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2600` lines
+**Size**: `2602` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*
