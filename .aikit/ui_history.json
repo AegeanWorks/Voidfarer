@@ -4790,5 +4790,47 @@
     "surface": "cockpit",
     "surface_digest": "63677dfa818363c26f7e5dd1294b2fa23710b79fc7962fb74c7283b5f9b0e354",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_settings_controls.py",
+        "reason": "pins the guide's Orbit / Transit & Orbit and Milestone reward terms plus the single on-screen orbit label"
+      }
+    ],
+    "baseline_commit": "840a906c2dbbc82f451428fc43dd1ff18d359851",
+    "baseline_digest": "63677dfa818363c26f7e5dd1294b2fa23710b79fc7962fb74c7283b5f9b0e354",
+    "changed_paths": [
+      "tests/test_settings_controls.py",
+      "voidfarer/static/index.html"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "21402fba333814a801b684479280adc1fe14a7a357f6892cc4e42d0f9c852770",
+    "final_snapshot_entries": 1446,
+    "finished_at": 1796193126.39908,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796193126.39837,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "714f16834aac20d84aa672fbc216bc103eefa0e4a07a73ca9926b260d7220f37",
+      "scoped_paths": [
+        "tests/test_settings_controls.py",
+        "voidfarer/static/index.html"
+      ],
+      "snapshot_digest": "21402fba333814a801b684479280adc1fe14a7a357f6892cc4e42d0f9c852770",
+      "snapshot_entries": 1446,
+      "surface": "cockpit",
+      "surface_digest": "3284b8acf1a1f8ec828a0573c5b6cc767ab136749cb7eb06b66bd0c0d5994585",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796192765.70959,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "3284b8acf1a1f8ec828a0573c5b6cc767ab136749cb7eb06b66bd0c0d5994585",
+    "visual_change": true
   }
 ]

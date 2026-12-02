@@ -9,8 +9,8 @@
 - **Total Python Modules**: `327`
 - **Total Classes**: `770`
 - **Total Top-Level Functions**: `682`
-- **Total Class Methods**: `3952`
-- **Total Source Lines**: `83646`
+- **Total Class Methods**: `3954`
+- **Total Source Lines**: `83659`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`327` module(s))
@@ -5396,7 +5396,7 @@
 ### [`tests/test_settings_controls.py`](tests/test_settings_controls.py)
 > *Settings overlay controls: real checkmarks and themed sliders instead of browser defaults.*
 
-**Size**: `101` lines
+**Size**: `114` lines
 
 **Classes:**
 - `class TestSettingsControls`
@@ -5412,6 +5412,8 @@
   - Method `._guide()`
   - Method `.test_the_guide_is_reachable_from_the_settings_nav()`
   - Method `.test_every_core_term_is_defined()`
+  - Method `.test_one_orbit_label_is_used_across_the_cockpit()`
+  - Method `.test_the_guide_explains_the_orbit_button_and_reward_timing()`
   - Method `.test_the_guide_states_the_engine_rules_it_describes()`
   - Method `.test_the_guide_does_not_spoil_a_choice_outcome()`
 

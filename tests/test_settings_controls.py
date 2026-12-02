@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import re
 import unittest
 from pathlib import Path
@@ -65,7 +66,8 @@ class TestSettingsGuide(unittest.TestCase):
         start = HTML.index('id="settingsGuide"')
         end = HTML.index('id="settingsSystem"')
         self.assertLess(start, end, "GUIDE must sit before SYSTEM")
-        return HTML[start:end]
+        # The page escapes ampersands, so compare against the rendered text (ADR-560).
+        return html.unescape(HTML[start:end])
 
     def test_the_guide_is_reachable_from_the_settings_nav(self) -> None:
         self.assertIn('<a class="settings-nav-item" href="#settingsGuide">GUIDE</a>', HTML)
@@ -78,9 +80,20 @@ class TestSettingsGuide(unittest.TestCase):
             "Hull / shield", "Shield overcharge", "Evasive burn", "Flee sector",
             "Boarding", "Subsystem targeting", "Net price", "Bonus cap", "Volume",
             "Specialty", "Pilot mastery", "Terminal gates", "Codex", "Choices",
-            "Locks", "Charter",
+            "Locks", "Charter", "Orbit / Transit & Orbit", "Milestone reward",
         ):
             self.assertIn(f"<dt>{term}</dt>", block, f"missing guide term: {term}")
+
+
+    def test_one_orbit_label_is_used_across_the_cockpit(self) -> None:
+        # The ribbon, the step hint and the settings guide must agree (ADR-560).
+        self.assertIn("hit 'TRANSIT &amp; ORBIT'", HTML)
+        self.assertNotIn("ENTER ORBIT", HTML)
+
+    def test_the_guide_explains_the_orbit_button_and_reward_timing(self) -> None:
+        block = self._guide()
+        self.assertIn("same action as the CLI", block)
+        self.assertIn("once per save", block)
 
     def test_the_guide_states_the_engine_rules_it_describes(self) -> None:
         block = self._guide()

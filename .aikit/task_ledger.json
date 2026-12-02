@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796192655.00985,
-    "completed_head": "5fe383b0a6d99e19e988a265068c4ddfd66fc3f4",
-    "completed_tree": "35487a160b25a87f8438d88c82a5c9508c86efc4",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796199822.33699,
+    "lease_until": 1796200519.49622,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave51-guide-surface",
-    "updated_at": 1796192622.33699,
+    "status": "in_progress",
+    "task_id": "wave52-guide-vocab",
+    "updated_at": 1796193319.49622,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: render the earned service title in the pilot dossier from a compact epithet_next summary, on its own styled row, verified with real-Edge captures",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The title and the next countdown appear where skills are trained, so long-service identity is visible during normal play",
-        "mitigation": "Failing-first layout pins, real-Edge captures at both viewports, the UI task contract, full suite and all six gates",
-        "risks": "contract: one additive summary key and one dossier row; dependency: none; concurrency: none; state: no engine or save change",
-        "why": "Wave forty-six published the epithet to the snapshot and CLI, but the cockpit dossier, the surface most players read, never showed it"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6e9afb14e3c8c8214f1d00823070eb0980e899a01b7dc6c153c1cd32dac1b692",
-      "status": "in_progress",
-      "task_id": "wave47-epithet-cockpit",
-      "timestamp": 1796142076.52916,
-      "timestamp_str": "2026-12-01 19:21:16",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] epithet_next summary added, commanderEpithet row rendered from state.progress with a gold accent style; first squeezed layout replaced after the 720p capture wrapped three lines",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave47-epithet-cockpit",
-      "timestamp": 1796142076.90303,
-      "timestamp_str": "2026-12-01 19:21:16",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 253 modules green, real-Edge captures at 1920x1080 and 1280x720 show the title on one clean row, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave47-epithet-cockpit",
-      "timestamp": 1796142112.22669,
-      "timestamp_str": "2026-12-01 19:21:52",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave51-guide-surface",
       "timestamp": 1796192655.00985,
       "timestamp_str": "2026-12-02 09:24:15"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: define Orbit / Transit & Orbit and Milestone reward in the GUIDE and give the orbit button a single label across ribbon, hint and guide",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "One label and two plain-language definitions, so the first minutes stop contradicting themselves",
+        "mitigation": "Three failing-first pins, real-Edge GUIDE captures at both viewports, the UI task contract, full suite and all six gates",
+        "risks": "contract: GUIDE terms and one ribbon string only; dependency: none; concurrency: none; state: no engine or save change",
+        "why": "The Nov-29 onboarding report finds three names for one control and no guide entry for it, plus an unexplained reward preview"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "4adda68611734d95b9f24560f2812ddb5a3daf28d6f4e8f0a4dcc7c97624fbf8",
+      "status": "in_progress",
+      "task_id": "wave52-guide-vocab",
+      "timestamp": 1796193286.59812,
+      "timestamp_str": "2026-12-02 09:34:46",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] GUIDE FLIGHT gains the two definitions and the ribbon hint reads TRANSIT & ORBIT; three failing-first pins",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave52-guide-vocab",
+      "timestamp": 1796193288.54074,
+      "timestamp_str": "2026-12-02 09:34:48",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 255 modules green, real-Edge GUIDE captures at both viewports render both definitions unclipped, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave52-guide-vocab",
+      "timestamp": 1796193319.49622,
+      "timestamp_str": "2026-12-02 09:35:19",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
