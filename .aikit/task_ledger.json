@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796197540.86913,
+    "completed_head": "75112590edf9a3c58f17e0bc8dc404ae94708e4e",
+    "completed_tree": "c8f9af0a92829de63d707386fdf29ff3665bf9a1",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796204708.80534,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave56-power-swing",
     "updated_at": 1796197508.80534,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave51-guide-surface' completed successfully.",
-      "head": "5fe383b0a6d99e19e988a265068c4ddfd66fc3f4",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave51-guide-surface",
-      "timestamp": 1796192655.00985,
-      "timestamp_str": "2026-12-02 09:24:15"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: define Orbit / Transit & Orbit and Milestone reward in the GUIDE and give the orbit button a single label across ribbon, hint and guide",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave56-power-swing' completed successfully.",
+      "head": "75112590edf9a3c58f17e0bc8dc404ae94708e4e",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave56-power-swing",
+      "timestamp": 1796197540.86913,
+      "timestamp_str": "2026-12-02 10:45:40"
     }
   ],
   "version": 1
