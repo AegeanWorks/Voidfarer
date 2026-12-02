@@ -548,6 +548,7 @@ class CombatEncounter:
     enemy_engines_disabled: bool = False
     absorb_cooldown: int = 0
     exploit_next: bool = False
+    power_swings_used: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -579,6 +580,7 @@ class CombatEncounter:
             near_miss_awarded=bool(data.get("near_miss_awarded", False)),
             enemy_engines_disabled=bool(data.get("enemy_engines_disabled", False)),
             exploit_next=bool(data.get("exploit_next", False)),
+            power_swings_used=max(0, int(data.get("power_swings_used", 0))),
             absorb_cooldown=max(0, int(data.get("absorb_cooldown", 0))),
         )
 

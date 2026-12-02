@@ -2187,6 +2187,7 @@ def cmd_combat(engine: SimulationEngine, storage: StorageManager, parts: list[st
         print(f"  {BOLD}combat flee{RESET}    - Emergency hyperspace jump (costs 8 fuel)")
         print(f"  {BOLD}combat switch [id]{RESET} - Cycle or select an owned weapon (no turn)")
         print(f"  {BOLD}combat read{RESET}    - Read the hostile telegraph to arm one exploit (no turn)")
+        print(f"  {BOLD}combat power <subsystem> <delta>{RESET} - Shift reactor power (2 swings per fight)")
         return 0
 
     sub = parts[1].lower()
@@ -2236,7 +2237,23 @@ def cmd_combat(engine: SimulationEngine, storage: StorageManager, parts: list[st
         "weapon": "switch_weapon",
         "read": "read_telegraph",
         "telegraph": "read_telegraph",
+        "power": "combat_power",
     }
+    if sub == "power":
+        if len(parts) < 4:
+            print(f"{RED}Usage:{RESET} combat power <engines|shields|sensors|weapons> <delta>")
+            return 1
+        try:
+            swing = int(parts[3])
+        except ValueError:
+            print(f"{RED}Delta must be a whole number of percent.{RESET}")
+            return 1
+        ok, msg = engine.allocate_combat_power(parts[2].lower(), swing)
+        print((GREEN if ok else RED) + msg + RESET)
+        if ok:
+            storage.save(engine.state)
+        return 0 if ok else 1
+
     action = action_map.get(sub, sub)
     if sub in ("switch", "weapon") and target_arg:
         action = "switch_weapon:" + target_arg

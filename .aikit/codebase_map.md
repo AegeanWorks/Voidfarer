@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `329`
-- **Total Classes**: `781`
-- **Total Top-Level Functions**: `686`
-- **Total Class Methods**: `3983`
-- **Total Source Lines**: `84153`
+- **Total Python Modules**: `330`
+- **Total Classes**: `782`
+- **Total Top-Level Functions**: `688`
+- **Total Class Methods**: `3996`
+- **Total Source Lines**: `84409`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`329` module(s))
+- **Indexed**: python (`330` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1940,6 +1940,31 @@
   - Method `.test_the_card_is_declared_an_alert_dialog()`
   - Method `.test_a_new_fight_focuses_the_first_enabled_action_once()`
   - Method `.test_the_end_of_combat_restores_the_previous_focus()`
+
+---
+
+### [`tests/test_combat_power_swing.py`](tests/test_combat_power_swing.py)
+> *A combat power swing is a bounded pre-fight lever (ADR-564).*
+
+**Size**: `142` lines
+
+**Classes:**
+- `class TestPowerSwing`
+  - Method `.test_a_swing_moves_power_and_keeps_the_total()`
+  - Method `.test_the_swing_raises_the_evasive_burn_chance()`
+  - Method `.test_two_swings_per_fight_then_refused()`
+  - Method `.test_economy_mode_caps_the_swing_at_five()`
+  - Method `.test_overdrive_adds_reactor_heat()`
+  - Method `.test_a_swing_refuses_without_combat()`
+  - Method `.test_unknown_system_and_zero_delta_are_refused()`
+  - Method `.test_power_cannot_go_below_zero()`
+  - Method `.test_an_old_save_defaults_the_swing_counter()`
+  - Method `.test_the_cli_help_and_map_cover_the_swing()`
+  - Method `.test_the_cli_command_reaches_the_engine()`
+
+**Functions:**
+- `def _combat(**fields)`
+- `def _engine(power, combat, mode)`
 
 ---
 
@@ -7208,7 +7233,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5154` lines
+**Size**: `5171` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7474,7 +7499,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11833` lines
+**Size**: `11928` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7653,6 +7678,8 @@
   - Method `.captain_gambit()` - *Spend one captain's once-per-battle specialty action.*
   - Method `.fuse_relics(source_rarity)` - *Fuse three relics of one rarity into a single relic of the next rarity.*
   - Method `._combat_defeat(combat, note, fleet_ships, crew, streak, fuel)` - *End a fight at 0 hull, pausing time so a destroyed ship cannot recover by ticking.*
+  - Method `.evasive_burn_chance(equipment)` - *Success chance the engine will roll for an evasive burn (ADR-564).*
+  - Method `.allocate_combat_power(system, delta)` - *Shift one reactor bar inside a fight: two swings, capped by reactor mode.*
   - Method `.combat_action(action)` - *Execute a tactical combat maneuver against an active hostile intercept.*
   - Method `.resolve_anomaly(choice_id)` - *Resolve current deep-space anomaly encounter with power-check validation.*
   - Method `.resolve_pirate_encounter(action)` - *Resolve a pirate toll: pay, fight, or burn clear. Flight resumes afterward.*
@@ -8118,7 +8145,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2602` lines
+**Size**: `2604` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*

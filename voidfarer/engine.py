@@ -6636,6 +6636,102 @@ class SimulationEngine:
         )
         return True, log_line
 
+    def evasive_burn_chance(self, equipment: dict[str, float] | None = None) -> float:
+        """Success chance the engine will roll for an evasive burn (ADR-564).
+
+        One formula for the roll and for any surface that quotes it: engine power at
+        0.20 per 25 points plus equipment evasion, capped at 0.95.
+        """
+        gear = equipment if equipment is not None else self._combined_equipment()
+        eng = self.state.ship.power.engines
+        return min(0.95, 0.50 + (eng / 25.0) * 0.20 + float(gear["evasion"]))
+
+    def allocate_combat_power(self, system: str, delta: int) -> tuple[bool, str]:
+        """Shift one reactor bar inside a fight: two swings, capped by reactor mode.
+
+        The swing is free (the fun audit's headline is a pre-fight commitment) but a
+        fight allows two, so the enemy read still forces a choice. Power is conserved:
+        the delta comes out of the largest other bar. Economy caps the swing at five
+        points and overdrive adds two heat, so reactor mode matters moment-to-moment
+        (ADR-564).
+        """
+        with self.lock:
+            combat = self.state.active_combat
+            if combat is None:
+                return False, "No hostile ship in combat proximity."
+            system = str(system).lower()
+            if system not in ("engines", "shields", "sensors", "weapons"):
+                return False, (
+                    "Unknown subsystem; allocate to engines, shields, sensors or weapons."
+                )
+            if combat.power_swings_used >= 2:
+                return False, "Both power swings are spent for this fight."
+            mode = self.state.ship.reactor.mode
+            cap = 5 if mode in ("economy", "eco") else 10
+            swing = int(delta)
+            if swing == 0:
+                return False, "A power swing needs a non-zero delta."
+            if abs(swing) > cap:
+                return False, (
+                    f"Reactor mode {mode} allows at most a {cap}-point swing per action."
+                )
+            power = self.state.ship.power
+            current = {
+                "engines": power.engines,
+                "shields": power.shields,
+                "sensors": power.sensors,
+                "weapons": power.weapons,
+            }
+            target = current[system] + swing
+            if target < 0 or target > 100:
+                return False, f"{system.title()} cannot hold {target}% reactor power."
+            others = sorted(
+                (key for key in current if key != system),
+                key=lambda key: current[key],
+                reverse=True,
+            )
+            donor = others[0]
+            if swing > 0 and current[donor] < swing:
+                donor = next(
+                    (key for key in others if current[key] >= swing), None
+                )
+                if donor is None:
+                    return False, "No other subsystem can spare that power."
+            current[system] = target
+            current[donor] = max(0, min(100, current[donor] - swing))
+            new_power = ShipPower(
+                engines=current["engines"],
+                shields=current["shields"],
+                sensors=current["sensors"],
+                weapons=current["weapons"],
+            )
+            reactor = self.state.ship.reactor
+            if mode in ("overdrive", "overclock"):
+                capacity = reactor_heat_capacity(reactor, self._combined_equipment())
+                reactor = replace(
+                    reactor, heat=min(capacity, reactor.heat + 2.0)
+                )
+            message = (
+                f"Reactor swing: {swing:+d}% to {system.upper()} "
+                f"(-{swing:+d}% {donor.upper()}). "
+                f"Now E{current['engines']}/S{current['shields']}"
+                f"/N{current['sensors']}/W{current['weapons']}."
+            )
+            if mode in ("overdrive", "overclock"):
+                message += " Overdrive added 2 heat."
+            next_combat = replace(
+                combat, power_swings_used=combat.power_swings_used + 1
+            )
+            self.state = self._clone_state(
+                ship=self._clone_ship(
+                    power=new_power,
+                    reactor=reactor,
+                    flight_log=append_log(self.state.ship.flight_log, message),
+                ),
+                active_combat=next_combat,
+            )
+            return True, message
+
     def combat_action(self, action: str) -> tuple[bool, str]:
         """Execute a tactical combat maneuver against an active hostile intercept."""
         with self.lock:
@@ -7061,8 +7157,7 @@ class SimulationEngine:
                 if self.state.ship.fuel < burn_cost:
                     return False, f"Insufficient fuel for an evasive burn ({burn_cost} units required)."
                 new_fuel = self.state.ship.fuel - burn_cost
-                eng = self.state.ship.power.engines
-                chance = min(0.95, 0.50 + (eng / 25.0) * 0.20 + equipment["evasion"])
+                chance = self.evasive_burn_chance(equipment)
                 if self.rng.random() < chance:
                     msg = "High-G burn successful! Evaded enemy weapon tracking and escaped hostile sector (expedition streak reset)."
                     new_combat = None
