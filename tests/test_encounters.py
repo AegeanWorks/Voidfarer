@@ -220,17 +220,27 @@ class TestPirateEvadeOdds(unittest.TestCase):
         self.assertNotIn("CLEAN EVADE 40%", detail)
 
     def test_engine_roll_matches_the_stated_split(self):
+        # ADR-567 moved the split behind pirate_evade_chances so the build can move it;
+        # this pin now reads the engine's own inputs instead of the flat constant.
+        from voidfarer.character import skill_level
+        from voidfarer.pirates import pirate_evade_chances
+
         engine = _engine()
-        before = engine.state.ship.hull
         engine.state = engine._clone_state(active_pirate=_pirate())
-        with patch.object(engine.rng, "random", return_value=PIRATE_EVADE_DAMAGE_CHANCE - 0.001):
+        _, risk = pirate_evade_chances(
+            skill_level(engine.state.character, "piloting"),
+            engine._effective_power("engines"),
+            engine._combined_equipment()["evasion"],
+        )
+        before = engine.state.ship.hull
+        with patch.object(engine.rng, "random", return_value=max(0.0, risk - 0.001)):
             ok, _ = engine.resolve_pirate_encounter("evade")
         self.assertTrue(ok)
         self.assertLess(engine.state.ship.hull, before)
 
         engine.state = engine._clone_state(active_pirate=_pirate())
         before_second = engine.state.ship.hull
-        with patch.object(engine.rng, "random", return_value=PIRATE_EVADE_DAMAGE_CHANCE):
+        with patch.object(engine.rng, "random", return_value=risk):
             ok, _ = engine.resolve_pirate_encounter("evade")
         self.assertTrue(ok)
         self.assertEqual(engine.state.ship.hull, before_second)

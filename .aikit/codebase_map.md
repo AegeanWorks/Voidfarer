@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `331`
-- **Total Classes**: `785`
-- **Total Top-Level Functions**: `691`
-- **Total Class Methods**: `4011`
-- **Total Source Lines**: `84633`
+- **Total Python Modules**: `332`
+- **Total Classes**: `788`
+- **Total Top-Level Functions**: `696`
+- **Total Class Methods**: `4022`
+- **Total Source Lines**: `84894`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`331` module(s))
+- **Indexed**: python (`332` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -2647,7 +2647,7 @@
 ### [`tests/test_encounters.py`](tests/test_encounters.py)
 > *Unified blocking-encounter payload, resolver, REST and CLI tests.*
 
-**Size**: `388` lines
+**Size**: `398` lines
 
 **Classes:**
 - `class TestAnomalyCheckReadiness` - *Anomaly actions say whether their power check passes with the ship's real output.*
@@ -2920,6 +2920,33 @@
 - `class TestEscapeCharacterCreation`
   - Method `.test_escape_handler_closes_character_creation_before_toggling_the_menu()`
   - Method `.test_the_check_reads_the_overlay_visibility()`
+
+---
+
+### [`tests/test_escape_odds.py`](tests/test_escape_odds.py)
+> *Escape odds answer to the captain's build, and the card states the real roll (ADR-567).*
+
+**Size**: `167` lines
+
+**Classes:**
+- `class TestChanceFormulas`
+  - Method `.test_the_starter_loadout_keeps_the_shipped_odds()`
+  - Method `.test_piloting_training_raises_the_clean_chance()`
+  - Method `.test_extra_engine_power_raises_the_clean_chance()`
+  - Method `.test_afterburner_evasion_raises_the_clean_chance()`
+  - Method `.test_the_clean_chance_caps_at_ninety_five()`
+  - Method `.test_customs_flee_keeps_the_floor_and_reacts_to_the_build()`
+- `class TestEngineRolls`
+  - Method `.test_the_pirate_roll_uses_the_build_adjusted_risk()`
+  - Method `.test_customs_flee_uses_the_shared_chance()`
+- `class TestSurfacedOdds`
+  - Method `.test_the_pirate_card_states_the_build_adjusted_split()`
+  - Method `.test_the_customs_card_states_the_flee_odds()`
+
+**Functions:**
+- `def _pirate()`
+- `def _customs()`
+- `def _engine(piloting, power, evasion)`
 
 ---
 
@@ -7496,16 +7523,16 @@
 ### [`voidfarer/encounters.py`](voidfarer/encounters.py)
 > *Unified view and resolver for VoidFarer's blocking encounters.*
 
-**Size**: `241` lines
+**Size**: `262` lines
 
 **Functions:**
 - `def _action(action_id, label, detail, *, cost, disabled, reason)`
 - `def _decision(state)`
-- `def _pirate(state)`
-- `def _customs(state)`
+- `def _pirate(state, power, equipment_evasion)`
+- `def _customs(state, power)`
 - `def _anomaly(state, power)`
-- `def active_encounter(state, power)` - *Return the highest-priority blocking encounter, or None.*
-- `def encounter_report(state, power)` - *Compact payload for /api/state, the cockpit and agents.*
+- `def active_encounter(state, power, equipment_evasion)` - *Return the highest-priority blocking encounter, or None.*
+- `def encounter_report(state, power, equipment_evasion)` - *Compact payload for /api/state, the cockpit and agents.*
 - `def resolve(engine, kind, action)` - *Resolve the active encounter through its existing engine resolver.*
 
 ---
@@ -7530,7 +7557,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11941` lines
+**Size**: `11961` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -7709,6 +7736,7 @@
   - Method `.captain_gambit()` - *Spend one captain's once-per-battle specialty action.*
   - Method `.fuse_relics(source_rarity)` - *Fuse three relics of one rarity into a single relic of the next rarity.*
   - Method `._combat_defeat(combat, note, fleet_ships, crew, streak, fuel)` - *End a fight at 0 hull, pausing time so a destroyed ship cannot recover by ticking.*
+  - Method `.customs_flee_chance()` - *Chance the next customs flee roll succeeds, from the build flown (ADR-567).*
   - Method `.evasive_burn_chance(equipment)` - *Success chance the engine will roll for an evasive burn (ADR-564).*
   - Method `.allocate_combat_power(system, delta)` - *Shift one reactor bar inside a fight: two swings, capped by reactor mode.*
   - Method `.combat_action(action)` - *Execute a tactical combat maneuver against an active hostile intercept.*
@@ -8437,12 +8465,14 @@
 ### [`voidfarer/pirates.py`](voidfarer/pirates.py)
 > *Pirate bands, toll encounters, and deterministic raid generation.*
 
-**Size**: `155` lines
+**Size**: `198` lines
 
 **Classes:**
 - `class PirateRisk`
 
 **Functions:**
+- `def pirate_evade_chances(piloting_level, engine_power, equipment_evasion)` - *Clean-evade and hull-risk odds for a pirate burn, from the build actually flown.*
+- `def customs_flee_chance(piloting_level, sensor_power)` - *Chance a customs cordon burn succeeds, from piloting and sensor allocation.*
 - `def pirate_notoriety(stats)` - *Derived piracy heat: escapes plus smuggling runs, capped, with its toll price.*
 - `def pirate_risk(system, faction_standing, has_escort, evasion, patrol_escorts, allied, encounter_mult)` - *Risk of a pirate toll encounter in a system, before the engine RNG roll.*
 - `def generate_pirate_encounter(system, seed, threat_level, standing, notoriety)` - *Build a deterministic pirate toll encounter for one jump or orbit.*

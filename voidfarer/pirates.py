@@ -51,6 +51,49 @@ PIRATE_EVADE_DAMAGE_CHANCE = 0.40
 NOTORIETY_CAP = 10
 NOTORIETY_TOLL_PER_POINT = 10
 
+# Escape odds answer to the captain's build (ADR-567). Anchored at the starter loadout
+# (piloting 1, engines 30, sensors 25, no afterburners) so a fresh save sees exactly the
+# shipped 60% clean evade and 65% customs flee; investment moves them from there.
+PIRATE_EVADE_BASE_CLEAN = 1.0 - PIRATE_EVADE_DAMAGE_CHANCE
+PIRATE_EVADE_SKILL_PER_LEVEL = 0.02
+PIRATE_EVADE_POWER_PER_POINT = 0.0015
+PIRATE_EVADE_CAP = 0.95
+CUSTOMS_FLEE_BASE = 0.65
+CUSTOMS_FLEE_SKILL_PER_LEVEL = 0.02
+CUSTOMS_FLEE_SENSOR_PER_POINT = 0.0015
+CUSTOMS_FLEE_CAP = 0.95
+STARTER_ENGINES_POWER = 30
+STARTER_SENSORS_POWER = 25
+
+
+def pirate_evade_chances(
+    piloting_level: int, engine_power: float, equipment_evasion: float = 0.0
+) -> tuple[float, float]:
+    """Clean-evade and hull-risk odds for a pirate burn, from the build actually flown.
+
+    Returns ``(clean, risk)`` where ``clean + risk == 1``. Skill above level one,
+    engine power above the starter 30% and afterburner evasion all raise the clean
+    side; the cap keeps one in twenty burns dangerous.
+    """
+    clean = (
+        PIRATE_EVADE_BASE_CLEAN
+        + PIRATE_EVADE_SKILL_PER_LEVEL * max(0, int(piloting_level) - 1)
+        + PIRATE_EVADE_POWER_PER_POINT * max(0.0, float(engine_power) - STARTER_ENGINES_POWER)
+        + max(0.0, float(equipment_evasion))
+    )
+    clean = min(PIRATE_EVADE_CAP, clean)
+    return clean, 1.0 - clean
+
+
+def customs_flee_chance(piloting_level: int, sensor_power: float) -> float:
+    """Chance a customs cordon burn succeeds, from piloting and sensor allocation."""
+    chance = (
+        CUSTOMS_FLEE_BASE
+        + CUSTOMS_FLEE_SKILL_PER_LEVEL * max(0, int(piloting_level) - 1)
+        + CUSTOMS_FLEE_SENSOR_PER_POINT * max(0.0, float(sensor_power) - STARTER_SENSORS_POWER)
+    )
+    return min(CUSTOMS_FLEE_CAP, chance)
+
 
 def pirate_notoriety(stats: dict[str, object]) -> dict[str, object]:
     """Derived piracy heat: escapes plus smuggling runs, capped, with its toll price.

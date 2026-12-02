@@ -64,6 +64,7 @@ from voidfarer.character import (
     match_background,
     reconcile_abilities,
     skill_bonus,
+    skill_level,
     start_ability_cooldown,
     tick_ability_cooldowns,
     train_skill,
@@ -72,7 +73,9 @@ from voidfarer.codex import build_codex_report, get_codex_entry
 from voidfarer.decisions import eligible_decisions, make_decision_event
 from voidfarer.pirates import (
     PIRATE_EVADE_DAMAGE_CHANCE,
+    customs_flee_chance,
     generate_pirate_encounter,
+    pirate_evade_chances,
     pirate_notoriety,
     pirate_risk,
 )
@@ -1049,7 +1052,9 @@ class SimulationEngine:
             subsystem: self._effective_power(subsystem)
             for subsystem in ("engines", "shields", "sensors", "weapons")
         }
-        return encounter_report(self.state, power)
+        return encounter_report(
+            self.state, power, self._combined_equipment()["evasion"]
+        )
 
     def boarding_report(self) -> dict[str, Any] | None:
         """The exact boarding chance the engine will roll, or None outside combat (ADR-547)."""
@@ -6640,6 +6645,13 @@ class SimulationEngine:
         )
         return True, log_line
 
+    def customs_flee_chance(self) -> float:
+        """Chance the next customs flee roll succeeds, from the build flown (ADR-567)."""
+        return customs_flee_chance(
+            skill_level(self.state.character, "piloting"),
+            self._effective_power("sensors"),
+        )
+
     def evasive_burn_chance(self, equipment: dict[str, float] | None = None) -> float:
         """Success chance the engine will roll for an evasive burn (ADR-564).
 
@@ -7742,7 +7754,12 @@ class SimulationEngine:
             if action in ("evade", "flee", "burn"):
                 fuel_cost = 6 + pirate.threat
                 hull_damage = 0
-                if self.rng.random() < PIRATE_EVADE_DAMAGE_CHANCE:
+                clean, hull_risk = pirate_evade_chances(
+                    skill_level(self.state.character, "piloting"),
+                    self._effective_power("engines"),
+                    self._combined_equipment()["evasion"],
+                )
+                if self.rng.random() < hull_risk:
                     hull_damage = 5 + pirate.threat * 3
                 log = (
                     f"PIRATE EVASION: Burned clear of {pirate.band_name} "
@@ -7828,7 +7845,10 @@ class SimulationEngine:
                 current_standing = standings.get(sys_faction_id, 0)
                 standings[sys_faction_id] = max(-100, current_standing - 15)
 
-                evasion_success = eng_power >= 35 or self.rng.random() < 0.65
+                evasion_success = (
+                    eng_power >= 35
+                    or self.rng.random() < self.customs_flee_chance()
+                )
                 if evasion_success:
                     stats["smuggling_evaded"] = int(stats.get("smuggling_evaded", 0)) + 1
                     log = f"EVADED CUSTOMS: Emergency engine burn escaped {encounter.patrol_vessel} cordon! Fugitive warrant issued (-15 standing with {encounter.faction})."

@@ -15,7 +15,12 @@ from __future__ import annotations
 from typing import Any
 
 from voidfarer.models import GameState
-from voidfarer.pirates import PIRATE_EVADE_DAMAGE_CHANCE, pirate_notoriety
+from voidfarer.character import skill_level
+from voidfarer.pirates import (
+    customs_flee_chance,
+    pirate_evade_chances,
+    pirate_notoriety,
+)
 from voidfarer.signal_chain import anomaly_detail
 
 ENCOUNTER_KINDS = ("decision", "pirate", "customs", "anomaly")
@@ -59,10 +64,18 @@ def _decision(state: GameState) -> dict[str, Any]:
     }
 
 
-def _pirate(state: GameState) -> dict[str, Any]:
+def _pirate(
+    state: GameState,
+    power: dict[str, float] | None = None,
+    equipment_evasion: float = 0.0,
+) -> dict[str, Any]:
     pirate = state.active_pirate
     credits = int(state.ship.credits)
     fuel_cost = 6 + int(pirate.threat)
+    engines = float((power or {}).get("engines", state.ship.power.engines))
+    clean, risk = pirate_evade_chances(
+        skill_level(state.character, "piloting"), engines, equipment_evasion
+    )
     return {
         "kind": "pirate",
         "id": pirate.id,
@@ -72,8 +85,8 @@ def _pirate(state: GameState) -> dict[str, Any]:
         "detail": (
             f"DEMAND: {pirate.toll_credits} CREDITS // "
             f"THREAT {pirate.threat} // {pirate.system_name} // "
-            f"CLEAN EVADE {round((1.0 - PIRATE_EVADE_DAMAGE_CHANCE) * 100)}% // "
-            f"HULL RISK {round(PIRATE_EVADE_DAMAGE_CHANCE * 100)}%"
+            f"CLEAN EVADE {round(clean * 100)}% // "
+            f"HULL RISK {round(risk * 100)}%"
         ),
         "actions": [
             _action(
@@ -96,11 +109,15 @@ def _pirate(state: GameState) -> dict[str, Any]:
     }
 
 
-def _customs(state: GameState) -> dict[str, Any]:
+def _customs(
+    state: GameState, power: dict[str, float] | None = None
+) -> dict[str, Any]:
     customs = state.active_customs
     credits = int(state.ship.credits)
     fuel = int(state.ship.fuel)
     units = sum(int(quantity) for quantity in customs.contraband_found.values())
+    sensors = float((power or {}).get("sensors", state.ship.power.sensors))
+    flee = customs_flee_chance(skill_level(state.character, "piloting"), sensors)
     return {
         "kind": "customs",
         "id": customs.id,
@@ -110,7 +127,7 @@ def _customs(state: GameState) -> dict[str, Any]:
         "detail": (
             f"ILLICIT GOODS: {units} units // "
             f"FINE {customs.fine_amount} CR // BRIBE {customs.bribe_amount} CR // "
-            "FLEE: AUTO CLEAN AT ENG >= 35%, ELSE 65%"
+            f"FLEE {round(flee * 100)}% (AUTO CLEAN AT ENG >= 35%)"
         ),
         "actions": [
             _action(
@@ -174,7 +191,9 @@ def _anomaly(state: GameState, power: dict[str, float] | None = None) -> dict[st
 
 
 def active_encounter(
-    state: GameState, power: dict[str, float] | None = None
+    state: GameState,
+    power: dict[str, float] | None = None,
+    equipment_evasion: float = 0.0,
 ) -> dict[str, Any] | None:
     """Return the highest-priority blocking encounter, or None.
 
@@ -185,19 +204,21 @@ def active_encounter(
     if state.pending_decision is not None:
         return _decision(state)
     if state.active_pirate is not None:
-        return _pirate(state)
+        return _pirate(state, power, equipment_evasion)
     if state.active_customs is not None:
-        return _customs(state)
+        return _customs(state, power)
     if state.active_anomaly is not None:
         return _anomaly(state, power)
     return None
 
 
 def encounter_report(
-    state: GameState, power: dict[str, float] | None = None
+    state: GameState,
+    power: dict[str, float] | None = None,
+    equipment_evasion: float = 0.0,
 ) -> dict[str, Any]:
     """Compact payload for /api/state, the cockpit and agents."""
-    encounter = active_encounter(state, power)
+    encounter = active_encounter(state, power, equipment_evasion)
     return {
         "active": encounter is not None,
         "kind": encounter["kind"] if encounter else None,
