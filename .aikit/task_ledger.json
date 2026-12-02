@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796192655.00985,
+    "completed_head": "5fe383b0a6d99e19e988a265068c4ddfd66fc3f4",
+    "completed_tree": "35487a160b25a87f8438d88c82a5c9508c86efc4",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796199822.33699,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave51-guide-surface",
     "updated_at": 1796192622.33699,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave46-epithets' completed successfully.",
-      "head": "447308fd7ba7a3f46e1c6cce567550d4eced3c72",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave46-epithets",
-      "timestamp": 1796141108.26522,
-      "timestamp_str": "2026-12-01 19:05:08"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: render the earned service title in the pilot dossier from a compact epithet_next summary, on its own styled row, verified with real-Edge captures",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave51-guide-surface' completed successfully.",
+      "head": "5fe383b0a6d99e19e988a265068c4ddfd66fc3f4",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave51-guide-surface",
+      "timestamp": 1796192655.00985,
+      "timestamp_str": "2026-12-02 09:24:15"
     }
   ],
   "version": 1
