@@ -4832,5 +4832,65 @@
     "surface": "cockpit",
     "surface_digest": "3284b8acf1a1f8ec828a0573c5b6cc767ab136749cb7eb06b66bd0c0d5994585",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_cockpit_layout.py",
+        "reason": "pins the telegraph-read button and its intent-aware label"
+      },
+      {
+        "path": "tests/test_combat_telegraph_counter.py",
+        "reason": "the UI wave adds the cockpit button assertions for the same feature"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the READ TELEGRAPH control"
+      },
+      {
+        "path": "README.md",
+        "reason": "keeps the pinned suite count accurate"
+      }
+    ],
+    "baseline_commit": "989cfc216627c69b95933cf9086789668c65facb",
+    "baseline_digest": "3284b8acf1a1f8ec828a0573c5b6cc767ab136749cb7eb06b66bd0c0d5994585",
+    "changed_paths": [
+      "docs/COCKPIT.md",
+      "tests/test_cockpit_layout.py",
+      "tests/test_combat_telegraph_counter.py",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "a42c0635be293bf13a0066ed14299cc0a742546056b2b88b436a5670709c0807",
+    "final_snapshot_entries": 1449,
+    "finished_at": 1796196499.68502,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796196499.68049,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "4edfd58e5dc20e269b955aa0f8d3d620a76e736aa24cc5655fb0faa26cdcc870",
+      "scoped_paths": [
+        "docs/COCKPIT.md",
+        "tests/test_cockpit_layout.py",
+        "tests/test_combat_telegraph_counter.py",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html"
+      ],
+      "snapshot_digest": "a42c0635be293bf13a0066ed14299cc0a742546056b2b88b436a5670709c0807",
+      "snapshot_entries": 1449,
+      "surface": "cockpit",
+      "surface_digest": "8f236162cb819c1f32d1798f9e6331a3c11c0530b91b4ebbe673e207db8f93d6",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796195660.66296,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "8f236162cb819c1f32d1798f9e6331a3c11c0530b91b4ebbe673e207db8f93d6",
+    "visual_change": true
   }
 ]

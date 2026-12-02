@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `329`
-- **Total Classes**: `779`
+- **Total Classes**: `781`
 - **Total Top-Level Functions**: `686`
-- **Total Class Methods**: `3977`
-- **Total Source Lines**: `84104`
+- **Total Class Methods**: `3983`
+- **Total Source Lines**: `84153`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`329` module(s))
@@ -1230,7 +1230,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3612` lines
+**Size**: `3635` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1699,6 +1699,11 @@
   - Method `.test_board_button_is_gated_by_shields_hull_and_marine()`
   - Method `.test_board_button_quotes_the_published_odds()`
   - Method `.test_browser_review_prepares_a_boarding_action()`
+- `class TestCombatReadTelegraph` - *The read button lives beside the other secondary tactics (ADR-563).*
+  - Method `.setUpClass()`
+  - Method `.test_the_button_is_in_the_secondary_grid()`
+  - Method `.test_the_label_names_the_intent_exploit()`
+  - Method `.test_the_button_disarms_while_armed()`
 - `class TestDossierEpithet` - *The pilot dossier quotes the commander's earned service title (ADR-554).*
   - Method `.setUpClass()`
   - Method `.test_the_dossier_holds_an_epithet_line()`
@@ -1988,7 +1993,7 @@
 ### [`tests/test_combat_telegraph_counter.py`](tests/test_combat_telegraph_counter.py)
 > *Reading the enemy telegraph arms one deterministic exploit (ADR-562).*
 
-**Size**: `178` lines
+**Size**: `204` lines
 
 **Classes:**
 - `class TestTelegraphCatalog`
@@ -2009,6 +2014,9 @@
 - `class TestExploitPersistence`
   - Method `.test_an_old_save_without_the_field_arms_nothing()`
   - Method `.test_the_armed_flag_round_trips()`
+- `class TestCockpitSurface` - *The cockpit answers the telegraph with one button (ADR-563).*
+  - Method `.test_the_button_lives_in_the_secondary_tactics_grid()`
+  - Method `.test_the_button_quotes_the_intent_and_the_armed_state()`
 - `class TestCliSurface`
   - Method `.test_the_help_lists_the_read_maneuver()`
 

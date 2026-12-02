@@ -163,6 +163,32 @@ class TestExploitPersistence(unittest.TestCase):
         self.assertTrue(CombatEncounter.from_dict(combat.to_dict()).exploit_next)
 
 
+class TestCockpitSurface(unittest.TestCase):
+    """The cockpit answers the telegraph with one button (ADR-563)."""
+
+    def test_the_button_lives_in_the_secondary_tactics_grid(self) -> None:
+        from pathlib import Path
+
+        html = (Path(__file__).resolve().parent.parent / "voidfarer" / "static" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('id="btnCombatRead"', html)
+        self.assertIn('data-testid="combat-read"', html)
+        grid_start = html.index("combat-tactics-secondary")
+        self.assertGreater(html.index('id="btnCombatRead"'), grid_start)
+
+    def test_the_button_quotes_the_intent_and_the_armed_state(self) -> None:
+        from pathlib import Path
+
+        js = (Path(__file__).resolve().parent.parent / "voidfarer" / "static" / "app.js").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("btnCombatRead", js)
+        self.assertIn("read_telegraph", js)
+        self.assertIn("exploit_next", js)
+        self.assertIn("TELEGRAPH READY", js)
+
+
 class TestCliSurface(unittest.TestCase):
     def test_the_help_lists_the_read_maneuver(self) -> None:
         from pathlib import Path

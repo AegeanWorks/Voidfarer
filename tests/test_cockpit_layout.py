@@ -3002,6 +3002,29 @@ class TestBoardingCockpit(unittest.TestCase):
         self.assertIn("enemy_hull=20", tool)
 
 
+class TestCombatReadTelegraph(unittest.TestCase):
+    """The read button lives beside the other secondary tactics (ADR-563)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = INDEX_HTML.read_text(encoding="utf-8")
+        cls.js = APP_JS.read_text(encoding="utf-8")
+
+    def test_the_button_is_in_the_secondary_grid(self):
+        self.assertIn('id="btnCombatRead"', self.html)
+        grid = self.html.index("combat-tactics-secondary")
+        self.assertGreater(self.html.index('id="btnCombatRead"'), grid)
+
+    def test_the_label_names_the_intent_exploit(self):
+        for marker in ("PIERCE GUARD", "TRACK JINK", "HALVE BARRAGE", "TELEGRAPH READY"):
+            self.assertIn(marker, self.js)
+
+    def test_the_button_disarms_while_armed(self):
+        block = self.js[self.js.index("renderReadTelegraphButton(c) {"):]
+        block = block[:block.index("\n    }\n") + 6]
+        self.assertIn("exploit_next", block)
+        self.assertIn(".disabled = armed", block)
+
 class TestDossierEpithet(unittest.TestCase):
     """The pilot dossier quotes the commander's earned service title (ADR-554)."""
 

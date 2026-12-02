@@ -733,6 +733,7 @@ class CockpitApp {
         this.btnCombatGambit = document.getElementById("btnCombatGambit");
         this.btnCombatDecoy = document.getElementById("btnCombatDecoy");
         this.btnCombatSwitch = document.getElementById("btnCombatSwitch");
+        this.btnCombatRead = document.getElementById("btnCombatRead");
         this.btnToggleCombatTactics = document.getElementById("btnToggleCombatTactics");
         this.combatTacticsDetails = document.getElementById("combatTacticsDetails");
         this.btnCombatPdc = document.getElementById("btnCombatPdc");
@@ -1614,6 +1615,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         }
         if (this.btnCombatSwitch) {
             this.btnCombatSwitch.addEventListener("click", () => this.handleCombat("switch_weapon"));
+        }
+        if (this.btnCombatRead) {
+            this.btnCombatRead.addEventListener("click", () => this.handleCombat("read_telegraph"));
         }
         if (this.btnCombatDecoy) {
             this.btnCombatDecoy.addEventListener("click", () => this.handleCombatItem("decoy_countermeasure"));
@@ -2891,6 +2895,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
 
             if (this.btnCombatBoard) {
                 this.renderBoardButton(c, ship);
+            }
+            if (this.btnCombatRead) {
+                this.renderReadTelegraphButton(c);
             }
             if (this.btnCombatDecoy) {
                 const decoys = Number((ship.cargo || {}).decoy_countermeasure || 0);
@@ -7360,6 +7367,27 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 first.focus();
             }
         }, true);
+    }
+
+    // The read is armed once per intent; the label names what the read will exploit and
+    // turns into TELEGRAPH READY while the next strike is loaded (ADR-563).
+    renderReadTelegraphButton(c) {
+        const intent = String(c.enemy_intent || "fire").toLowerCase();
+        const armed = Boolean(c.exploit_next);
+        const labels = {
+            fire: "READ TELEGRAPH (+5% STRIKE)",
+            brace: "READ TELEGRAPH (PIERCE GUARD)",
+            evade: "READ TELEGRAPH (TRACK JINK)",
+            execute: "READ TELEGRAPH (HALVE BARRAGE)",
+            ability: "READ TELEGRAPH (SPOIL ABILITY)",
+        };
+        this.btnCombatRead.disabled = armed;
+        this.btnCombatRead.textContent = armed
+            ? "TELEGRAPH READY"
+            : labels[intent] || "READ TELEGRAPH";
+        this.btnCombatRead.title = armed
+            ? "The next damaging action consumes the read."
+            : `Read the hostile ${intent} tell and arm one exploit. Spends no turn.`;
     }
 
     renderEncounter() {
