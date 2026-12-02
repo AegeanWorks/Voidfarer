@@ -3638,7 +3638,9 @@ def cmd_encounter(engine: SimulationEngine, storage: StorageManager, parts: list
     """Inspect or resolve the single blocking encounter (decision/pirate/customs/anomaly)."""
     args = [part for part in parts[1:] if part]
     if not args or args[0].lower() in ("status", "show", "info"):
-        encounter = engine.encounter_report()["encounter"]
+        report = engine.encounter_report()
+        encounter = report["encounter"]
+        notoriety = report.get("notoriety") or {}
         if encounter is None:
             print(
                 f"\n{DIM}No blocking encounter. A decision, pirate toll, customs "
@@ -3655,6 +3657,12 @@ def cmd_encounter(engine: SimulationEngine, storage: StorageManager, parts: list
             detail = f" {DIM}{action['detail']}{RESET}" if action.get("detail") else ""
             blocked = f" {RED}({action['reason']}){RESET}" if action.get("disabled") else ""
             print(f"  {CYAN}{action['id']:<16}{RESET} {action['label']}{detail}{blocked}")
+        if notoriety.get("wanted"):
+            print(
+                f"{YELLOW}NOTORIETY:{RESET} {notoriety['level']}/{notoriety['cap']} "
+                f"clean escapes {DIM}(+{notoriety['toll_premium']} cr added to pirate tolls)"
+                f"{RESET}"
+            )
         print(f"{DIM}Resolve: encounter <action> | encounter {encounter['kind']} <action>{RESET}")
         return 0
     if args[0].lower() == "resolve":

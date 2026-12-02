@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 from voidfarer.models import GameState
-from voidfarer.pirates import PIRATE_EVADE_DAMAGE_CHANCE
+from voidfarer.pirates import PIRATE_EVADE_DAMAGE_CHANCE, pirate_notoriety
 from voidfarer.signal_chain import anomaly_detail
 
 ENCOUNTER_KINDS = ("decision", "pirate", "customs", "anomaly")
@@ -202,6 +202,7 @@ def encounter_report(
         "active": encounter is not None,
         "kind": encounter["kind"] if encounter else None,
         "encounter": encounter,
+        "notoriety": pirate_notoriety(state.stats),
         "available": list(ENCOUNTER_KINDS),
     }
 

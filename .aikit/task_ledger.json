@@ -1,17 +1,14 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796198420.84829,
-    "completed_head": "71617036ae4a1f6a1ec533c6cf34b0549effccbd",
-    "completed_tree": "bd04bd96097c12a03a5bf091207b83a78b915882",
+    "active_phase": 4,
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796205582.75224,
+    "lease_until": 1796206459.34334,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave57-power-swing-ui",
-    "updated_at": 1796198382.75224,
+    "status": "in_progress",
+    "task_id": "wave58-notoriety",
+    "updated_at": 1796199259.34334,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,65 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: close the last two story-gaps findings with a deterministic bridge voice after each campaign choice and a named ending reply stanza, plus making STORY DECISION a notable log line",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Every choice gets one stable reaction from a named officer and each ending answers in its own voice with the player's commander name, without new state",
-        "mitigation": "Nine failing-first tests including determinism, empty-crew calm, trade-spam survival and campaign finale; full suite and all six gates",
-        "risks": "contract: ending_transmission gains a commander_name default and the log gains one line; dependency: none; concurrency: none; state: no save or RNG change",
-        "why": "The Nov-29 story-gaps report finds no crew member reacts to a choice and the final transmission never addresses the created commander, while the shipped follow_up slot and epilogue logic already cover the other findings"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "73826e19e61fe1ac25c339547a535eacd1c0bb8bd90b045c2336c03ddc435c35",
-      "status": "in_progress",
-      "task_id": "wave53-story-payoffs",
-      "timestamp": 1796194082.294,
-      "timestamp_str": "2026-12-02 09:48:02",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] _bridge_voice, STORY DECISION notable prefix, ENDING_REPLY_STANZAS and the named finale; nine failing-first tests",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave53-story-payoffs",
-      "timestamp": 1796194181.67478,
-      "timestamp_str": "2026-12-02 09:49:41",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 256 modules green, 6/6 gates green, no save or RNG change",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave53-story-payoffs",
-      "timestamp": 1796194181.91231,
-      "timestamp_str": "2026-12-02 09:49:41",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "delivery": {
@@ -399,6 +337,65 @@
       "task_id": "wave57-power-swing-ui",
       "timestamp": 1796198420.84829,
       "timestamp_str": "2026-12-02 11:00:20"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: derive a capped notoriety from the two escape counters, add ten credits a point to pirate tolls before the threat cap, and surface it in the encounter report and CLI card",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Clean escapes now heat up the next toll, so the choice compounds across a run; no new save field or RNG",
+        "mitigation": "Ten failing-first tests including the zero-notoriety equality pin, mechanics baseline replay and all six gates",
+        "risks": "contract: encounter report gains a notoriety key and the generator gains a defaulted argument; dependency: none; concurrency: none; state: derived from existing stats, zero notoriety keeps byte-identical tolls",
+        "why": "The fun audit's fourth finding: pirates_evaded and smuggling_evaded are written but never read, so fleeing has no consequence and fight-or-flee collapses to whichever is cheaper now"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "f86a21c84311ee63a65b5664882913ac09b0aad1caa3e3222af6bffcb0f259af",
+      "status": "in_progress",
+      "task_id": "wave58-notoriety",
+      "timestamp": 1796199151.68327,
+      "timestamp_str": "2026-12-02 11:12:31",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] pirate_notoriety projection, defaulted notoriety in the generator, engine pass-through, and the report and CLI lines; ten failing-first tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave58-notoriety",
+      "timestamp": 1796199259.09008,
+      "timestamp_str": "2026-12-02 11:14:19",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 259 modules green, mechanics baseline unchanged, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave58-notoriety",
+      "timestamp": 1796199259.34334,
+      "timestamp_str": "2026-12-02 11:14:19",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

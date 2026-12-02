@@ -73,6 +73,7 @@ from voidfarer.decisions import eligible_decisions, make_decision_event
 from voidfarer.pirates import (
     PIRATE_EVADE_DAMAGE_CHANCE,
     generate_pirate_encounter,
+    pirate_notoriety,
     pirate_risk,
 )
 from voidfarer.archetypes import (
@@ -2026,6 +2027,9 @@ class SimulationEngine:
                         ) * 99999) + 1,
                         threat_level=max(1, self.state.ship.mastery.level),
                         standing=standing,
+                        notoriety=int(
+                            pirate_notoriety(self.state.stats)["level"]
+                        ),
                     )
                     new_log.append(
                         f"PIRATE ENCOUNTER: {active_pirate.band_name} demands "

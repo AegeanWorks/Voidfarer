@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `330`
-- **Total Classes**: `783`
-- **Total Top-Level Functions**: `688`
-- **Total Class Methods**: `4000`
-- **Total Source Lines**: `84455`
+- **Total Python Modules**: `331`
+- **Total Classes**: `785`
+- **Total Top-Level Functions**: `691`
+- **Total Class Methods**: `4011`
+- **Total Source Lines**: `84633`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`330` module(s))
+- **Indexed**: python (`331` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -4346,6 +4346,32 @@
 
 ---
 
+### [`tests/test_notoriety.py`](tests/test_notoriety.py)
+> *Clean escapes build a notoriety that raises the next toll (ADR-566).*
+
+**Size**: `132` lines
+
+**Classes:**
+- `class TestNotorietyProjection`
+  - Method `.test_it_sums_both_escape_counters()`
+  - Method `.test_it_caps_at_ten()`
+  - Method `.test_missing_stats_mean_zero()`
+  - Method `.test_bad_values_are_ignored()`
+  - Method `.test_next_point_names_the_remaining_heat()`
+- `class TestTollPremium`
+  - Method `._system()`
+  - Method `.test_zero_notoriety_keeps_the_exact_old_toll()`
+  - Method `.test_each_point_adds_ten_credits()`
+  - Method `.test_the_existing_threat_cap_still_binds()`
+  - Method `.test_the_encounter_report_publishes_notoriety()`
+  - Method `.test_the_cli_card_names_the_notoriety()`
+
+**Functions:**
+- `def _engine(**stats)`
+- `def _pirate(toll)`
+
+---
+
 ### [`tests/test_objective_handoff.py`](tests/test_objective_handoff.py)
 > *The post-graduation objective hand-off stays on the HUD, not in a hidden tab.*
 
@@ -7238,7 +7264,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5171` lines
+**Size**: `5179` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7470,7 +7496,7 @@
 ### [`voidfarer/encounters.py`](voidfarer/encounters.py)
 > *Unified view and resolver for VoidFarer's blocking encounters.*
 
-**Size**: `240` lines
+**Size**: `241` lines
 
 **Functions:**
 - `def _action(action_id, label, detail, *, cost, disabled, reason)`
@@ -7504,7 +7530,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11937` lines
+**Size**: `11941` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -8411,14 +8437,15 @@
 ### [`voidfarer/pirates.py`](voidfarer/pirates.py)
 > *Pirate bands, toll encounters, and deterministic raid generation.*
 
-**Size**: `122` lines
+**Size**: `155` lines
 
 **Classes:**
 - `class PirateRisk`
 
 **Functions:**
+- `def pirate_notoriety(stats)` - *Derived piracy heat: escapes plus smuggling runs, capped, with its toll price.*
 - `def pirate_risk(system, faction_standing, has_escort, evasion, patrol_escorts, allied, encounter_mult)` - *Risk of a pirate toll encounter in a system, before the engine RNG roll.*
-- `def generate_pirate_encounter(system, seed, threat_level, standing)` - *Build a deterministic pirate toll encounter for one jump or orbit.*
+- `def generate_pirate_encounter(system, seed, threat_level, standing, notoriety)` - *Build a deterministic pirate toll encounter for one jump or orbit.*
 
 ---
 

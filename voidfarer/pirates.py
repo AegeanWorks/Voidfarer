@@ -46,6 +46,33 @@ TOLL_CAP_BY_THREAT: dict[int, int] = {1: 220, 2: 320, 3: 420, 4: 520, 5: 620}
 # displayed odd can never drift from the roll (ADR-545).
 PIRATE_EVADE_DAMAGE_CHANCE = 0.40
 
+# Clean escapes accumulate a notoriety that raises the next toll: ten credits a point,
+# capped at ten points, derived from counters the save already tracks (ADR-566).
+NOTORIETY_CAP = 10
+NOTORIETY_TOLL_PER_POINT = 10
+
+
+def pirate_notoriety(stats: dict[str, object]) -> dict[str, object]:
+    """Derived piracy heat: escapes plus smuggling runs, capped, with its toll price.
+
+    No new save field and no RNG: the counters already exist, so the meter is stable
+    across loads and every surface quotes the same number.
+    """
+    def _count(key: str) -> int:
+        try:
+            return max(0, int(stats.get(key, 0) or 0))
+        except (TypeError, ValueError):
+            return 0
+
+    level = min(NOTORIETY_CAP, _count("pirates_evaded") + _count("smuggling_evaded"))
+    return {
+        "level": level,
+        "cap": NOTORIETY_CAP,
+        "toll_premium": level * NOTORIETY_TOLL_PER_POINT,
+        "to_next": max(0, NOTORIETY_CAP - level),
+        "wanted": level > 0,
+    }
+
 
 @dataclass(frozen=True)
 class PirateRisk:
@@ -100,11 +127,17 @@ def generate_pirate_encounter(
     seed: int,
     threat_level: int = 1,
     standing: int = 0,
+    notoriety: int = 0,
 ) -> PirateEncounter:
-    """Build a deterministic pirate toll encounter for one jump or orbit."""
+    """Build a deterministic pirate toll encounter for one jump or orbit.
+
+    ``notoriety`` defaults to zero and adds ten credits a point before the existing
+    threat cap, so a clean save sees the exact same tolls as before (ADR-566).
+    """
     rng = random.Random(seed)
     band = rng.choice(PIRATE_BANDS)
     toll = int(90 + threat_level * 55 + max(0.0, 1.0 - system.security) * 260 + rng.randint(0, 90))
+    toll += max(0, min(NOTORIETY_CAP, int(notoriety))) * NOTORIETY_TOLL_PER_POINT
     if standing <= -50:
         toll = int(toll * 1.35)
     cap = TOLL_CAP_BY_THREAT.get(max(1, int(threat_level)), 620)
