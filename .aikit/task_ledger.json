@@ -1,12 +1,15 @@
 {
   "active_task": {
-    "active_phase": 4,
+    "active_phase": 5,
+    "completed_at": 1796201616.63328,
+    "completed_head": "0c825d881c3439f47eb85d9d275c4479f4d6148d",
+    "completed_tree": "22a1d95c4f61a061a8cf503a117de36fd8dceac4",
     "continuations": [],
     "last_phase": "phase 4",
     "lease_until": 1796208711.65839,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave60-fleet-synergy",
     "updated_at": 1796201511.65839,
     "workspaces": [
@@ -17,23 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave55-read-telegraph' completed successfully.",
-      "head": "82ab4dae0749165da54619b45f91328d457b1500",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave55-read-telegraph",
-      "timestamp": 1796196738.37967,
-      "timestamp_str": "2026-12-02 10:32:18"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: add allocate_combat_power with two free swings per fight, mode-capped at 5 in economy and +2 heat in overdrive, plus one shared evasive-burn chance helper",
@@ -396,6 +382,23 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave60-fleet-synergy' completed successfully.",
+      "head": "0c825d881c3439f47eb85d9d275c4479f4d6148d",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave60-fleet-synergy",
+      "timestamp": 1796201616.63328,
+      "timestamp_str": "2026-12-02 11:53:36"
     }
   ],
   "version": 1
