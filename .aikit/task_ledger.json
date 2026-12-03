@@ -1,20 +1,17 @@
 {
   "active_task": {
-    "active_phase": 2,
+    "active_phase": 5,
+    "completed_at": 1796277791.70939,
+    "completed_head": "ab3f9c76f7b4df6ef37ac11229bf77d18f5372e9",
+    "completed_tree": "8ed523fef9b005caa87199f0006117ec162f46a6",
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "The CLI advertises exactly what it accepts, the status card is reachable, and the swing log line reads correctly",
-      "mitigation": "A parser-vs-dispatch drift guard plus real-parser tests for read, power and bare combat; full suite and all six gates",
-      "risks": "contract: argparse choices and an optional action; dependency: none; concurrency: none; state: no save or RNG change",
-      "why": "An end-to-end CLI playthrough found combat read and power exit 2 at the parser despite shipping in waves 54 and 56, six more aliases were unreachable, bare combat could not show its status card, and the swing message printed -+10%"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1796284808.32029,
+    "last_phase": "phase 4",
+    "lease_until": 1796284991.46035,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave64-combat-parser-cli",
-    "updated_at": 1796277608.32029,
+    "updated_at": 1796277791.46035,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -23,58 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] Shared pirate evade and customs flee formulas anchored at the starter build, engine rolls and card quotes wired, customs FLEE line added; ten failing-first tests",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave59-escape-odds",
-      "timestamp": 1796200463.68513,
-      "timestamp_str": "2026-12-02 11:34:23",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 260 modules green, mechanics baseline unchanged, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave59-escape-odds",
-      "timestamp": 1796200464.08306,
-      "timestamp_str": "2026-12-02 11:34:24",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave59-escape-odds' completed successfully.",
-      "head": "644256ad4f87277b7a1975876e53fc603d4843ce",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave59-escape-odds",
-      "timestamp": 1796200585.25569,
-      "timestamp_str": "2026-12-02 11:36:25"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: add fleet_synergy with combined-arms volley and recon-picket evasion, apply it in fleet_damage and the burn chance, and publish it in the fleet report and summary",
@@ -402,6 +347,58 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] Parser accepts every routed action plus a status default, four aliases added, bare combat shows the card, swing message prints the donor's signed change; drift guard added",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave64-combat-parser-cli",
+      "timestamp": 1796277791.24838,
+      "timestamp_str": "2026-12-03 09:03:11",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 262-module suite green, mechanics baseline 58/59/10 unchanged, real CLI shows the status card and a clean swing line, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave64-combat-parser-cli",
+      "timestamp": 1796277791.46035,
+      "timestamp_str": "2026-12-03 09:03:11",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave64-combat-parser-cli' completed successfully.",
+      "head": "ab3f9c76f7b4df6ef37ac11229bf77d18f5372e9",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave64-combat-parser-cli",
+      "timestamp": 1796277791.70939,
+      "timestamp_str": "2026-12-03 09:03:11"
     }
   ],
   "version": 1
