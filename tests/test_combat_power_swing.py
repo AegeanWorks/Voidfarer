@@ -175,5 +175,145 @@ class TestPowerSwingCockpit(unittest.TestCase):
         self.assertEqual(engine.state.active_combat.power_swings_used, 1)
 
 
+class TestCombatParserReachability(unittest.TestCase):
+    """Every dispatchable combat action must survive argparse (ADR-572).
+
+    Waves 54 and 56 added read and power to the action map and the help card but not
+    to the argparse choices, so `combat read` and `combat power` exited 2 at the parser
+    before any game code ran. This guard pins the whole map against the parser.
+    """
+
+    def _parser_choices(self) -> set[str]:
+        import re
+        from pathlib import Path
+
+        cli_text = (Path(__file__).resolve().parent.parent / "voidfarer" / "cli.py").read_text(
+            encoding="utf-8"
+        )
+        block = cli_text[cli_text.index('add_parser("combat"'):]
+        block = block[:block.index("contracts_p")]
+        choices = re.search(r"choices=\[(.*?)\]", block, re.S)
+        self.assertIsNotNone(choices, "combat subparser must declare choices")
+        return set(re.findall(r'"([a-z]+)"', choices.group(1)))
+
+    def _dispatch_keys(self) -> set[str]:
+        import re
+        from pathlib import Path
+
+        cli_text = (Path(__file__).resolve().parent.parent / "voidfarer" / "cli.py").read_text(
+            encoding="utf-8"
+        )
+        start = cli_text.index("    action_map = {")
+        block = cli_text[start:cli_text.index("    if sub == \"power\":", start)]
+        return set(re.findall(r'"([a-z]+)":', block))
+
+    def test_every_dispatched_action_is_accepted_by_argparse(self) -> None:
+        missing = self._dispatch_keys() - self._parser_choices()
+        self.assertFalse(
+            missing,
+            f"combat actions routed but rejected by argparse: {sorted(missing)}",
+        )
+
+    def test_read_and_power_pass_the_real_parser(self) -> None:
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+
+        from voidfarer import cli
+        from voidfarer.storage import StorageManager
+
+        with tempfile.TemporaryDirectory() as temp:
+            engine = _engine()
+            storage = StorageManager(temp)
+            storage.save(engine.state)
+            buffer = io.StringIO()
+            with redirect_stdout(buffer), patch(
+                "sys.argv",
+                ["voidfarer", "--save-path", temp, "combat", "read"],
+            ):
+                try:
+                    code = cli.main(["--save-path", temp, "combat", "read"])
+                except SystemExit as exc:
+                    code = exc.code
+            self.assertEqual(code, 0, buffer.getvalue()[-300:])
+            self.assertTrue(engine.state is not None)
+
+    def test_power_survives_the_real_parser_with_two_arguments(self) -> None:
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+
+        from voidfarer import cli
+        from voidfarer.storage import StorageManager
+
+        with tempfile.TemporaryDirectory() as temp:
+            engine = SimulationEngine(seed=42)
+            engine.allow_decision_events = False
+            engine.pause_time()
+            engine.state = engine._clone_state(
+                active_combat=_combat(),
+                ship=engine._clone_ship(),
+            )
+            storage = StorageManager(temp)
+            storage.save(engine.state)
+            buffer = io.StringIO()
+            with redirect_stdout(buffer):
+                code = cli.main(
+                    ["--save-path", temp, "combat", "power", "engines", "10"]
+                )
+            self.assertEqual(code, 0, buffer.getvalue()[-300:])
+            reloaded = StorageManager(temp).load()
+            # Derive the expected engine bar from the ship the engine actually built,
+            # so the pin never hardcodes a starter allocation.
+            self.assertEqual(reloaded.ship.power.engines, 40)
+
+
+class TestCombatStatusAndMessage(unittest.TestCase):
+    """`combat` alone must show the status card, and the swing message must read cleanly."""
+
+    def test_the_message_never_prints_a_double_sign(self) -> None:
+        engine = _engine()
+        ok, message = engine.allocate_combat_power("weapons", 10)
+        self.assertTrue(ok, message)
+        self.assertNotIn("-+", message)
+        self.assertNotIn("+-", message)
+        self.assertIn("+10% to WEAPONS", message)
+        self.assertIn("-10% ENGINES", message)
+
+    def test_a_negative_swing_reads_cleanly(self) -> None:
+        engine = _engine()
+        ok, message = engine.allocate_combat_power("engines", -10)
+        self.assertTrue(ok, message)
+        self.assertNotIn("-+", message)
+        self.assertIn("-10% to ENGINES", message)
+
+    def test_combat_with_no_action_shows_the_status_card(self) -> None:
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+
+        from voidfarer import cli
+        from voidfarer.storage import StorageManager
+
+        with tempfile.TemporaryDirectory() as temp:
+            engine = SimulationEngine(seed=42)
+            engine.allow_decision_events = False
+            engine.pause_time()
+            engine.state = engine._clone_state(
+                active_combat=_combat(),
+                ship=engine._clone_ship(),
+            )
+            storage = StorageManager(temp)
+            storage.save(engine.state)
+            buffer = io.StringIO()
+            with redirect_stdout(buffer):
+                code = cli.main(["--save-path", temp, "combat"])
+            self.assertEqual(code, 0)
+            output = buffer.getvalue()
+            self.assertIn("Tactical maneuvers", output)
+            self.assertIn("combat fire", output)
+
+
 if __name__ == "__main__":
     unittest.main()

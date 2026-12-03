@@ -4439,17 +4439,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     combat_p = subparsers.add_parser("combat", help="Execute tactical combat maneuver")
     combat_p.add_argument(
         "action",
+        nargs="?",
+        default="status",
         choices=[
             "fire", "laser", "attack", "drone", "strike", "target", "subsystem",
             "board", "capture", "prize", "absorb", "shield", "defend", "evade",
             "dodge", "flee", "escape", "stance", "formation", "gambit", "captain",
-            "pdc", "vent", "switch", "weapon",
+            "pdc", "pointdefense", "flak", "vent", "coolant", "purge",
+            "switch", "weapon", "read", "telegraph", "power",
+            "dronestrike", "boarding", "status",
         ],
         help="Tactical maneuver",
     )
     combat_p.add_argument(
         "target", nargs="?",
         help="Subsystem target for 'combat target' (weapons, shields, engines or bridge)",
+    )
+    combat_p.add_argument(
+        "delta", nargs="?",
+        help="Power delta for 'combat power <subsystem> <delta>'",
     )
 
     contracts_p = subparsers.add_parser("contracts", help="Inspect and claim dynamic sector bounty contracts")
@@ -5034,9 +5042,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 parts.append(args.upgrade_id)
         return cmd_upgrades(engine, storage, parts)
     elif args.command == "combat":
-        parts = ["combat", args.action]
+        parts = ["combat"] if args.action == "status" else ["combat", args.action]
         if args.target:
             parts.append(args.target)
+        if args.delta:
+            parts.append(args.delta)
         return cmd_combat(engine, storage, parts)
     elif args.command == "contracts":
         parts = ["contracts"]

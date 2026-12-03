@@ -6732,9 +6732,10 @@ class SimulationEngine:
                 reactor = replace(
                     reactor, heat=min(capacity, reactor.heat + 2.0)
                 )
+            donor_delta = -swing
             message = (
                 f"Reactor swing: {swing:+d}% to {system.upper()} "
-                f"(-{swing:+d}% {donor.upper()}). "
+                f"({donor_delta:+d}% {donor.upper()}). "
                 f"Now E{current['engines']}/S{current['shields']}"
                 f"/N{current['sensors']}/W{current['weapons']}."
             )

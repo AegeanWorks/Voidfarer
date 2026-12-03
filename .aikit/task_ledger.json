@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796208090.90624,
-    "completed_head": "cbf793e0bb5b3b038edac8589ce03c2235215bde",
-    "completed_tree": "6c3e7bac0b75843938b47d162b3afeb9e73204fa",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796215144.35165,
+    "impact_assessment": {
+      "benefits": "The CLI advertises exactly what it accepts, the status card is reachable, and the swing log line reads correctly",
+      "mitigation": "A parser-vs-dispatch drift guard plus real-parser tests for read, power and bare combat; full suite and all six gates",
+      "risks": "contract: argparse choices and an optional action; dependency: none; concurrency: none; state: no save or RNG change",
+      "why": "An end-to-end CLI playthrough found combat read and power exit 2 at the parser despite shipping in waves 54 and 56, six more aliases were unreachable, bare combat could not show its status card, and the swing message printed -+10%"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796284808.32029,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave63-glossary",
-    "updated_at": 1796207944.35165,
+    "status": "in_progress",
+    "task_id": "wave64-combat-parser-cli",
+    "updated_at": 1796277608.32029,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,30 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: anchor pirate evade and customs flee at the starter loadout and let piloting, engine and sensor power plus afterburners move them, with the cards quoting the same roll",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Escape odds become build expression; the card and the roll share one formula, anchored so a fresh save is byte-identical",
-        "mitigation": "Ten failing-first tests including starter equality; the ADR-545 boundary pin is re-pinned to the shared formula and named in the ADR; mechanics baseline replay and all six gates",
-        "risks": "contract: active_encounter and encounter_report gain an optional evasion argument, cards quote new numbers; dependency: none; concurrency: none; state: no save field or RNG change",
-        "why": "The fun audit's second finding: the smuggler build's piloting and sensors buy nothing in the two escape encounters, and the afterburners promise a pirate-evasion bonus the roll ignored"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "0f16869371aa8473006782be77dc6b58684921306ba5de89dc5716fc3c4b80f5",
-      "status": "in_progress",
-      "task_id": "wave59-escape-odds",
-      "timestamp": 1796200359.52174,
-      "timestamp_str": "2026-12-02 11:32:39",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "description": "[2/2] Shared pirate evade and customs flee formulas anchored at the starter build, engine rolls and card quotes wired, customs FLEE line added; ten failing-first tests",
@@ -399,6 +378,30 @@
       "task_id": "wave63-glossary",
       "timestamp": 1796208090.90624,
       "timestamp_str": "2026-12-02 13:41:30"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: make every routed combat action reachable through argparse and make bare combat show the status card, plus fix the swing message double sign",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The CLI advertises exactly what it accepts, the status card is reachable, and the swing log line reads correctly",
+        "mitigation": "A parser-vs-dispatch drift guard plus real-parser tests for read, power and bare combat; full suite and all six gates",
+        "risks": "contract: argparse choices and an optional action; dependency: none; concurrency: none; state: no save or RNG change",
+        "why": "An end-to-end CLI playthrough found combat read and power exit 2 at the parser despite shipping in waves 54 and 56, six more aliases were unreachable, bare combat could not show its status card, and the swing message printed -+10%"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "6d71d0b306953b820f580eadcb7f3754b18cb18b904dff156203d0f39d88cefa",
+      "status": "in_progress",
+      "task_id": "wave64-combat-parser-cli",
+      "timestamp": 1796277608.32029,
+      "timestamp_str": "2026-12-03 09:00:08",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

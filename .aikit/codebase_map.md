@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `334`
-- **Total Classes**: `793`
+- **Total Classes**: `795`
 - **Total Top-Level Functions**: `699`
-- **Total Class Methods**: `4046`
-- **Total Source Lines**: `85217`
+- **Total Class Methods**: `4054`
+- **Total Source Lines**: `85368`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`334` module(s))
@@ -1958,7 +1958,7 @@
 ### [`tests/test_combat_power_swing.py`](tests/test_combat_power_swing.py)
 > *A combat power swing is a bounded pre-fight lever (ADR-564).*
 
-**Size**: `179` lines
+**Size**: `319` lines
 
 **Classes:**
 - `class TestPowerSwing`
@@ -1978,6 +1978,16 @@
   - Method `.test_the_control_lives_in_the_secondary_tactics()`
   - Method `.test_the_control_quotes_swings_left_and_posts_the_action()`
   - Method `.test_the_engine_accepts_the_colon_action()`
+- `class TestCombatParserReachability` - *Every dispatchable combat action must survive argparse (ADR-572).*
+  - Method `._parser_choices()`
+  - Method `._dispatch_keys()`
+  - Method `.test_every_dispatched_action_is_accepted_by_argparse()`
+  - Method `.test_read_and_power_pass_the_real_parser()`
+  - Method `.test_power_survives_the_real_parser_with_two_arguments()`
+- `class TestCombatStatusAndMessage` - *`combat` alone must show the status card, and the swing message must read cleanly.*
+  - Method `.test_the_message_never_prints_a_double_sign()`
+  - Method `.test_a_negative_swing_reads_cleanly()`
+  - Method `.test_combat_with_no_action_shows_the_status_card()`
 
 **Functions:**
 - `def _combat(**fields)`
@@ -7342,7 +7352,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5179` lines
+**Size**: `5189` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -7608,7 +7618,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11966` lines
+**Size**: `11967` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
