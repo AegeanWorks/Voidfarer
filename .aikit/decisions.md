@@ -4947,3 +4947,17 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: Wave sixty gave escorts Combined Arms and Recon Picket bonuses and published them in the fleet report, but the state snapshot assembled its own fleet_manager block without a synergy key and the cockpit never read one, so a player could build a formation and see no trace of it in the game.
 - **Decision**: Add the same fleet_synergy projection to the snapshot's fleet_manager block and have the FLEET tab's upkeep line name the active formation with its number, reading only the snapshot. Keep the report and summary sharing the one projection.
 - **Consequences**: Three failing-first pins cover the snapshot key, the no-synergy single-role case and the cockpit render; a real-Edge probe at 1920x1080 and 1280x720 shows 2 escort(s) with upkeep 60 cr/month and COMBINED ARMS (+15% VOLLEY) on one unclipped 12px line, with the snapshot object identical and zero console errors. No save field, balance number or RNG draw changed.
+
+### ADR-577: Wave sixty-nine makes the status dossier border exact
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Rendered-view auditing across all CLI commands found the status card, the first view of the game, had content rows from 66 to 97 characters against a 71-character border; the hull-wear note overflowed by 26 characters and other rows trailed inside.
+- **Decision**: Add _visible_len and _box_row helpers that strip ANSI escapes, pad content to 67 visible characters and truncate with an ellipsis when longer, and route every dossier content row through _box_row; normalise the one 72-character rule to 71.
+- **Consequences**: Six failing-first pins cover single rule width, row-to-rule equality, a long commander name plus ship class, maximum hull wear, the ellipsis behaviour and ANSI-aware measurement. Re-measuring the rendered card reports zero misaligned rows, and the full suite plus all six gates pass. The wear note shortens to repaired at drydock to fit; no engine, save or RNG change.
+
+### ADR-578: Wave sixty-nine locks the campaign endings behind a real playthrough
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: The ending resolver had unit tests, but nothing proved each of the three endings could actually be reached through the live gates: act targets, the Cygnus orbit requirement, anomaly interruptions and the gated Act V choices. A manual audit drove all three paths by hand and they passed, but that coverage disappeared with the session.
+- **Decision**: Add CampaignPlaythroughEndingsTest to the story suite: for each ending it sails to every act target by breadth-first routing, satisfies the orbit requirement, resolves anomalies and combat, and picks the ending's gated choice set, asserting that the campaign completes with that exact ending.
+- **Consequences**: Three integration-style tests run in about 80 milliseconds total and pin the title, shadow-broker and sentinel paths end to end. They fail if any future change breaks a gate, a target or a requirement that a player must satisfy; the full suite and all six gates pass.

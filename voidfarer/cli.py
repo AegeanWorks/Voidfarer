@@ -185,6 +185,28 @@ def _get_engine(storage_dir: Path | None = None) -> tuple[SimulationEngine, Stor
     return engine, storage
 
 
+_ANSI_RE = __import__("re").compile(r"\x1b\[[0-9;]*m")
+_STATUS_WIDTH = 67
+
+
+def _visible_len(text: str) -> int:
+    """Display width of a styled string, ignoring ANSI escapes."""
+    return len(_ANSI_RE.sub("", text))
+
+
+def _box_row(content: str, width: int = _STATUS_WIDTH) -> str:
+    """One dossier row padded to a fixed visible width, with a truncation ellipsis.
+
+    Every content line in the status card goes through here so the right border is
+    straight regardless of name length, emoji or wear text (ADR-578).
+    """
+    if _visible_len(content) > width:
+        plain = _ANSI_RE.sub("", content)
+        content = plain[: width - 1] + "…"
+    pad = max(0, width - _visible_len(content))
+    return f"║ {content}{' ' * pad} ║"
+
+
 def _bar(current: int, maximum: int, length: int = 20, color: str = GREEN) -> str:
     """Generate ANSI filled progress bar."""
     ratio = max(0.0, min(1.0, current / maximum if maximum > 0 else 0.0))
@@ -201,23 +223,23 @@ def cmd_status(engine: SimulationEngine) -> int:
 
     print(BANNER)
     print(f"{BOLD}╔════ COMMANDER DOSSIER ══════════════════════════════════════════════╗{RESET}")
-    print(f"║ Commander: {CYAN}{ship.commander_name:<16}{RESET} Callsign: {YELLOW}{ship.callsign:<16}{RESET} Class: {ship.ship_class:<12} ║")
+    print(_box_row(f"Commander: {CYAN}{ship.commander_name:<16}{RESET} Callsign: {YELLOW}{ship.callsign:<16}{RESET} Class: {ship.ship_class}"))
     t = engine.state.time
-    print(f"║ Date:      {YELLOW}{t.current_date:<10}{RESET}  (Tick #{t.tick:<5})   Temporal Clock: {GREEN if not t.is_paused else RED}{t.time_scale:<10}{RESET}       ║")
-    print(f"║ Credits:   {YELLOW}{ship.credits:>8} cr{RESET}       Cargo:    {calculate_cargo_volume(ship.cargo):>2}/{ship.cargo_capacity:<2} volume                    ║")
+    print(_box_row(f"Date:      {YELLOW}{t.current_date:<10}{RESET}  (Tick #{t.tick:<5})   Temporal Clock: {GREEN if not t.is_paused else RED}{t.time_scale:<10}{RESET}"))
+    print(_box_row(f"Credits:   {YELLOW}{ship.credits:>8} cr{RESET}       Cargo:    {calculate_cargo_volume(ship.cargo):>2}/{ship.cargo_capacity:<2} volume"))
     print(f"╠════ VITAL TELEMETRY ════════════════════════════════════════════════╣{RESET}")
     streak_mult = streak_multiplier(ship.streak)
-    print(f"║ Streak:    {RED}🔥 {ship.streak} jumps (x{streak_mult:.2f}){RESET}   Mastery:  {YELLOW}★ Lvl {ship.mastery.level} [{ship.mastery.xp}/{ship.mastery.next_level_xp} XP]{RESET}           ║")
-    print(f"║ Hull Wear: {YELLOW}{ship.wear:>5.1f}%{RESET}  (degrades scan/trade efficiency; repaired at drydock)                      ║")
-    print(f"║ Hull:      {_bar(ship.hull, ship.max_hull, 24, RED if ship.hull < 30 else GREEN)}                      ║")
-    print(f"║ Shields:   {_bar(ship.shield, ship.max_shield, 24, BLUE)}                      ║")
-    print(f"║ Fuel:      {_bar(ship.fuel, ship.max_fuel, 24, YELLOW)}                      ║")
+    print(_box_row(f"Streak:    {RED}🔥 {ship.streak} jumps (x{streak_mult:.2f}){RESET}   Mastery:  {YELLOW}★ Lvl {ship.mastery.level} [{ship.mastery.xp}/{ship.mastery.next_level_xp} XP]{RESET}"))
+    print(_box_row(f"Hull Wear: {YELLOW}{ship.wear:>5.1f}%{RESET}  (repaired at drydock)"))
+    print(_box_row(f"Hull:      {_bar(ship.hull, ship.max_hull, 24, RED if ship.hull < 30 else GREEN)}"))
+    print(_box_row(f"Shields:   {_bar(ship.shield, ship.max_shield, 24, BLUE)}"))
+    print(_box_row(f"Fuel:      {_bar(ship.fuel, ship.max_fuel, 24, YELLOW)}"))
     print(f"╠════ REACTOR POWER ROUTING ══════════════════════════════════════════╣{RESET}")
     p = ship.power
-    print(f"║ Engines: {CYAN}{p.engines:>3}%{RESET}   Shields: {BLUE}{p.shields:>3}%{RESET}   Sensors: {MAGENTA}{p.sensors:>3}%{RESET}   Weapons: {RED}{p.weapons:>3}%{RESET}  (Total: {p.engines+p.shields+p.sensors+p.weapons:>3}%)║")
+    print(_box_row(f"Engines: {CYAN}{p.engines:>3}%{RESET}   Shields: {BLUE}{p.shields:>3}%{RESET}   Sensors: {MAGENTA}{p.sensors:>3}%{RESET}   Weapons: {RED}{p.weapons:>3}%{RESET}  (Total: {p.engines+p.shields+p.sensors+p.weapons:>3}%)"))
     reactor = engine.get_reactor_report()
     heat_color = RED if reactor["heat_pct"] >= 70 else (YELLOW if reactor["heat_pct"] >= 40 else GREEN)
-    print(f"║ Core:      {heat_color}Heat {reactor['heat']:.0f}/{reactor['max_heat']:.0f}{RESET}  Integrity {reactor['integrity']:.0f}%  Mode {CYAN}{reactor['mode']}{RESET}  Output {YELLOW}{reactor['efficiency']*100:.0f}%{RESET} ║")
+    print(_box_row(f"Core:      {heat_color}Heat {reactor['heat']:.0f}/{reactor['max_heat']:.0f}{RESET}  Integrity {reactor['integrity']:.0f}%  Mode {CYAN}{reactor['mode']}{RESET}  Output {YELLOW}{reactor['efficiency']*100:.0f}%{RESET}"))
 
     # Sector map modifiers
     map_labels = [m.name for m in cur_sys.modifiers] or ["Standard space"]
@@ -274,7 +296,7 @@ def cmd_status(engine: SimulationEngine) -> int:
         chap_status = "COMPLETED" if chap.completed else f"TARGET: {chap.target_system_id}"
         chap_title = chap.title.split(": ", 1)[-1] if chap.title.startswith("Act ") else chap.title
         chap_msg = f"Act {story.active_act}: {chap_title} [{chap_status}]"
-    print(f"╠════ THE PRECURSOR CIPHER (STORY) ════════════════════════════════════╣{RESET}")
+    print(f"╠════ THE PRECURSOR CIPHER (STORY) ═══════════════════════════════════╣{RESET}")
     print(f"║ {MAGENTA}{chap_msg[:67]:<67}{RESET} ║")
 
     if ship.void_traversal is not None:
@@ -286,11 +308,11 @@ def cmd_status(engine: SimulationEngine) -> int:
         print(f"║ {MAGENTA}{void_msg[:67]:<67}{RESET} ║")
 
     print(f"╠════ NAVIGATION COORDINATES ═════════════════════════════════════════╣{RESET}")
-    print(f"║ System:    {CYAN}{cur_sys.name:<22}{RESET} Faction:  {cur_sys.faction:<22} ║")
+    print(_box_row(f"System:    {CYAN}{cur_sys.name:<22}{RESET} Faction:  {cur_sys.faction}"))
     corp_str = f"Corp HQ:   {cur_sys.dominant_corp.replace('_', ' ').title():<22}" if cur_sys.dominant_corp else f"Corridors: {', '.join(cur_sys.connections)[:22]:<22}"
-    print(f"║ Security:  {GREEN if cur_sys.security > 0.5 else RED}{cur_sys.security * 100:>5.1f}% [{('HIGH' if cur_sys.security > 0.7 else ('MED' if cur_sys.security > 0.3 else 'ANARCHY'))}]{RESET}       {corp_str} ║")
+    print(_box_row(f"Security:  {GREEN if cur_sys.security > 0.5 else RED}{cur_sys.security * 100:>5.1f}% [{('HIGH' if cur_sys.security > 0.7 else ('MED' if cur_sys.security > 0.3 else 'ANARCHY'))}]{RESET}       {corp_str}"))
     orb_name = f"{body.name} [{body.body_type}]" if body else "Deep Space Transit"
-    print(f"║ Orbit:     {orb_name:<57} ║")
+    print(_box_row(f"Orbit:     {orb_name}"))
     print(f"╚═════════════════════════════════════════════════════════════════════╝{RESET}")
 
     if engine.state.active_combat:

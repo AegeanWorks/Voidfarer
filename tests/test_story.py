@@ -1030,5 +1030,116 @@ class CampaignDocumentationTest(unittest.TestCase):
         self.assertIn("six acts", cockpit)
 
 
+class CampaignPlaythroughEndingsTest(unittest.TestCase):
+    """Every ending must be reachable through its real gates, not just by setting flags.
+
+    resolve_story_ending is unit-tested elsewhere; this drives the engine exactly as a
+    player would - sail to each act's target, orbit the required body, resolve anomalies
+    and pick the gated choice, then asserts the ending that actually arrives (ADR-578).
+    """
+
+    _PREFS = {
+        "ending_first_voidfarer": (
+            "choice_vance_telemetry", "choice_salvage_core", "choice_unleash_gateways",
+            "choice_first_dive", "choice_swear_oath", "choice_claim_title",
+        ),
+        "ending_shadow_broker": (
+            "choice_cipher_leak", "choice_salvage_core", "choice_unleash_gateways",
+            "choice_first_dive", "choice_swear_oath", "choice_sell_echoes",
+        ),
+        "ending_sentinel": (
+            "choice_vance_telemetry", "choice_salvage_core", "choice_unleash_gateways",
+            "choice_horizon_witness", "choice_archive_echoes", "choice_charter_delay",
+        ),
+    }
+
+    @staticmethod
+    def _route(engine, target):
+        from collections import deque
+
+        start = engine.state.ship.current_system_id
+        if start == target:
+            return None
+        parent = {start: None}
+        queue = deque([start])
+        while queue:
+            node = queue.popleft()
+            for nxt in engine.state.systems[node].connections:
+                if nxt in parent or nxt not in engine.state.systems:
+                    continue
+                parent[nxt] = node
+                if nxt == target:
+                    path, cur = [], target
+                    while parent[cur] is not None:
+                        path.append(cur)
+                        cur = parent[cur]
+                    return path[-1]
+                queue.append(nxt)
+        return None
+
+    def _play(self, preferred):
+        engine = SimulationEngine(seed=42)
+        engine.allow_decision_events = False
+        engine.pause_time()
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(credits=50000, fuel=999)
+        )
+        wanted = set(preferred)
+        for _ in range(200):
+            story = engine.state.ship.story
+            if story.completed:
+                break
+            if engine.state.active_anomaly is not None:
+                anomaly = engine.state.active_anomaly
+                engine.resolve_anomaly(anomaly.choices[-1].choice_id)
+                continue
+            if engine.state.active_combat is not None:
+                engine.combat_action("evasive_burn")
+                continue
+            chapter = story.chapters[story.current_chapter_index]
+            if chapter.target_system_id and                     engine.state.ship.current_system_id != chapter.target_system_id:
+                hop = self._route(engine, chapter.target_system_id)
+                self.assertIsNotNone(hop, "every act target must be reachable")
+                engine.jump(hop)
+                continue
+            body = getattr(chapter.requirements, "orbit_body_id", None)
+            if body and engine.state.ship.orbiting_body_id != body:
+                engine.orbit(body)
+                continue
+            pick = next(
+                (choice for choice in chapter.choices if choice.id in wanted), None
+            )
+            if pick is not None:
+                ok, message = engine.make_story_choice(pick.id)
+                self.assertTrue(ok, message)
+                continue
+            for choice in chapter.choices:
+                if engine.make_story_choice(choice.id)[0]:
+                    break
+            else:
+                self.fail(f"no viable choice at act {story.current_chapter_index}")
+        story = engine.state.ship.story
+        self.assertTrue(story.completed, "the campaign must finish")
+        return story.ending_id
+
+    def test_the_title_path_reaches_the_first_voidfarer_ending(self):
+        self.assertEqual(
+            self._play(self._PREFS["ending_first_voidfarer"]),
+            "ending_first_voidfarer",
+        )
+
+    def test_the_leak_and_sale_path_reaches_the_shadow_broker_ending(self):
+        self.assertEqual(
+            self._play(self._PREFS["ending_shadow_broker"]),
+            "ending_shadow_broker",
+        )
+
+    def test_the_quiet_archive_path_reaches_the_sentinel_ending(self):
+        self.assertEqual(
+            self._play(self._PREFS["ending_sentinel"]),
+            "ending_sentinel",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `336`
-- **Total Classes**: `799`
-- **Total Top-Level Functions**: `704`
-- **Total Class Methods**: `4071`
-- **Total Source Lines**: `85656`
+- **Total Python Modules**: `337`
+- **Total Classes**: `801`
+- **Total Top-Level Functions**: `709`
+- **Total Class Methods**: `4082`
+- **Total Source Lines**: `85886`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`336` module(s))
+- **Indexed**: python (`337` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -5908,6 +5908,27 @@
 
 ---
 
+### [`tests/test_status_card.py`](tests/test_status_card.py)
+> *The status dossier border must be straight for every commander and ship (ADR-578).*
+
+**Size**: `97` lines
+
+**Classes:**
+- `class TestStatusCardAlignment`
+  - Method `.test_every_rule_shares_one_width()`
+  - Method `.test_every_row_matches_the_rule_width()`
+  - Method `.test_long_identity_still_fits()`
+  - Method `.test_maximum_wear_does_not_break_the_box()`
+  - Method `.test_the_row_helper_truncates_with_an_ellipsis()`
+  - Method `.test_styled_rows_measure_by_visible_text()`
+
+**Functions:**
+- `def _render(engine)`
+- `def _engine(**ship_fields)`
+- `def _geometry(lines)`
+
+---
+
 ### [`tests/test_stellar_depth_ui.py`](tests/test_stellar_depth_ui.py)
 > *Unit tests for Stellar Depth, Officer Station Assignments, and Distress Beacons.*
 
@@ -5963,7 +5984,7 @@
 ### [`tests/test_story.py`](tests/test_story.py)
 > *Unit and integration tests for Cadet Flight Academy and The Precursor Cipher story campaign.*
 
-**Size**: `1034` lines
+**Size**: `1145` lines
 
 **Classes:**
 - `class TestStoryAndTutorial`
@@ -6024,6 +6045,12 @@
 - `class CampaignDocumentationTest`
   - Method `.test_readme_advertises_the_implemented_act_count()`
   - Method `.test_the_cockpit_doc_matches_the_act_count_too()`
+- `class CampaignPlaythroughEndingsTest` - *Every ending must be reachable through its real gates, not just by setting flags.*
+  - Method `._route(engine, target)`
+  - Method `._play(preferred)`
+  - Method `.test_the_title_path_reaches_the_first_voidfarer_ending()`
+  - Method `.test_the_leak_and_sale_path_reaches_the_shadow_broker_ending()`
+  - Method `.test_the_quiet_archive_path_reaches_the_sentinel_ending()`
 
 ---
 
@@ -7399,10 +7426,12 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5189` lines
+**Size**: `5211` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
+- `def _visible_len(text)` - *Display width of a styled string, ignoring ANSI escapes.*
+- `def _box_row(content, width)` - *One dossier row padded to a fixed visible width, with a truncation ellipsis.*
 - `def _bar(current, maximum, length, color)` - *Generate ANSI filled progress bar.*
 - `def cmd_status(engine)` - *Display current flagship telemetry, fleet roster, and star system status.*
 - `def cmd_state_machines(engine, as_json)` - *Print the canonical state-machine registry and the current state of each.*

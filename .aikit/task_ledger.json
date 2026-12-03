@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796304839.14513,
-    "completed_head": "e6867a67ab15f1320ea20dc193e7e59673e71f4f",
-    "completed_tree": "96825f1453064525b7ab78c190dffec09961ad2a",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796312038.93343,
+    "impact_assessment": {
+      "benefits": "The first command a player runs now looks deliberate; long names and maximum wear truncate instead of bursting the frame",
+      "mitigation": "Six failing-first pins covering rule equality, row equality, long identity, max wear, ellipsis and ANSI-aware width; full suite and all six gates",
+      "risks": "contract: rendering only, plus one rule character; dependency: none; concurrency: none; state: no engine or save change",
+      "why": "Rendered-view auditing found the status card box broken: rows ran 66-97 chars against a 71-char border, with the hull-wear line overflowing by 26"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796318075.34262,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave68-fleet-synergy-ui",
-    "updated_at": 1796304838.93343,
+    "status": "in_progress",
+    "task_id": "wave69-status-card",
+    "updated_at": 1796310875.34262,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,30 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: make every routed combat action reachable through argparse and make bare combat show the status card, plus fix the swing message double sign",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The CLI advertises exactly what it accepts, the status card is reachable, and the swing log line reads correctly",
-        "mitigation": "A parser-vs-dispatch drift guard plus real-parser tests for read, power and bare combat; full suite and all six gates",
-        "risks": "contract: argparse choices and an optional action; dependency: none; concurrency: none; state: no save or RNG change",
-        "why": "An end-to-end CLI playthrough found combat read and power exit 2 at the parser despite shipping in waves 54 and 56, six more aliases were unreachable, bare combat could not show its status card, and the swing message printed -+10%"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "6d71d0b306953b820f580eadcb7f3754b18cb18b904dff156203d0f39d88cefa",
-      "status": "in_progress",
-      "task_id": "wave64-combat-parser-cli",
-      "timestamp": 1796277608.32029,
-      "timestamp_str": "2026-12-03 09:00:08",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "description": "[2/2] Parser accepts every routed action plus a status default, four aliases added, bare combat shows the card, swing message prints the donor's signed change; drift guard added",
@@ -399,6 +378,30 @@
       "task_id": "wave68-fleet-synergy-ui",
       "timestamp": 1796304839.14513,
       "timestamp_str": "2026-12-03 16:33:59"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: route every dossier content row through one width-aware helper so the status border is straight for any name, wear or ship class, and normalise the one off-width rule",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The first command a player runs now looks deliberate; long names and maximum wear truncate instead of bursting the frame",
+        "mitigation": "Six failing-first pins covering rule equality, row equality, long identity, max wear, ellipsis and ANSI-aware width; full suite and all six gates",
+        "risks": "contract: rendering only, plus one rule character; dependency: none; concurrency: none; state: no engine or save change",
+        "why": "Rendered-view auditing found the status card box broken: rows ran 66-97 chars against a 71-char border, with the hull-wear line overflowing by 26"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "65265db3e626afaf6c605647d965afac30bf8682c962e8b50589a43f087b6d49",
+      "status": "in_progress",
+      "task_id": "wave69-status-card",
+      "timestamp": 1796310875.34262,
+      "timestamp_str": "2026-12-03 18:14:35",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
