@@ -22,41 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "description": "[2/2] _visible_len and _box_row helpers route every dossier row, off-width rule normalised, wear note shortened; six failing-first pins",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave69-status-card",
-      "timestamp": 1796311472.3636,
-      "timestamp_str": "2026-12-03 18:24:32",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: rendered card has zero misaligned rows, 265-module suite green, campaign-ending playthroughs pinned, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave69-status-card",
-      "timestamp": 1796311473.34181,
-      "timestamp_str": "2026-12-03 18:24:33",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "delivery": {
         "forced": false,
         "roots": [
@@ -359,6 +324,30 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796338017.93299,
       "timestamp_str": "2026-12-04 01:46:57"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 3: run-4 stage 3: window 315, 30 commit(s), 28 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796338107.52054,
+      "timestamp_str": "2026-12-04 01:48:27"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 3: stage 3 host review reviewed; run active; coverage 116/116",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796339321.07919,
+      "timestamp_str": "2026-12-04 02:08:41"
     }
   ],
   "version": 1

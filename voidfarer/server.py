@@ -660,10 +660,12 @@ class VoidFarerHandler(BaseHTTPRequestHandler):
                 return
             note = ""
             if report.get("recovered"):
-                note = (
-                    " RECOVERED: primary save was corrupt; restored from backup "
-                    f"(quarantined as {report.get('quarantine')})."
+                cause = (
+                    f"primary save was corrupt (quarantined as {report.get('quarantine')})"
+                    if report.get("quarantine")
+                    else "primary save was missing"
                 )
+                note = f" RECOVERED: {cause}; restored from backup."
             ok, msg = self.engine.load_state(loaded)
             self._send_json({
                 "ok": ok,

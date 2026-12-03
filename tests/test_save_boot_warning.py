@@ -66,6 +66,20 @@ class TestBootRecoveryWarning(unittest.TestCase):
         self.assertIn("SAVE RECOVERY", out)
         self.assertIn("backup", out.lower())
 
+    def test_a_missing_primary_recovery_is_not_called_corrupt(self) -> None:
+        folder = self.base / "absent"
+        folder.mkdir()
+        self._seed(folder)
+        storage = StorageManager(folder)
+        storage.save(storage.load())
+        (folder / "voidfarer_save.json").unlink()
+        code, out = _run(str(folder), "saves", "load")
+        self.assertEqual(code, 0)
+        self.assertIn("RECOVERED", out)
+        self.assertIn("primary save was missing", out)
+        self.assertNotIn("corrupt", out)
+        self.assertNotIn("quarantined as None", out)
+
     def test_a_healthy_save_prints_no_warning(self) -> None:
         folder = self.base / "healthy"
         folder.mkdir()

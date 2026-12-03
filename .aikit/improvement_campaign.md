@@ -1647,3 +1647,7 @@ Reforge run-4 re-opened the audit at window 255 and eight parallel review passes
 ### One-hundred-and-seventy-sixth pass - reforge stage two sweep blind spot
 
 The stage-two window (285 commits, 59 hunks) surfaced one medium defect in the API type sweep: a payload that crashes the POST handler escapes as a dropped connection and the sweep read status 0 as a pass. The sweep now fails on status-0 answers and a failing-first pin covers the dropped-connection case (ADR-583). All other stage-two hunks attested clean.
+
+### One-hundred-and-seventy-seventh pass - reforge stage three recovery wording
+
+The stage-three window (315 commits, 116 hunks) surfaced two low defects saying the same thing: the recovered-load notes in the CLI and the REST load response called every backup recovery "corrupt" and printed a quarantine name of None when the primary was merely absent. Both notes now read their cause from the storage report and a failing-first pin covers the missing-primary case (ADR-584). All other stage-three hunks attested clean.

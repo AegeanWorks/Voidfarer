@@ -4996,3 +4996,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-2 review of the sweep's introduction found that VoidFarerHandler.do_POST catches only OSError and (ValueError, TypeError), so a type-confused payload that raises AttributeError or KeyError escapes the handler, socketserver closes the connection without a response, and ApiClient reports status 0 - which the sweep counted as a pass, hiding exactly the unhandled-crash class it exists to catch.
 - **Decision**: Count a status-0 answer on an adversarial POST as a sweep error alongside 5xx, and pin the dropped-connection case with a failing-first test.
 - **Consequences**: The sweep now fails on handler crashes that never reach a refusal; the seven sweep tests pass and the pinned mechanics campaigns are unchanged (no engine or handler behavior changed).
+
+### ADR-584: Recovery notes name a missing primary, not a corrupt one
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-3 review found that both recovered-load notes (`saves load` and POST /api/load) hard-code "primary save was corrupt" and interpolate "quarantined as None", but StorageManager.load flags recovery whenever the backup served - including the crash window where the primary was simply absent, which the atomic-writer's own docs describe - so the notes overstated the failure mode in exactly the case recovery exists for.
+- **Decision**: Key the note's cause on the recorded quarantine: a quarantined primary reports "was corrupt (quarantined as ...)" while an absent primary reports "was missing"; both still end with "restored from backup". Pin the absent-primary wording with a failing-first CLI test.
+- **Consequences**: The recovery note now matches the storage layer's actual report in both surfaces; the suite (268 modules) passes and the boot-warning, server and alias pins are unchanged for the corrupt case.
