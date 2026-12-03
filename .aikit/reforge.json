@@ -43747,10 +43747,10 @@
       "stage": 1,
       "start": 255,
       "status": "active",
-      "step": 3,
+      "step": 30,
       "stop": 1100,
       "total_commits": null,
-      "updated": "2026-12-04 01:11:58",
+      "updated": "2026-12-04 01:19:05",
       "window": 255
     }
   ],
