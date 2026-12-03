@@ -1,20 +1,17 @@
 {
   "active_task": {
-    "active_phase": 2,
+    "active_phase": 5,
+    "completed_at": 1796278611.20103,
+    "completed_head": "c75943aed610d15a6d07fe9df105aae206f68bde",
+    "completed_tree": "3412b3e470b1de3c743cdea4aba996a80265e1df",
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "The log shows changes, not stutters; notable news and player feedback keep their space",
-      "mitigation": "Five failing-first pins plus the three re-pinned spam tests, a 60-tick replay, full suite and all six gates",
-      "risks": "contract: trim_log gains collapse_duplicates; three older pins used identical filler lines and are re-pinned to distinct trade lines with the same intent; dependency: none; concurrency: none; state: no save or RNG change",
-      "why": "A 60-tick loop showed 7 of the 10 visible log lines were byte-identical AI TRADE summaries"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1796285596.2542,
+    "last_phase": "phase 4",
+    "lease_until": 1796285810.00732,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave65-log-duplicates",
-    "updated_at": 1796278396.2542,
+    "updated_at": 1796278610.00732,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -23,58 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] fleet_synergy projection, volley multiplier in fleet_damage, picket bonus in the burn chance, and report plus summary parity; nine failing-first tests",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave60-fleet-synergy",
-      "timestamp": 1796201510.95374,
-      "timestamp_str": "2026-12-02 11:51:50",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 261 modules green, mechanics baseline unchanged, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave60-fleet-synergy",
-      "timestamp": 1796201511.65839,
-      "timestamp_str": "2026-12-02 11:51:51",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave60-fleet-synergy' completed successfully.",
-      "head": "0c825d881c3439f47eb85d9d275c4479f4d6148d",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave60-fleet-synergy",
-      "timestamp": 1796201616.63328,
-      "timestamp_str": "2026-12-02 11:53:36"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: pin a refit upgrade or chassis as a browser-local credit goal, shown above the upgrades list with a progress meter that flips to GOAL READY when affordable",
@@ -402,6 +347,58 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] collapse_duplicates added and applied in trim_log; five failing-first pins plus three re-pinned spam tests",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave65-log-duplicates",
+      "timestamp": 1796278607.83004,
+      "timestamp_str": "2026-12-03 09:16:47",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 262-module suite green, 60-tick replay shows zero adjacent duplicates, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave65-log-duplicates",
+      "timestamp": 1796278610.00732,
+      "timestamp_str": "2026-12-03 09:16:50",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave65-log-duplicates' completed successfully.",
+      "head": "c75943aed610d15a6d07fe9df105aae206f68bde",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave65-log-duplicates",
+      "timestamp": 1796278611.20103,
+      "timestamp_str": "2026-12-03 09:16:51"
     }
   ],
   "version": 1
