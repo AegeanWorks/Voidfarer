@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `804`
 - **Total Top-Level Functions**: `712`
-- **Total Class Methods**: `4098`
-- **Total Source Lines**: `86135`
+- **Total Class Methods**: `4100`
+- **Total Source Lines**: `86161`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -1971,7 +1971,7 @@
 ### [`tests/test_combat_power_swing.py`](tests/test_combat_power_swing.py)
 > *A combat power swing is a bounded pre-fight lever (ADR-564).*
 
-**Size**: `319` lines
+**Size**: `325` lines
 
 **Classes:**
 - `class TestPowerSwing`
@@ -1991,6 +1991,7 @@
   - Method `.test_the_control_lives_in_the_secondary_tactics()`
   - Method `.test_the_control_quotes_swings_left_and_posts_the_action()`
   - Method `.test_the_engine_accepts_the_colon_action()`
+  - Method `.test_a_malformed_swing_refuses_instead_of_raising()`
 - `class TestCombatParserReachability` - *Every dispatchable combat action must survive argparse (ADR-572).*
   - Method `._parser_choices()`
   - Method `._dispatch_keys()`
@@ -2547,7 +2548,7 @@
 ### [`tests/test_economy.py`](tests/test_economy.py)
 > *Unit tests for the dynamic galactic economy, stockpiles, events, and trade routes.*
 
-**Size**: `309` lines
+**Size**: `324` lines
 
 **Classes:**
 - `class TestInitialEconomy` - *Verify baseline economy generation across the galaxy.*
@@ -2580,6 +2581,7 @@
   - Method `.test_snapshot_free_volume_never_goes_negative()`
 - `class EconomyTickCoercionTest`
   - Method `.test_string_tick_count_matches_integer_tick_count()`
+  - Method `.test_infinite_float_tick_count_falls_back_to_one_tick()`
 - `class TestGalacticRouteTruth`
   - Method `.test_cli_and_snapshot_expose_a_net_column()`
   - Method `.test_routes_quote_the_net_price_a_sale_pays()`
@@ -6005,7 +6007,7 @@
 ### [`tests/test_storage.py`](tests/test_storage.py)
 > *Unit tests for atomic persistence, crash safety, and shadow backup recovery.*
 
-**Size**: `269` lines
+**Size**: `270` lines
 
 **Classes:**
 - `class TestSlotHardening`
@@ -7747,7 +7749,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11990` lines
+**Size**: `11994` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -8678,7 +8680,7 @@
 
 **Functions:**
 - `def progress_summary(state)` - *Compact payload for /api/state.*
-- `def _epithet_next(state)` - *The unearned title closest to its threshold, compact enough for every poll.*
+- `def _epithet_next(state)` - *The lowest-ranked unearned title, compact enough for every poll.*
 - `def progress_report(engine)` - *Return commander, pilot, abilities, relics, codex and streak in one payload.*
 - `def _text(value)`
 - `def progress_action(engine, action, **kwargs)` - *Route one progression command to its existing engine method.*
