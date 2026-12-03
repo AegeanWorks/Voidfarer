@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `804`
 - **Total Top-Level Functions**: `712`
-- **Total Class Methods**: `4100`
-- **Total Source Lines**: `86161`
+- **Total Class Methods**: `4102`
+- **Total Source Lines**: `86188`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -582,13 +582,14 @@
 ### [`tests/test_api_type_sweep.py`](tests/test_api_type_sweep.py)
 > *The API type sweep fills every field and fails on a 5xx answer (ADR-480).*
 
-**Size**: `69` lines
+**Size**: `78` lines
 
 **Classes:**
 - `class ApiTypeSweepTest`
   - Method `.test_every_mode_fills_every_declared_field()`
   - Method `.test_the_modes_include_types_guards_exist_for()`
   - Method `.test_sweep_reports_500s()`
+  - Method `.test_sweep_reports_dropped_connections()`
   - Method `.test_sweep_passes_when_every_route_refuses()`
   - Method `.test_an_unreadable_catalog_fails_the_sweep()`
   - Method `.test_json_mode_reports_the_verdict()`
@@ -5428,7 +5429,7 @@
 ### [`tests/test_save_boot_warning.py`](tests/test_save_boot_warning.py)
 > *A boot-time recovery must tell the player, not silently start a new game (ADR-579).*
 
-**Size**: `86` lines
+**Size**: `100` lines
 
 **Classes:**
 - `class TestBootRecoveryWarning`
@@ -5436,6 +5437,7 @@
   - Method `._seed(slot_dir)`
   - Method `.test_a_corrupt_primary_without_backup_warns_at_boot()`
   - Method `.test_a_backup_recovery_warns_and_names_the_backup()`
+  - Method `.test_a_missing_primary_recovery_is_not_called_corrupt()`
   - Method `.test_a_healthy_save_prints_no_warning()`
   - Method `.test_a_first_run_prints_no_warning()`
 
@@ -7480,7 +7482,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5245` lines
+**Size**: `5247` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
@@ -8741,7 +8743,7 @@
 ### [`voidfarer/server.py`](voidfarer/server.py)
 > *Zero-dependency embedded HTTP server and REST API for the VoidFarer Web Cockpit.*
 
-**Size**: `1852` lines
+**Size**: `1854` lines
 
 **Classes:**
 - `class ThreadedHTTPServer` - *Multi-threaded HTTP server handling concurrent HUD telemetry requests.*
