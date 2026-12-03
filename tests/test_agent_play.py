@@ -3445,5 +3445,66 @@ class AiPlayToolArgsTest(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 2)
 
 
+class HuntFuelRefuelBoundTest(unittest.TestCase):
+    """The hunt's live scoop tap honours the refuel bound its docstring promises (ADR-452)."""
+
+    def _captain(self, refuels):
+        captain = AiCaptain(ApiClient(port=1), seed=42)
+        captain.warlord_refuels = refuels
+        captain.warlord_jumps = 0
+        captain.state = {
+            "story_status": {"completed": True},
+            "stats": {"combat_victories": AiCaptain.WARLORD_TARGET - 1,
+                      "pirates_fought": AiCaptain.CORSAIR_TARGET},
+            "ship": {"fuel": 0, "hull": 100, "max_hull": 100},
+            "current_system": {"connections": ["alpha"]},
+            "jump_fuel_costs": {"alpha": 5},
+            "scoop": {"available": True},
+        }
+        return captain
+
+    def test_a_live_tap_below_the_limit_scoops(self):
+        action = self._captain(0)._hunt_fuel_action()
+        self.assertEqual(action[2], "scoop")
+
+    def test_a_live_tap_stops_at_the_refuel_limit(self):
+        self.assertIsNone(
+            self._captain(AiCaptain.HUNT_REFUEL_LIMIT)._hunt_fuel_action())
+
+
+class QuantumJamSaleQuoteShapeTest(unittest.TestCase):
+    """The jam sale reads quotes in both snapshot shapes, like _trade_choice (ADR-455)."""
+
+    def _captain(self, quotes):
+        captain = AiCaptain(ApiClient(port=1), seed=42)
+        captain.state = {
+            "story_status": {"completed": True},
+            "current_system": {"id": "sol"},
+            "quantum_automation": {"enabled": True, "orders": 0},
+            "stats": {"deliveries": 0},
+            "orbiting_body": {"station_dockable": True},
+            "ship": {"hull": 100, "credits": 0, "cargo": {"titanium": 2},
+                     "cargo_capacity": 40, "cargo_free_volume": 1,
+                     "trade_orders": []},
+            "market_quotes": quotes,
+        }
+        return captain
+
+    def _list_quotes(self):
+        return [{"commodity_id": "titanium", "buy_price": 0, "max_buy": 4}]
+
+    def test_a_jammed_hold_sells_from_a_list_snapshot(self):
+        action = self._captain(self._list_quotes())._quantum_freight_action()
+        self.assertEqual(action[2], "trade")
+        self.assertEqual(action[1]["is_buy"], False)
+
+    def test_a_jammed_hold_sells_from_a_map_snapshot(self):
+        quotes = {"titanium": {"commodity_id": "titanium", "buy_price": 0, "max_buy": 4}}
+        action = self._captain(quotes)._quantum_freight_action()
+        self.assertIsNotNone(action, "a map-shaped snapshot must not stall the lane")
+        self.assertEqual(action[2], "trade")
+        self.assertEqual(action[1]["is_buy"], False)
+
+
 if __name__ == "__main__":
     unittest.main()

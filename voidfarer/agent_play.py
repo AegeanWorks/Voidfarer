@@ -2443,9 +2443,18 @@ class AiCaptain:
         free = ship.get("cargo_free_volume")
         free = int(ship.get("cargo_capacity") or 0) if free is None else int(free)
         credits = int(ship.get("credits") or 0)
+        raw_quotes = self.state.get("market_quotes") or []
+        if isinstance(raw_quotes, dict):
+            # The live snapshot publishes a list, but map-shaped snapshots occur
+            # (ADR-455); normalize once so the buy and jam-sale paths see rows.
+            raw_quotes = [
+                dict(value, commodity_id=str(key)) if isinstance(value, dict)
+                else {"commodity_id": str(key)}
+                for key, value in raw_quotes.items()
+            ]
         quotes = [
             quote
-            for quote in self.state.get("market_quotes") or []
+            for quote in raw_quotes
             if isinstance(quote, dict)
             and int(quote.get("max_buy") or 0) >= self.QUANTUM_BUY_QUANTITY
             and credits >= int(quote.get("buy_price") or 0) * self.QUANTUM_BUY_QUANTITY
@@ -2472,7 +2481,7 @@ class AiCaptain:
                 and self.quantum_sells < self.QUANTUM_SELL_LIMIT):
             quote_ids = {
                 str(row.get("commodity_id") or row.get("id") or "")
-                for row in self.state.get("market_quotes") or []
+                for row in raw_quotes
                 if isinstance(row, dict)
             }
             cargo = ship.get("cargo") or {}
@@ -4238,11 +4247,11 @@ class AiCaptain:
             return None
         if fuel >= max(1, min(affordable)) + self.HUNT_FUEL_RESERVE:
             return None
+        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:
+            return None
         if (self.state.get("scoop") or {}).get("available"):
             self.warlord_refuels += 1
             return "/api/scoop", {}, "scoop"
-        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:
-            return None
         body = self._scoopable_body()
         if body is None:
             return None

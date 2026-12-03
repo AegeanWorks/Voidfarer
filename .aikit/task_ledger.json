@@ -22,23 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave69-status-card' completed successfully.",
-      "head": "f7e4b34f313d6c7932586251dd9ef7ea39962150",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave69-status-card",
-      "timestamp": 1796311526.53613,
-      "timestamp_str": "2026-12-03 18:25:26"
-    },
-    {
-      "agent": "kilo:goal",
       "description": "[1/2] Plan: print a Why/Fix SAVE RECOVERY notice when the automatic boot load quarantines a save or falls back to its backup",
       "files_affected": [],
       "impact_assessment": {
@@ -348,6 +331,18 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796339321.07919,
       "timestamp_str": "2026-12-04 02:08:41"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 4: run-4 stage 4: window 345, 30 commit(s), 27 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 4",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796340275.66201,
+      "timestamp_str": "2026-12-04 02:24:35"
     }
   ],
   "version": 1

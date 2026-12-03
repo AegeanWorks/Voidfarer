@@ -1651,3 +1651,7 @@ The stage-two window (285 commits, 59 hunks) surfaced one medium defect in the A
 ### One-hundred-and-seventy-seventh pass - reforge stage three recovery wording
 
 The stage-three window (315 commits, 116 hunks) surfaced two low defects saying the same thing: the recovered-load notes in the CLI and the REST load response called every backup recovery "corrupt" and printed a quarantine name of None when the primary was merely absent. Both notes now read their cause from the storage report and a failing-first pin covers the missing-primary case (ADR-584). All other stage-three hunks attested clean.
+
+### One-hundred-and-seventy-eighth pass - reforge stage four hunt bound and quote shapes
+
+The stage-four window (345 commits, 101 hunks) surfaced two agent_play defects. The hunt's live scoop tap now shares the orbit path's HUNT_REFUEL_LIMIT bound, so a refused tap cannot spam scoop forever (ADR-452's documented promise), and the quantum freight lane normalizes map-shaped market_quotes before the buy filter and the jam sale read them, so a map snapshot no longer stalls the lane with a sellable hold (ADR-455's dual-shape lesson, ADR-585). Four failing-first pins cover both fixes; the full suite and both mechanics pins are green.
