@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796279333.11543,
-    "completed_head": "194b814aa8cb35edfc9bdecaecde785fe0a47b25",
-    "completed_tree": "91893061e596880b2b75642424ef7bbd2e07530a",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796286532.16372,
+    "impact_assessment": {
+      "benefits": "The final milestone hint is executable wherever the player stands, and a guard keeps future hints from hardcoding a destination",
+      "mitigation": "Four failing-first pins including word-boundary system detection, the current-system refusal and the completion path; full suite and all six gates",
+      "risks": "contract: one authored hint string; dependency: none; concurrency: none; state: no save, engine or RNG change",
+      "why": "A full CLI playthrough found milestone 6 says jump alpha_centauri, but the natural jump after the trade milestone leaves the player already in Alpha Centauri, and the engine refuses a jump to the current system"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796308706.1585,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave66-crew-battle-credit",
-    "updated_at": 1796279332.16372,
+    "status": "in_progress",
+    "task_id": "wave67-jump-hint",
+    "updated_at": 1796301506.1585,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,30 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: give the no-exchange panel one ROUTE TO STATION action that flies to the nearest dockable body through the existing sublight travel route",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A dead trade tab now answers where to make money with one click, and the station-order sentence is shared rather than duplicated",
-        "mitigation": "Three failing-first pins plus the re-pinned market test, real-Edge captures at both viewports, the UI contract, full suite and all six gates",
-        "risks": "contract: one commerce button and a helper extraction; the existing market empty-state pin is re-pinned and named; dependency: none; concurrency: none; state: no engine or save change",
-        "why": "The fun audit's fourth finding: the panel names stations but offers no action, forcing a manual map translation"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "97eba1b9695b2945394bce87f2c66e12fa3933d4bc4d1b3ff9f29d3a9f4ec05a",
-      "status": "in_progress",
-      "task_id": "wave62-route-station",
-      "timestamp": 1796206172.50446,
-      "timestamp_str": "2026-12-02 13:09:32",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "description": "[2/2] routeToNearestStation and renderNoMarketStations added, the route button wired to /api/travel sublight with a short label and transit hiding, and the market empty-state pin re-pinned to the helper",
@@ -399,6 +378,30 @@
       "task_id": "wave66-crew-battle-credit",
       "timestamp": 1796279333.11543,
       "timestamp_str": "2026-12-03 09:28:53"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: make the academy jump hint location-independent so it never names the system the player is already in",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The final milestone hint is executable wherever the player stands, and a guard keeps future hints from hardcoding a destination",
+        "mitigation": "Four failing-first pins including word-boundary system detection, the current-system refusal and the completion path; full suite and all six gates",
+        "risks": "contract: one authored hint string; dependency: none; concurrency: none; state: no save, engine or RNG change",
+        "why": "A full CLI playthrough found milestone 6 says jump alpha_centauri, but the natural jump after the trade milestone leaves the player already in Alpha Centauri, and the engine refuses a jump to the current system"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "b9fbdc21cc5d44ef9fa9070bbee2f715699e2234ed792af8bcf8c955feb8c4de",
+      "status": "in_progress",
+      "task_id": "wave67-jump-hint",
+      "timestamp": 1796301506.1585,
+      "timestamp_str": "2026-12-03 15:38:26",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1

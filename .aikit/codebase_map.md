@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `335`
-- **Total Classes**: `797`
-- **Total Top-Level Functions**: `703`
-- **Total Class Methods**: `4064`
-- **Total Source Lines**: `85551`
+- **Total Python Modules**: `336`
+- **Total Classes**: `798`
+- **Total Top-Level Functions**: `704`
+- **Total Class Methods**: `4068`
+- **Total Source Lines**: `85624`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`335` module(s))
+- **Indexed**: python (`336` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -6404,6 +6404,23 @@
 **Classes:**
 - `class TutorialArrivalRelicTest`
   - Method `.test_transit_arrival_keeps_the_tutorial_relic_and_its_hull_bonus()`
+
+---
+
+### [`tests/test_tutorial_hints.py`](tests/test_tutorial_hints.py)
+> *Tutorial hints must be executable wherever the player stands (ADR-575).*
+
+**Size**: `73` lines
+
+**Classes:**
+- `class TestHintReachability`
+  - Method `.test_no_hint_names_a_fixed_system_id()`
+  - Method `.test_the_jump_hint_points_at_the_map_not_a_system()`
+  - Method `.test_jumping_to_the_current_system_is_refused()`
+  - Method `.test_a_jump_still_advances_the_step_when_it_is_current()`
+
+**Functions:**
+- `def _engine()`
 
 ---
 

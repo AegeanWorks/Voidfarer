@@ -64,7 +64,7 @@ INITIAL_TUTORIAL_STEPS: tuple[TutorialStep, ...] = (
         id="step_jump",
         title="Hyperspace Jump Transit",
         instruction="Spin up quantum warp drives and execute a hyperlane jump to an adjacent star system.",
-        hint="Run `jump alpha_centauri` or target Alpha Centauri on the Galaxy Map.",
+        hint="Open the Galaxy Map (M) and jump to any adjacent star system with `jump <system>`.",
         reward_credits=400,
         reward_xp=200,
     ),

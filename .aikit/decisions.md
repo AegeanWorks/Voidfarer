@@ -4933,3 +4933,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: A live three-victory run left the player's marine at zero battles and no medal, because the only writer of CrewMember.battles was the escort-captain path; the Combat Veteran medal surfaced in the progress payloads was therefore unreachable for flagship crews.
 - **Decision**: In the victory path, credit every active crew member aboard who is not an already-counted local escort captain and is not injured, incrementing battles once and running award_service_medals so the medal lands and its SERVICE MEDAL line joins the victory message.
 - **Consequences**: Five failing-first pins cover the credit for all active crew, the medal at three victories appearing in the progress report, injured exclusion, the announcement and the no-credit-without-victory case; a live replay earns Combat Veteran. Full suite and all six gates pass, and no save field, balance number or RNG draw changed.
+
+### ADR-575: Wave sixty-seven makes the academy jump hint location-independent
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: A full CLI playthrough found milestone 6 hinting jump alpha_centauri, yet the natural jump after the trade milestone already put the player in Alpha Centauri, where a jump to the current system is refused by the hyperlane check, so the last onboarding hint named an impossible action.
+- **Decision**: Rewrite the step-6 hint to point at the Galaxy Map and jump to any adjacent star system, and add a test guard that no authored tutorial hint names a fixed system id, matched on word boundaries so body ids like sol_body_1 do not trip the check.
+- **Consequences**: Four failing-first pins cover the map wording, the general rule, the current-system refusal and a real jump completing the academy. The full CLI playthrough now graduates with Cadet Honor Wings and 1,500 credits, and the suite plus all six gates pass. No save, engine balance or RNG change.
