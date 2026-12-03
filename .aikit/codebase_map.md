@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `334`
-- **Total Classes**: `795`
-- **Total Top-Level Functions**: `699`
-- **Total Class Methods**: `4054`
-- **Total Source Lines**: `85368`
+- **Total Classes**: `796`
+- **Total Top-Level Functions**: `700`
+- **Total Class Methods**: `4059`
+- **Total Source Lines**: `85428`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`334` module(s))
@@ -3935,9 +3935,15 @@
 ### [`tests/test_logbook.py`](tests/test_logbook.py)
 > *Flight-log windowing: galactic news must outlive routine AI-trade chatter.*
 
-**Size**: `165` lines
+**Size**: `209` lines
 
 **Classes:**
+- `class CollapseDuplicatesTest` - *Adjacent identical lines are noise, never information (ADR-573).*
+  - Method `.test_adjacent_identical_lines_collapse_to_one()`
+  - Method `.test_non_adjacent_repeats_survive()`
+  - Method `.test_trim_log_drops_the_duplicate_streak()`
+  - Method `.test_notable_lines_are_never_collapsed_away()`
+  - Method `.test_a_sixty_tick_style_log_keeps_variety()`
 - `class SummarizeTradesTest`
   - Method `.test_two_captain_lines_become_one_summary()`
   - Method `.test_summary_keeps_the_position_of_the_first_trade_line()`
@@ -8178,12 +8184,13 @@
 ### [`voidfarer/logbook.py`](voidfarer/logbook.py)
 > *Flight-log windowing: notable galactic news must outlive routine chatter.*
 
-**Size**: `112` lines
+**Size**: `128` lines
 
 **Functions:**
 - `def append_log(entries, *lines, limit)` - *Append flight-log lines and keep the newest ``limit`` entries.*
 - `def is_notable(line)` - *True when a log line carries galactic news rather than ambient chatter.*
 - `def summarize_trades(lines)` - *Collapse one trade line per captain into a single per-tick summary.*
+- `def collapse_duplicates(lines)` - *Drop a line that is byte-identical to the line immediately before it.*
 - `def trim_log(lines, limit)` - *Keep the newest half of the log plus the most recent galactic news.*
 
 ---

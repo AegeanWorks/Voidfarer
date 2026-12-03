@@ -5,6 +5,7 @@ import unittest
 from voidfarer.engine import SimulationEngine
 from voidfarer.logbook import (
     LOG_LIMIT,
+    collapse_duplicates,
     is_notable,
     summarize_trades,
     trim_log,
@@ -17,6 +18,43 @@ WAR = "WAR: Sol Coalition captured Lyra from Void Corsairs; 1,200 civilians disp
 PEACE = "PEACE: Sol Coalition and Void Corsairs sign a treaty; status quo restored."
 DECLARED = "WAR DECLARED: Sol Coalition (Halden) moves against Void Corsairs."
 ELIMINATED = "FACTION ELIMINATED: Iron Meridian has no remaining territory."
+
+
+class CollapseDuplicatesTest(unittest.TestCase):
+    """Adjacent identical lines are noise, never information (ADR-573)."""
+
+    def test_adjacent_identical_lines_collapse_to_one(self):
+        lines = [TRADE, TRADE, TRADE, "MONTH END: payroll cleared."]
+        self.assertEqual(
+            collapse_duplicates(lines),
+            [TRADE, "MONTH END: payroll cleared."],
+        )
+
+    def test_non_adjacent_repeats_survive(self):
+        lines = [TRADE, "MARKET: shock at lyra.", TRADE]
+        self.assertEqual(collapse_duplicates(lines), lines)
+
+    def test_trim_log_drops_the_duplicate_streak(self):
+        lines = [TRADE] * 12 + [TRADE and "MARKET STABILIZED: prices normalized."]
+        trimmed = trim_log(lines)
+        self.assertEqual(trimmed.count(TRADE), 1)
+
+    def test_notable_lines_are_never_collapsed_away(self):
+        lines = [WAR] * 3
+        self.assertEqual(collapse_duplicates(lines), [WAR])
+
+    def test_a_sixty_tick_style_log_keeps_variety(self):
+        # The observed flood was a run of identical summaries; each run collapses to
+        # one, and the kept log never shows the same line twice in a row.
+        ticks = []
+        for index in range(10):
+            ticks.extend([TRADE] * 3)
+            ticks.append(f"MARKET STABILIZED: cycle {index} normalized.")
+        trimmed = trim_log(ticks)
+        self.assertEqual(trimmed.count(TRADE), 10)
+        for left, right in zip(trimmed, trimmed[1:]):
+            self.assertNotEqual(left, right)
+        self.assertTrue(any(line.startswith("MARKET STABILIZED") for line in trimmed))
 
 
 class SummarizeTradesTest(unittest.TestCase):
@@ -68,20 +106,26 @@ class NotableNewsTest(unittest.TestCase):
             self.assertFalse(is_notable(line), line)
 
     def test_trade_spam_cannot_evict_a_capture(self):
-        lines = [WAR] + [TRADE] * 40
+        spam = [f"AI TRADE: Captain Vega moved 4x fuel_cells to lyra_{i}." for i in range(40)]
+        lines = [WAR] + spam
         kept = trim_log(lines)
         self.assertEqual(len(kept), LOG_LIMIT)
         self.assertIn(WAR, kept)
 
     def test_the_newest_half_of_the_log_always_survives(self):
-        lines = [WAR] * 30 + [f"local {index}" for index in range(10)]
+        lines = [f"WAR: front {index} collapsed." for index in range(30)] + [
+            f"local {index}" for index in range(10)
+        ]
         kept = trim_log(lines)
         self.assertEqual(len(kept), LOG_LIMIT)
         self.assertEqual(kept[-5:], lines[-5:])
 
     def test_older_news_is_not_promoted_past_newer_news(self):
         older_news = [f"WAR: front {index} collapsed." for index in range(15)]
-        lines = older_news + [TRADE] * 30
+        lines = older_news + [
+            f"AI TRADE: Captain Vega moved 4x fuel_cells to lyra_{index}."
+            for index in range(30)
+        ]
         kept = trim_log(lines)
         self.assertEqual(len(kept), LOG_LIMIT)
         self.assertIn(older_news[-1], kept)

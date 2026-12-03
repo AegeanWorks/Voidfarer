@@ -83,6 +83,22 @@ def summarize_trades(lines: Iterable[str]) -> List[str]:
     return result
 
 
+def collapse_duplicates(lines: Sequence[str]) -> List[str]:
+    """Drop a line that is byte-identical to the line immediately before it.
+
+    The tick can emit the same trade summary or market notice several ticks in a row;
+    a repeated adjacent line tells the player nothing and, in a 20-line buffer, crowds
+    out real feedback, so it is collapsed to one (ADR-573). Non-adjacent repeats are
+    kept because they mark a change that intervened.
+    """
+    result: List[str] = []
+    for line in lines:
+        if result and result[-1] == line:
+            continue
+        result.append(line)
+    return result
+
+
 def trim_log(lines: Sequence[str], limit: int = LOG_LIMIT) -> List[str]:
     """Keep the newest half of the log plus the most recent galactic news.
 
@@ -91,7 +107,7 @@ def trim_log(lines: Sequence[str], limit: int = LOG_LIMIT) -> List[str]:
     capture or treaty outlives the trade chatter that follows it without turning the
     panel into an all-war feed.
     """
-    entries = list(lines)
+    entries = collapse_duplicates(list(lines))
     if len(entries) <= limit:
         return entries
     recent_start = len(entries) - limit // 2

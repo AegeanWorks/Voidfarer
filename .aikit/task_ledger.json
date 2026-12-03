@@ -1,17 +1,20 @@
 {
   "active_task": {
-    "active_phase": 5,
-    "completed_at": 1796277791.70939,
-    "completed_head": "ab3f9c76f7b4df6ef37ac11229bf77d18f5372e9",
-    "completed_tree": "8ed523fef9b005caa87199f0006117ec162f46a6",
+    "active_phase": 2,
     "continuations": [],
-    "last_phase": "phase 4",
-    "lease_until": 1796284991.46035,
+    "impact_assessment": {
+      "benefits": "The log shows changes, not stutters; notable news and player feedback keep their space",
+      "mitigation": "Five failing-first pins plus the three re-pinned spam tests, a 60-tick replay, full suite and all six gates",
+      "risks": "contract: trim_log gains collapse_duplicates; three older pins used identical filler lines and are re-pinned to distinct trade lines with the same intent; dependency: none; concurrency: none; state: no save or RNG change",
+      "why": "A 60-tick loop showed 7 of the 10 visible log lines were byte-identical AI TRADE summaries"
+    },
+    "last_phase": "phase 2",
+    "lease_until": 1796285596.2542,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "completed",
-    "task_id": "wave64-combat-parser-cli",
-    "updated_at": 1796277791.46035,
+    "status": "in_progress",
+    "task_id": "wave65-log-duplicates",
+    "updated_at": 1796278396.2542,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,30 +23,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: add fleet_synergy with combined-arms volley and recon-picket evasion, apply it in fleet_damage and the burn chance, and publish it in the fleet report and summary",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Two named formations reward composition with a 15 percent volley or 10 points of burn chance, surfaced in the same payload the CLI and cockpit read",
-        "mitigation": "Nine failing-first tests including single-role equality and dead/reserve exclusions; mechanics baseline replay and all six gates",
-        "risks": "contract: fleet report gains a synergy key, volley and burn formulas move only when a formation is present; dependency: none; concurrency: none; state: no save field or RNG change",
-        "why": "The fun audit's fifth finding: escort roles are displayed but every local hull feeds one flat volley, so combining roles is never worth more than stacking the cheapest hull"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "c12a2fb93167aab1753541c4f60880d93313c1113249b0fb1796ebbac2618808",
-      "status": "in_progress",
-      "task_id": "wave60-fleet-synergy",
-      "timestamp": 1796201447.35981,
-      "timestamp_str": "2026-12-02 11:50:47",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
     {
       "agent": "kilo:goal",
       "description": "[2/2] fleet_synergy projection, volley multiplier in fleet_damage, picket bonus in the burn chance, and report plus summary parity; nine failing-first tests",
@@ -399,6 +378,30 @@
       "task_id": "wave64-combat-parser-cli",
       "timestamp": 1796277791.70939,
       "timestamp_str": "2026-12-03 09:03:11"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: collapse adjacent identical flight-log lines in trim_log so a repeated routine summary cannot crowd out player feedback",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "The log shows changes, not stutters; notable news and player feedback keep their space",
+        "mitigation": "Five failing-first pins plus the three re-pinned spam tests, a 60-tick replay, full suite and all six gates",
+        "risks": "contract: trim_log gains collapse_duplicates; three older pins used identical filler lines and are re-pinned to distinct trade lines with the same intent; dependency: none; concurrency: none; state: no save or RNG change",
+        "why": "A 60-tick loop showed 7 of the 10 visible log lines were byte-identical AI TRADE summaries"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "367c1c46cfb9b847649e81f9181911bc44adb139a280b9bf6bbde5f90360194c",
+      "status": "in_progress",
+      "task_id": "wave65-log-duplicates",
+      "timestamp": 1796278396.2542,
+      "timestamp_str": "2026-12-03 09:13:16",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
     }
   ],
   "version": 1
