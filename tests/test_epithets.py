@@ -40,7 +40,7 @@ class TestEpithetCatalog(unittest.TestCase):
         self.assertEqual(ranks, sorted(ranks))
         self.assertEqual(len(set(ranks)), len(ranks))
         metrics = {entry.metric for entry in EPITHET_CATALOG}
-        self.assertTrue(metrics <= set(_engine().state.stats) | metrics)
+        self.assertTrue(metrics <= set(_engine().state.stats))
         for entry in EPITHET_CATALOG:
             self.assertEqual(EPITHET_BY_ID[entry.id], entry)
             self.assertTrue(entry.title and entry.blurb)

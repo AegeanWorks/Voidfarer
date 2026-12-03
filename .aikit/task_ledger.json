@@ -22,65 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "description": "[1/2] Plan: publish the fleet synergy in the state snapshot and name the active formation on the FLEET tab upkeep line",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A formation now appears where escorts are managed, from the same projection every surface reads",
-        "mitigation": "Three failing-first pins, a real-Edge probe at both viewports, the UI task contract, full suite and all six gates",
-        "risks": "contract: snapshot fleet_manager gains a synergy key and one label suffix; dependency: none; concurrency: none; state: no save or RNG change",
-        "why": "Wave sixty logged formations only in the fleet report and summary; the snapshot built its own fleet_manager block without the key, so the cockpit could not show combined arms"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "263de89c56ce0b1c967c59d1f379525362883a10f85f51d3f3fcaeeaaf0ce242",
-      "status": "in_progress",
-      "task_id": "wave68-fleet-synergy-ui",
-      "timestamp": 1796304783.88426,
-      "timestamp_str": "2026-12-03 16:33:03",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] Snapshot publishes fleet_synergy and the FLEET upkeep line names COMBINED ARMS or RECON PICKET with its number; three failing-first pins",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave68-fleet-synergy-ui",
-      "timestamp": 1796304838.73567,
-      "timestamp_str": "2026-12-03 16:33:58",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 264-module suite green, real-Edge probe shows the formation line at both viewports with a clean console, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave68-fleet-synergy-ui",
-      "timestamp": 1796304838.93343,
-      "timestamp_str": "2026-12-03 16:33:58",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "delivery": {
         "forced": false,
         "roots": [
@@ -399,6 +340,42 @@
       "task_id": "wave72-connection-banner",
       "timestamp": 1796318490.88465,
       "timestamp_str": "2026-12-03 20:21:30"
+    },
+    {
+      "agent": "reforge",
+      "description": "run started (start=255, step=3, stop=1100)",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge run",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796332592.77858,
+      "timestamp_str": "2026-12-04 00:16:32"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 1: run-4 stage 1: window 255, 255 commit(s), 135 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 1",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796332774.42799,
+      "timestamp_str": "2026-12-04 00:19:34"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 1: stage 1 host review reviewed; run active; coverage 1154/1154",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 1",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796335887.11761,
+      "timestamp_str": "2026-12-04 01:11:27"
     }
   ],
   "version": 1

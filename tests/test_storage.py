@@ -21,8 +21,9 @@ class TestSlotHardening(unittest.TestCase):
             self.assertEqual(resolve_slot_name(spelling), "checkpoint", spelling)
 
     def test_list_saves_survives_malformed_numeric_fields(self):
-        manager = StorageManager(tempfile.mkdtemp())
-        self.addCleanup(lambda: None)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        manager = StorageManager(tmp.name)
         slot = Path(manager.data_dir) / "voidfarer_save_broken.json"
         slot.write_text(
             '{"ship": {"credits": "not-a-number"}, "time": {"tick": "oops"}}',

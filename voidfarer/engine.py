@@ -69,7 +69,7 @@ from voidfarer.character import (
     tick_ability_cooldowns,
     train_skill,
 )
-from voidfarer.codex import build_codex_report, get_codex_entry
+from voidfarer.codex import CODEX_ENTRIES, build_codex_report, get_codex_entry
 from voidfarer.decisions import eligible_decisions, make_decision_event
 from voidfarer.pirates import (
     PIRATE_EVADE_DAMAGE_CHANCE,
@@ -4998,7 +4998,8 @@ class SimulationEngine:
                 return False, "Refusing to sell the last weapon; a ship must stay armed."
             trade_in = get_weapon_sell_value(weapon_id)
             primary = self.state.ship.primary_weapon
-            if primary == weapon_id:
+            repointed = primary == weapon_id
+            if repointed:
                 primary = remaining[0]
             new_ship = self._clone_ship(
                 credits=self.state.ship.credits + trade_in,
@@ -5011,7 +5012,7 @@ class SimulationEngine:
             )
             self.state = self._clone_state(ship=new_ship)
             message = f"Sold {weapon.name} for {trade_in} cr trade-in value."
-            if primary != weapon_id:
+            if repointed:
                 next_weapon = get_weapon(primary)
                 message += f" Primary weapon is now {next_weapon.name if next_weapon else primary}."
             return True, message
@@ -6792,7 +6793,10 @@ class SimulationEngine:
             if action.startswith("power:"):
                 # REST and the cockpit post one string, so the swing rides the existing
                 # combat route instead of growing a new endpoint (ADR-565).
-                _, power_system, power_delta = action.split(":", 2)
+                pieces = action.split(":", 2)
+                if len(pieces) < 3:
+                    return False, "A power swing needs a subsystem and a whole-number delta."
+                _, power_system, power_delta = pieces
                 try:
                     swing = int(power_delta)
                 except ValueError:
@@ -8645,7 +8649,7 @@ class SimulationEngine:
                         {
                             "id": "codex",
                             "title": "Close the discovery codex",
-                            "done": len(self.state.codex.claimed) >= 62,
+                            "done": len(self.state.codex.claimed) >= len(CODEX_ENTRIES),
                         },
                     ],
                 }

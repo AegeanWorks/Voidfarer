@@ -47,7 +47,7 @@ class TestModalFocusTrap(unittest.TestCase):
         self.assertIn("modalFocusTarget()", block)
         self.assertIn("MODAL_OVERLAY_IDS", block)
         self.assertIn("Number.parseInt(style.zIndex, 10) || 0", block)
-        self.assertIn("z >= topZ", block)
+        self.assertIn("z > topZ", block)
 
 
 if __name__ == "__main__":

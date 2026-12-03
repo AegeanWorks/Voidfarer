@@ -4231,7 +4231,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             const risk = this.state.customs_risk;
             this.customsRiskBanner.hidden = !risk;
             if (risk) {
-                this.customsRiskBanner.textContent = risk.chance > 0
+                this.customsRiskBanner.innerHTML = risk.chance > 0
                     ? `⚠ CONTRABAND IN HOLD (${risk.units}) · ${this.glossaryTerm("CUSTOMS RISK")} ${Math.round(risk.chance * 100)}% AT ${risk.system_name.toUpperCase()}`
                     : `⚠ CONTRABAND IN HOLD (${risk.units}) · NO CUSTOMS CORDON NEXT DOOR`;
                 this.customsRiskBanner.title = risk.hint;
@@ -7534,7 +7534,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
                 if (style.display === "none" || style.visibility === "hidden") continue;
                 if (!overlay.getClientRects().length) continue;
                 const z = Number.parseInt(style.zIndex, 10) || 0;
-                if (z >= topZ) {
+                if (z > topZ) {
                     top = overlay;
                     topZ = z;
                 }

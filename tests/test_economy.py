@@ -282,6 +282,21 @@ class EconomyTickCoercionTest(unittest.TestCase):
         self.assertEqual(state_b.to_dict(), state_a.to_dict())
         self.assertEqual(logs_b, logs_a)
 
+    def test_infinite_float_tick_count_falls_back_to_one_tick(self):
+        from voidfarer.economy import tick_global_economy
+
+        engine = SimulationEngine(seed=42)
+        state_a, logs_a = tick_global_economy(
+            engine.state.economy, 1, engine.state.systems,
+            rng=__import__("random").Random(1),
+        )
+        state_b, logs_b = tick_global_economy(
+            engine.state.economy, float("inf"), engine.state.systems,
+            rng=__import__("random").Random(1),
+        )
+        self.assertEqual(state_b.to_dict(), state_a.to_dict())
+        self.assertEqual(logs_b, logs_a)
+
 
 class TestGalacticRouteTruth(unittest.TestCase):
     def test_cli_and_snapshot_expose_a_net_column(self):

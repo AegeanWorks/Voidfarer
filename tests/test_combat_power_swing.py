@@ -174,6 +174,12 @@ class TestPowerSwingCockpit(unittest.TestCase):
         self.assertEqual(engine.state.ship.power.engines, 35)
         self.assertEqual(engine.state.active_combat.power_swings_used, 1)
 
+    def test_a_malformed_swing_refuses_instead_of_raising(self) -> None:
+        engine = _engine()
+        ok, message = engine.combat_action("power:engines")
+        self.assertFalse(ok)
+        self.assertIn("power swing", message)
+
 
 class TestCombatParserReachability(unittest.TestCase):
     """Every dispatchable combat action must survive argparse (ADR-572).

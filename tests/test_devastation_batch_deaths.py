@@ -15,7 +15,7 @@ class DevastationBatchTest(unittest.TestCase):
         pop, cap = 1_000_000, 2_000_000
         self.assertEqual(
             step_population(pop, cap, 50.0, 8, 60.0, 1),
-            step_population(pop, cap, 50.0, 8, 60.0, 1),
+            999_047,
         )
 
 

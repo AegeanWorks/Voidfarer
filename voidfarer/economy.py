@@ -217,7 +217,7 @@ def tick_global_economy(
         rng = random.Random()
     try:
         tick_count = int(num_ticks)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         tick_count = 1
     if tick_count <= 0:
         return state, []

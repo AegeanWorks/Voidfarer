@@ -139,7 +139,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     usable, reason = can_use_golden(golden)
     if not usable:
         print(f"Why: {reason}.")
-        print("Fix: review a clean v2 run and re-record with --write-golden --force; never silently re-pin.")
+        print(f"Fix: review a clean {ALGO} run and re-record with --write-golden --force; never silently re-pin.")
         return 2
     drifted = [
         seed for seed, row in measured["results"].items()

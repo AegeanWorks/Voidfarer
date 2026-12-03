@@ -40,7 +40,7 @@ def progress_summary(state: GameState) -> dict[str, Any]:
 
 
 def _epithet_next(state: GameState) -> dict[str, Any] | None:
-    """The unearned title closest to its threshold, compact enough for every poll."""
+    """The lowest-ranked unearned title, compact enough for every poll."""
     upcoming = epithet_report(state.stats)["next"]
     if upcoming is None:
         return None
