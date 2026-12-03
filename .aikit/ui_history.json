@@ -5276,5 +5276,35 @@
     "surface": "cockpit",
     "surface_digest": "adbc08fe71e1f8fa91893278d42746ab8311f5c6a59ef6f3d4d0399fb072a73e",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "3e3bc695b7740ba911e44ea90514ee962b86aa3d",
+    "baseline_digest": "9645017b2d456c411b7a46178e735c35d1ed9b55f18ced8bf11b1773a4e5349e",
+    "changed_paths": [],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+    "final_snapshot_entries": 1476,
+    "finished_at": 1796339894.36413,
+    "mode": "visual",
+    "no_change_reason": "Reviewed the running cockpit after the stage-3 repair: the recovered-load note in the server response now names a missing primary instead of claiming corruption; fast suite and snapshot proof green.",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796339894.36412,
+      "reviewer": "kilo:goal",
+      "snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+      "snapshot_entries": 1476,
+      "surface": "cockpit",
+      "surface_digest": "9645017b2d456c411b7a46178e735c35d1ed9b55f18ced8bf11b1773a4e5349e",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796339828.64348,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "9645017b2d456c411b7a46178e735c35d1ed9b55f18ced8bf11b1773a4e5349e",
+    "visual_change": true
   }
 ]
