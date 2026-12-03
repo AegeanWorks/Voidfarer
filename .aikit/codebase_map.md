@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `804`
+- **Total Classes**: `806`
 - **Total Top-Level Functions**: `712`
-- **Total Class Methods**: `4102`
-- **Total Source Lines**: `86188`
+- **Total Class Methods**: `4109`
+- **Total Source Lines**: `86258`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -87,7 +87,7 @@
 ### [`tests/test_agent_play.py`](tests/test_agent_play.py)
 > *The headless AI captain must be able to reach and exercise the game without a human.*
 
-**Size**: `3449` lines
+**Size**: `3510` lines
 
 **Classes:**
 - `class AgentApiCatalogTest`
@@ -505,6 +505,15 @@
   - Method `.test_a_finished_war_is_ignored()`
 - `class AiPlayToolArgsTest`
   - Method `.test_rejects_non_positive_steps()`
+- `class HuntFuelRefuelBoundTest` - *The hunt's live scoop tap honours the refuel bound its docstring promises (ADR-452).*
+  - Method `._captain(refuels)`
+  - Method `.test_a_live_tap_below_the_limit_scoops()`
+  - Method `.test_a_live_tap_stops_at_the_refuel_limit()`
+- `class QuantumJamSaleQuoteShapeTest` - *The jam sale reads quotes in both snapshot shapes, like _trade_choice (ADR-455).*
+  - Method `._captain(quotes)`
+  - Method `._list_quotes()`
+  - Method `.test_a_jammed_hold_sells_from_a_list_snapshot()`
+  - Method `.test_a_jammed_hold_sells_from_a_map_snapshot()`
 
 ---
 
@@ -7253,7 +7262,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4528` lines
+**Size**: `4537` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*
