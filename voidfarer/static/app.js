@@ -573,6 +573,8 @@ class CockpitApp {
         this.selectedTarget = null; // CelestialBody or StarSystem
         this.selectedType = null; // 'body' or 'system'
         this.refreshInFlight = false;
+        this.pollFailures = 0;
+        this.serverOffline = false;
         this.rafId = null;
         this.dpr = 1;
         this.viewW = 1280;
@@ -2405,6 +2407,30 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         this.sound.playBeep(720, 0.04);
     }
 
+    // A dead server must be visible: polls failing silently used to freeze the
+    // cockpit with no player-facing signal (ADR-581).
+    setConnectionState(online, reason = "") {
+        const banner = document.getElementById("connectionBanner");
+        if (!banner) return;
+        // cockpitContainer clips overflow, so hoist the alert to the body once to keep
+        // it above the deck at any zoom level (ADR-581).
+        if (banner.parentElement !== document.body) {
+            document.body.appendChild(banner);
+        }
+        this.serverOffline = !online;
+        banner.hidden = online;
+        if (online) {
+            banner.textContent = "";
+            banner.classList.remove("is-offline");
+        } else {
+            banner.classList.add("is-offline");
+            banner.textContent =
+                `LINK LOST // no telemetry from the ship. Retrying automatically. `
+                + (reason ? `(${reason}) ` : "")
+                + `If this persists, restart \`voidfarer serve\`.`;
+        }
+    }
+
     pollInterval() {
         const time = this.state && this.state.time;
         if (!time || time.is_paused) return 1000;
@@ -2428,6 +2454,12 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             const res = await apiFetch("/api/state");
             const json = await res.json();
             if (json.ok && json.data) {
+                const wasOffline = this.serverOffline;
+                this.pollFailures = 0;
+                if (wasOffline) {
+                    this.setConnectionState(true);
+                    this.appendLog("[SYS] Telemetry link restored.", "system");
+                }
                 this.state = json.data;
                 this.renderHUD();
                 if (!silent) {
@@ -2436,6 +2468,9 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             }
         } catch (e) {
             console.error("Error refreshing state:", e);
+            this.pollFailures = (this.pollFailures || 0) + 1;
+            // One missed poll can be a transient hiccup; two in a row is a dead link.
+            if (this.pollFailures >= 2) this.setConnectionState(false, "poll failed");
         } finally {
             this.refreshInFlight = false;
         }

@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `339`
-- **Total Classes**: `803`
-- **Total Top-Level Functions**: `711`
-- **Total Class Methods**: `4092`
-- **Total Source Lines**: `86066`
+- **Total Python Modules**: `340`
+- **Total Classes**: `804`
+- **Total Top-Level Functions**: `712`
+- **Total Class Methods**: `4098`
+- **Total Source Lines**: `86135`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`339` module(s))
+- **Indexed**: python (`340` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -2170,6 +2170,25 @@
 
 **Functions:**
 - `def _base()`
+
+---
+
+### [`tests/test_connection_banner.py`](tests/test_connection_banner.py)
+> *A dead telemetry link must be announced in the cockpit (ADR-581).*
+
+**Size**: `69` lines
+
+**Classes:**
+- `class TestConnectionBanner`
+  - Method `.test_the_banner_exists_and_starts_hidden()`
+  - Method `.test_poll_failures_are_counted_and_announced()`
+  - Method `.test_a_successful_poll_clears_the_banner_and_logs()`
+  - Method `.test_the_banner_names_the_failure_and_the_fix()`
+  - Method `.test_the_banner_clears_the_text_floor_and_hides_when_online()`
+  - Method `.test_the_state_flags_start_clean()`
+
+**Functions:**
+- `def _read(name)`
 
 ---
 

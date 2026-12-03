@@ -5188,5 +5188,63 @@
     "surface": "cockpit",
     "surface_digest": "9c3304fda9ff8fc005337c2f6aa2cc156ee6c6bc959f78b2922b0fd6a014ddfd",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_connection_banner.py",
+        "reason": "pins the link-lost alert, failure counting, recovery log and text floor"
+      },
+      {
+        "path": "README.md",
+        "reason": "keeps the pinned suite count accurate"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the connection alert"
+      }
+    ],
+    "baseline_commit": "067505a3bd9cf8839ee45faa1cced55e07fcbd0d",
+    "baseline_digest": "9c3304fda9ff8fc005337c2f6aa2cc156ee6c6bc959f78b2922b0fd6a014ddfd",
+    "changed_paths": [
+      "README.md",
+      "docs/COCKPIT.md",
+      "voidfarer/static/app.js",
+      "voidfarer/static/index.html",
+      "voidfarer/static/style.css",
+      "tests/test_connection_banner.py"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+    "final_snapshot_entries": 1476,
+    "finished_at": 1796318132.1658,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796318132.15722,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "70469b5438861014f5c97b8bf1bd24f70ca344b05c4737568d0f3cbc64044616",
+      "scoped_paths": [
+        "README.md",
+        "docs/COCKPIT.md",
+        "voidfarer/static/app.js",
+        "voidfarer/static/index.html",
+        "voidfarer/static/style.css",
+        "tests/test_connection_banner.py"
+      ],
+      "snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+      "snapshot_entries": 1476,
+      "surface": "cockpit",
+      "surface_digest": "8db666b96ea58050ee1d516b775974f8bca0af2c55eacfc22f5ba56911a7b865",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796317875.48287,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "8db666b96ea58050ee1d516b775974f8bca0af2c55eacfc22f5ba56911a7b865",
+    "visual_change": true
   }
 ]

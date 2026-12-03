@@ -433,6 +433,10 @@
             <button class="text-btn objective-choose" id="btnObjectiveChoose" data-testid="objective-choose" hidden>OPEN COMMS LOG // CHOOSE</button>
         </div>
 
+        <!-- A dead telemetry link must be visible from any tab, so it lives in the
+             always-rendered header region, not inside a deck panel (ADR-581). -->
+        <div class="connection-banner" id="connectionBanner" data-testid="connection-banner" role="alert" hidden></div>
+
         <!-- Main Workspace Deck Grid (command strip is placed on the bottom row by G-013) -->
         <main class="cockpit-grid">
 

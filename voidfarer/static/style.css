@@ -4713,6 +4713,31 @@ html[data-density="comfortable"] .panel-right .flight-log-stream {
     letter-spacing: 0.04em;
     cursor: pointer;
 }
+/* A dead telemetry link is announced, never silent (ADR-581). The cockpit grid
+   paints its canvas over static flow, so the alert floats above the deck. */
+.connection-banner {
+    position: fixed;
+    top: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4000;
+    max-width: min(760px, calc(100vw - 32px));
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 107, 107, 0.55);
+    border-radius: 3px;
+    background: rgba(24, 12, 14, 0.96);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    color: #ffb3b3;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.connection-banner[hidden] {
+    display: none;
+}
+
 .customs-risk-banner { margin-top: 6px; padding: 3px 8px; border: 1px solid rgba(217, 112, 95, 0.7); background: rgba(217, 112, 95, 0.12); color: #f0b3a6; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; }
 .customs-risk-banner[hidden] { display: none; }
 .trade-tip { display: block; width: 100%; margin-top: 6px; padding: 3px 8px; text-align: left; border: 1px solid rgba(127, 183, 201, 0.45); background: rgba(127, 183, 201, 0.08); color: var(--console-cyan); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
