@@ -185,6 +185,33 @@ def _get_engine(storage_dir: Path | None = None) -> tuple[SimulationEngine, Stor
     return engine, storage
 
 
+def _save_recovery_notice(storage: StorageManager) -> str:
+    """A plain-language line when the boot load quarantined or fell back (ADR-579).
+
+    Returns an empty string for a healthy or first-run load, so the notice only
+    appears when something was actually lost or rescued.
+    """
+    report = getattr(storage, "last_load_report", None) or {}
+    quarantined = report.get("quarantine")
+    source = report.get("source")
+    if not quarantined:
+        return ""
+    if source == "backup":
+        return (
+            f"{YELLOW}SAVE RECOVERY:{RESET} the primary save was unreadable and has been "
+            f"quarantined ({quarantined}); the backup was restored.\n"
+            f"{DIM}Why: the save file failed to parse. Fix: continue on the backup; the "
+            f"damaged file is kept beside it for inspection.{RESET}"
+        )
+    return (
+        f"{YELLOW}SAVE RECOVERY:{RESET} the save was unreadable and has been quarantined "
+        f"({quarantined}); this run started a fresh commander.\n"
+        f"{DIM}Why: the save file failed to parse and no readable backup existed. "
+        f"Fix: play on, or restore a save slot from the menu; the damaged file is kept "
+        f"beside the save.{RESET}"
+    )
+
+
 _ANSI_RE = __import__("re").compile(r"\x1b\[[0-9;]*m")
 _STATUS_WIDTH = 67
 
@@ -4808,6 +4835,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     custom_dir = Path(args.save_path) if getattr(args, "save_path", None) else None
     engine, storage = _get_engine(custom_dir)
+    recovery_notice = _save_recovery_notice(storage)
+    if recovery_notice:
+        print(recovery_notice)
 
     pending = engine.state.pending_decision
     if pending is not None and args.command not in _ALWAYS_ALLOWED:

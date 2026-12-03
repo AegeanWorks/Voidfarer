@@ -1627,3 +1627,7 @@ Wave sixty logged formations in the fleet report, but the state snapshot built i
 ### One-hundred-and-seventy-first pass - wave sixty-nine status card alignment
 
 Auditing every rendered CLI view found the first view a player sees was visibly broken: status dossier rows ran 66 to 97 characters against a 71-character border, with the hull wear line overflowing by twenty-six and several rows stopping short. A width-aware _box_row helper now pads or ellipsis-truncates every content line from its ANSI-stripped width, and the one 72-wide rule was normalised (ADR-578). Six failing-first pins cover rule equality, row equality, a long commander and ship name, maximum wear, the ellipsis and ANSI-aware measurement; the re-measure reports zero misaligned rows and the full suite plus all six gates pass.
+
+### One-hundred-and-seventy-second pass - wave seventy boot recovery notice
+
+Corruption probing across truncated, empty, wrong-shape and garbage saves confirmed the storage layer quarantines and falls back correctly, but the automatic boot load every CLI command performs printed nothing: a player whose campaign failed to parse silently got a fresh commander or a backup. _save_recovery_notice now prints a yellow SAVE RECOVERY line with the quarantined filename and a Why/Fix pair, naming whether the backup was restored (ADR-579). Four failing-first pins cover corrupt-without-backup, backup recovery, a healthy silent load and a first-run silent load. A healthy save and a first run stay silent; the full suite and all six gates pass.

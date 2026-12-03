@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `337`
-- **Total Classes**: `801`
-- **Total Top-Level Functions**: `709`
-- **Total Class Methods**: `4082`
-- **Total Source Lines**: `85886`
+- **Total Python Modules**: `338`
+- **Total Classes**: `802`
+- **Total Top-Level Functions**: `711`
+- **Total Class Methods**: `4088`
+- **Total Source Lines**: `86002`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`337` module(s))
+- **Indexed**: python (`338` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -5391,6 +5391,25 @@
 
 ---
 
+### [`tests/test_save_boot_warning.py`](tests/test_save_boot_warning.py)
+> *A boot-time recovery must tell the player, not silently start a new game (ADR-579).*
+
+**Size**: `86` lines
+
+**Classes:**
+- `class TestBootRecoveryWarning`
+  - Method `.setUp()`
+  - Method `._seed(slot_dir)`
+  - Method `.test_a_corrupt_primary_without_backup_warns_at_boot()`
+  - Method `.test_a_backup_recovery_warns_and_names_the_backup()`
+  - Method `.test_a_healthy_save_prints_no_warning()`
+  - Method `.test_a_first_run_prints_no_warning()`
+
+**Functions:**
+- `def _run(save, *argv)`
+
+---
+
 ### [`tests/test_save_slots_determinism.py`](tests/test_save_slots_determinism.py)
 > *Independent save slots each keep their own deterministic stream (ADR-409).*
 
@@ -7426,10 +7445,11 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5211` lines
+**Size**: `5241` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
+- `def _save_recovery_notice(storage)` - *A plain-language line when the boot load quarantined or fell back (ADR-579).*
 - `def _visible_len(text)` - *Display width of a styled string, ignoring ANSI escapes.*
 - `def _box_row(content, width)` - *One dossier row padded to a fixed visible width, with a truncation ellipsis.*
 - `def _bar(current, maximum, length, color)` - *Generate ANSI filled progress bar.*

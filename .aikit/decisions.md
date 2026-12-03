@@ -4961,3 +4961,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The ending resolver had unit tests, but nothing proved each of the three endings could actually be reached through the live gates: act targets, the Cygnus orbit requirement, anomaly interruptions and the gated Act V choices. A manual audit drove all three paths by hand and they passed, but that coverage disappeared with the session.
 - **Decision**: Add CampaignPlaythroughEndingsTest to the story suite: for each ending it sails to every act target by breadth-first routing, satisfies the orbit requirement, resolves anomalies and combat, and picks the ending's gated choice set, asserting that the campaign completes with that exact ending.
 - **Consequences**: Three integration-style tests run in about 80 milliseconds total and pin the title, shadow-broker and sentinel paths end to end. They fail if any future change breaks a gate, a target or a requirement that a player must satisfy; the full suite and all six gates pass.
+
+### ADR-579: Wave seventy announces a recovered save at boot
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Corruption probing confirmed the storage layer quarantines unreadable saves and falls back to the backup correctly, but the automatic load at the start of every CLI command discarded the last_load_report, so a player whose campaign failed to parse silently received a fresh commander or a restored backup with no explanation.
+- **Decision**: Add _save_recovery_notice, which reads storage.last_load_report and returns a yellow SAVE RECOVERY line naming the quarantined file plus a Why/Fix pair, distinguishing a backup restore from a fresh-commander start; print it once at boot in main when it is non-empty. Healthy and first-run loads stay silent.
+- **Consequences**: Four failing-first pins cover a corrupt primary without backup, a backup recovery that names the backup, and silence for both a healthy save and a first run. The notice only fires when last_load_report carries a quarantine, so normal boots are byte-identical; the full suite and all six gates pass, and no save-schema, engine or RNG change is involved.
