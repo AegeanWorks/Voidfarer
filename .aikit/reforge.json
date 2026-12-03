@@ -2426,7 +2426,7 @@
     },
     "delivery": {
       "commit": "",
-      "empty": true,
+      "empty": false,
       "push_error": null,
       "pushed": false,
       "short": "",
@@ -2447,7 +2447,7 @@
         "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
         "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
         "path": "voidfarer/agent_play.py",
-        "repaired": false,
+        "repaired": true,
         "reproducible": false,
         "severity": "low",
         "source": "review",
@@ -2804,7 +2804,16 @@
       "587d7ada0e03ea711b2502c80637fffd3800cd12",
       "33830592894595ae28574f0cf30445c079caa828"
     ],
-    "repairs": [],
+    "repairs": [
+      {
+        "applied": true,
+        "code": "review",
+        "line": 4241,
+        "path": "voidfarer/agent_play.py",
+        "summary": "applied review suggestion: ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT",
+        "test_name": ""
+      }
+    ],
     "review": {
       "attestations": [
         {
@@ -38508,7 +38517,7 @@
           },
           "delivery": {
             "commit": "",
-            "empty": true,
+            "empty": false,
             "push_error": null,
             "pushed": false,
             "short": "",
@@ -38529,7 +38538,7 @@
               "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
               "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
               "path": "voidfarer/agent_play.py",
-              "repaired": false,
+              "repaired": true,
               "reproducible": false,
               "severity": "low",
               "source": "review",
@@ -38886,7 +38895,16 @@
             "587d7ada0e03ea711b2502c80637fffd3800cd12",
             "33830592894595ae28574f0cf30445c079caa828"
           ],
-          "repairs": [],
+          "repairs": [
+            {
+              "applied": true,
+              "code": "review",
+              "line": 4241,
+              "path": "voidfarer/agent_play.py",
+              "summary": "applied review suggestion: ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT",
+              "test_name": ""
+            }
+          ],
           "review": {
             "attestations": [
               {
@@ -41549,7 +41567,7 @@
         },
         "delivery": {
           "commit": "",
-          "empty": true,
+          "empty": false,
           "push_error": null,
           "pushed": false,
           "short": "",
@@ -41570,7 +41588,7 @@
             "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
             "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
             "path": "voidfarer/agent_play.py",
-            "repaired": false,
+            "repaired": true,
             "reproducible": false,
             "severity": "low",
             "source": "review",
@@ -41927,7 +41945,16 @@
           "587d7ada0e03ea711b2502c80637fffd3800cd12",
           "33830592894595ae28574f0cf30445c079caa828"
         ],
-        "repairs": [],
+        "repairs": [
+          {
+            "applied": true,
+            "code": "review",
+            "line": 4241,
+            "path": "voidfarer/agent_play.py",
+            "summary": "applied review suggestion: ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT",
+            "test_name": ""
+          }
+        ],
         "review": {
           "attestations": [
             {
@@ -42516,7 +42543,7 @@
       "step": 30,
       "stop": 1100,
       "total_commits": null,
-      "updated": "2026-12-04 02:44:11",
+      "updated": "2026-12-04 02:53:40",
       "window": 345
     }
   ],

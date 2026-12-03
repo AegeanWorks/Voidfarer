@@ -20,3 +20,6 @@ ui-review/
 # AIKit transient state
 .aikit/*.log
 .aikit/cache/
+
+# AIKit transient state
+.aikit/reforge.testcache.json
