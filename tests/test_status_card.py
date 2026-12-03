@@ -77,6 +77,13 @@ class TestStatusCardAlignment(unittest.TestCase):
         self.assertEqual(rules, {71})
         self.assertTrue(all(width == 71 for _n, width, _t in rows))
 
+    def test_the_default_identity_is_not_truncated(self) -> None:
+        # Fixed padding used to push "Corvette Scout" past the border and ellipsize it.
+        lines = _render(_engine())
+        identity = next(l for l in lines if "Commander:" in l)
+        self.assertIn("Corvette Scout", identity)
+        self.assertNotIn("…", identity)
+
     def test_the_row_helper_truncates_with_an_ellipsis(self) -> None:
         from voidfarer.cli import _box_row, _visible_len
 

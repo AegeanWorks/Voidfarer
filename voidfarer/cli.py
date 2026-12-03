@@ -250,9 +250,9 @@ def cmd_status(engine: SimulationEngine) -> int:
 
     print(BANNER)
     print(f"{BOLD}╔════ COMMANDER DOSSIER ══════════════════════════════════════════════╗{RESET}")
-    print(_box_row(f"Commander: {CYAN}{ship.commander_name:<16}{RESET} Callsign: {YELLOW}{ship.callsign:<16}{RESET} Class: {ship.ship_class}"))
+    print(_box_row(f"Commander: {CYAN}{ship.commander_name}{RESET}  Callsign: {YELLOW}{ship.callsign}{RESET}  Class: {ship.ship_class}"))
     t = engine.state.time
-    print(_box_row(f"Date:      {YELLOW}{t.current_date:<10}{RESET}  (Tick #{t.tick:<5})   Temporal Clock: {GREEN if not t.is_paused else RED}{t.time_scale:<10}{RESET}"))
+    print(_box_row(f"Date:      {YELLOW}{t.current_date}{RESET}  (Tick #{t.tick})  Clock: {GREEN if not t.is_paused else RED}{t.time_scale}{RESET}"))
     print(_box_row(f"Credits:   {YELLOW}{ship.credits:>8} cr{RESET}       Cargo:    {calculate_cargo_volume(ship.cargo):>2}/{ship.cargo_capacity:<2} volume"))
     print(f"╠════ VITAL TELEMETRY ════════════════════════════════════════════════╣{RESET}")
     streak_mult = streak_multiplier(ship.streak)
@@ -4394,6 +4394,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="voidfarer",
         description="VoidFarer: Autonomous Deep-Space Fleet, Procedural Galaxy & Holographic Cockpit Simulator",
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"voidfarer {__version__}",
+        help="Print the game version and exit",
     )
     parser.add_argument("--save-path", help="Custom save file or directory path")
     subparsers = parser.add_subparsers(dest="command")

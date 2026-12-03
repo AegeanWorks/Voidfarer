@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `338`
-- **Total Classes**: `802`
+- **Total Python Modules**: `339`
+- **Total Classes**: `803`
 - **Total Top-Level Functions**: `711`
-- **Total Class Methods**: `4088`
-- **Total Source Lines**: `86002`
+- **Total Class Methods**: `4092`
+- **Total Source Lines**: `86066`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`338` module(s))
+- **Indexed**: python (`339` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1212,6 +1212,19 @@
 **Functions:**
 - `def parser_choices(surface)`
 - `def handler_aliases(function)`
+
+---
+
+### [`tests/test_cli_version.py`](tests/test_cli_version.py)
+> *`--version` must be a supported flag (ADR-580).*
+
+**Size**: `53` lines
+
+**Classes:**
+- `class TestVersionFlag`
+  - Method `.test_main_returns_zero_for_the_version_flag()`
+  - Method `.test_the_version_is_semantic()`
+  - Method `.test_help_mentions_the_flag()`
 
 ---
 
@@ -5930,7 +5943,7 @@
 ### [`tests/test_status_card.py`](tests/test_status_card.py)
 > *The status dossier border must be straight for every commander and ship (ADR-578).*
 
-**Size**: `97` lines
+**Size**: `104` lines
 
 **Classes:**
 - `class TestStatusCardAlignment`
@@ -5938,6 +5951,7 @@
   - Method `.test_every_row_matches_the_rule_width()`
   - Method `.test_long_identity_still_fits()`
   - Method `.test_maximum_wear_does_not_break_the_box()`
+  - Method `.test_the_default_identity_is_not_truncated()`
   - Method `.test_the_row_helper_truncates_with_an_ellipsis()`
   - Method `.test_styled_rows_measure_by_visible_text()`
 
@@ -7445,7 +7459,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5241` lines
+**Size**: `5245` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
