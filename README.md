@@ -236,7 +236,7 @@ python -m voidfarer.cli fleet harvest
 ```
 
 ### 6. Tactical Combat Maneuvers
-When intercepted by hostile corsairs, syndicate marauders, or faction enforcers in low-security space:
+When intercepted by corsairs, syndicate marauders or faction enforcers in low-security space:
 ```bash
 # Tactical maneuvers
 python -m voidfarer.cli combat fire             # Laser barrage (hits shields first, overflow to hull)
@@ -246,9 +246,11 @@ python -m voidfarer.cli combat target shields   # Precision strike: destabilize 
 python -m voidfarer.cli combat absorb           # Overcharge deflector shield capacitors
 python -m voidfarer.cli combat evade            # High-G thruster burn to dodge telegraphed attacks
 python -m voidfarer.cli combat flee             # Emergency hyperspace micro-jump
+python -m voidfarer.cli combat read             # Read the tell; arm one exploit (no turn)
+python -m voidfarer.cli combat power engines 10 # Shift reactor power (2 swings per fight)
 ```
 
-Hostile captains use adaptive AI profiles (`aggressive`, `defensive`, `opportunist`, `adaptive`, `warlord`) that read your hull, shields and tactical combo; the telemetry line shows the next predicted maneuver.
+Hostile captains use adaptive AI profiles; the telemetry line shows the next predicted maneuver.
 
 Hostile strength scales +5% hull, shields, damage and bounty per Pilot Mastery level above 1 (capped +75%); Dreadnoughts only ambush level-4+ commanders. Evasive burns cost 3 fuel and reset the combo and streak.
 
@@ -629,7 +631,7 @@ python -m voidfarer.cli reconstruct sol_body_1 --relief
 
 # The same actions are on the target card and POST /api/reconstruct
 ```
-Rebuilding earns standing with the world's owner and feeds the Rebuilder / Relief Runner codex milestones. Devastated markets pay a relief premium for medicines, food, fuel and construction goods, so running supplies into a war zone is a real trade.
+Rebuilding earns standing with the world's owner and feeds the Rebuilder / Relief Runner milestones. Devastated markets pay a relief premium, so war-zone supply runs are real trade.
 
 ### 18d. Boarding & Prize Capture
 ```bash
