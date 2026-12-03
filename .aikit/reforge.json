@@ -2421,7 +2421,9 @@
         "subject": "feat(agent): hold fire to capture pirate prizes"
       }
     ],
-    "counts": {},
+    "counts": {
+      "review": 1
+    },
     "delivery": {
       "commit": "",
       "empty": true,
@@ -2430,7 +2432,28 @@
       "short": "",
       "timestamp": null
     },
-    "findings": [],
+    "findings": [
+      {
+        "category": "review",
+        "code": "review",
+        "commit": "bff003651242f6526ce9b07133317ceb7c3f8f46",
+        "evidence": "return \"/api/scoop\", {}, \"scoop\"",
+        "fixable": true,
+        "hunk": "bff003651242:voidfarer/agent_play.py#4",
+        "interaction": "",
+        "introduced": true,
+        "line": 4241,
+        "message": "ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT_REFUEL_LIMIT check is placed only after the live-tap branch. While the snapshot reports the scoop as available, the method returns scoop actions with no bound and the limit guard is unreachable on that path, so a tap the engine refuses (or one that yields nothing) makes the hunt spam scoop forever instead of retiring ",
+        "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+        "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+        "path": "voidfarer/agent_play.py",
+        "repaired": false,
+        "reproducible": false,
+        "severity": "low",
+        "source": "review",
+        "symbol": ""
+      }
+    ],
     "gates": {},
     "new_commits": [
       "898fefdbc1d50843d67f51afa05c684a0dc670ec",
@@ -2783,7 +2806,521 @@
     ],
     "repairs": [],
     "review": {
-      "attestations": [],
+      "attestations": [
+        {
+          "id": "8e971694550d:.aikit/decisions.md#1",
+          "note": "Compared the marine hold-fire narrative with the shipped policy: chip only above the boarding line, bounded strikes per encounter, survival ladder untouched; the recorded consequences match the new constants and the new test module.",
+          "quote": "### ADR-450: A marine aboard holds fire to open a capture window"
+        },
+        {
+          "id": "8e971694550d:README.md#1",
+          "note": "Only the suite tally in the directory tree moved up by one; no behavior to review in this doc hunk.",
+          "quote": "└── tests/                <- unit & integration test suite (211 suites)"
+        },
+        {
+          "id": "8e971694550d:README.md#2",
+          "note": "Prose paragraph now describes chipping instead of lasers; the wording matches the branch actually added to the combat chooser.",
+          "quote": "Bane milestone counts. With a marine aboard it holds fire and chips the enemy hull with"
+        },
+        {
+          "id": "8e971694550d:tests/test_capture_window.py#1",
+          "note": "New module covers the marine gate, weapon-cut ordering, chip budget exhaustion, boarding fallback and codex mirroring; every assertion maps onto a branch of the policy code added in the same commit.",
+          "quote": "\"\"\"A healthy marine holds fire to open a boarding window (ADR-450).\"\"\""
+        },
+        {
+          "id": "8e971694550d:voidfarer/agent_play.py#1",
+          "note": "Constants block declares the capture targets and the per-encounter chip budget; the values agree with what the codex-mirror assertions expect.",
+          "quote": "    CAPTURE_CHIP_LIMIT = 6"
+        },
+        {
+          "id": "8e971694550d:voidfarer/agent_play.py#2",
+          "note": "Per-encounter chip counter initialized alongside the other combat memory, so spent strikes stay keyed by combat id and do not leak across encounters.",
+          "quote": "        self.capture_chips: dict[str, int] = {}"
+        },
+        {
+          "id": "8e971694550d:voidfarer/agent_play.py#3",
+          "note": "Marine list hoisted above the boarding branch, and the chip path requires shields down, hull above the boarding window, and increments its counter before choosing the weapons strike first and subsystem strikes after.",
+          "quote": "        if marines and enemy_shield <= 0 and enemy_hull * 10 > enemy_max_hull * 3:"
+        },
+        {
+          "id": "198029521dbd:.aikit/decisions.md#1",
+          "note": "Warlord hunt write-up checked against the diff: engine-owned risk formula, jump cap, hull gate, corsair-first ordering; every listed test exists in the new file.",
+          "quote": "### ADR-451: The captain hunts the riskiest lane so Warlord can bank"
+        },
+        {
+          "id": "198029521dbd:README.md#1",
+          "note": "Directory-tree line moves the unit-suite count again; the rest of the tree block is unchanged context.",
+          "quote": "└── tests/                <- unit & integration test suite (212 suites)"
+        },
+        {
+          "id": "198029521dbd:README.md#2",
+          "note": "Paragraph now advertises lane hunting after errands are spent, matching where the hunt sits in the idle fallback order.",
+          "quote": "rather than destroyed. Once every errand is spent it hunts the riskiest adjacent lane"
+        },
+        {
+          "id": "198029521dbd:tests/test_warlord_hunt.py#1",
+          "note": "Cases pin the riskiest-neighbour pick, the haven bonus, every stop gate (milestone, corsair, hull, fuel, budget, map) and the codex mirror; the fixture state mirrors exactly the snapshot keys the method reads.",
+          "quote": "\"\"\"The post-story captain hunts pirates in the riskiest lane for Warlord (ADR-451).\"\"\""
+        },
+        {
+          "id": "198029521dbd:voidfarer/agent_play.py#1",
+          "note": "Imports now pull StarSystem, the engine's risk function and the faction-name helper, so the policy reuses the engine formula instead of duplicating it.",
+          "quote": "from voidfarer.pirates import pirate_risk"
+        },
+        {
+          "id": "198029521dbd:voidfarer/agent_play.py#2",
+          "note": "Adds the jump budget constant beside the capture ones; the fixtures read it for the budget stop case.",
+          "quote": "    WARLORD_JUMP_LIMIT = 30"
+        },
+        {
+          "id": "198029521dbd:voidfarer/agent_play.py#3",
+          "note": "Hunt state slots appear beside the existing per-campaign counters: a jump tally and a nullable galaxy cache handle.",
+          "quote": "        self.galaxy_cache: dict[str, Any] | None = None"
+        },
+        {
+          "id": "198029521dbd:voidfarer/agent_play.py#4",
+          "note": "Hunt call inserted on the idle fallback after the helium burn and before the plain time step, so no errand is displaced by it.",
+          "quote": "        hunt = self._warlord_hunt_action()"
+        },
+        {
+          "id": "198029521dbd:voidfarer/agent_play.py#5",
+          "note": "New helpers and hunt action verified: cached catalogue fetch, per-system risk via StarSystem.from_dict with an exception guard, milestone and hull gates, per-lane affordability, and the risk-above-zero requirement before the counter increments and the jump returns.",
+          "quote": "    def _system_risk(self, system_id: str) -> float:"
+        },
+        {
+          "id": "bff003651242:.aikit/decisions.md#1",
+          "note": "Refuel write-up matches the shipped rescue trigger: cheapest-lane-cost-plus-reserve threshold, live tap then bounded orbit; the consequence numbers are campaign measurements outside code scope.",
+          "quote": "### ADR-452: The hunt refuels itself and keeps a reserve so it cannot strand"
+        },
+        {
+          "id": "bff003651242:README.md#1",
+          "note": "Documentation hunk advancing the recorded suite total; nothing in the diff touches code.",
+          "quote": "└── tests/                <- unit & integration test suite (213 suites)"
+        },
+        {
+          "id": "bff003651242:README.md#2",
+          "note": "Paragraph adds self-scooping so the ship is never stranded, matching the rescue trigger and the reserve constant.",
+          "quote": "Warlord, and it scoops its own fuel when the tank can no longer pay for a hop so the"
+        },
+        {
+          "id": "bff003651242:tests/test_hunt_refuel.py#1",
+          "note": "Cases pin the live tap, the orbit fallback, the quiet affordable case, every stop gate and both budgets; the fixtures set exactly the snapshot keys the refuel method consumes.",
+          "quote": "\"\"\"The hunt refuels its own tank once the helium track is spent (ADR-452).\"\"\""
+        },
+        {
+          "id": "bff003651242:voidfarer/agent_play.py#1",
+          "note": "Reserve and refuel-ceiling constants carry measured justification comments; their magnitudes match the pinned cases.",
+          "quote": "    HUNT_FUEL_RESERVE = 8"
+        },
+        {
+          "id": "bff003651242:voidfarer/agent_play.py#2",
+          "note": "Refuel tally added next to the jump tally it is meant to bound.",
+          "quote": "        self.warlord_refuels = 0"
+        },
+        {
+          "id": "bff003651242:voidfarer/agent_play.py#3",
+          "note": "Refuel call inserted ahead of the hunt on the idle fallback, so a starved tank tops up before any hop is attempted.",
+          "quote": "        hunt_fuel = self._hunt_fuel_action()"
+        },
+        {
+          "id": "bff003651242:voidfarer/agent_play.py#4",
+          "note": "New refuel method verified: gates mirror the hunt's, the trigger is cheapest-lane-plus-reserve, the live-tap path precedes the bounded orbit path; noted the attempt ceiling is only enforced on the orbit branch, which is the reported gap.",
+          "quote": "    def _hunt_fuel_action(self):"
+        },
+        {
+          "id": "bff003651242:voidfarer/agent_play.py#5",
+          "note": "Lane affordability now keeps the reserve behind after a hop, so a jump cannot empty the tank; comparison checked against the refuel threshold above it.",
+          "quote": "            if cost <= 0 or fuel < cost + self.HUNT_FUEL_RESERVE:"
+        },
+        {
+          "id": "d3fd69e64025:.aikit/decisions.md#1",
+          "note": "Step-guard write-up consistent with the constant change: clamp semantics untouched, only the ceiling moves, and a single test pins both edges of the runaway contract.",
+          "quote": "### ADR-453: The step guard clears the campaign length the last entries need"
+        },
+        {
+          "id": "d3fd69e64025:tests/test_agent_play.py#1",
+          "note": "the new ceiling pin asserts MAX_STEPS stays at least 5000 so the codex tail still fits and under 100000 to bound a runaway",
+          "quote": "    def test_the_guard_clears_the_campaign_length_the_last_entries_need(self):"
+        },
+        {
+          "id": "d3fd69e64025:voidfarer/agent_play.py#1",
+          "note": "Ceiling constant raised with an explanatory comment; the default request and the clamp reporting elsewhere in the class are untouched.",
+          "quote": "    MAX_STEPS = 5000"
+        },
+        {
+          "id": "09de3f102d2c:.aikit/decisions.md#1",
+          "note": "Relief travel write-up aligns with the shipped helpers: breadth-first hop toward a devastated system, bounded jumps, dock restock, sold-out waiting.",
+          "quote": "### ADR-454: Relief convoys seek a devastated world and top up at every dock"
+        },
+        {
+          "id": "09de3f102d2c:README.md#1",
+          "note": "Suite total in the project tree incremented for the new travel module; a one-line doc edit.",
+          "quote": "└── tests/                <- unit & integration test suite (214 suites)"
+        },
+        {
+          "id": "09de3f102d2c:tests/test_relief_travel.py#1",
+          "note": "Cases cover the destination walk, travel bounds, partial-dock buys, the sold-out wait, the no-destination stop and the no-thrash orbit guards; each maps onto a branch of the rewritten sweep.",
+          "quote": "\"\"\"The relief sweep travels to a devastated world instead of loitering (ADR-454).\"\"\""
+        },
+        {
+          "id": "09de3f102d2c:voidfarer/agent_play.py#1",
+          "note": "Stock budget doubles for partial docks and a bounded hop constant appears; both numbers are what the tests assert.",
+          "quote": "    RELIEF_JUMP_LIMIT = 18"
+        },
+        {
+          "id": "09de3f102d2c:voidfarer/agent_play.py#2",
+          "note": "Relief hop counter joins the sweep counters so the travel search stays bounded.",
+          "quote": "        self.relief_jumps = 0"
+        },
+        {
+          "id": "09de3f102d2c:voidfarer/agent_play.py#3",
+          "note": "New destination walk and travel/stock helpers verified: the breadth-first search marks visited systems and returns the first hop, and the travel action checks its budget, the published cost and fuel before incrementing the counter.",
+          "quote": "    def _relief_destination(self):"
+        },
+        {
+          "id": "09de3f102d2c:voidfarer/agent_play.py#4",
+          "note": "Deletion-only hunk: the early return and target pick move out so the sweep can restock or travel when no local target exists; the logic reappears in the rewritten branches that follow.",
+          "quote": "        if not targets:"
+        },
+        {
+          "id": "09de3f102d2c:voidfarer/agent_play.py#5",
+          "note": "Rewritten sweep verified: restock first over a local target, travel when none exists, stop instead of orbiting a target the hold cannot reconstruct; mode selection still prefers relief over credits and the one-shot gate is untouched.",
+          "quote": "        if targets and need_relief and missing:"
+        },
+        {
+          "id": "b78322a1842e:.aikit/decisions.md#1",
+          "note": "Full-hold write-up matches the dual-shape quote fix, the post-story gate on the sale, the reservation helper and the opportunistic harvest described in the shipped code.",
+          "quote": "### ADR-455: A full hold sheds ore so relief cargo can get aboard"
+        },
+        {
+          "id": "b78322a1842e:README.md#1",
+          "note": "Count in the tests tree rises for the harvest module; a verify-only doc hunk with no logic.",
+          "quote": "└── tests/                <- unit & integration test suite (215 suites)"
+        },
+        {
+          "id": "b78322a1842e:tests/test_relief_fuel.py#1",
+          "note": "Cases pin the fuel-operation pick, the skip conditions, the attempt budget, the orbiting and transit guards, and the full-hold sale under both quote shapes; each maps onto a shipped branch.",
+          "quote": "\"\"\"A relief bag short of fuel cells harvests them from a surface site (ADR-455).\"\"\""
+        },
+        {
+          "id": "b78322a1842e:voidfarer/agent_play.py#1",
+          "note": "Attempt ceiling for the fuel harvest added with a rationale comment; the budget test references it directly.",
+          "quote": "    RELIEF_FUEL_LIMIT = 8"
+        },
+        {
+          "id": "b78322a1842e:voidfarer/agent_play.py#2",
+          "note": "Harvest attempt tally initialized with the rebuild sweep state.",
+          "quote": "        self.relief_fuel_attempts = 0"
+        },
+        {
+          "id": "b78322a1842e:voidfarer/agent_play.py#3",
+          "note": "Fuel-harvest call inserted before the generic land fallback, so a deterministic source outranks working the first listed operation.",
+          "quote": "        relief_fuel = self._relief_fuel_action()"
+        },
+        {
+          "id": "b78322a1842e:voidfarer/agent_play.py#4",
+          "note": "Quoted ids are now derived for both dict and list snapshot shapes and the emptiness check moved onto the derived set, so the sale no longer tests cargo keys against a list.",
+          "quote": "        if isinstance(quotes, dict):"
+        },
+        {
+          "id": "b78322a1842e:voidfarer/agent_play.py#5",
+          "note": "Full-hold sale gated on the post-story captain and now skips relief-reserved ingredients; the ADR-371 note about station consumables without quotes still governs the pick.",
+          "quote": "        story_done = story is None or bool(story.get(\"completed\"))"
+        },
+        {
+          "id": "b78322a1842e:voidfarer/agent_play.py#6",
+          "note": "Reservation helper and fuel-harvest picker verified: reservation applies only post-story and under the milestone, the harvest requires being landed, skips used or unavailable operations, picks by advertised fuel-cells cargo, and stays within its attempts.",
+          "quote": "    def _relief_reserved(self, item_id: str) -> bool:"
+        },
+        {
+          "id": "f20a6fd46ca9:.aikit/decisions.md#1",
+          "note": "Survey revisit write-up agrees with the shipped branch: stale-catalogue diagnosis, neighbour pick by pending bodies, bounded counter.",
+          "quote": "### ADR-456: A survey sweep revisits unfinished neighbours before quitting"
+        },
+        {
+          "id": "f20a6fd46ca9:README.md#1",
+          "note": "Project tree count bumped for the revisit module; purely descriptive change.",
+          "quote": "└── tests/                <- unit & integration test suite (216 suites)"
+        },
+        {
+          "id": "f20a6fd46ca9:tests/test_survey_revisit.py#1",
+          "note": "Cases pin fresh-lane priority, the most-unscanned pick, the bounded counter, the budget stop, the fully-scanned neighbour and the target stop; each maps onto a distinct guard.",
+          "quote": "\"\"\"A survey sweep revisits unfinished neighbours instead of quitting (ADR-456).\"\"\""
+        },
+        {
+          "id": "f20a6fd46ca9:voidfarer/agent_play.py#1",
+          "note": "Jump budget raised and a revisit ceiling introduced here; the packet later restores the jump budget, so only the revisit ceiling survives in the current file.",
+          "quote": "    SURVEY_REVISIT_LIMIT = 8"
+        },
+        {
+          "id": "f20a6fd46ca9:voidfarer/agent_play.py#2",
+          "note": "Revisit tally initialized beside the jump and scan counters.",
+          "quote": "        self.survey_revisits = 0"
+        },
+        {
+          "id": "f20a6fd46ca9:voidfarer/agent_play.py#3",
+          "note": "Revisit branch verified: it runs only when fresh lanes are exhausted and the revisit budget remains, collects pending-body counts from the cached catalogue, and picks the maximum deterministically before incrementing.",
+          "quote": "                _, next_system = max(candidates)"
+        },
+        {
+          "id": "de29d1186ece:.aikit/project.json#1",
+          "note": "Test command now points at the sharded runner shim; the schema field and everything else in the file is untouched.",
+          "quote": "  \"test_command\": \"python tools/fast_tests.py\","
+        },
+        {
+          "id": "de29d1186ece:README.md#1",
+          "note": "Tree listing gains the runner shim entry and keeps the suite tally; documentation only.",
+          "quote": "│   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)"
+        },
+        {
+          "id": "de29d1186ece:tools/fast_tests.py#1",
+          "note": "Shim verified: it picks the shard binary when present and falls back to unittest discover otherwise; both branches pass an explicit timeout, keep the working directory at the project root, and propagate the child's return code.",
+          "quote": "\"\"\"Run the project's unit suite in parallel when the Rust shard runner is built."
+        },
+        {
+          "id": "8e3ffb2a61bd:.aikit/decisions.md#1",
+          "note": "Refresh write-up matches the shipped guards: catalogue re-read before revisits, restored jump budget, waiting while landed, in transit or in the void.",
+          "quote": "### ADR-457: Survey revisits read fresh scan state and wait while the ship cannot scan"
+        },
+        {
+          "id": "8e3ffb2a61bd:tests/test_survey_revisit.py#1",
+          "note": "the landed-ship guard refuses the survey action while docked on a body and leaves the scan budget untouched",
+          "quote": "    def test_a_landed_ship_does_not_burn_the_scan_budget(self):"
+        },
+        {
+          "id": "8e3ffb2a61bd:voidfarer/agent_play.py#1",
+          "note": "Jump budget returns to its earlier value after the raised one regressed a seed; the revisit ceiling stays as introduced.",
+          "quote": "    SURVEY_JUMP_LIMIT = 8"
+        },
+        {
+          "id": "8e3ffb2a61bd:voidfarer/agent_play.py#2",
+          "note": "Survey now returns nothing while landed, in transit or traversing the void, so refused orbit and scan actions can no longer burn the per-system budget.",
+          "quote": "        if ship.get(\"landed_body_id\") or ship.get(\"travel\") or ship.get(\"void_traversal\"):"
+        },
+        {
+          "id": "8e3ffb2a61bd:voidfarer/agent_play.py#3",
+          "note": "Revisit branch re-reads the catalogue before choosing and adopts the payload only when a non-empty dict of systems comes back, then selects candidates from the refreshed cache.",
+          "quote": "            status, payload = self.client.get(\"/api/galaxy\")"
+        },
+        {
+          "id": "cba75ff7031f:.aikit/decisions.md#1",
+          "note": "Three-fix write-up checked: the replacement verbs are accepted engine actions, the XP award scales with hauled units, and the negotiation rebalance keeps the quantum-key trade-off on accept.",
+          "quote": "### ADR-458: Three analysis findings fixed: real fuzz verbs, proportional drone XP, honest negotiation"
+        },
+        {
+          "id": "cba75ff7031f:README.md#1",
+          "note": "Campaign paragraph corrected to six acts and names the chapter span; the doc-sync test added in the same commit asserts exactly this wording.",
+          "quote": "The six-act campaign (Ghost Transmission through the First Charter) keeps persistent flags: later choices can need earlier decisions, locked choices show why, and the finale resolves First VoidFarer, Sentinel or Shadow Broker."
+        },
+        {
+          "id": "cba75ff7031f:tests/test_chaos_fuzz.py#1",
+          "note": "Import extends to the combat-action tuple so the new catalog test can iterate it.",
+          "quote": "from tools.chaos_fuzz import COMBAT_ACTIONS, Findings, choose_action, check_invariants, run_seed"
+        },
+        {
+          "id": "cba75ff7031f:tests/test_chaos_fuzz.py#2",
+          "note": "Catalog test drives every fuzz verb through a real combat engine and fails when the engine answers unknown-action, closing the vacuous-slot regression class.",
+          "quote": "class FuzzActionCatalogTest(unittest.TestCase):"
+        },
+        {
+          "id": "cba75ff7031f:tests/test_combat_save_parity.py#1",
+          "note": "Parity loop swaps the dead brace verb for shield_absorb, so the save/reload parity proof now covers a verb the fuzz actually exercises.",
+          "quote": "        for action in (\"fire_lasers\", \"shield_absorb\", \"fire_lasers\"):"
+        },
+        {
+          "id": "cba75ff7031f:tests/test_drone_partial_collection.py#1",
+          "note": "New case asserts the XP gained on a partial haul never exceeds the units collected, pinning the proportional payout against the old flat rate.",
+          "quote": "    def test_xp_scales_with_the_units_actually_hauled(self):"
+        },
+        {
+          "id": "cba75ff7031f:tests/test_messaging_crew_quantum.py#1",
+          "note": "Negotiate must out-pay accept on research, and accept keeps its quantum-key trade-off; the assertions pin the rebalanced outcomes in the tree data.",
+          "quote": "class QuantumCompactNegotiationTest(unittest.TestCase):"
+        },
+        {
+          "id": "cba75ff7031f:tests/test_story.py#1",
+          "note": "Doc-sync test reads the README from disk and asserts the six-act wording plus the chapter count exported by the story module.",
+          "quote": "class CampaignDocumentationTest(unittest.TestCase):"
+        },
+        {
+          "id": "cba75ff7031f:tools/chaos_fuzz.py#1",
+          "note": "Combat verb tuple declared with a comment tying it to the report finding; every entry must be a real engine verb from now on.",
+          "quote": "COMBAT_ACTIONS = ("
+        },
+        {
+          "id": "cba75ff7031f:tools/chaos_fuzz.py#2",
+          "note": "Combat branch now chooses from the shared tuple instead of an inline literal that carried the two dead names.",
+          "quote": "        return \"combat\", lambda: engine.combat_action(rng.choice(COMBAT_ACTIONS))"
+        },
+        {
+          "id": "cba75ff7031f:voidfarer/engine.py#1",
+          "note": "XP award is capped at the old flat rate and floored at one times the units collected; the surrounding branch only runs when units were collected and the contract-progress and log flow are unchanged.",
+          "quote": "            harvest_xp = min(40, max(1, collected))"
+        },
+        {
+          "id": "cba75ff7031f:voidfarer/messaging.py#1",
+          "note": "Negotiate outcome rebalanced to higher research, a smaller standing gain, and a description that honestly names both trade-offs.",
+          "quote": "                        outcome={\"research\": 160, \"standing_faction\": \"nebula_collective\", \"standing_delta\": 2},"
+        },
+        {
+          "id": "7f8da5c7f7cd:.aikit/ui.json#1",
+          "note": "Fast proof command switched to the sharded runner shim; the timeout and snapshot commands stay as they were.",
+          "quote": "    \"fast\": \"python tools/fast_tests.py\","
+        },
+        {
+          "id": "7f8da5c7f7cd:README.md#1",
+          "note": "Tree line adopts the newest suite total after the doc-sync test joined the suite; no logic present.",
+          "quote": "└── tests/                <- unit & integration test suite (217 suites)"
+        },
+        {
+          "id": "ae2298767551:.aikit/decisions.md#1",
+          "note": "Objective-strip write-up matches the shipped DOM: strip below the vitals, comms pill in the top actions, pin refresh on tutorial skip.",
+          "quote": "### ADR-459: The next campaign objective follows the player out of the academy"
+        },
+        {
+          "id": "ae2298767551:tests/test_objective_handoff.py#1",
+          "note": "Contract tests read the static files directly and pin the strip placement outside the contracts tab, the pill inside the top actions, the render statements and the CSS block.",
+          "quote": "\"\"\"The post-graduation objective hand-off stays on the HUD, not in a hidden tab.\"\"\""
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/app.js#1",
+          "note": "Element handles for the pill, its count, the strip, the text and the plot button are cached with the other DOM lookups.",
+          "quote": "        this.commsPill = document.getElementById(\"btnCommsPill\");"
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/app.js#2",
+          "note": "Pill click opens the story tab and the plot button plots its dataset system; optional chaining guards every missing element.",
+          "quote": "        this.commsPill?.addEventListener(\"click\", () => {"
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/app.js#3",
+          "note": "Pill count in the mission-pin path includes pending story choices plus unread messages and hides at zero, guarded on both handles existing.",
+          "quote": "            if (this.commsPill && this.commsPillCount) {"
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/app.js#4",
+          "note": "Tutorial-skip handler re-renders the mission pins so the strip appears immediately instead of waiting for the next poll.",
+          "quote": "                this.renderMissionPins();"
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/app.js#5",
+          "note": "HUD message render also syncs the pill from the unread count alone; consistent within this commit, and later waves unify both paths behind one sync helper.",
+          "quote": "                this.commsPillCount.textContent = String(unread);"
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/app.js#6",
+          "note": "Strip visibility derives from academy state and chapter progress; the text is set from title plus objective and the plot button hides whenever no target exists.",
+          "quote": "        const showObjective = !inAcademy && Boolean(chapter && !story.completed && !chapter.completed);"
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/index.html#1",
+          "note": "the comms pill button is added to the hud action row hidden by default with a live unread counter inside",
+          "quote": "                <button class=\"btn-hud comms-pill\" id=\"btnCommsPill\" data-testid=\"comms-pill\" title=\"Open the campaign comms log\" hidden>COMMS <strong id=\"commsPillCount\">0</strong></button>"
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/index.html#2",
+          "note": "the post-graduation objective strip carries the next campaign beat and a plot-target control, hidden until populated",
+          "quote": "        <div class=\"objective-strip\" id=\"objectiveStrip\" data-testid=\"objective-strip\" hidden>"
+        },
+        {
+          "id": "ae2298767551:voidfarer/static/style.css#1",
+          "note": "Strip styles verified: a compact flex row, an explicit hidden-display override, ellipsised text, and the 24px minimum hit-target floor preserved for the pill.",
+          "quote": ".objective-strip[hidden] { display: none; }"
+        },
+        {
+          "id": "22c55a58036e:.aikit/decisions.md#1",
+          "note": "Capture chain write-up matches the shipped arithmetic: engine-mirrored window, cap sized from the worst braced strike, banked-prize stop, guard raise.",
+          "quote": "### ADR-460: The capture chain reaches the boarding window and stops once the prize is banked"
+        },
+        {
+          "id": "22c55a58036e:tests/test_capture_window.py#1",
+          "note": "The repeatability case now starts at eighty hull so the three-strike sequence is meaningful under the new chain-to-window contract.",
+          "quote": "        captain = _captain(enemy_hull=80)"
+        },
+        {
+          "id": "22c55a58036e:tests/test_capture_window.py#2",
+          "note": "Cases pin the chain ending at the window, a large hull past the old budget, the hard-cap laser fallback, the banked-privateer stop, and boarding still winning for crippled enemies.",
+          "quote": "    def test_the_chip_chain_ends_at_the_boarding_window(self):"
+        },
+        {
+          "id": "22c55a58036e:voidfarer/agent_play.py#1",
+          "note": "Runaway-guard ceiling moves again for the longer capture tail; it stays comfortably inside the bound the earlier pin enforces.",
+          "quote": "    MAX_STEPS = 6000"
+        },
+        {
+          "id": "22c55a58036e:voidfarer/agent_play.py#2",
+          "note": "Fixed strike count replaced by a damage-per-strike and hard-ceiling pair derived from the engine's braced worst case, with the sizing math in the comment.",
+          "quote": "    CAPTURE_CHIP_WORST_DAMAGE = 8"
+        },
+        {
+          "id": "22c55a58036e:voidfarer/agent_play.py#3",
+          "note": "Boarding branch now mirrors the engine's crippled-at arithmetic and gates on the banked-prize stat; the chip branch runs only while still holding, above the window, and under the hard cap, after which the laser path resumes.",
+          "quote": "        crippled_at = max(1, int(enemy_max_hull * 0.30))"
+        },
+        {
+          "id": "f98f2697cf1a:.aikit/decisions.md#1",
+          "note": "Two-livelock write-up matches the shipped fixes: candidates recorded before orbiting, per-port retirement instead of a permanent latch, and a bounded jam sale.",
+          "quote": "### ADR-461: The survey and freight lanes stop retiring themselves for good"
+        },
+        {
+          "id": "f98f2697cf1a:tests/test_agent_play.py#1",
+          "note": "Cases pin the next-candidate fall-through after a displaced orbit and that a recorded candidate still allows the build to fire on arrival.",
+          "quote": "    def test_an_orbited_candidate_is_not_orbited_again(self):"
+        },
+        {
+          "id": "f98f2697cf1a:tests/test_quantum_freight.py#1",
+          "note": "Cases pin the jam sale, the relief-bag exclusion, the no-lot quiet case, the sell budget, and per-port retirement including the revisit staying retired.",
+          "quote": "    def test_a_jammed_hold_sells_cargo_to_fund_the_next_lot(self):"
+        },
+        {
+          "id": "f98f2697cf1a:tests/test_quantum_freight.py#2",
+          "note": "The old idle-limit case is rewritten to the per-port contract: the lane stays open, the system is remembered, and the idle counter resets.",
+          "quote": "    def test_an_unprofitable_hold_retires_the_port_not_the_lane(self):"
+        },
+        {
+          "id": "f98f2697cf1a:voidfarer/agent_play.py#1",
+          "note": "Sell-ceiling constant added with a measured-worst-case comment; the idle-limit comment is reworded to the per-port meaning.",
+          "quote": "    QUANTUM_SELL_LIMIT = 12"
+        },
+        {
+          "id": "f98f2697cf1a:voidfarer/agent_play.py#2",
+          "note": "Sell tally and dry-port set appear with the freight state, both in-memory only as the decision promises.",
+          "quote": "        self.quantum_dry: set[str] = set()"
+        },
+        {
+          "id": "f98f2697cf1a:voidfarer/agent_play.py#3",
+          "note": "Dry-port early return keeps the lane open for other ports while skipping the retired one for this visit, replacing the old permanent latch.",
+          "quote": "        if system_id and system_id in self.quantum_dry:"
+        },
+        {
+          "id": "f98f2697cf1a:voidfarer/agent_play.py#4",
+          "note": "Quote filter hoisted and the buy branch behavior preserved; the jam sale sells one quoted, non-reserved unit within its ceiling and resets the idle count, and retirement now records the dry port instead of latching the lane off.",
+          "quote": "        if (not trade_orders and quotes and free < self.QUANTUM_BUY_QUANTITY"
+        },
+        {
+          "id": "f98f2697cf1a:voidfarer/agent_play.py#5",
+          "note": "Candidate recorded before the orbit return, so a displaced ship falls through to the next candidate while the build branch still fires on arrival because it never consults the set.",
+          "quote": "            self.outpost_probed.add(candidate_id)"
+        },
+        {
+          "id": "4d137a19126c:.aikit/improvement_campaign.md#1",
+          "note": "The recorded pass documents the six-seed completion with the three defects and their proof numbers; consistent with the ADRs shipped in this packet.",
+          "quote": "### Sixty-ninth pass — codex completion on all six benchmark seeds"
+        },
+        {
+          "id": "898fefdbc1d5:.aikit/improvement_campaign.md#1",
+          "note": "The probe pass records that the Commerce dead end was already fixed elsewhere and explicitly states no code change was made, so there is nothing to verify against the tree.",
+          "quote": "### Seventieth pass — the Commerce dead end was already covered"
+        }
+      ],
+      "coverage": {
+        "carried": [],
+        "invalid": [],
+        "missing": [],
+        "reported": 101,
+        "total": 101,
+        "unknown": []
+      },
       "files": [
         ".aikit/improvement_campaign.md",
         ".aikit/decisions.md",
@@ -2813,11 +3350,34 @@
         "tests/test_hunt_refuel.py",
         "tests/test_warlord_hunt.py"
       ],
-      "findings": [],
+      "findings": [
+        {
+          "category": "review",
+          "code": "review",
+          "commit": "bff003651242f6526ce9b07133317ceb7c3f8f46",
+          "evidence": "return \"/api/scoop\", {}, \"scoop\"",
+          "fixable": true,
+          "hunk": "bff003651242:voidfarer/agent_play.py#4",
+          "interaction": "",
+          "introduced": true,
+          "line": 4241,
+          "message": "ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT_REFUEL_LIMIT check is placed only after the live-tap branch. While the snapshot reports the scoop as available, the method returns scoop actions with no bound and the limit guard is unreachable on that path, so a tap the engine refuses (or one that yields nothing) makes the hunt spam scoop forever instead of retiring ",
+          "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+          "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+          "path": "voidfarer/agent_play.py",
+          "repaired": false,
+          "reproducible": false,
+          "severity": "low",
+          "source": "review",
+          "symbol": ""
+        }
+      ],
       "packet": ".aikit/reforge.reviews/stage-run-4-4-898fefdbc1d5.md",
       "redacted": 0,
-      "rejected": [],
-      "status": "unreviewed"
+      "rejected": [
+        "voidfarer/agent_play.py:2473: the evidence is not in the current file (it may quote a removed line)"
+      ],
+      "status": "reviewed"
     },
     "reviewed": 27,
     "run": "run-4",
@@ -37943,7 +38503,9 @@
               "subject": "feat(agent): hold fire to capture pirate prizes"
             }
           ],
-          "counts": {},
+          "counts": {
+            "review": 1
+          },
           "delivery": {
             "commit": "",
             "empty": true,
@@ -37952,7 +38514,28 @@
             "short": "",
             "timestamp": null
           },
-          "findings": [],
+          "findings": [
+            {
+              "category": "review",
+              "code": "review",
+              "commit": "bff003651242f6526ce9b07133317ceb7c3f8f46",
+              "evidence": "return \"/api/scoop\", {}, \"scoop\"",
+              "fixable": true,
+              "hunk": "bff003651242:voidfarer/agent_play.py#4",
+              "interaction": "",
+              "introduced": true,
+              "line": 4241,
+              "message": "ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT_REFUEL_LIMIT check is placed only after the live-tap branch. While the snapshot reports the scoop as available, the method returns scoop actions with no bound and the limit guard is unreachable on that path, so a tap the engine refuses (or one that yields nothing) makes the hunt spam scoop forever instead of retiring ",
+              "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+              "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+              "path": "voidfarer/agent_play.py",
+              "repaired": false,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            }
+          ],
           "gates": {},
           "new_commits": [
             "898fefdbc1d50843d67f51afa05c684a0dc670ec",
@@ -38305,7 +38888,521 @@
           ],
           "repairs": [],
           "review": {
-            "attestations": [],
+            "attestations": [
+              {
+                "id": "8e971694550d:.aikit/decisions.md#1",
+                "note": "Compared the marine hold-fire narrative with the shipped policy: chip only above the boarding line, bounded strikes per encounter, survival ladder untouched; the recorded consequences match the new constants and the new test module.",
+                "quote": "### ADR-450: A marine aboard holds fire to open a capture window"
+              },
+              {
+                "id": "8e971694550d:README.md#1",
+                "note": "Only the suite tally in the directory tree moved up by one; no behavior to review in this doc hunk.",
+                "quote": "└── tests/                <- unit & integration test suite (211 suites)"
+              },
+              {
+                "id": "8e971694550d:README.md#2",
+                "note": "Prose paragraph now describes chipping instead of lasers; the wording matches the branch actually added to the combat chooser.",
+                "quote": "Bane milestone counts. With a marine aboard it holds fire and chips the enemy hull with"
+              },
+              {
+                "id": "8e971694550d:tests/test_capture_window.py#1",
+                "note": "New module covers the marine gate, weapon-cut ordering, chip budget exhaustion, boarding fallback and codex mirroring; every assertion maps onto a branch of the policy code added in the same commit.",
+                "quote": "\"\"\"A healthy marine holds fire to open a boarding window (ADR-450).\"\"\""
+              },
+              {
+                "id": "8e971694550d:voidfarer/agent_play.py#1",
+                "note": "Constants block declares the capture targets and the per-encounter chip budget; the values agree with what the codex-mirror assertions expect.",
+                "quote": "    CAPTURE_CHIP_LIMIT = 6"
+              },
+              {
+                "id": "8e971694550d:voidfarer/agent_play.py#2",
+                "note": "Per-encounter chip counter initialized alongside the other combat memory, so spent strikes stay keyed by combat id and do not leak across encounters.",
+                "quote": "        self.capture_chips: dict[str, int] = {}"
+              },
+              {
+                "id": "8e971694550d:voidfarer/agent_play.py#3",
+                "note": "Marine list hoisted above the boarding branch, and the chip path requires shields down, hull above the boarding window, and increments its counter before choosing the weapons strike first and subsystem strikes after.",
+                "quote": "        if marines and enemy_shield <= 0 and enemy_hull * 10 > enemy_max_hull * 3:"
+              },
+              {
+                "id": "198029521dbd:.aikit/decisions.md#1",
+                "note": "Warlord hunt write-up checked against the diff: engine-owned risk formula, jump cap, hull gate, corsair-first ordering; every listed test exists in the new file.",
+                "quote": "### ADR-451: The captain hunts the riskiest lane so Warlord can bank"
+              },
+              {
+                "id": "198029521dbd:README.md#1",
+                "note": "Directory-tree line moves the unit-suite count again; the rest of the tree block is unchanged context.",
+                "quote": "└── tests/                <- unit & integration test suite (212 suites)"
+              },
+              {
+                "id": "198029521dbd:README.md#2",
+                "note": "Paragraph now advertises lane hunting after errands are spent, matching where the hunt sits in the idle fallback order.",
+                "quote": "rather than destroyed. Once every errand is spent it hunts the riskiest adjacent lane"
+              },
+              {
+                "id": "198029521dbd:tests/test_warlord_hunt.py#1",
+                "note": "Cases pin the riskiest-neighbour pick, the haven bonus, every stop gate (milestone, corsair, hull, fuel, budget, map) and the codex mirror; the fixture state mirrors exactly the snapshot keys the method reads.",
+                "quote": "\"\"\"The post-story captain hunts pirates in the riskiest lane for Warlord (ADR-451).\"\"\""
+              },
+              {
+                "id": "198029521dbd:voidfarer/agent_play.py#1",
+                "note": "Imports now pull StarSystem, the engine's risk function and the faction-name helper, so the policy reuses the engine formula instead of duplicating it.",
+                "quote": "from voidfarer.pirates import pirate_risk"
+              },
+              {
+                "id": "198029521dbd:voidfarer/agent_play.py#2",
+                "note": "Adds the jump budget constant beside the capture ones; the fixtures read it for the budget stop case.",
+                "quote": "    WARLORD_JUMP_LIMIT = 30"
+              },
+              {
+                "id": "198029521dbd:voidfarer/agent_play.py#3",
+                "note": "Hunt state slots appear beside the existing per-campaign counters: a jump tally and a nullable galaxy cache handle.",
+                "quote": "        self.galaxy_cache: dict[str, Any] | None = None"
+              },
+              {
+                "id": "198029521dbd:voidfarer/agent_play.py#4",
+                "note": "Hunt call inserted on the idle fallback after the helium burn and before the plain time step, so no errand is displaced by it.",
+                "quote": "        hunt = self._warlord_hunt_action()"
+              },
+              {
+                "id": "198029521dbd:voidfarer/agent_play.py#5",
+                "note": "New helpers and hunt action verified: cached catalogue fetch, per-system risk via StarSystem.from_dict with an exception guard, milestone and hull gates, per-lane affordability, and the risk-above-zero requirement before the counter increments and the jump returns.",
+                "quote": "    def _system_risk(self, system_id: str) -> float:"
+              },
+              {
+                "id": "bff003651242:.aikit/decisions.md#1",
+                "note": "Refuel write-up matches the shipped rescue trigger: cheapest-lane-cost-plus-reserve threshold, live tap then bounded orbit; the consequence numbers are campaign measurements outside code scope.",
+                "quote": "### ADR-452: The hunt refuels itself and keeps a reserve so it cannot strand"
+              },
+              {
+                "id": "bff003651242:README.md#1",
+                "note": "Documentation hunk advancing the recorded suite total; nothing in the diff touches code.",
+                "quote": "└── tests/                <- unit & integration test suite (213 suites)"
+              },
+              {
+                "id": "bff003651242:README.md#2",
+                "note": "Paragraph adds self-scooping so the ship is never stranded, matching the rescue trigger and the reserve constant.",
+                "quote": "Warlord, and it scoops its own fuel when the tank can no longer pay for a hop so the"
+              },
+              {
+                "id": "bff003651242:tests/test_hunt_refuel.py#1",
+                "note": "Cases pin the live tap, the orbit fallback, the quiet affordable case, every stop gate and both budgets; the fixtures set exactly the snapshot keys the refuel method consumes.",
+                "quote": "\"\"\"The hunt refuels its own tank once the helium track is spent (ADR-452).\"\"\""
+              },
+              {
+                "id": "bff003651242:voidfarer/agent_play.py#1",
+                "note": "Reserve and refuel-ceiling constants carry measured justification comments; their magnitudes match the pinned cases.",
+                "quote": "    HUNT_FUEL_RESERVE = 8"
+              },
+              {
+                "id": "bff003651242:voidfarer/agent_play.py#2",
+                "note": "Refuel tally added next to the jump tally it is meant to bound.",
+                "quote": "        self.warlord_refuels = 0"
+              },
+              {
+                "id": "bff003651242:voidfarer/agent_play.py#3",
+                "note": "Refuel call inserted ahead of the hunt on the idle fallback, so a starved tank tops up before any hop is attempted.",
+                "quote": "        hunt_fuel = self._hunt_fuel_action()"
+              },
+              {
+                "id": "bff003651242:voidfarer/agent_play.py#4",
+                "note": "New refuel method verified: gates mirror the hunt's, the trigger is cheapest-lane-plus-reserve, the live-tap path precedes the bounded orbit path; noted the attempt ceiling is only enforced on the orbit branch, which is the reported gap.",
+                "quote": "    def _hunt_fuel_action(self):"
+              },
+              {
+                "id": "bff003651242:voidfarer/agent_play.py#5",
+                "note": "Lane affordability now keeps the reserve behind after a hop, so a jump cannot empty the tank; comparison checked against the refuel threshold above it.",
+                "quote": "            if cost <= 0 or fuel < cost + self.HUNT_FUEL_RESERVE:"
+              },
+              {
+                "id": "d3fd69e64025:.aikit/decisions.md#1",
+                "note": "Step-guard write-up consistent with the constant change: clamp semantics untouched, only the ceiling moves, and a single test pins both edges of the runaway contract.",
+                "quote": "### ADR-453: The step guard clears the campaign length the last entries need"
+              },
+              {
+                "id": "d3fd69e64025:tests/test_agent_play.py#1",
+                "note": "the new ceiling pin asserts MAX_STEPS stays at least 5000 so the codex tail still fits and under 100000 to bound a runaway",
+                "quote": "    def test_the_guard_clears_the_campaign_length_the_last_entries_need(self):"
+              },
+              {
+                "id": "d3fd69e64025:voidfarer/agent_play.py#1",
+                "note": "Ceiling constant raised with an explanatory comment; the default request and the clamp reporting elsewhere in the class are untouched.",
+                "quote": "    MAX_STEPS = 5000"
+              },
+              {
+                "id": "09de3f102d2c:.aikit/decisions.md#1",
+                "note": "Relief travel write-up aligns with the shipped helpers: breadth-first hop toward a devastated system, bounded jumps, dock restock, sold-out waiting.",
+                "quote": "### ADR-454: Relief convoys seek a devastated world and top up at every dock"
+              },
+              {
+                "id": "09de3f102d2c:README.md#1",
+                "note": "Suite total in the project tree incremented for the new travel module; a one-line doc edit.",
+                "quote": "└── tests/                <- unit & integration test suite (214 suites)"
+              },
+              {
+                "id": "09de3f102d2c:tests/test_relief_travel.py#1",
+                "note": "Cases cover the destination walk, travel bounds, partial-dock buys, the sold-out wait, the no-destination stop and the no-thrash orbit guards; each maps onto a branch of the rewritten sweep.",
+                "quote": "\"\"\"The relief sweep travels to a devastated world instead of loitering (ADR-454).\"\"\""
+              },
+              {
+                "id": "09de3f102d2c:voidfarer/agent_play.py#1",
+                "note": "Stock budget doubles for partial docks and a bounded hop constant appears; both numbers are what the tests assert.",
+                "quote": "    RELIEF_JUMP_LIMIT = 18"
+              },
+              {
+                "id": "09de3f102d2c:voidfarer/agent_play.py#2",
+                "note": "Relief hop counter joins the sweep counters so the travel search stays bounded.",
+                "quote": "        self.relief_jumps = 0"
+              },
+              {
+                "id": "09de3f102d2c:voidfarer/agent_play.py#3",
+                "note": "New destination walk and travel/stock helpers verified: the breadth-first search marks visited systems and returns the first hop, and the travel action checks its budget, the published cost and fuel before incrementing the counter.",
+                "quote": "    def _relief_destination(self):"
+              },
+              {
+                "id": "09de3f102d2c:voidfarer/agent_play.py#4",
+                "note": "Deletion-only hunk: the early return and target pick move out so the sweep can restock or travel when no local target exists; the logic reappears in the rewritten branches that follow.",
+                "quote": "        if not targets:"
+              },
+              {
+                "id": "09de3f102d2c:voidfarer/agent_play.py#5",
+                "note": "Rewritten sweep verified: restock first over a local target, travel when none exists, stop instead of orbiting a target the hold cannot reconstruct; mode selection still prefers relief over credits and the one-shot gate is untouched.",
+                "quote": "        if targets and need_relief and missing:"
+              },
+              {
+                "id": "b78322a1842e:.aikit/decisions.md#1",
+                "note": "Full-hold write-up matches the dual-shape quote fix, the post-story gate on the sale, the reservation helper and the opportunistic harvest described in the shipped code.",
+                "quote": "### ADR-455: A full hold sheds ore so relief cargo can get aboard"
+              },
+              {
+                "id": "b78322a1842e:README.md#1",
+                "note": "Count in the tests tree rises for the harvest module; a verify-only doc hunk with no logic.",
+                "quote": "└── tests/                <- unit & integration test suite (215 suites)"
+              },
+              {
+                "id": "b78322a1842e:tests/test_relief_fuel.py#1",
+                "note": "Cases pin the fuel-operation pick, the skip conditions, the attempt budget, the orbiting and transit guards, and the full-hold sale under both quote shapes; each maps onto a shipped branch.",
+                "quote": "\"\"\"A relief bag short of fuel cells harvests them from a surface site (ADR-455).\"\"\""
+              },
+              {
+                "id": "b78322a1842e:voidfarer/agent_play.py#1",
+                "note": "Attempt ceiling for the fuel harvest added with a rationale comment; the budget test references it directly.",
+                "quote": "    RELIEF_FUEL_LIMIT = 8"
+              },
+              {
+                "id": "b78322a1842e:voidfarer/agent_play.py#2",
+                "note": "Harvest attempt tally initialized with the rebuild sweep state.",
+                "quote": "        self.relief_fuel_attempts = 0"
+              },
+              {
+                "id": "b78322a1842e:voidfarer/agent_play.py#3",
+                "note": "Fuel-harvest call inserted before the generic land fallback, so a deterministic source outranks working the first listed operation.",
+                "quote": "        relief_fuel = self._relief_fuel_action()"
+              },
+              {
+                "id": "b78322a1842e:voidfarer/agent_play.py#4",
+                "note": "Quoted ids are now derived for both dict and list snapshot shapes and the emptiness check moved onto the derived set, so the sale no longer tests cargo keys against a list.",
+                "quote": "        if isinstance(quotes, dict):"
+              },
+              {
+                "id": "b78322a1842e:voidfarer/agent_play.py#5",
+                "note": "Full-hold sale gated on the post-story captain and now skips relief-reserved ingredients; the ADR-371 note about station consumables without quotes still governs the pick.",
+                "quote": "        story_done = story is None or bool(story.get(\"completed\"))"
+              },
+              {
+                "id": "b78322a1842e:voidfarer/agent_play.py#6",
+                "note": "Reservation helper and fuel-harvest picker verified: reservation applies only post-story and under the milestone, the harvest requires being landed, skips used or unavailable operations, picks by advertised fuel-cells cargo, and stays within its attempts.",
+                "quote": "    def _relief_reserved(self, item_id: str) -> bool:"
+              },
+              {
+                "id": "f20a6fd46ca9:.aikit/decisions.md#1",
+                "note": "Survey revisit write-up agrees with the shipped branch: stale-catalogue diagnosis, neighbour pick by pending bodies, bounded counter.",
+                "quote": "### ADR-456: A survey sweep revisits unfinished neighbours before quitting"
+              },
+              {
+                "id": "f20a6fd46ca9:README.md#1",
+                "note": "Project tree count bumped for the revisit module; purely descriptive change.",
+                "quote": "└── tests/                <- unit & integration test suite (216 suites)"
+              },
+              {
+                "id": "f20a6fd46ca9:tests/test_survey_revisit.py#1",
+                "note": "Cases pin fresh-lane priority, the most-unscanned pick, the bounded counter, the budget stop, the fully-scanned neighbour and the target stop; each maps onto a distinct guard.",
+                "quote": "\"\"\"A survey sweep revisits unfinished neighbours instead of quitting (ADR-456).\"\"\""
+              },
+              {
+                "id": "f20a6fd46ca9:voidfarer/agent_play.py#1",
+                "note": "Jump budget raised and a revisit ceiling introduced here; the packet later restores the jump budget, so only the revisit ceiling survives in the current file.",
+                "quote": "    SURVEY_REVISIT_LIMIT = 8"
+              },
+              {
+                "id": "f20a6fd46ca9:voidfarer/agent_play.py#2",
+                "note": "Revisit tally initialized beside the jump and scan counters.",
+                "quote": "        self.survey_revisits = 0"
+              },
+              {
+                "id": "f20a6fd46ca9:voidfarer/agent_play.py#3",
+                "note": "Revisit branch verified: it runs only when fresh lanes are exhausted and the revisit budget remains, collects pending-body counts from the cached catalogue, and picks the maximum deterministically before incrementing.",
+                "quote": "                _, next_system = max(candidates)"
+              },
+              {
+                "id": "de29d1186ece:.aikit/project.json#1",
+                "note": "Test command now points at the sharded runner shim; the schema field and everything else in the file is untouched.",
+                "quote": "  \"test_command\": \"python tools/fast_tests.py\","
+              },
+              {
+                "id": "de29d1186ece:README.md#1",
+                "note": "Tree listing gains the runner shim entry and keeps the suite tally; documentation only.",
+                "quote": "│   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)"
+              },
+              {
+                "id": "de29d1186ece:tools/fast_tests.py#1",
+                "note": "Shim verified: it picks the shard binary when present and falls back to unittest discover otherwise; both branches pass an explicit timeout, keep the working directory at the project root, and propagate the child's return code.",
+                "quote": "\"\"\"Run the project's unit suite in parallel when the Rust shard runner is built."
+              },
+              {
+                "id": "8e3ffb2a61bd:.aikit/decisions.md#1",
+                "note": "Refresh write-up matches the shipped guards: catalogue re-read before revisits, restored jump budget, waiting while landed, in transit or in the void.",
+                "quote": "### ADR-457: Survey revisits read fresh scan state and wait while the ship cannot scan"
+              },
+              {
+                "id": "8e3ffb2a61bd:tests/test_survey_revisit.py#1",
+                "note": "the landed-ship guard refuses the survey action while docked on a body and leaves the scan budget untouched",
+                "quote": "    def test_a_landed_ship_does_not_burn_the_scan_budget(self):"
+              },
+              {
+                "id": "8e3ffb2a61bd:voidfarer/agent_play.py#1",
+                "note": "Jump budget returns to its earlier value after the raised one regressed a seed; the revisit ceiling stays as introduced.",
+                "quote": "    SURVEY_JUMP_LIMIT = 8"
+              },
+              {
+                "id": "8e3ffb2a61bd:voidfarer/agent_play.py#2",
+                "note": "Survey now returns nothing while landed, in transit or traversing the void, so refused orbit and scan actions can no longer burn the per-system budget.",
+                "quote": "        if ship.get(\"landed_body_id\") or ship.get(\"travel\") or ship.get(\"void_traversal\"):"
+              },
+              {
+                "id": "8e3ffb2a61bd:voidfarer/agent_play.py#3",
+                "note": "Revisit branch re-reads the catalogue before choosing and adopts the payload only when a non-empty dict of systems comes back, then selects candidates from the refreshed cache.",
+                "quote": "            status, payload = self.client.get(\"/api/galaxy\")"
+              },
+              {
+                "id": "cba75ff7031f:.aikit/decisions.md#1",
+                "note": "Three-fix write-up checked: the replacement verbs are accepted engine actions, the XP award scales with hauled units, and the negotiation rebalance keeps the quantum-key trade-off on accept.",
+                "quote": "### ADR-458: Three analysis findings fixed: real fuzz verbs, proportional drone XP, honest negotiation"
+              },
+              {
+                "id": "cba75ff7031f:README.md#1",
+                "note": "Campaign paragraph corrected to six acts and names the chapter span; the doc-sync test added in the same commit asserts exactly this wording.",
+                "quote": "The six-act campaign (Ghost Transmission through the First Charter) keeps persistent flags: later choices can need earlier decisions, locked choices show why, and the finale resolves First VoidFarer, Sentinel or Shadow Broker."
+              },
+              {
+                "id": "cba75ff7031f:tests/test_chaos_fuzz.py#1",
+                "note": "Import extends to the combat-action tuple so the new catalog test can iterate it.",
+                "quote": "from tools.chaos_fuzz import COMBAT_ACTIONS, Findings, choose_action, check_invariants, run_seed"
+              },
+              {
+                "id": "cba75ff7031f:tests/test_chaos_fuzz.py#2",
+                "note": "Catalog test drives every fuzz verb through a real combat engine and fails when the engine answers unknown-action, closing the vacuous-slot regression class.",
+                "quote": "class FuzzActionCatalogTest(unittest.TestCase):"
+              },
+              {
+                "id": "cba75ff7031f:tests/test_combat_save_parity.py#1",
+                "note": "Parity loop swaps the dead brace verb for shield_absorb, so the save/reload parity proof now covers a verb the fuzz actually exercises.",
+                "quote": "        for action in (\"fire_lasers\", \"shield_absorb\", \"fire_lasers\"):"
+              },
+              {
+                "id": "cba75ff7031f:tests/test_drone_partial_collection.py#1",
+                "note": "New case asserts the XP gained on a partial haul never exceeds the units collected, pinning the proportional payout against the old flat rate.",
+                "quote": "    def test_xp_scales_with_the_units_actually_hauled(self):"
+              },
+              {
+                "id": "cba75ff7031f:tests/test_messaging_crew_quantum.py#1",
+                "note": "Negotiate must out-pay accept on research, and accept keeps its quantum-key trade-off; the assertions pin the rebalanced outcomes in the tree data.",
+                "quote": "class QuantumCompactNegotiationTest(unittest.TestCase):"
+              },
+              {
+                "id": "cba75ff7031f:tests/test_story.py#1",
+                "note": "Doc-sync test reads the README from disk and asserts the six-act wording plus the chapter count exported by the story module.",
+                "quote": "class CampaignDocumentationTest(unittest.TestCase):"
+              },
+              {
+                "id": "cba75ff7031f:tools/chaos_fuzz.py#1",
+                "note": "Combat verb tuple declared with a comment tying it to the report finding; every entry must be a real engine verb from now on.",
+                "quote": "COMBAT_ACTIONS = ("
+              },
+              {
+                "id": "cba75ff7031f:tools/chaos_fuzz.py#2",
+                "note": "Combat branch now chooses from the shared tuple instead of an inline literal that carried the two dead names.",
+                "quote": "        return \"combat\", lambda: engine.combat_action(rng.choice(COMBAT_ACTIONS))"
+              },
+              {
+                "id": "cba75ff7031f:voidfarer/engine.py#1",
+                "note": "XP award is capped at the old flat rate and floored at one times the units collected; the surrounding branch only runs when units were collected and the contract-progress and log flow are unchanged.",
+                "quote": "            harvest_xp = min(40, max(1, collected))"
+              },
+              {
+                "id": "cba75ff7031f:voidfarer/messaging.py#1",
+                "note": "Negotiate outcome rebalanced to higher research, a smaller standing gain, and a description that honestly names both trade-offs.",
+                "quote": "                        outcome={\"research\": 160, \"standing_faction\": \"nebula_collective\", \"standing_delta\": 2},"
+              },
+              {
+                "id": "7f8da5c7f7cd:.aikit/ui.json#1",
+                "note": "Fast proof command switched to the sharded runner shim; the timeout and snapshot commands stay as they were.",
+                "quote": "    \"fast\": \"python tools/fast_tests.py\","
+              },
+              {
+                "id": "7f8da5c7f7cd:README.md#1",
+                "note": "Tree line adopts the newest suite total after the doc-sync test joined the suite; no logic present.",
+                "quote": "└── tests/                <- unit & integration test suite (217 suites)"
+              },
+              {
+                "id": "ae2298767551:.aikit/decisions.md#1",
+                "note": "Objective-strip write-up matches the shipped DOM: strip below the vitals, comms pill in the top actions, pin refresh on tutorial skip.",
+                "quote": "### ADR-459: The next campaign objective follows the player out of the academy"
+              },
+              {
+                "id": "ae2298767551:tests/test_objective_handoff.py#1",
+                "note": "Contract tests read the static files directly and pin the strip placement outside the contracts tab, the pill inside the top actions, the render statements and the CSS block.",
+                "quote": "\"\"\"The post-graduation objective hand-off stays on the HUD, not in a hidden tab.\"\"\""
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/app.js#1",
+                "note": "Element handles for the pill, its count, the strip, the text and the plot button are cached with the other DOM lookups.",
+                "quote": "        this.commsPill = document.getElementById(\"btnCommsPill\");"
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/app.js#2",
+                "note": "Pill click opens the story tab and the plot button plots its dataset system; optional chaining guards every missing element.",
+                "quote": "        this.commsPill?.addEventListener(\"click\", () => {"
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/app.js#3",
+                "note": "Pill count in the mission-pin path includes pending story choices plus unread messages and hides at zero, guarded on both handles existing.",
+                "quote": "            if (this.commsPill && this.commsPillCount) {"
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/app.js#4",
+                "note": "Tutorial-skip handler re-renders the mission pins so the strip appears immediately instead of waiting for the next poll.",
+                "quote": "                this.renderMissionPins();"
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/app.js#5",
+                "note": "HUD message render also syncs the pill from the unread count alone; consistent within this commit, and later waves unify both paths behind one sync helper.",
+                "quote": "                this.commsPillCount.textContent = String(unread);"
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/app.js#6",
+                "note": "Strip visibility derives from academy state and chapter progress; the text is set from title plus objective and the plot button hides whenever no target exists.",
+                "quote": "        const showObjective = !inAcademy && Boolean(chapter && !story.completed && !chapter.completed);"
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/index.html#1",
+                "note": "the comms pill button is added to the hud action row hidden by default with a live unread counter inside",
+                "quote": "                <button class=\"btn-hud comms-pill\" id=\"btnCommsPill\" data-testid=\"comms-pill\" title=\"Open the campaign comms log\" hidden>COMMS <strong id=\"commsPillCount\">0</strong></button>"
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/index.html#2",
+                "note": "the post-graduation objective strip carries the next campaign beat and a plot-target control, hidden until populated",
+                "quote": "        <div class=\"objective-strip\" id=\"objectiveStrip\" data-testid=\"objective-strip\" hidden>"
+              },
+              {
+                "id": "ae2298767551:voidfarer/static/style.css#1",
+                "note": "Strip styles verified: a compact flex row, an explicit hidden-display override, ellipsised text, and the 24px minimum hit-target floor preserved for the pill.",
+                "quote": ".objective-strip[hidden] { display: none; }"
+              },
+              {
+                "id": "22c55a58036e:.aikit/decisions.md#1",
+                "note": "Capture chain write-up matches the shipped arithmetic: engine-mirrored window, cap sized from the worst braced strike, banked-prize stop, guard raise.",
+                "quote": "### ADR-460: The capture chain reaches the boarding window and stops once the prize is banked"
+              },
+              {
+                "id": "22c55a58036e:tests/test_capture_window.py#1",
+                "note": "The repeatability case now starts at eighty hull so the three-strike sequence is meaningful under the new chain-to-window contract.",
+                "quote": "        captain = _captain(enemy_hull=80)"
+              },
+              {
+                "id": "22c55a58036e:tests/test_capture_window.py#2",
+                "note": "Cases pin the chain ending at the window, a large hull past the old budget, the hard-cap laser fallback, the banked-privateer stop, and boarding still winning for crippled enemies.",
+                "quote": "    def test_the_chip_chain_ends_at_the_boarding_window(self):"
+              },
+              {
+                "id": "22c55a58036e:voidfarer/agent_play.py#1",
+                "note": "Runaway-guard ceiling moves again for the longer capture tail; it stays comfortably inside the bound the earlier pin enforces.",
+                "quote": "    MAX_STEPS = 6000"
+              },
+              {
+                "id": "22c55a58036e:voidfarer/agent_play.py#2",
+                "note": "Fixed strike count replaced by a damage-per-strike and hard-ceiling pair derived from the engine's braced worst case, with the sizing math in the comment.",
+                "quote": "    CAPTURE_CHIP_WORST_DAMAGE = 8"
+              },
+              {
+                "id": "22c55a58036e:voidfarer/agent_play.py#3",
+                "note": "Boarding branch now mirrors the engine's crippled-at arithmetic and gates on the banked-prize stat; the chip branch runs only while still holding, above the window, and under the hard cap, after which the laser path resumes.",
+                "quote": "        crippled_at = max(1, int(enemy_max_hull * 0.30))"
+              },
+              {
+                "id": "f98f2697cf1a:.aikit/decisions.md#1",
+                "note": "Two-livelock write-up matches the shipped fixes: candidates recorded before orbiting, per-port retirement instead of a permanent latch, and a bounded jam sale.",
+                "quote": "### ADR-461: The survey and freight lanes stop retiring themselves for good"
+              },
+              {
+                "id": "f98f2697cf1a:tests/test_agent_play.py#1",
+                "note": "Cases pin the next-candidate fall-through after a displaced orbit and that a recorded candidate still allows the build to fire on arrival.",
+                "quote": "    def test_an_orbited_candidate_is_not_orbited_again(self):"
+              },
+              {
+                "id": "f98f2697cf1a:tests/test_quantum_freight.py#1",
+                "note": "Cases pin the jam sale, the relief-bag exclusion, the no-lot quiet case, the sell budget, and per-port retirement including the revisit staying retired.",
+                "quote": "    def test_a_jammed_hold_sells_cargo_to_fund_the_next_lot(self):"
+              },
+              {
+                "id": "f98f2697cf1a:tests/test_quantum_freight.py#2",
+                "note": "The old idle-limit case is rewritten to the per-port contract: the lane stays open, the system is remembered, and the idle counter resets.",
+                "quote": "    def test_an_unprofitable_hold_retires_the_port_not_the_lane(self):"
+              },
+              {
+                "id": "f98f2697cf1a:voidfarer/agent_play.py#1",
+                "note": "Sell-ceiling constant added with a measured-worst-case comment; the idle-limit comment is reworded to the per-port meaning.",
+                "quote": "    QUANTUM_SELL_LIMIT = 12"
+              },
+              {
+                "id": "f98f2697cf1a:voidfarer/agent_play.py#2",
+                "note": "Sell tally and dry-port set appear with the freight state, both in-memory only as the decision promises.",
+                "quote": "        self.quantum_dry: set[str] = set()"
+              },
+              {
+                "id": "f98f2697cf1a:voidfarer/agent_play.py#3",
+                "note": "Dry-port early return keeps the lane open for other ports while skipping the retired one for this visit, replacing the old permanent latch.",
+                "quote": "        if system_id and system_id in self.quantum_dry:"
+              },
+              {
+                "id": "f98f2697cf1a:voidfarer/agent_play.py#4",
+                "note": "Quote filter hoisted and the buy branch behavior preserved; the jam sale sells one quoted, non-reserved unit within its ceiling and resets the idle count, and retirement now records the dry port instead of latching the lane off.",
+                "quote": "        if (not trade_orders and quotes and free < self.QUANTUM_BUY_QUANTITY"
+              },
+              {
+                "id": "f98f2697cf1a:voidfarer/agent_play.py#5",
+                "note": "Candidate recorded before the orbit return, so a displaced ship falls through to the next candidate while the build branch still fires on arrival because it never consults the set.",
+                "quote": "            self.outpost_probed.add(candidate_id)"
+              },
+              {
+                "id": "4d137a19126c:.aikit/improvement_campaign.md#1",
+                "note": "The recorded pass documents the six-seed completion with the three defects and their proof numbers; consistent with the ADRs shipped in this packet.",
+                "quote": "### Sixty-ninth pass — codex completion on all six benchmark seeds"
+              },
+              {
+                "id": "898fefdbc1d5:.aikit/improvement_campaign.md#1",
+                "note": "The probe pass records that the Commerce dead end was already fixed elsewhere and explicitly states no code change was made, so there is nothing to verify against the tree.",
+                "quote": "### Seventieth pass — the Commerce dead end was already covered"
+              }
+            ],
+            "coverage": {
+              "carried": [],
+              "invalid": [],
+              "missing": [],
+              "reported": 101,
+              "total": 101,
+              "unknown": []
+            },
             "files": [
               ".aikit/improvement_campaign.md",
               ".aikit/decisions.md",
@@ -38335,11 +39432,34 @@
               "tests/test_hunt_refuel.py",
               "tests/test_warlord_hunt.py"
             ],
-            "findings": [],
+            "findings": [
+              {
+                "category": "review",
+                "code": "review",
+                "commit": "bff003651242f6526ce9b07133317ceb7c3f8f46",
+                "evidence": "return \"/api/scoop\", {}, \"scoop\"",
+                "fixable": true,
+                "hunk": "bff003651242:voidfarer/agent_play.py#4",
+                "interaction": "",
+                "introduced": true,
+                "line": 4241,
+                "message": "ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT_REFUEL_LIMIT check is placed only after the live-tap branch. While the snapshot reports the scoop as available, the method returns scoop actions with no bound and the limit guard is unreachable on that path, so a tap the engine refuses (or one that yields nothing) makes the hunt spam scoop forever instead of retiring ",
+                "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+                "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+                "path": "voidfarer/agent_play.py",
+                "repaired": false,
+                "reproducible": false,
+                "severity": "low",
+                "source": "review",
+                "symbol": ""
+              }
+            ],
             "packet": ".aikit/reforge.reviews/stage-run-4-4-898fefdbc1d5.md",
             "redacted": 0,
-            "rejected": [],
-            "status": "unreviewed"
+            "rejected": [
+              "voidfarer/agent_play.py:2473: the evidence is not in the current file (it may quote a removed line)"
+            ],
+            "status": "reviewed"
           },
           "reviewed": 27,
           "run": "run-4",
@@ -40424,7 +41544,9 @@
             "subject": "feat(agent): hold fire to capture pirate prizes"
           }
         ],
-        "counts": {},
+        "counts": {
+          "review": 1
+        },
         "delivery": {
           "commit": "",
           "empty": true,
@@ -40433,7 +41555,28 @@
           "short": "",
           "timestamp": null
         },
-        "findings": [],
+        "findings": [
+          {
+            "category": "review",
+            "code": "review",
+            "commit": "bff003651242f6526ce9b07133317ceb7c3f8f46",
+            "evidence": "return \"/api/scoop\", {}, \"scoop\"",
+            "fixable": true,
+            "hunk": "bff003651242:voidfarer/agent_play.py#4",
+            "interaction": "",
+            "introduced": true,
+            "line": 4241,
+            "message": "ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT_REFUEL_LIMIT check is placed only after the live-tap branch. While the snapshot reports the scoop as available, the method returns scoop actions with no bound and the limit guard is unreachable on that path, so a tap the engine refuses (or one that yields nothing) makes the hunt spam scoop forever instead of retiring ",
+            "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+            "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+            "path": "voidfarer/agent_play.py",
+            "repaired": false,
+            "reproducible": false,
+            "severity": "low",
+            "source": "review",
+            "symbol": ""
+          }
+        ],
         "gates": {},
         "new_commits": [
           "898fefdbc1d50843d67f51afa05c684a0dc670ec",
@@ -40786,7 +41929,521 @@
         ],
         "repairs": [],
         "review": {
-          "attestations": [],
+          "attestations": [
+            {
+              "id": "8e971694550d:.aikit/decisions.md#1",
+              "note": "Compared the marine hold-fire narrative with the shipped policy: chip only above the boarding line, bounded strikes per encounter, survival ladder untouched; the recorded consequences match the new constants and the new test module.",
+              "quote": "### ADR-450: A marine aboard holds fire to open a capture window"
+            },
+            {
+              "id": "8e971694550d:README.md#1",
+              "note": "Only the suite tally in the directory tree moved up by one; no behavior to review in this doc hunk.",
+              "quote": "└── tests/                <- unit & integration test suite (211 suites)"
+            },
+            {
+              "id": "8e971694550d:README.md#2",
+              "note": "Prose paragraph now describes chipping instead of lasers; the wording matches the branch actually added to the combat chooser.",
+              "quote": "Bane milestone counts. With a marine aboard it holds fire and chips the enemy hull with"
+            },
+            {
+              "id": "8e971694550d:tests/test_capture_window.py#1",
+              "note": "New module covers the marine gate, weapon-cut ordering, chip budget exhaustion, boarding fallback and codex mirroring; every assertion maps onto a branch of the policy code added in the same commit.",
+              "quote": "\"\"\"A healthy marine holds fire to open a boarding window (ADR-450).\"\"\""
+            },
+            {
+              "id": "8e971694550d:voidfarer/agent_play.py#1",
+              "note": "Constants block declares the capture targets and the per-encounter chip budget; the values agree with what the codex-mirror assertions expect.",
+              "quote": "    CAPTURE_CHIP_LIMIT = 6"
+            },
+            {
+              "id": "8e971694550d:voidfarer/agent_play.py#2",
+              "note": "Per-encounter chip counter initialized alongside the other combat memory, so spent strikes stay keyed by combat id and do not leak across encounters.",
+              "quote": "        self.capture_chips: dict[str, int] = {}"
+            },
+            {
+              "id": "8e971694550d:voidfarer/agent_play.py#3",
+              "note": "Marine list hoisted above the boarding branch, and the chip path requires shields down, hull above the boarding window, and increments its counter before choosing the weapons strike first and subsystem strikes after.",
+              "quote": "        if marines and enemy_shield <= 0 and enemy_hull * 10 > enemy_max_hull * 3:"
+            },
+            {
+              "id": "198029521dbd:.aikit/decisions.md#1",
+              "note": "Warlord hunt write-up checked against the diff: engine-owned risk formula, jump cap, hull gate, corsair-first ordering; every listed test exists in the new file.",
+              "quote": "### ADR-451: The captain hunts the riskiest lane so Warlord can bank"
+            },
+            {
+              "id": "198029521dbd:README.md#1",
+              "note": "Directory-tree line moves the unit-suite count again; the rest of the tree block is unchanged context.",
+              "quote": "└── tests/                <- unit & integration test suite (212 suites)"
+            },
+            {
+              "id": "198029521dbd:README.md#2",
+              "note": "Paragraph now advertises lane hunting after errands are spent, matching where the hunt sits in the idle fallback order.",
+              "quote": "rather than destroyed. Once every errand is spent it hunts the riskiest adjacent lane"
+            },
+            {
+              "id": "198029521dbd:tests/test_warlord_hunt.py#1",
+              "note": "Cases pin the riskiest-neighbour pick, the haven bonus, every stop gate (milestone, corsair, hull, fuel, budget, map) and the codex mirror; the fixture state mirrors exactly the snapshot keys the method reads.",
+              "quote": "\"\"\"The post-story captain hunts pirates in the riskiest lane for Warlord (ADR-451).\"\"\""
+            },
+            {
+              "id": "198029521dbd:voidfarer/agent_play.py#1",
+              "note": "Imports now pull StarSystem, the engine's risk function and the faction-name helper, so the policy reuses the engine formula instead of duplicating it.",
+              "quote": "from voidfarer.pirates import pirate_risk"
+            },
+            {
+              "id": "198029521dbd:voidfarer/agent_play.py#2",
+              "note": "Adds the jump budget constant beside the capture ones; the fixtures read it for the budget stop case.",
+              "quote": "    WARLORD_JUMP_LIMIT = 30"
+            },
+            {
+              "id": "198029521dbd:voidfarer/agent_play.py#3",
+              "note": "Hunt state slots appear beside the existing per-campaign counters: a jump tally and a nullable galaxy cache handle.",
+              "quote": "        self.galaxy_cache: dict[str, Any] | None = None"
+            },
+            {
+              "id": "198029521dbd:voidfarer/agent_play.py#4",
+              "note": "Hunt call inserted on the idle fallback after the helium burn and before the plain time step, so no errand is displaced by it.",
+              "quote": "        hunt = self._warlord_hunt_action()"
+            },
+            {
+              "id": "198029521dbd:voidfarer/agent_play.py#5",
+              "note": "New helpers and hunt action verified: cached catalogue fetch, per-system risk via StarSystem.from_dict with an exception guard, milestone and hull gates, per-lane affordability, and the risk-above-zero requirement before the counter increments and the jump returns.",
+              "quote": "    def _system_risk(self, system_id: str) -> float:"
+            },
+            {
+              "id": "bff003651242:.aikit/decisions.md#1",
+              "note": "Refuel write-up matches the shipped rescue trigger: cheapest-lane-cost-plus-reserve threshold, live tap then bounded orbit; the consequence numbers are campaign measurements outside code scope.",
+              "quote": "### ADR-452: The hunt refuels itself and keeps a reserve so it cannot strand"
+            },
+            {
+              "id": "bff003651242:README.md#1",
+              "note": "Documentation hunk advancing the recorded suite total; nothing in the diff touches code.",
+              "quote": "└── tests/                <- unit & integration test suite (213 suites)"
+            },
+            {
+              "id": "bff003651242:README.md#2",
+              "note": "Paragraph adds self-scooping so the ship is never stranded, matching the rescue trigger and the reserve constant.",
+              "quote": "Warlord, and it scoops its own fuel when the tank can no longer pay for a hop so the"
+            },
+            {
+              "id": "bff003651242:tests/test_hunt_refuel.py#1",
+              "note": "Cases pin the live tap, the orbit fallback, the quiet affordable case, every stop gate and both budgets; the fixtures set exactly the snapshot keys the refuel method consumes.",
+              "quote": "\"\"\"The hunt refuels its own tank once the helium track is spent (ADR-452).\"\"\""
+            },
+            {
+              "id": "bff003651242:voidfarer/agent_play.py#1",
+              "note": "Reserve and refuel-ceiling constants carry measured justification comments; their magnitudes match the pinned cases.",
+              "quote": "    HUNT_FUEL_RESERVE = 8"
+            },
+            {
+              "id": "bff003651242:voidfarer/agent_play.py#2",
+              "note": "Refuel tally added next to the jump tally it is meant to bound.",
+              "quote": "        self.warlord_refuels = 0"
+            },
+            {
+              "id": "bff003651242:voidfarer/agent_play.py#3",
+              "note": "Refuel call inserted ahead of the hunt on the idle fallback, so a starved tank tops up before any hop is attempted.",
+              "quote": "        hunt_fuel = self._hunt_fuel_action()"
+            },
+            {
+              "id": "bff003651242:voidfarer/agent_play.py#4",
+              "note": "New refuel method verified: gates mirror the hunt's, the trigger is cheapest-lane-plus-reserve, the live-tap path precedes the bounded orbit path; noted the attempt ceiling is only enforced on the orbit branch, which is the reported gap.",
+              "quote": "    def _hunt_fuel_action(self):"
+            },
+            {
+              "id": "bff003651242:voidfarer/agent_play.py#5",
+              "note": "Lane affordability now keeps the reserve behind after a hop, so a jump cannot empty the tank; comparison checked against the refuel threshold above it.",
+              "quote": "            if cost <= 0 or fuel < cost + self.HUNT_FUEL_RESERVE:"
+            },
+            {
+              "id": "d3fd69e64025:.aikit/decisions.md#1",
+              "note": "Step-guard write-up consistent with the constant change: clamp semantics untouched, only the ceiling moves, and a single test pins both edges of the runaway contract.",
+              "quote": "### ADR-453: The step guard clears the campaign length the last entries need"
+            },
+            {
+              "id": "d3fd69e64025:tests/test_agent_play.py#1",
+              "note": "the new ceiling pin asserts MAX_STEPS stays at least 5000 so the codex tail still fits and under 100000 to bound a runaway",
+              "quote": "    def test_the_guard_clears_the_campaign_length_the_last_entries_need(self):"
+            },
+            {
+              "id": "d3fd69e64025:voidfarer/agent_play.py#1",
+              "note": "Ceiling constant raised with an explanatory comment; the default request and the clamp reporting elsewhere in the class are untouched.",
+              "quote": "    MAX_STEPS = 5000"
+            },
+            {
+              "id": "09de3f102d2c:.aikit/decisions.md#1",
+              "note": "Relief travel write-up aligns with the shipped helpers: breadth-first hop toward a devastated system, bounded jumps, dock restock, sold-out waiting.",
+              "quote": "### ADR-454: Relief convoys seek a devastated world and top up at every dock"
+            },
+            {
+              "id": "09de3f102d2c:README.md#1",
+              "note": "Suite total in the project tree incremented for the new travel module; a one-line doc edit.",
+              "quote": "└── tests/                <- unit & integration test suite (214 suites)"
+            },
+            {
+              "id": "09de3f102d2c:tests/test_relief_travel.py#1",
+              "note": "Cases cover the destination walk, travel bounds, partial-dock buys, the sold-out wait, the no-destination stop and the no-thrash orbit guards; each maps onto a branch of the rewritten sweep.",
+              "quote": "\"\"\"The relief sweep travels to a devastated world instead of loitering (ADR-454).\"\"\""
+            },
+            {
+              "id": "09de3f102d2c:voidfarer/agent_play.py#1",
+              "note": "Stock budget doubles for partial docks and a bounded hop constant appears; both numbers are what the tests assert.",
+              "quote": "    RELIEF_JUMP_LIMIT = 18"
+            },
+            {
+              "id": "09de3f102d2c:voidfarer/agent_play.py#2",
+              "note": "Relief hop counter joins the sweep counters so the travel search stays bounded.",
+              "quote": "        self.relief_jumps = 0"
+            },
+            {
+              "id": "09de3f102d2c:voidfarer/agent_play.py#3",
+              "note": "New destination walk and travel/stock helpers verified: the breadth-first search marks visited systems and returns the first hop, and the travel action checks its budget, the published cost and fuel before incrementing the counter.",
+              "quote": "    def _relief_destination(self):"
+            },
+            {
+              "id": "09de3f102d2c:voidfarer/agent_play.py#4",
+              "note": "Deletion-only hunk: the early return and target pick move out so the sweep can restock or travel when no local target exists; the logic reappears in the rewritten branches that follow.",
+              "quote": "        if not targets:"
+            },
+            {
+              "id": "09de3f102d2c:voidfarer/agent_play.py#5",
+              "note": "Rewritten sweep verified: restock first over a local target, travel when none exists, stop instead of orbiting a target the hold cannot reconstruct; mode selection still prefers relief over credits and the one-shot gate is untouched.",
+              "quote": "        if targets and need_relief and missing:"
+            },
+            {
+              "id": "b78322a1842e:.aikit/decisions.md#1",
+              "note": "Full-hold write-up matches the dual-shape quote fix, the post-story gate on the sale, the reservation helper and the opportunistic harvest described in the shipped code.",
+              "quote": "### ADR-455: A full hold sheds ore so relief cargo can get aboard"
+            },
+            {
+              "id": "b78322a1842e:README.md#1",
+              "note": "Count in the tests tree rises for the harvest module; a verify-only doc hunk with no logic.",
+              "quote": "└── tests/                <- unit & integration test suite (215 suites)"
+            },
+            {
+              "id": "b78322a1842e:tests/test_relief_fuel.py#1",
+              "note": "Cases pin the fuel-operation pick, the skip conditions, the attempt budget, the orbiting and transit guards, and the full-hold sale under both quote shapes; each maps onto a shipped branch.",
+              "quote": "\"\"\"A relief bag short of fuel cells harvests them from a surface site (ADR-455).\"\"\""
+            },
+            {
+              "id": "b78322a1842e:voidfarer/agent_play.py#1",
+              "note": "Attempt ceiling for the fuel harvest added with a rationale comment; the budget test references it directly.",
+              "quote": "    RELIEF_FUEL_LIMIT = 8"
+            },
+            {
+              "id": "b78322a1842e:voidfarer/agent_play.py#2",
+              "note": "Harvest attempt tally initialized with the rebuild sweep state.",
+              "quote": "        self.relief_fuel_attempts = 0"
+            },
+            {
+              "id": "b78322a1842e:voidfarer/agent_play.py#3",
+              "note": "Fuel-harvest call inserted before the generic land fallback, so a deterministic source outranks working the first listed operation.",
+              "quote": "        relief_fuel = self._relief_fuel_action()"
+            },
+            {
+              "id": "b78322a1842e:voidfarer/agent_play.py#4",
+              "note": "Quoted ids are now derived for both dict and list snapshot shapes and the emptiness check moved onto the derived set, so the sale no longer tests cargo keys against a list.",
+              "quote": "        if isinstance(quotes, dict):"
+            },
+            {
+              "id": "b78322a1842e:voidfarer/agent_play.py#5",
+              "note": "Full-hold sale gated on the post-story captain and now skips relief-reserved ingredients; the ADR-371 note about station consumables without quotes still governs the pick.",
+              "quote": "        story_done = story is None or bool(story.get(\"completed\"))"
+            },
+            {
+              "id": "b78322a1842e:voidfarer/agent_play.py#6",
+              "note": "Reservation helper and fuel-harvest picker verified: reservation applies only post-story and under the milestone, the harvest requires being landed, skips used or unavailable operations, picks by advertised fuel-cells cargo, and stays within its attempts.",
+              "quote": "    def _relief_reserved(self, item_id: str) -> bool:"
+            },
+            {
+              "id": "f20a6fd46ca9:.aikit/decisions.md#1",
+              "note": "Survey revisit write-up agrees with the shipped branch: stale-catalogue diagnosis, neighbour pick by pending bodies, bounded counter.",
+              "quote": "### ADR-456: A survey sweep revisits unfinished neighbours before quitting"
+            },
+            {
+              "id": "f20a6fd46ca9:README.md#1",
+              "note": "Project tree count bumped for the revisit module; purely descriptive change.",
+              "quote": "└── tests/                <- unit & integration test suite (216 suites)"
+            },
+            {
+              "id": "f20a6fd46ca9:tests/test_survey_revisit.py#1",
+              "note": "Cases pin fresh-lane priority, the most-unscanned pick, the bounded counter, the budget stop, the fully-scanned neighbour and the target stop; each maps onto a distinct guard.",
+              "quote": "\"\"\"A survey sweep revisits unfinished neighbours instead of quitting (ADR-456).\"\"\""
+            },
+            {
+              "id": "f20a6fd46ca9:voidfarer/agent_play.py#1",
+              "note": "Jump budget raised and a revisit ceiling introduced here; the packet later restores the jump budget, so only the revisit ceiling survives in the current file.",
+              "quote": "    SURVEY_REVISIT_LIMIT = 8"
+            },
+            {
+              "id": "f20a6fd46ca9:voidfarer/agent_play.py#2",
+              "note": "Revisit tally initialized beside the jump and scan counters.",
+              "quote": "        self.survey_revisits = 0"
+            },
+            {
+              "id": "f20a6fd46ca9:voidfarer/agent_play.py#3",
+              "note": "Revisit branch verified: it runs only when fresh lanes are exhausted and the revisit budget remains, collects pending-body counts from the cached catalogue, and picks the maximum deterministically before incrementing.",
+              "quote": "                _, next_system = max(candidates)"
+            },
+            {
+              "id": "de29d1186ece:.aikit/project.json#1",
+              "note": "Test command now points at the sharded runner shim; the schema field and everything else in the file is untouched.",
+              "quote": "  \"test_command\": \"python tools/fast_tests.py\","
+            },
+            {
+              "id": "de29d1186ece:README.md#1",
+              "note": "Tree listing gains the runner shim entry and keeps the suite tally; documentation only.",
+              "quote": "│   └── fast_tests.py     <- parallel test runner (Rust shards, Python fallback)"
+            },
+            {
+              "id": "de29d1186ece:tools/fast_tests.py#1",
+              "note": "Shim verified: it picks the shard binary when present and falls back to unittest discover otherwise; both branches pass an explicit timeout, keep the working directory at the project root, and propagate the child's return code.",
+              "quote": "\"\"\"Run the project's unit suite in parallel when the Rust shard runner is built."
+            },
+            {
+              "id": "8e3ffb2a61bd:.aikit/decisions.md#1",
+              "note": "Refresh write-up matches the shipped guards: catalogue re-read before revisits, restored jump budget, waiting while landed, in transit or in the void.",
+              "quote": "### ADR-457: Survey revisits read fresh scan state and wait while the ship cannot scan"
+            },
+            {
+              "id": "8e3ffb2a61bd:tests/test_survey_revisit.py#1",
+              "note": "the landed-ship guard refuses the survey action while docked on a body and leaves the scan budget untouched",
+              "quote": "    def test_a_landed_ship_does_not_burn_the_scan_budget(self):"
+            },
+            {
+              "id": "8e3ffb2a61bd:voidfarer/agent_play.py#1",
+              "note": "Jump budget returns to its earlier value after the raised one regressed a seed; the revisit ceiling stays as introduced.",
+              "quote": "    SURVEY_JUMP_LIMIT = 8"
+            },
+            {
+              "id": "8e3ffb2a61bd:voidfarer/agent_play.py#2",
+              "note": "Survey now returns nothing while landed, in transit or traversing the void, so refused orbit and scan actions can no longer burn the per-system budget.",
+              "quote": "        if ship.get(\"landed_body_id\") or ship.get(\"travel\") or ship.get(\"void_traversal\"):"
+            },
+            {
+              "id": "8e3ffb2a61bd:voidfarer/agent_play.py#3",
+              "note": "Revisit branch re-reads the catalogue before choosing and adopts the payload only when a non-empty dict of systems comes back, then selects candidates from the refreshed cache.",
+              "quote": "            status, payload = self.client.get(\"/api/galaxy\")"
+            },
+            {
+              "id": "cba75ff7031f:.aikit/decisions.md#1",
+              "note": "Three-fix write-up checked: the replacement verbs are accepted engine actions, the XP award scales with hauled units, and the negotiation rebalance keeps the quantum-key trade-off on accept.",
+              "quote": "### ADR-458: Three analysis findings fixed: real fuzz verbs, proportional drone XP, honest negotiation"
+            },
+            {
+              "id": "cba75ff7031f:README.md#1",
+              "note": "Campaign paragraph corrected to six acts and names the chapter span; the doc-sync test added in the same commit asserts exactly this wording.",
+              "quote": "The six-act campaign (Ghost Transmission through the First Charter) keeps persistent flags: later choices can need earlier decisions, locked choices show why, and the finale resolves First VoidFarer, Sentinel or Shadow Broker."
+            },
+            {
+              "id": "cba75ff7031f:tests/test_chaos_fuzz.py#1",
+              "note": "Import extends to the combat-action tuple so the new catalog test can iterate it.",
+              "quote": "from tools.chaos_fuzz import COMBAT_ACTIONS, Findings, choose_action, check_invariants, run_seed"
+            },
+            {
+              "id": "cba75ff7031f:tests/test_chaos_fuzz.py#2",
+              "note": "Catalog test drives every fuzz verb through a real combat engine and fails when the engine answers unknown-action, closing the vacuous-slot regression class.",
+              "quote": "class FuzzActionCatalogTest(unittest.TestCase):"
+            },
+            {
+              "id": "cba75ff7031f:tests/test_combat_save_parity.py#1",
+              "note": "Parity loop swaps the dead brace verb for shield_absorb, so the save/reload parity proof now covers a verb the fuzz actually exercises.",
+              "quote": "        for action in (\"fire_lasers\", \"shield_absorb\", \"fire_lasers\"):"
+            },
+            {
+              "id": "cba75ff7031f:tests/test_drone_partial_collection.py#1",
+              "note": "New case asserts the XP gained on a partial haul never exceeds the units collected, pinning the proportional payout against the old flat rate.",
+              "quote": "    def test_xp_scales_with_the_units_actually_hauled(self):"
+            },
+            {
+              "id": "cba75ff7031f:tests/test_messaging_crew_quantum.py#1",
+              "note": "Negotiate must out-pay accept on research, and accept keeps its quantum-key trade-off; the assertions pin the rebalanced outcomes in the tree data.",
+              "quote": "class QuantumCompactNegotiationTest(unittest.TestCase):"
+            },
+            {
+              "id": "cba75ff7031f:tests/test_story.py#1",
+              "note": "Doc-sync test reads the README from disk and asserts the six-act wording plus the chapter count exported by the story module.",
+              "quote": "class CampaignDocumentationTest(unittest.TestCase):"
+            },
+            {
+              "id": "cba75ff7031f:tools/chaos_fuzz.py#1",
+              "note": "Combat verb tuple declared with a comment tying it to the report finding; every entry must be a real engine verb from now on.",
+              "quote": "COMBAT_ACTIONS = ("
+            },
+            {
+              "id": "cba75ff7031f:tools/chaos_fuzz.py#2",
+              "note": "Combat branch now chooses from the shared tuple instead of an inline literal that carried the two dead names.",
+              "quote": "        return \"combat\", lambda: engine.combat_action(rng.choice(COMBAT_ACTIONS))"
+            },
+            {
+              "id": "cba75ff7031f:voidfarer/engine.py#1",
+              "note": "XP award is capped at the old flat rate and floored at one times the units collected; the surrounding branch only runs when units were collected and the contract-progress and log flow are unchanged.",
+              "quote": "            harvest_xp = min(40, max(1, collected))"
+            },
+            {
+              "id": "cba75ff7031f:voidfarer/messaging.py#1",
+              "note": "Negotiate outcome rebalanced to higher research, a smaller standing gain, and a description that honestly names both trade-offs.",
+              "quote": "                        outcome={\"research\": 160, \"standing_faction\": \"nebula_collective\", \"standing_delta\": 2},"
+            },
+            {
+              "id": "7f8da5c7f7cd:.aikit/ui.json#1",
+              "note": "Fast proof command switched to the sharded runner shim; the timeout and snapshot commands stay as they were.",
+              "quote": "    \"fast\": \"python tools/fast_tests.py\","
+            },
+            {
+              "id": "7f8da5c7f7cd:README.md#1",
+              "note": "Tree line adopts the newest suite total after the doc-sync test joined the suite; no logic present.",
+              "quote": "└── tests/                <- unit & integration test suite (217 suites)"
+            },
+            {
+              "id": "ae2298767551:.aikit/decisions.md#1",
+              "note": "Objective-strip write-up matches the shipped DOM: strip below the vitals, comms pill in the top actions, pin refresh on tutorial skip.",
+              "quote": "### ADR-459: The next campaign objective follows the player out of the academy"
+            },
+            {
+              "id": "ae2298767551:tests/test_objective_handoff.py#1",
+              "note": "Contract tests read the static files directly and pin the strip placement outside the contracts tab, the pill inside the top actions, the render statements and the CSS block.",
+              "quote": "\"\"\"The post-graduation objective hand-off stays on the HUD, not in a hidden tab.\"\"\""
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/app.js#1",
+              "note": "Element handles for the pill, its count, the strip, the text and the plot button are cached with the other DOM lookups.",
+              "quote": "        this.commsPill = document.getElementById(\"btnCommsPill\");"
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/app.js#2",
+              "note": "Pill click opens the story tab and the plot button plots its dataset system; optional chaining guards every missing element.",
+              "quote": "        this.commsPill?.addEventListener(\"click\", () => {"
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/app.js#3",
+              "note": "Pill count in the mission-pin path includes pending story choices plus unread messages and hides at zero, guarded on both handles existing.",
+              "quote": "            if (this.commsPill && this.commsPillCount) {"
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/app.js#4",
+              "note": "Tutorial-skip handler re-renders the mission pins so the strip appears immediately instead of waiting for the next poll.",
+              "quote": "                this.renderMissionPins();"
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/app.js#5",
+              "note": "HUD message render also syncs the pill from the unread count alone; consistent within this commit, and later waves unify both paths behind one sync helper.",
+              "quote": "                this.commsPillCount.textContent = String(unread);"
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/app.js#6",
+              "note": "Strip visibility derives from academy state and chapter progress; the text is set from title plus objective and the plot button hides whenever no target exists.",
+              "quote": "        const showObjective = !inAcademy && Boolean(chapter && !story.completed && !chapter.completed);"
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/index.html#1",
+              "note": "the comms pill button is added to the hud action row hidden by default with a live unread counter inside",
+              "quote": "                <button class=\"btn-hud comms-pill\" id=\"btnCommsPill\" data-testid=\"comms-pill\" title=\"Open the campaign comms log\" hidden>COMMS <strong id=\"commsPillCount\">0</strong></button>"
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/index.html#2",
+              "note": "the post-graduation objective strip carries the next campaign beat and a plot-target control, hidden until populated",
+              "quote": "        <div class=\"objective-strip\" id=\"objectiveStrip\" data-testid=\"objective-strip\" hidden>"
+            },
+            {
+              "id": "ae2298767551:voidfarer/static/style.css#1",
+              "note": "Strip styles verified: a compact flex row, an explicit hidden-display override, ellipsised text, and the 24px minimum hit-target floor preserved for the pill.",
+              "quote": ".objective-strip[hidden] { display: none; }"
+            },
+            {
+              "id": "22c55a58036e:.aikit/decisions.md#1",
+              "note": "Capture chain write-up matches the shipped arithmetic: engine-mirrored window, cap sized from the worst braced strike, banked-prize stop, guard raise.",
+              "quote": "### ADR-460: The capture chain reaches the boarding window and stops once the prize is banked"
+            },
+            {
+              "id": "22c55a58036e:tests/test_capture_window.py#1",
+              "note": "The repeatability case now starts at eighty hull so the three-strike sequence is meaningful under the new chain-to-window contract.",
+              "quote": "        captain = _captain(enemy_hull=80)"
+            },
+            {
+              "id": "22c55a58036e:tests/test_capture_window.py#2",
+              "note": "Cases pin the chain ending at the window, a large hull past the old budget, the hard-cap laser fallback, the banked-privateer stop, and boarding still winning for crippled enemies.",
+              "quote": "    def test_the_chip_chain_ends_at_the_boarding_window(self):"
+            },
+            {
+              "id": "22c55a58036e:voidfarer/agent_play.py#1",
+              "note": "Runaway-guard ceiling moves again for the longer capture tail; it stays comfortably inside the bound the earlier pin enforces.",
+              "quote": "    MAX_STEPS = 6000"
+            },
+            {
+              "id": "22c55a58036e:voidfarer/agent_play.py#2",
+              "note": "Fixed strike count replaced by a damage-per-strike and hard-ceiling pair derived from the engine's braced worst case, with the sizing math in the comment.",
+              "quote": "    CAPTURE_CHIP_WORST_DAMAGE = 8"
+            },
+            {
+              "id": "22c55a58036e:voidfarer/agent_play.py#3",
+              "note": "Boarding branch now mirrors the engine's crippled-at arithmetic and gates on the banked-prize stat; the chip branch runs only while still holding, above the window, and under the hard cap, after which the laser path resumes.",
+              "quote": "        crippled_at = max(1, int(enemy_max_hull * 0.30))"
+            },
+            {
+              "id": "f98f2697cf1a:.aikit/decisions.md#1",
+              "note": "Two-livelock write-up matches the shipped fixes: candidates recorded before orbiting, per-port retirement instead of a permanent latch, and a bounded jam sale.",
+              "quote": "### ADR-461: The survey and freight lanes stop retiring themselves for good"
+            },
+            {
+              "id": "f98f2697cf1a:tests/test_agent_play.py#1",
+              "note": "Cases pin the next-candidate fall-through after a displaced orbit and that a recorded candidate still allows the build to fire on arrival.",
+              "quote": "    def test_an_orbited_candidate_is_not_orbited_again(self):"
+            },
+            {
+              "id": "f98f2697cf1a:tests/test_quantum_freight.py#1",
+              "note": "Cases pin the jam sale, the relief-bag exclusion, the no-lot quiet case, the sell budget, and per-port retirement including the revisit staying retired.",
+              "quote": "    def test_a_jammed_hold_sells_cargo_to_fund_the_next_lot(self):"
+            },
+            {
+              "id": "f98f2697cf1a:tests/test_quantum_freight.py#2",
+              "note": "The old idle-limit case is rewritten to the per-port contract: the lane stays open, the system is remembered, and the idle counter resets.",
+              "quote": "    def test_an_unprofitable_hold_retires_the_port_not_the_lane(self):"
+            },
+            {
+              "id": "f98f2697cf1a:voidfarer/agent_play.py#1",
+              "note": "Sell-ceiling constant added with a measured-worst-case comment; the idle-limit comment is reworded to the per-port meaning.",
+              "quote": "    QUANTUM_SELL_LIMIT = 12"
+            },
+            {
+              "id": "f98f2697cf1a:voidfarer/agent_play.py#2",
+              "note": "Sell tally and dry-port set appear with the freight state, both in-memory only as the decision promises.",
+              "quote": "        self.quantum_dry: set[str] = set()"
+            },
+            {
+              "id": "f98f2697cf1a:voidfarer/agent_play.py#3",
+              "note": "Dry-port early return keeps the lane open for other ports while skipping the retired one for this visit, replacing the old permanent latch.",
+              "quote": "        if system_id and system_id in self.quantum_dry:"
+            },
+            {
+              "id": "f98f2697cf1a:voidfarer/agent_play.py#4",
+              "note": "Quote filter hoisted and the buy branch behavior preserved; the jam sale sells one quoted, non-reserved unit within its ceiling and resets the idle count, and retirement now records the dry port instead of latching the lane off.",
+              "quote": "        if (not trade_orders and quotes and free < self.QUANTUM_BUY_QUANTITY"
+            },
+            {
+              "id": "f98f2697cf1a:voidfarer/agent_play.py#5",
+              "note": "Candidate recorded before the orbit return, so a displaced ship falls through to the next candidate while the build branch still fires on arrival because it never consults the set.",
+              "quote": "            self.outpost_probed.add(candidate_id)"
+            },
+            {
+              "id": "4d137a19126c:.aikit/improvement_campaign.md#1",
+              "note": "The recorded pass documents the six-seed completion with the three defects and their proof numbers; consistent with the ADRs shipped in this packet.",
+              "quote": "### Sixty-ninth pass — codex completion on all six benchmark seeds"
+            },
+            {
+              "id": "898fefdbc1d5:.aikit/improvement_campaign.md#1",
+              "note": "The probe pass records that the Commerce dead end was already fixed elsewhere and explicitly states no code change was made, so there is nothing to verify against the tree.",
+              "quote": "### Seventieth pass — the Commerce dead end was already covered"
+            }
+          ],
+          "coverage": {
+            "carried": [],
+            "invalid": [],
+            "missing": [],
+            "reported": 101,
+            "total": 101,
+            "unknown": []
+          },
           "files": [
             ".aikit/improvement_campaign.md",
             ".aikit/decisions.md",
@@ -40816,11 +42473,34 @@
             "tests/test_hunt_refuel.py",
             "tests/test_warlord_hunt.py"
           ],
-          "findings": [],
+          "findings": [
+            {
+              "category": "review",
+              "code": "review",
+              "commit": "bff003651242f6526ce9b07133317ceb7c3f8f46",
+              "evidence": "return \"/api/scoop\", {}, \"scoop\"",
+              "fixable": true,
+              "hunk": "bff003651242:voidfarer/agent_play.py#4",
+              "interaction": "",
+              "introduced": true,
+              "line": 4241,
+              "message": "ADR-452 documents the hunt refuel as 'bounded by the refuel limit', but the HUNT_REFUEL_LIMIT check is placed only after the live-tap branch. While the snapshot reports the scoop as available, the method returns scoop actions with no bound and the limit guard is unreachable on that path, so a tap the engine refuses (or one that yields nothing) makes the hunt spam scoop forever instead of retiring ",
+              "patch_new": "        if self.warlord_refuels >= self.HUNT_REFUEL_LIMIT:\n            return None\n        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+              "patch_old": "        if (self.state.get(\"scoop\") or {}).get(\"available\"):\n            self.warlord_refuels += 1\n            return \"/api/scoop\", {}, \"scoop\"",
+              "path": "voidfarer/agent_play.py",
+              "repaired": false,
+              "reproducible": false,
+              "severity": "low",
+              "source": "review",
+              "symbol": ""
+            }
+          ],
           "packet": ".aikit/reforge.reviews/stage-run-4-4-898fefdbc1d5.md",
           "redacted": 0,
-          "rejected": [],
-          "status": "unreviewed"
+          "rejected": [
+            "voidfarer/agent_play.py:2473: the evidence is not in the current file (it may quote a removed line)"
+          ],
+          "status": "reviewed"
         },
         "reviewed": 27,
         "run": "run-4",
@@ -40836,7 +42516,7 @@
       "step": 30,
       "stop": 1100,
       "total_commits": null,
-      "updated": "2026-12-04 02:24:32",
+      "updated": "2026-12-04 02:44:11",
       "window": 345
     }
   ],

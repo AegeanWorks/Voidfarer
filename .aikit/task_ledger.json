@@ -22,30 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "description": "[1/2] Plan: print a Why/Fix SAVE RECOVERY notice when the automatic boot load quarantines a save or falls back to its backup",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "A lost or rescued save is announced in plain language at the first command, matching the interactive saves load report",
-        "mitigation": "Four failing-first pins including healthy and first-run silence; full suite and all six gates",
-        "risks": "contract: one notice line at boot, only when a quarantine occurred; dependency: none; concurrency: none; state: no save-schema change",
-        "why": "A corrupt-save probe showed the game silently starting a fresh commander or a backup with no warning, so a player could believe their campaign still exists"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "48cd9a680324f2d805dd3344e2dc088040461d0d273b4ecaf363bad983b91e80",
-      "status": "in_progress",
-      "task_id": "wave70-boot-recovery-warning",
-      "timestamp": 1796312364.4249,
-      "timestamp_str": "2026-12-03 18:39:24",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "description": "[2/2] _save_recovery_notice prints the quarantine plus Why/Fix at boot, distinguishing a backup restore from a fresh-commander start; four failing-first pins",
       "files_affected": [],
       "phase": "phase 3",
@@ -343,6 +319,18 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796340275.66201,
       "timestamp_str": "2026-12-04 02:24:35"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 4: stage 4 host review reviewed; run active; coverage 101/101",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 4",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796341453.77669,
+      "timestamp_str": "2026-12-04 02:44:13"
     }
   ],
   "version": 1
