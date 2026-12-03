@@ -128,5 +128,32 @@ class TestCombatPayoff(unittest.TestCase):
         self.assertEqual(summary["synergy"]["id"], "combined_arms")
 
 
+class TestSynergySnapshotAndCockpit(unittest.TestCase):
+    """The formation must reach the cockpit through the state snapshot (ADR-576)."""
+
+    def test_the_snapshot_fleet_block_publishes_the_synergy(self) -> None:
+        engine = _engine(escorts=(_escort("a", "strike"), _escort("b", "support")))
+        snapshot = engine.get_status_snapshot(include_static=False)
+        synergy = snapshot["fleet_manager"]["synergy"]
+        self.assertIsNotNone(synergy)
+        self.assertEqual(synergy["id"], "combined_arms")
+
+    def test_a_single_role_snapshot_reports_no_synergy(self) -> None:
+        engine = _engine(escorts=(_escort("a", "strike"),))
+        synergy = engine.get_status_snapshot(include_static=False)["fleet_manager"]["synergy"]
+        self.assertEqual(synergy["id"], "none")
+
+    def test_the_cockpit_quotes_the_snapshot_synergy(self) -> None:
+        from pathlib import Path
+
+        js = (Path(__file__).resolve().parent.parent / "voidfarer" / "static" / "app.js").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("fleet.synergy", js)
+        self.assertIn("COMBINED ARMS", js)
+        self.assertIn("RECON PICKET", js)
+        self.assertIn("volley_mult", js)
+
+
 if __name__ == "__main__":
     unittest.main()

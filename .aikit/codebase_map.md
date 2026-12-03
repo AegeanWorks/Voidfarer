@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `336`
-- **Total Classes**: `798`
+- **Total Classes**: `799`
 - **Total Top-Level Functions**: `704`
-- **Total Class Methods**: `4068`
-- **Total Source Lines**: `85624`
+- **Total Class Methods**: `4071`
+- **Total Source Lines**: `85656`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`336` module(s))
@@ -3250,7 +3250,7 @@
 ### [`tests/test_fleet_synergy.py`](tests/test_fleet_synergy.py)
 > *Fleet composition pays off in combat through two named synergies (ADR-568).*
 
-**Size**: `132` lines
+**Size**: `159` lines
 
 **Classes:**
 - `class TestSynergyProjection`
@@ -3264,6 +3264,10 @@
   - Method `.test_a_single_strike_hull_keeps_the_flat_volley()`
   - Method `.test_the_picket_raises_the_evasive_burn_chance()`
   - Method `.test_the_report_publishes_the_synergy_for_every_surface()`
+- `class TestSynergySnapshotAndCockpit` - *The formation must reach the cockpit through the state snapshot (ADR-576).*
+  - Method `.test_the_snapshot_fleet_block_publishes_the_synergy()`
+  - Method `.test_a_single_role_snapshot_reports_no_synergy()`
+  - Method `.test_the_cockpit_quotes_the_snapshot_synergy()`
 
 **Functions:**
 - `def _escort(ship_id, role, damage, hull, status)`
@@ -7661,7 +7665,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11985` lines
+**Size**: `11990` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

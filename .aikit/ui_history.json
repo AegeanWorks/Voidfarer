@@ -5134,5 +5134,59 @@
     "surface": "cockpit",
     "surface_digest": "00eb798363498be1e0ae0fd826c783be5605ffe7cb15f8041b2967a948a36dd2",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_fleet_synergy.py",
+        "reason": "pins the snapshot synergy key and the cockpit formation line"
+      },
+      {
+        "path": "docs/COCKPIT.md",
+        "reason": "documents the fleet formation line"
+      },
+      {
+        "path": "voidfarer/engine.py",
+        "reason": "the snapshot must carry the synergy projection the cockpit renders"
+      }
+    ],
+    "baseline_commit": "c44d18b49530a8f37e05a119a273bd10f4be3ffb",
+    "baseline_digest": "00eb798363498be1e0ae0fd826c783be5605ffe7cb15f8041b2967a948a36dd2",
+    "changed_paths": [
+      "docs/COCKPIT.md",
+      "tests/test_fleet_synergy.py",
+      "voidfarer/engine.py",
+      "voidfarer/static/app.js"
+    ],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "06769bc989c0d7cc37c1fea825a775afe6d4591dc2da854b0a7c334d6e21e9e5",
+    "final_snapshot_entries": 1473,
+    "finished_at": 1796304299.02263,
+    "mode": "visual",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796304299.01596,
+      "reviewer": "kilo:goal",
+      "scoped_digest": "f93aa3d726ae7e680530f0198e3f0618cf28fd2f11a57d74146409dfba552d1d",
+      "scoped_paths": [
+        "docs/COCKPIT.md",
+        "tests/test_fleet_synergy.py",
+        "voidfarer/engine.py",
+        "voidfarer/static/app.js"
+      ],
+      "snapshot_digest": "06769bc989c0d7cc37c1fea825a775afe6d4591dc2da854b0a7c334d6e21e9e5",
+      "snapshot_entries": 1473,
+      "surface": "cockpit",
+      "surface_digest": "9c3304fda9ff8fc005337c2f6aa2cc156ee6c6bc959f78b2922b0fd6a014ddfd",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796303711.11175,
+    "strikes": 3,
+    "surface": "cockpit",
+    "surface_digest": "9c3304fda9ff8fc005337c2f6aa2cc156ee6c6bc959f78b2922b0fd6a014ddfd",
+    "visual_change": true
   }
 ]

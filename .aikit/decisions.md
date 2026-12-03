@@ -4940,3 +4940,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: A full CLI playthrough found milestone 6 hinting jump alpha_centauri, yet the natural jump after the trade milestone already put the player in Alpha Centauri, where a jump to the current system is refused by the hyperlane check, so the last onboarding hint named an impossible action.
 - **Decision**: Rewrite the step-6 hint to point at the Galaxy Map and jump to any adjacent star system, and add a test guard that no authored tutorial hint names a fixed system id, matched on word boundaries so body ids like sol_body_1 do not trip the check.
 - **Consequences**: Four failing-first pins cover the map wording, the general rule, the current-system refusal and a real jump completing the academy. The full CLI playthrough now graduates with Cadet Honor Wings and 1,500 credits, and the suite plus all six gates pass. No save, engine balance or RNG change.
+
+### ADR-576: Wave sixty-eight surfaces fleet formations in the cockpit
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: Wave sixty gave escorts Combined Arms and Recon Picket bonuses and published them in the fleet report, but the state snapshot assembled its own fleet_manager block without a synergy key and the cockpit never read one, so a player could build a formation and see no trace of it in the game.
+- **Decision**: Add the same fleet_synergy projection to the snapshot's fleet_manager block and have the FLEET tab's upkeep line name the active formation with its number, reading only the snapshot. Keep the report and summary sharing the one projection.
+- **Consequences**: Three failing-first pins cover the snapshot key, the no-synergy single-role case and the cockpit render; a real-Edge probe at 1920x1080 and 1280x720 shows 2 escort(s) with upkeep 60 cr/month and COMBINED ARMS (+15% VOLLEY) on one unclipped 12px line, with the snapshot object identical and zero console errors. No save field, balance number or RNG draw changed.

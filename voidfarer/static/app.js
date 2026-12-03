@@ -6256,7 +6256,16 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             const localShipyard = (this.state.outposts || []).some(o =>
                 o.outpost_type === "shipyard" && o.system_id === this.state.ship.current_system_id
             );
-            this.fleetUpkeepLine.textContent = `${ships.length} escort(s) · upkeep ${Number(fleet.upkeep_per_month || 0)} cr/month${localShipyard ? " · SHIPYARD LINK" : ""}`;
+            // Name the active formation and its number, straight from the snapshot
+            // projection, so combined arms and the picket are visible (ADR-576).
+            const synergy = fleet.synergy || {};
+            let synergyNote = "";
+            if (synergy.id === "combined_arms") {
+                synergyNote = ` · COMBINED ARMS (+${Math.round((synergy.volley_mult - 1) * 100)}% VOLLEY)`;
+            } else if (synergy.id === "recon_picket") {
+                synergyNote = ` · RECON PICKET (+${Math.round(synergy.evasion_bonus * 100)}% EVASION)`;
+            }
+            this.fleetUpkeepLine.textContent = `${ships.length} escort(s) · upkeep ${Number(fleet.upkeep_per_month || 0)} cr/month${localShipyard ? " · SHIPYARD LINK" : ""}${synergyNote}`;
         }
         const stance = String(fleet.battle_stance || this.state.ship.battle_stance || "balanced").toLowerCase();
         const stanceHints = {

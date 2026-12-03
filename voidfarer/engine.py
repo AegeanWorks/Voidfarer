@@ -9352,6 +9352,11 @@ class SimulationEngine:
                     "patrol_sweep_ticks": PATROL_SWEEP_TICKS,
                     "upkeep_per_month": fleet_upkeep(self.state.ship.fleet_ships),
                     "battle_stance": self.state.ship.battle_stance,
+                    # The same projection fleet_summary publishes, so the cockpit can
+                    # name the active formation (ADR-576).
+                    "synergy": fleet_synergy(
+                        self.state.ship.fleet_ships, self.state.ship.battle_stance
+                    ),
                 },
                 "ship_mods": {
                     "slots": list(SHIP_MOD_SLOTS),
