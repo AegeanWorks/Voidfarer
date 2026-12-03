@@ -1643,3 +1643,7 @@ A stopped server used to freeze the cockpit with only a console error: polls cau
 ### One-hundred-and-seventy-fifth pass - reforge stage one full-window audit
 
 Reforge run-4 re-opened the audit at window 255 and eight parallel review passes attested all 1154 hunks. Thirteen findings came back: the post-campaign codex goal now derives its target from the catalog length, selling a non-primary weapon no longer claims a primary re-point, a malformed power-swing action refuses cleanly instead of raising, infinite float tick counts fall back to one tick, the modal focus trap honours its documented priority order on z-index ties, the customs-risk banner renders its glossary span as HTML, the one-tick devastation and epithet-metrics pins assert real values, the malformed-fields storage test cleans its temp directory, and the codex fingerprint guidance names the current algorithm version (ADR-582). The full suite passes across 268 modules. The recap dismissal key still hides a restarted campaign's recaps and stays recorded for a later wave.
+
+### One-hundred-and-seventy-sixth pass - reforge stage two sweep blind spot
+
+The stage-two window (285 commits, 59 hunks) surfaced one medium defect in the API type sweep: a payload that crashes the POST handler escapes as a dropped connection and the sweep read status 0 as a pass. The sweep now fails on status-0 answers and a failing-first pin covers the dropped-connection case (ADR-583). All other stage-two hunks attested clean.

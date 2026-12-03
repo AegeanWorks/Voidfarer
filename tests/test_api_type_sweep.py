@@ -33,6 +33,15 @@ class ApiTypeSweepTest(unittest.TestCase):
         self.assertEqual(report["requests"], len(api_type_sweep.ADVERSARIAL_VALUES))
         self.assertEqual(report["errors"][0]["status"], 500)
 
+    def test_sweep_reports_dropped_connections(self):
+        client = mock.Mock()
+        client.get.return_value = (200, {"actions": [{"path": "/api/trade", "fields": ["quantity"]}]})
+        client.post.return_value = (0, {"ok": False, "message": "transport failure"})
+        with mock.patch.object(api_type_sweep, "ApiClient", return_value=client):
+            report = api_type_sweep.sweep(1)
+        self.assertFalse(report["ok"], "a dropped connection is an unhandled handler crash, not a pass")
+        self.assertEqual(report["errors"][0]["status"], 0)
+
     def test_sweep_passes_when_every_route_refuses(self):
         client = mock.Mock()
         client.get.return_value = (200, {

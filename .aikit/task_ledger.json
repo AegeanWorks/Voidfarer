@@ -22,47 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave68-fleet-synergy-ui' completed successfully.",
-      "head": "e6867a67ab15f1320ea20dc193e7e59673e71f4f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave68-fleet-synergy-ui",
-      "timestamp": 1796304839.14513,
-      "timestamp_str": "2026-12-03 16:33:59"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: route every dossier content row through one width-aware helper so the status border is straight for any name, wear or ship class, and normalise the one off-width rule",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The first command a player runs now looks deliberate; long names and maximum wear truncate instead of bursting the frame",
-        "mitigation": "Six failing-first pins covering rule equality, row equality, long identity, max wear, ellipsis and ANSI-aware width; full suite and all six gates",
-        "risks": "contract: rendering only, plus one rule character; dependency: none; concurrency: none; state: no engine or save change",
-        "why": "Rendered-view auditing found the status card box broken: rows ran 66-97 chars against a 71-char border, with the hull-wear line overflowing by 26"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "65265db3e626afaf6c605647d965afac30bf8682c962e8b50589a43f087b6d49",
-      "status": "in_progress",
-      "task_id": "wave69-status-card",
-      "timestamp": 1796310875.34262,
-      "timestamp_str": "2026-12-03 18:14:35",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "description": "[2/2] _visible_len and _box_row helpers route every dossier row, off-width rule normalised, wear note shortened; six failing-first pins",
       "files_affected": [],
       "phase": "phase 3",
@@ -376,6 +335,30 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796335887.11761,
       "timestamp_str": "2026-12-04 01:11:27"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 2: run-4 stage 2: window 285, 30 commit(s), 19 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 2",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796337489.34327,
+      "timestamp_str": "2026-12-04 01:38:09"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 2: stage 2 host review reviewed; run active; coverage 59/59",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 2",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796338017.93299,
+      "timestamp_str": "2026-12-04 01:46:57"
     }
   ],
   "version": 1

@@ -61,7 +61,7 @@ def sweep(port: int) -> dict:
         for label, body in adversarial_payloads(fields):
             requests += 1
             status_code, response = client.post(path, body)
-            if status_code >= 500:
+            if status_code == 0 or status_code >= 500:
                 errors.append({
                     "path": path,
                     "mode": label,
