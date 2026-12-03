@@ -7374,6 +7374,24 @@ class SimulationEngine:
                             f"SERVICE MEDAL: {promoted_member.name} awarded "
                             f"{', '.join(earned_medals)}."
                         )
+                # Every active crew member aboard fought this battle, not only the
+                # escort captains; they each earn one credit so the Combat Veteran
+                # medal is reachable from a flagship fight (ADR-574).
+                for index, member in enumerate(captain_crew):
+                    if (
+                        member.id in local_captains
+                        or member.status != "active"
+                        or member.injury_ticks > 0
+                    ):
+                        continue
+                    credited = replace(member, battles=member.battles + 1)
+                    credited, earned = award_service_medals(credited)
+                    captain_crew[index] = credited
+                    if earned:
+                        captain_promotions.append(
+                            f"SERVICE MEDAL: {credited.name} awarded "
+                            f"{', '.join(earned)}."
+                        )
                 captain_by_id = {member.id: member for member in captain_crew}
                 fleet_updates: list[FleetShip] = []
                 rank_up_lines: list[str] = []

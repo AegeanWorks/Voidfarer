@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `334`
-- **Total Classes**: `796`
-- **Total Top-Level Functions**: `700`
-- **Total Class Methods**: `4059`
-- **Total Source Lines**: `85428`
+- **Total Python Modules**: `335`
+- **Total Classes**: `797`
+- **Total Top-Level Functions**: `703`
+- **Total Class Methods**: `4064`
+- **Total Source Lines**: `85551`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`334` module(s))
+- **Indexed**: python (`335` module(s))
 - **Not indexed by this map**: javascript (`4` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -2217,6 +2217,26 @@
 
 **Functions:**
 - `def _options()`
+
+---
+
+### [`tests/test_crew_battle_credit.py`](tests/test_crew_battle_credit.py)
+> *Victories credit every active crew member, so the Combat Veteran medal is reachable.*
+
+**Size**: `105` lines
+
+**Classes:**
+- `class TestBattleCredit`
+  - Method `.test_every_active_crew_member_gets_a_battle_credit()`
+  - Method `.test_three_victories_earn_the_combat_veteran_medal()`
+  - Method `.test_injured_crew_do_not_get_a_credit()`
+  - Method `.test_medals_are_announced_in_the_victory_line()`
+  - Method `.test_no_credit_without_a_victory()`
+
+**Functions:**
+- `def _member(member_id, role, **fields)`
+- `def _engine(crew)`
+- `def _fight(engine, index)`
 
 ---
 
@@ -7624,7 +7644,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11967` lines
+**Size**: `11985` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*

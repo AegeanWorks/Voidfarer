@@ -4926,3 +4926,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: A 60-tick live loop showed seven of the ten visible flight-log lines were byte-identical AI TRADE summaries, so the panel that explains what the player's clicks did was occupied by a repeated stutter.
 - **Decision**: Add logbook.collapse_duplicates, which drops a line identical to the line immediately before it, and apply it inside trim_log before the notable-line windowing. Non-adjacent repeats are kept because they mark a change that intervened. Three older tests used identical trade lines as spam filler; they are re-pinned to distinct trade lines so they still prove spam cannot evict news.
 - **Consequences**: Five failing-first pins cover adjacent collapse, surviving non-adjacent repeats, trim integration, notable survival and a sixty-tick-style run; the three re-pinned tests keep their intent. A 60-tick replay shows zero adjacent duplicates while news and market notices remain interleaved, and the full suite plus all six gates pass. No save, engine balance or RNG change.
+
+### ADR-574: Wave sixty-six credits every crew member for a victory
+- **Date**: 2026-12-03
+- **Status**: Accepted
+- **Context**: A live three-victory run left the player's marine at zero battles and no medal, because the only writer of CrewMember.battles was the escort-captain path; the Combat Veteran medal surfaced in the progress payloads was therefore unreachable for flagship crews.
+- **Decision**: In the victory path, credit every active crew member aboard who is not an already-counted local escort captain and is not injured, incrementing battles once and running award_service_medals so the medal lands and its SERVICE MEDAL line joins the victory message.
+- **Consequences**: Five failing-first pins cover the credit for all active crew, the medal at three victories appearing in the progress report, injured exclusion, the announcement and the no-credit-without-victory case; a live replay earns Combat Veteran. Full suite and all six gates pass, and no save field, balance number or RNG draw changed.
