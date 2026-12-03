@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796315909.25027,
-    "completed_head": "eaddfe6509114a74e990531f2cfe8848ca317a5a",
-    "completed_tree": "6e60f175457d2307bbcb16e97f896df06ee98d7a",
+    "completed_at": 1796318490.88465,
+    "completed_head": "ac4109dca83edadf49fa151e8916a37dc4cd7b8a",
+    "completed_tree": "d95726031778f179d679b397299e4a5cc9f27259",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796323109.01013,
+    "lease_until": 1796325690.72016,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "wave71-version-flag",
-    "updated_at": 1796315909.01013,
+    "task_id": "wave72-connection-banner",
+    "updated_at": 1796318490.72016,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,82 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: make the academy jump hint location-independent so it never names the system the player is already in",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The final milestone hint is executable wherever the player stands, and a guard keeps future hints from hardcoding a destination",
-        "mitigation": "Four failing-first pins including word-boundary system detection, the current-system refusal and the completion path; full suite and all six gates",
-        "risks": "contract: one authored hint string; dependency: none; concurrency: none; state: no save, engine or RNG change",
-        "why": "A full CLI playthrough found milestone 6 says jump alpha_centauri, but the natural jump after the trade milestone leaves the player already in Alpha Centauri, and the engine refuses a jump to the current system"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "b9fbdc21cc5d44ef9fa9070bbee2f715699e2234ed792af8bcf8c955feb8c4de",
-      "status": "in_progress",
-      "task_id": "wave67-jump-hint",
-      "timestamp": 1796301506.1585,
-      "timestamp_str": "2026-12-03 15:38:26",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] Step-6 hint points at the Galaxy Map and any adjacent system; word-boundary guard forbids fixed system ids in hints; four failing-first pins",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave67-jump-hint",
-      "timestamp": 1796301863.04888,
-      "timestamp_str": "2026-12-03 15:44:23",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: full academy playthrough graduates with Cadet Honor Wings, 264-module suite green, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave67-jump-hint",
-      "timestamp": 1796301863.4764,
-      "timestamp_str": "2026-12-03 15:44:23",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave67-jump-hint' completed successfully.",
-      "head": "53d973d72651cd58a02a149d2b15e5a4cb988823",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave67-jump-hint",
-      "timestamp": 1796301863.87358,
-      "timestamp_str": "2026-12-03 15:44:23"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: publish the fleet synergy in the state snapshot and name the active formation on the FLEET tab upkeep line",
@@ -399,6 +323,82 @@
       "task_id": "wave71-version-flag",
       "timestamp": 1796315909.25027,
       "timestamp_str": "2026-12-03 19:38:29"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: count consecutive cockpit poll failures and show a LINK LOST alert that clears with a restore log on recovery",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A dead link is announced in plain language with the restart fix, and recovery is acknowledged",
+        "mitigation": "Six failing-first pins, real-Edge stop/restart probes at both viewports, the UI contract, full suite and all six gates",
+        "risks": "contract: one global alert element hoisted to the body and fixed above the deck; dependency: none; concurrency: none; state: no engine or save change",
+        "why": "A stopped server froze the cockpit with only a console error and no player-facing signal"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "35cb8f24a6c0dc2b7c1724dfeff4e28acd2218bb7265985bebd7b207e67c3679",
+      "status": "in_progress",
+      "task_id": "wave72-connection-banner",
+      "timestamp": 1796318490.02852,
+      "timestamp_str": "2026-12-03 20:21:30",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] refreshState counts failures and drives setConnectionState; the alert is hoisted to the body after the commerce and header placements were caught invisible",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave72-connection-banner",
+      "timestamp": 1796318490.49955,
+      "timestamp_str": "2026-12-03 20:21:30",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 268-module suite green, real-Edge probes show the alert topmost when the link dies and hidden after recovery, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave72-connection-banner",
+      "timestamp": 1796318490.72016,
+      "timestamp_str": "2026-12-03 20:21:30",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave72-connection-banner' completed successfully.",
+      "head": "ac4109dca83edadf49fa151e8916a37dc4cd7b8a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave72-connection-banner",
+      "timestamp": 1796318490.88465,
+      "timestamp_str": "2026-12-03 20:21:30"
     }
   ],
   "version": 1
