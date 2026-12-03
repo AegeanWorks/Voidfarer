@@ -1,17 +1,17 @@
 {
   "active_task": {
     "active_phase": 5,
-    "completed_at": 1796301863.87358,
-    "completed_head": "53d973d72651cd58a02a149d2b15e5a4cb988823",
-    "completed_tree": "a06f2228b9f698c7f6c41dbc37e6d1d425fa23f7",
+    "completed_at": 1796304839.14513,
+    "completed_head": "e6867a67ab15f1320ea20dc193e7e59673e71f4f",
+    "completed_tree": "96825f1453064525b7ab78c190dffec09961ad2a",
     "continuations": [],
     "last_phase": "phase 4",
-    "lease_until": 1796309063.4764,
+    "lease_until": 1796312038.93343,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "status": "completed",
-    "task_id": "wave67-jump-hint",
-    "updated_at": 1796301863.4764,
+    "task_id": "wave68-fleet-synergy-ui",
+    "updated_at": 1796304838.93343,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -20,82 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: add a GLOSSARY map, a focusable dotted-underline glossaryTerm helper and gloss eight rules terms at their render sites plus the two static vitals chips",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "The systems the game most wants players to care about explain themselves at the point of use and are keyboard-reachable",
-        "mitigation": "Five failing-first pins, real-Edge focus evidence at both viewports, the UI contract, full suite and all six gates",
-        "risks": "contract: helper spans in rendered markup and two static chips; dependency: none; concurrency: none; state: no save or engine change",
-        "why": "The fun audit's seventh finding: STREAK, MASTERY, RUNWAY and RESONANCE carry game rules but are explained only in long-form docs"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "45e759b84b90b161eb2fd10fc90232e5cc179cf66a8987632f389995df38bcdd",
-      "status": "in_progress",
-      "task_id": "wave63-glossary",
-      "timestamp": 1796207902.61098,
-      "timestamp_str": "2026-12-02 13:38:22",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] GLOSSARY map with eight definitions, glossaryTerm helper, glosses at RUNWAY, RESONANCE, CUSTOMS RISK, PATROL plus STREAK and MASTERY chips, dotted focus style",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave63-glossary",
-      "timestamp": 1796207944.0636,
-      "timestamp_str": "2026-12-02 13:39:04",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 262-module suite green, real-Edge focus evidence at both viewports with a clean console, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave63-glossary",
-      "timestamp": 1796207944.35165,
-      "timestamp_str": "2026-12-02 13:39:04",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave63-glossary' completed successfully.",
-      "head": "cbf793e0bb5b3b038edac8589ce03c2235215bde",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave63-glossary",
-      "timestamp": 1796208090.90624,
-      "timestamp_str": "2026-12-02 13:41:30"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: make every routed combat action reachable through argparse and make bare combat show the status card, plus fix the swing message double sign",
@@ -399,6 +323,82 @@
       "task_id": "wave67-jump-hint",
       "timestamp": 1796301863.87358,
       "timestamp_str": "2026-12-03 15:44:23"
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[1/2] Plan: publish the fleet synergy in the state snapshot and name the active formation on the FLEET tab upkeep line",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "A formation now appears where escorts are managed, from the same projection every surface reads",
+        "mitigation": "Three failing-first pins, a real-Edge probe at both viewports, the UI task contract, full suite and all six gates",
+        "risks": "contract: snapshot fleet_manager gains a synergy key and one label suffix; dependency: none; concurrency: none; state: no save or RNG change",
+        "why": "Wave sixty logged formations only in the fleet report and summary; the snapshot built its own fleet_manager block without the key, so the cockpit could not show combined arms"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "263de89c56ce0b1c967c59d1f379525362883a10f85f51d3f3fcaeeaaf0ce242",
+      "status": "in_progress",
+      "task_id": "wave68-fleet-synergy-ui",
+      "timestamp": 1796304783.88426,
+      "timestamp_str": "2026-12-03 16:33:03",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] Snapshot publishes fleet_synergy and the FLEET upkeep line names COMBINED ARMS or RECON PICKET with its number; three failing-first pins",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave68-fleet-synergy-ui",
+      "timestamp": 1796304838.73567,
+      "timestamp_str": "2026-12-03 16:33:58",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 264-module suite green, real-Edge probe shows the formation line at both viewports with a clean console, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave68-fleet-synergy-ui",
+      "timestamp": 1796304838.93343,
+      "timestamp_str": "2026-12-03 16:33:58",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave68-fleet-synergy-ui' completed successfully.",
+      "head": "e6867a67ab15f1320ea20dc193e7e59673e71f4f",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave68-fleet-synergy-ui",
+      "timestamp": 1796304839.14513,
+      "timestamp_str": "2026-12-03 16:33:59"
     }
   ],
   "version": 1
