@@ -1,20 +1,17 @@
 {
   "active_task": {
-    "active_phase": 2,
+    "active_phase": 5,
+    "completed_at": 1796279333.11543,
+    "completed_head": "194b814aa8cb35edfc9bdecaecde785fe0a47b25",
+    "completed_tree": "91893061e596880b2b75642424ef7bbd2e07530a",
     "continuations": [],
-    "impact_assessment": {
-      "benefits": "The medal surfaced in wave forty-two can actually be earned, and the victory line announces it",
-      "mitigation": "Five failing-first pins including injured exclusion and no-credit-without-victory, a live three-victory replay, full suite and all six gates",
-      "risks": "contract: victory crew update only; dependency: none; concurrency: none; state: no save field or RNG change",
-      "why": "A live three-victory run left the marine at battles 0 with no medal, because only escort captains ever incremented battles"
-    },
-    "last_phase": "phase 2",
-    "lease_until": 1796286385.57554,
+    "last_phase": "phase 4",
+    "lease_until": 1796286532.16372,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "status": "in_progress",
+    "status": "completed",
     "task_id": "wave66-crew-battle-credit",
-    "updated_at": 1796279185.57554,
+    "updated_at": 1796279332.16372,
     "workspaces": [
       {
         "name": "voidfarer",
@@ -23,58 +20,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "agent": "kilo:goal",
-      "description": "[2/2] arsenalGoal strip, SET GOAL controls on upgrades and chassis, localStorage persistence, percent meter and GOAL READY state; three-line layout replaced by a two-line grid",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave61-refit-goal",
-      "timestamp": 1796204535.50602,
-      "timestamp_str": "2026-12-02 12:42:15",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 911-test run and all suites green, real-Edge captures show the 44 percent and GOAL READY states with persistence and clearing, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave61-refit-goal",
-      "timestamp": 1796204547.41593,
-      "timestamp_str": "2026-12-02 12:42:27",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave61-refit-goal' completed successfully.",
-      "head": "04e41bd5f3080d04d3c6549509336cb82216c9d2",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave61-refit-goal",
-      "timestamp": 1796204547.80721,
-      "timestamp_str": "2026-12-02 12:42:27"
-    },
     {
       "agent": "kilo:goal",
       "description": "[1/2] Plan: give the no-exchange panel one ROUTE TO STATION action that flies to the nearest dockable body through the existing sublight travel route",
@@ -402,6 +347,58 @@
           "path": "projects/voidfarer"
         }
       ]
+    },
+    {
+      "agent": "kilo:goal",
+      "description": "[2/2] Victory path credits every active uninjured non-captain crew member and announces earned medals; five failing-first pins",
+      "files_affected": [],
+      "phase": "phase 3",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "wave66-crew-battle-credit",
+      "timestamp": 1796279331.22134,
+      "timestamp_str": "2026-12-03 09:28:51",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "checklists": "passed",
+      "description": "Verified: 263-module suite green, live three-victory replay earns Combat Veteran, mechanics baseline unchanged, 6/6 gates green",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "wave66-crew-battle-credit",
+      "timestamp": 1796279332.16372,
+      "timestamp_str": "2026-12-03 09:28:52",
+      "workspaces": [
+        {
+          "name": "voidfarer",
+          "path": "projects/voidfarer"
+        }
+      ]
+    },
+    {
+      "agent": "kilo:goal",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          ""
+        ]
+      },
+      "description": "Task 'wave66-crew-battle-credit' completed successfully.",
+      "head": "194b814aa8cb35edfc9bdecaecde785fe0a47b25",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "wave66-crew-battle-credit",
+      "timestamp": 1796279333.11543,
+      "timestamp_str": "2026-12-03 09:28:53"
     }
   ],
   "version": 1
