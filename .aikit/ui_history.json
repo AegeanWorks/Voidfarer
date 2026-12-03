@@ -5246,5 +5246,35 @@
     "surface": "cockpit",
     "surface_digest": "8db666b96ea58050ee1d516b775974f8bca0af2c55eacfc22f5ba56911a7b865",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "aff8be4c9e6560d1d56963412edf553d6fee3899",
+    "baseline_digest": "adbc08fe71e1f8fa91893278d42746ab8311f5c6a59ef6f3d4d0399fb072a73e",
+    "changed_paths": [],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+    "final_snapshot_entries": 1476,
+    "finished_at": 1796336976.21414,
+    "mode": "visual",
+    "no_change_reason": "Reviewed the running cockpit after the reforge stage-1 repairs: the focus-trap tie-break now follows the priority order and the customs-risk banner renders its glossary span via innerHTML; fast suite and snapshot proof green at aff8be4.",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796336976.21414,
+      "reviewer": "kilo:goal",
+      "snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+      "snapshot_entries": 1476,
+      "surface": "cockpit",
+      "surface_digest": "adbc08fe71e1f8fa91893278d42746ab8311f5c6a59ef6f3d4d0399fb072a73e",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796336725.54864,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "adbc08fe71e1f8fa91893278d42746ab8311f5c6a59ef6f3d4d0399fb072a73e",
+    "visual_change": true
   }
 ]
