@@ -5066,3 +5066,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-12 review found two gaps: seed_audit_state accepted --mastery 0 or negative and silently seeded a level no real save can hold, so audit captures could misrepresent actual game states; and the cockpit's refit button duplicated the engine's 300 cr refit cost inline in its label and tooltip while the engine owned the real arithmetic, so the copy could silently drift from the price the engine charges (ADR-331).
 - **Decision**: Refuse --mastery below 1 at the audit CLI's argument gate with the Why/Fix pair the other invalid-argument checks use, name the engine's DRONE_REFIT_COST constant, publish it in the ship snapshot as drone_refit_cost, and derive the button's label and tooltip from the snapshot with the old figure only as a legacy-snapshot fallback.
 - **Consequences**: Failing-first pins refuse mastery 0 and -2 before any capture and pin the snapshot field and the button's derivation; the existing refit, fleet and audit pins pass; the full 268-module suite and both pinned mechanics campaigns are green.
+
+### ADR-594: The seed reset pin asserts the procedural rebuild
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-13 review found the seed-reset test's captured pre-reset names fed only a vacuous assertIsNotNone, leaving the "and the galaxy" half of the pin unpinned; the reviewer's suggested name-change assertion was itself wrong because the static frame (system names) is seed-independent by design - the seed drives the procedural layer.
+- **Decision**: Assert the reset on the seed-driven layer instead: capture each system's modifiers before the reset and require the post-reset modifiers to differ from them, alongside the existing equality with a fresh seed-99 build.
+- **Consequences**: The pin now fails if a reset only relabels the seed without rebuilding procedural content; the name-based claim is dropped as false, and the full suite plus both pinned mechanics campaigns stay green.

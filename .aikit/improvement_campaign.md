@@ -1687,3 +1687,7 @@ The stage-eleven window (555 commits, 111 hunks) surfaced three low gaps around 
 ### One-hundred-and-eighty-sixth pass - reforge stage twelve audit bounds and refit price
 
 The stage-twelve window (585 commits, 97 hunks) surfaced two improvements. The headless audit now refuses a --mastery below one at the argument gate instead of seeding a level no save can hold, and the drone refit price is named once on the engine, published in the ship snapshot and read by the cockpit's refit button, so the label can never quietly disagree with what the engine charges (ADR-331, ADR-593). Four new pins; full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-seventh pass - reforge stage thirteen seed reset pin
+
+The stage-thirteen window (615 commits, 79 hunks) surfaced one vacuous assertion: the seed-reset test's captured galaxy names fed only assertIsNotNone, so a reset that relabelled the seed without rebuilding would still pass. The reviewer's name-difference fix was itself wrong - system names are the seed-independent static frame - so the pin now asserts the seed-driven layer (per-system modifiers) actually changes across a reset (ADR-594). Full suite and both mechanics pins green.

@@ -11,7 +11,7 @@ class GalaxySeedSnapshotTest(unittest.TestCase):
 
     def test_a_reset_with_a_new_seed_changes_the_reported_seed_and_the_galaxy(self):
         engine = SimulationEngine(seed=1)
-        names_before = [s.name for s in engine.state.systems.values()]
+        mods_before = {k: s.modifiers for k, s in engine.state.systems.items()}
         ok, message = engine.reset(99)
         self.assertTrue(ok, message)
         self.assertEqual(engine.get_status_snapshot()["galaxy_seed"], 99)
@@ -20,7 +20,9 @@ class GalaxySeedSnapshotTest(unittest.TestCase):
             [(k, s.security) for k, s in engine.state.systems.items()],
             [(k, s.security) for k, s in again.state.systems.items()],
         )
-        self.assertIsNotNone(names_before)
+        self.assertNotEqual(
+            {k: s.modifiers for k, s in engine.state.systems.items()}, mods_before,
+            "the new seed must rebuild the procedural galaxy, not only the reported seed")
 
 
 if __name__ == "__main__":
