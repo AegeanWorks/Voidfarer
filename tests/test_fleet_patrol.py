@@ -169,5 +169,37 @@ class PatrolSweepTest(unittest.TestCase):
         self.assertLessEqual(updated.experience, 3)
 
 
+class NearMissVolleyTest(unittest.TestCase):
+    """The near-miss surge must not suppress the escort wing's volley (ADR-599)."""
+
+    def _engine_in_near_miss_window(self):
+        engine = SimulationEngine(seed=42)
+        combat = CombatEncounter(
+            id="nm_volley",
+            enemy_name="Wing Leader",
+            enemy_class="Corsair",
+            enemy_hull=60,
+            enemy_max_hull=1000,  # 6%: inside the near-miss window, too tough to die this turn
+            enemy_damage=1,
+            bounty_credits=100,
+            salvage_commodity="titanium",
+            enemy_shield=0,
+            enemy_max_shield=0,
+        )
+        local = _escort("local", engine.state.ship.current_system_id)
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(fleet_ships=(local,)),
+            active_combat=combat,
+        )
+        engine.rng.random = lambda: 0.5  # the strike lands, the enemy does not jink
+        return engine
+
+    def test_escort_volley_fires_while_the_enemy_hangs_by_a_thread(self):
+        engine = self._engine_in_near_miss_window()
+        ok, message = engine.combat_action("point_defense")
+        self.assertTrue(ok, message)
+        self.assertIn("Escort wing added", message)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -5101,3 +5101,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-19 review found that updateTargetCard sets targetDist.title (the orbit radius) only in the body branch, while the captain, transit and system branches overwrite the text without clearing the title - so after selecting a body and then a captain, ship or system, the element keeps a stale "Orbit radius" tooltip describing the previous selection.
 - **Decision**: Each of the four branches that sets targetDist.textContent also sets targetDist.title on the next line - the body branch to the orbit radius, the other three to the empty string.
 - **Consequences**: A static pin (TestTargetCardTooltip) requires every targetDist.textContent assignment to be followed by a targetDist.title assignment, so a future branch cannot reintroduce the stale tooltip; the full suite and both pinned mechanics campaigns stay green.
+
+### ADR-599: The escort volley is independent of the near-miss surge
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-20 review found the near-miss comeback block was inserted as an `if` ahead of the escort-wing `elif`, re-parenting the volley onto the near-miss condition: whenever the strike leaves the enemy at <=10% hull the volley is skipped that turn and on every later turn the enemy stays in that window; and when the enemy jinked (enemy_miss) the volley now fires although pre-commit the jink suppressed it. The pirate commit that made `flee` a valid action also left the unknown-action hint reading "Use pay, fight, or evade."
+- **Decision**: Give the escort volley its own gate - `if fleet_ships and not enemy_miss and action in damaging_actions` - restoring the pre-commit semantics exactly, and list flee in the pirate hint.
+- **Consequences**: The volley fires again on every non-jinked damaging action including near-miss turns; the jinked case is suppressed again as before; a seeded pin drives an enemy at 6% hull with a local escort and requires "Escort wing added" in the message, and a source pin requires the hint to name flee; full suite and both pinned mechanics campaigns stay green.

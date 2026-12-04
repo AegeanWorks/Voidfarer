@@ -1707,3 +1707,7 @@ The stage-eighteen window (765 commits, 256 hunks) surfaced six findings: three 
 ### One-hundred-and-ninety-first pass - reforge stage nineteen stale target tooltip
 
 The stage-nineteen window (795 commits, 310 hunks) surfaced one defect: the target card's orbit-radius tooltip survived a selection change to a captain, transit vector or system. Each distance branch now sets or clears the title explicitly, and a structural pin forbids any branch that rewrites the distance without owning its tooltip (ADR-598). Full suite and both mechanics pins green.
+
+### One-hundred-and-ninety-second pass - reforge stage twenty escort volley independence
+
+The stage-twenty window (825 commits, 248 hunks) surfaced two findings. The near-miss surge had swallowed the escort wing's volley by re-parenting its elif - the wing now fires on every non-jinked damaging action again, its pre-commit behavior - and the pirate unknown-action hint finally names flee. A seeded near-miss pin and a source pin prove both (ADR-599); full suite and both mechanics pins green.

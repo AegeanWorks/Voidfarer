@@ -54,5 +54,15 @@ class PirateFightPolicyTest(unittest.TestCase):
         self.assertIsNone(captain._pirate_resolution())
 
 
+class PirateActionHintTest(unittest.TestCase):
+    """The unknown-action hint must list every valid action, including flee (ADR-599)."""
+
+    def test_the_unknown_action_hint_names_flee(self):
+        from pathlib import Path as _Path
+        cli = (_Path(__file__).resolve().parent.parent / "voidfarer" / "cli.py").read_text(encoding="utf-8")
+        self.assertIn('Use pay, fight, evade, or flee.', cli)
+        self.assertNotIn('Use pay, fight, or evade.', cli)
+
+
 if __name__ == "__main__":
     unittest.main()

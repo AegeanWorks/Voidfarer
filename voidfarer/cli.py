@@ -3657,7 +3657,7 @@ def cmd_pirate(engine: SimulationEngine, storage: StorageManager, parts: list[st
         print(f"{DIM}Resolve: pirate pay | pirate fight | pirate evade | pirate flee{RESET}")
         return 0
     if action not in ("pay", "fight", "evade", "flee"):
-        print(f"{RED}Unknown pirate action '{action}'. Use pay, fight, or evade.{RESET}")
+        print(f"{RED}Unknown pirate action '{action}'. Use pay, fight, evade, or flee.{RESET}")
         return 1
     ok, msg = engine.resolve_pirate_encounter(action)
     print((GREEN if ok else RED) + msg + RESET)

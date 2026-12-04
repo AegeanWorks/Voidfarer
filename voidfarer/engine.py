@@ -7261,7 +7261,9 @@ class SimulationEngine:
                     )
                 else:
                     strike_desc += " Near miss again — the kill slips away. Finish it."
-            elif fleet_ships and action in damaging_actions:
+            # Independent of the near-miss bookkeeping: the escort volley fires on
+            # every non-jinked damaging action, exactly as before the surge landed.
+            if fleet_ships and not enemy_miss and action in damaging_actions:
                 fleet_volley = fleet_damage(fleet_ships, battle_stance)
                 if fleet_volley > 0:
                     effective_volley = fleet_volley
