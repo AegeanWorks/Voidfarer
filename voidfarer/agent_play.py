@@ -1215,7 +1215,10 @@ class AiCaptain:
         costs = self.state.get("jump_fuel_costs") or {}
         cost = int(costs.get(target) or 0)
         fuel = int(ship.get("fuel") or 0)
-        if cost and fuel < cost + self.NAVIGATION_FUEL_RESERVE:
+        # Without a published estimate the old floor still applies: some fuel
+        # (the same rule _fallback_jump keeps), so a refused jump cannot burn
+        # the sixteen-jump cap on an empty tank.
+        if fuel <= 0 or (cost and fuel < cost + self.NAVIGATION_FUEL_RESERVE):
             if self._is_docked() and int(ship.get("credits") or 0) >= 100:
                 return "/api/refuel", {"amount": 10}, "refuel"
             return None
@@ -2034,6 +2037,11 @@ class AiCaptain:
         the standing gain is real, so the captain takes the first one it can reach.
         """
         if "/api/reconstruct" in self.attempted:
+            return None
+        # Every sibling state-driven policy gates on the finished story; without it a
+        # devastated world inside the 180-step gate would detour the benchmark route
+        # and break the byte-identical campaign promise (ADR-395).
+        if not (self.state.get("story_status") or {}).get("completed"):
             return None
         system = self.state.get("current_system") or {}
         targets = [

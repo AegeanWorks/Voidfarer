@@ -20,6 +20,7 @@ class ReliefReconstructionTest(unittest.TestCase):
             {"id": "station", "station_dockable": True},
         ]
         captain.state = {
+            "story_status": {"completed": True},
             "current_system": {"id": "sol", "bodies": bodies},
             "orbiting_body": {"id": orbiting, "station_dockable": orbiting == "station"},
             "ship": {"credits": credits, "cargo": cargo or {},

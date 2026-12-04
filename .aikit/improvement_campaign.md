@@ -1667,3 +1667,7 @@ The stage-six window (405 commits, 123 hunks) surfaced one improvement: the vent
 ### One-hundred-and-eighty-first pass - reforge stage seven backfilled inbox root
 
 The stage-seven window (435 commits, 88 hunks) surfaced one migration defect: the precursor tree-root guard ran before the welcome backfill it was meant to cover, so a legacy save with an empty inbox was migrated only halfway. The guard now reads the inbox the stage will publish and a failing-first pin covers the empty-inbox legacy path (ADR-588). Full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-second pass - reforge stage eight gate and fuel floor
+
+The stage-eight window (465 commits, 96 hunks) surfaced two agent_play defects. The world-rebuild policy now carries the completed-story gate every sibling policy has, so no mid-gate devastated world can detour the pinned benchmark route (ADR-395, ADR-589), and the contraband ferry refuses an unquoted-lane jump on an empty tank instead of burning its sixteen-jump cap on refusals. Two failing-first pins and two fixtures updated; full suite and both mechanics pins green.

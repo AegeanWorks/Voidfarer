@@ -22,23 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave71-version-flag' completed successfully.",
-      "head": "eaddfe6509114a74e990531f2cfe8848ca317a5a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave71-version-flag",
-      "timestamp": 1796315909.25027,
-      "timestamp_str": "2026-12-03 19:38:29"
-    },
-    {
-      "agent": "kilo:goal",
       "description": "[1/2] Plan: count consecutive cockpit poll failures and show a LINK LOST alert that clears with a restore log on recovery",
       "files_affected": [],
       "impact_assessment": {
@@ -112,18 +95,6 @@
       "task_id": "wave72-connection-banner",
       "timestamp": 1796318490.88465,
       "timestamp_str": "2026-12-03 20:21:30"
-    },
-    {
-      "agent": "reforge",
-      "description": "run started (start=255, step=3, stop=1100)",
-      "files_affected": [],
-      "operator_task": "wave72-connection-banner",
-      "phase": "reforge run",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-4",
-      "timestamp": 1796332592.77858,
-      "timestamp_str": "2026-12-04 00:16:32"
     },
     {
       "agent": "reforge",
@@ -292,6 +263,30 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796344043.86579,
       "timestamp_str": "2026-12-04 03:27:23"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 8: run-4 stage 8: window 465, 30 commit(s), 5 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 8",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796344437.30507,
+      "timestamp_str": "2026-12-04 03:33:57"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 8: stage 8 host review reviewed; run active; coverage 96/96",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 8",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796345127.71214,
+      "timestamp_str": "2026-12-04 03:45:27"
     }
   ],
   "version": 1

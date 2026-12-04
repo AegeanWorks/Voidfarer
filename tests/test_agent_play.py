@@ -1593,6 +1593,21 @@ class SmuggleCordonPolicyTest(unittest.TestCase):
         captain.smuggling_jumps = AiCaptain.SMUGGLE_JUMP_LIMIT
         self.assertIsNone(captain._smuggle_action())
 
+    def test_an_empty_tank_does_not_burn_the_cap_on_an_unquoted_lane(self):
+        captain = self._captain(
+            cargo={"xenoliths": 1}, jump_fuel_costs={},
+            ship={"credits": 50000, "fuel": 0, "max_fuel": 80,
+                  "cargo": {"xenoliths": 1}, "cargo_free_volume": 30},
+            customs_risk={"units": 1, "chance": 0.5,
+                          "system_id": "procyon", "system_name": "Procyon"})
+        captain.smuggling_item = "xenoliths"
+        before = captain.smuggling_jumps
+        action = captain._smuggle_action()
+        self.assertEqual(action[0], "/api/refuel",
+                         "an empty tank refuels first; it never posts the jump")
+        self.assertEqual(captain.smuggling_jumps, before,
+                         "the jump cap is not spent while the tank is empty")
+
     def test_a_resolved_interdiction_ends_the_run(self):
         captain = self._captain(cargo={"xenoliths": 1})
         captain.smuggling_item = "xenoliths"
@@ -1612,6 +1627,9 @@ class SmuggleCordonPolicyTest(unittest.TestCase):
         captain.smuggling_item = "xenoliths"
         captain.succeeded.add("/api/salvage")
         self.assertEqual(captain._choose(25)[0], "/api/jump")
+
+
+
 
 
 class FallbackJumpRotationTest(unittest.TestCase):
@@ -3149,6 +3167,7 @@ class ReconstructWarRecoveryTest(unittest.TestCase):
     def _captain(self, **state):
         captain = AiCaptain(ApiClient(port=1), seed=42)
         base = {
+            "story_status": {"completed": True},
             "current_system": {
                 "id": "ashen", "name": "Ashen Choir",
                 "bodies": [
@@ -3534,6 +3553,30 @@ class QuantumJamSaleQuoteShapeTest(unittest.TestCase):
         self.assertIsNotNone(action, "a map-shaped snapshot must not stall the lane")
         self.assertEqual(action[2], "trade")
         self.assertEqual(action[1]["is_buy"], False)
+
+
+class ReconstructStoryGateTest(unittest.TestCase):
+    """The rebuild policy waits for the finished story like every sibling (ADR-395)."""
+
+    def _captain(self, completed, orbited=True):
+        captain = AiCaptain(ApiClient(port=1), seed=42)
+        captain.state = {
+            "story_status": {"completed": completed},
+            "current_system": {"id": "sol", "bodies": [
+                {"id": "sol_rock", "population": 1200, "devastation": 0.8},
+            ]},
+            "orbiting_body": ({"id": "sol_rock"} if orbited else {"id": "sol_other"}),
+            "ship": {"credits": 5000, "cargo": {}},
+        }
+        return captain
+
+    def test_a_devastated_world_is_rebuilt_after_the_campaign(self):
+        action = self._captain(True)._reconstruct_action()
+        self.assertEqual(action[0], "/api/reconstruct")
+
+    def test_nothing_is_rebuilt_inside_the_gate(self):
+        self.assertIsNone(self._captain(False)._reconstruct_action(),
+                          "a mid-gate detour would break the byte-identical campaign")
 
 
 if __name__ == "__main__":
