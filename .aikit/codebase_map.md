@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `811`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4132`
-- **Total Source Lines**: `86551`
+- **Total Class Methods**: `4133`
+- **Total Source Lines**: `86573`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -2499,7 +2499,7 @@
 ### [`tests/test_distress_call.py`](tests/test_distress_call.py)
 > *Distress call: a truly stranded ship can summon a rescue tender, at a price, through every surface.*
 
-**Size**: `157` lines
+**Size**: `171` lines
 
 **Classes:**
 - `class TestDistressCall`
@@ -2515,6 +2515,7 @@
 - `class TestSnapshotVerdict`
   - Method `.test_snapshot_carries_the_engines_verdict_only_when_fuel_is_low()`
   - Method `.test_a_low_tank_that_can_still_jump_is_not_offered_a_rescue()`
+  - Method `.test_the_gate_matches_the_gauges_rounded_low_state()`
 - `class TestScoopFirst`
   - Method `.test_a_stranded_ship_orbiting_a_scoopable_body_is_told_to_scoop()`
   - Method `.test_scooping_is_not_assumed_when_nothing_scoopable_is_in_orbit()`
@@ -3839,7 +3840,7 @@
 ### [`tests/test_input_names.py`](tests/test_input_names.py)
 > *Every form input has an accessible name, not just a nearby visual label.*
 
-**Size**: `40` lines
+**Size**: `47` lines
 
 **Classes:**
 - `class TestInputNames`
@@ -7788,7 +7789,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `12004` lines
+**Size**: `12005` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
