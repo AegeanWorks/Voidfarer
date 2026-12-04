@@ -5129,3 +5129,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-23 review found get_trade_automation_report computed "docked" from `self.docked_body is not None`, which is true for any orbiting body, while set_trade_automation and _run_trade_automation both require station_dockable - so `autotrade status` printed "Docked: yes" while orbiting a bare ringed giant where the broker cannot trade.
 - **Decision**: The report's "docked" applies the same gate as the broker: docked_body is not None and station_dockable.
 - **Consequences**: A failing-first pin orbits the non-dockable ringed giant and requires docked to be false; the full suite and both pinned mechanics campaigns stay green.
+
+### ADR-600: A legacy outpost's backfilled housing scales with its level
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-26 review found Outpost.from_dict backfilled a missing legacy population_capacity from the outpost type alone (6000/30000), ignoring the level-scaled ceiling of outpost_population_capacity that upgrade_outpost uses; since the backfill always stores a positive value, outpost_capacity_for's level-aware fallback was unreachable for loaded saves, so a legacy level-3 colony loaded with a first-level housing ceiling and grow_outpost_population truncated its population to it. The jump-arrival customs trigger - the only play path creating the blocking customs encounter - also had no end-to-end test.
+- **Decision**: from_dict backfills via outpost_population_capacity(type, level) (local import - outposts imports models), and JumpCustomsTriggerTest drives a contraband load through a high-security jump with the roll forced below any scan chance.
+- **Consequences**: Legacy multi-level outposts load with their true housing ceiling; the allied-margin comment now states the real +1.5% to +8% range its formula yields; failing-first pins cover both; full suite and both pinned mechanics campaigns stay green.

@@ -165,5 +165,23 @@ class LoadPreservesLiveStateTest(unittest.TestCase):
         self.assertTrue(all(isinstance(link, TradeLink) for link in engine.state.trade_links))
 
 
+class LegacyOutpostCapacityMigrationTest(unittest.TestCase):
+    """A legacy save's outpost housing must scale with its level (ADR-600)."""
+
+    def test_a_legacy_multi_level_outpost_backfills_the_level_scaled_ceiling(self):
+        from voidfarer.models import Outpost
+        from voidfarer.outposts import outpost_population_capacity
+        legacy = {
+            "id": "op1", "name": "Dig Site", "system_id": "sol", "body_id": "sol_body_3",
+            "outpost_type": "colony", "level": 3, "population": 40_000,
+        }
+        outpost = Outpost.from_dict(legacy)
+        self.assertEqual(
+            outpost.population_capacity,
+            outpost_population_capacity("colony", 3),
+            "a level-3 legacy colony must load with the level-3 housing ceiling",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

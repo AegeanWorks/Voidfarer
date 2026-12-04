@@ -1462,18 +1462,25 @@ class Outpost:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Outpost:
+        # A legacy save without a stored housing ceiling backfills from the
+        # catalog at the outpost's own level, so a multi-level installation does
+        # not load with a first-level ceiling (import here: outposts imports us).
+        from voidfarer.outposts import outpost_population_capacity
+        level = max(1, int(data.get("level", 1)))
         return cls(
             id=str(data["id"]),
             name=str(data["name"]),
             system_id=str(data["system_id"]),
             body_id=str(data["body_id"]),
             outpost_type=str(data.get("outpost_type", "mining")),
-            level=max(1, int(data.get("level", 1))),
+            level=level,
             population=max(0, int(data.get("population", 250))),
             population_capacity=max(
                 0,
                 int(data.get("population_capacity")
-                    or (30_000 if str(data.get("outpost_type", "mining")) == "colony" else 6_000)),
+                    or outpost_population_capacity(
+                        str(data.get("outpost_type", "mining")), level,
+                    )),
             ),
             modules={str(k): int(v) for k, v in data.get("modules", {"extractor": 1}).items()},
             production={str(k): float(v) for k, v in data.get("production", {}).items()},
