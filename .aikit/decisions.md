@@ -5122,3 +5122,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-22 review found the medic gambit healed any escort with hull < max_hull, including hull-0 destroyed escorts, flipping them back to "escorting" - a free mid-battle revival the lead-captain filter (hull > 0) explicitly avoids - and docs/COCKPIT.md still said each outpost hosts up to three specialists although the Logistics specialization raises the capacity to four via outpost_crew_capacity.
 - **Decision**: The medic's damaged list requires 0 < hull < max_hull, so destroyed escorts stay dead, and the doc says four specialists (three by default, four with Logistics).
 - **Consequences**: A failing-first pin builds a destroyed escort next to a damaged one and requires hull 0 and status "destroyed" to survive the gambit; the full suite and both pinned mechanics campaigns stay green.
+
+### ADR-602: The autotrade report's docked flag follows the dock gate
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-23 review found get_trade_automation_report computed "docked" from `self.docked_body is not None`, which is true for any orbiting body, while set_trade_automation and _run_trade_automation both require station_dockable - so `autotrade status` printed "Docked: yes" while orbiting a bare ringed giant where the broker cannot trade.
+- **Decision**: The report's "docked" applies the same gate as the broker: docked_body is not None and station_dockable.
+- **Consequences**: A failing-first pin orbits the non-dockable ringed giant and requires docked to be false; the full suite and both pinned mechanics campaigns stay green.

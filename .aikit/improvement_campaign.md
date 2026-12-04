@@ -1719,3 +1719,7 @@ The stage-twenty-one window (855 commits, 588 hunks) surfaced two findings: the 
 ### One-hundred-and-ninety-fourth pass - reforge stage twenty-two medic revival and crew capacity doc
 
 The stage-twenty-two window (885 commits, 314 hunks) surfaced two findings: the medic gambit could revive a destroyed escort back to "escorting" mid-battle (healing now mends living hulls only, ADR-601), and the cockpit doc still promised three specialists per outpost after the Logistics specialization raised the cap to four. A failing-first pin guards the destroyed escort; full suite and both mechanics pins green.
+
+### One-hundred-and-ninety-fifth pass - reforge stage twenty-three honest docked flag
+
+The stage-twenty-three window (915 commits, 414 hunks) surfaced one defect: the autotrade status report claimed "Docked: yes" at any orbiting body, though the broker itself refuses to trade without a dockable station. The report now applies the broker's own dock gate, pinned by a failing-first test that orbits a bare ringed giant (ADR-602). Full suite and both mechanics pins green.

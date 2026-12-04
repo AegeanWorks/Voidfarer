@@ -5330,7 +5330,13 @@ class SimulationEngine:
         with self.lock:
             return {
                 "automation": self.state.trade_automation.to_dict(),
-                "docked": self.docked_body is not None,
+                # "Docked" means a dockable station is in orbit - the same gate
+                # set_trade_automation and _run_trade_automation apply - not
+                # merely any orbiting body.
+                "docked": (
+                    self.docked_body is not None
+                    and self.docked_body.station_dockable
+                ),
                 "commodities": [
                     {"id": item.id, "name": item.name}
                     for item in COMMODITY_MAP.values()

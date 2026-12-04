@@ -33,6 +33,18 @@ class TradeAutomationTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("below", message.lower())
 
+    def test_docked_reflects_a_dockable_station_not_any_orbit(self):
+        # "docked" must mean "a dockable station is in orbit", matching
+        # set_trade_automation's own gate, not merely any orbiting body.
+        self.engine.state = self.engine._clone_state(
+            ship=self.engine._clone_ship(orbiting_body_id="sol_body_6"),  # ringed giant, no station
+        )
+        self.assertIsNotNone(self.engine.docked_body)
+        self.assertFalse(self.engine.docked_body.station_dockable)
+        report = self.engine.get_trade_automation_report()
+        self.assertFalse(report["docked"],
+                         "orbiting a non-dockable body must not report docked")
+
     def test_buy_low_executes_on_tick_and_respects_cooldown(self):
         ok, message = self.engine.set_trade_automation("titanium", 9999, 0, 1)
         self.assertTrue(ok, message)
