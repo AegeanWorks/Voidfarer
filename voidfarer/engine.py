@@ -9442,11 +9442,12 @@ class SimulationEngine:
                 "comms": comms_summary(self.state),
                 "surface": surface_summary(self.state),
                 "flight": flight_summary(self.state),
-                # The engine's own distress-call verdict, only worked out while the tank is at or below a
-                # quarter (the gauge's low state), so healthy snapshots pay nothing for it.
+                # The engine's own distress-call verdict, only worked out while the gauge is in its
+                # low state (Math.round(100*fuel/max_fuel) <= 25, i.e. below 25.5%), so healthy
+                # snapshots pay nothing for it.
                 "rescue": (
                     self.rescue_status()
-                    if self.state.ship.fuel * 4 <= self.state.ship.max_fuel else None
+                    if self.state.ship.fuel * 200 < self.state.ship.max_fuel * 51 else None
                 ),
                 "galaxy_seed": self.state.galaxy_seed,
                 "insurance": self.insurance_status(),

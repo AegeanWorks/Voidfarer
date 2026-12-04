@@ -1695,3 +1695,7 @@ The stage-thirteen window (615 commits, 79 hunks) surfaced one vacuous assertion
 ### One-hundred-and-eighty-eighth pass - reforge stage fourteen guidance aim
 
 The stage-fourteen window (645 commits, 156 hunks) surfaced two guidance defects. The academy's scan step now autopilots to the nearest unscanned body by orbit-order distance, honouring ADR-293's wording instead of the first row, and the trade step focuses the guided commodity's own BUY button - the old selector matched nothing in the rendered market table at all (ADR-295 era markup, ADR-595). Two failing-first pins; full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-ninth pass - reforge stage sixteen rescue gate and input names
+
+The stage-sixteen window (705 commits, 202 hunks) surfaced two defects. The snapshot's rescue gate now matches the cockpit gauge's rounded low state (below 25.5% instead of exactly 25%), so a ship the gauge calls stranded can actually see the CALL RESCUE chip (ADR-596); and the never-failing input-name scan was replaced with a real one that immediately caught an unnamed save-slot input. Two failing-first proofs (the gate pin and a mutation check); full suite and both mechanics pins green.

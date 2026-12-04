@@ -27,13 +27,20 @@ class TestInputNames(unittest.TestCase):
             self.assertIn(f'aria-label="{label}"', tag.group(0), input_id)
 
     def test_no_text_range_or_number_input_is_left_unnamed(self) -> None:
+        wrapped_ids = {
+            match
+            for block in re.findall(r"<label\b[^>]*>.*?</label>", HTML, flags=re.S)
+            for match in re.findall(r'<input[^>]*\bid="([^"]+)"', block)
+        }
         for tag in re.findall(r"<input[^>]*>", HTML):
-            if re.search(r'type="(text|range|number)"', tag):
-                has_name = "aria-label=" in tag or "aria-labelledby=" in tag
-                wrapped = False  # inputs inside a <label> are named by it; checked below by id
-                input_id = re.search(r'id="([^"]+)"', tag)
-                if input_id and input_id.group(1) in EXPECTED:
-                    self.assertTrue(has_name or wrapped, tag)
+            if not re.search(r'type="(text|range|number)"', tag):
+                continue
+            input_id = re.search(r'id="([^"]+)"', tag)
+            has_name = "aria-label=" in tag or "aria-labelledby=" in tag
+            self.assertTrue(
+                has_name or (input_id is not None and input_id.group(1) in wrapped_ids),
+                tag,
+            )
 
 
 if __name__ == "__main__":

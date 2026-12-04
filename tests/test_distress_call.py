@@ -137,6 +137,20 @@ class TestSnapshotVerdict(unittest.TestCase):
         self.assertFalse(verdict["available"])
         self.assertIn("not stranded", verdict["reason"])
 
+    def test_the_gate_matches_the_gauges_rounded_low_state(self) -> None:
+        # 76 of 300 is 25.33%: Math.round puts the gauge at 25 (low), though 4*fuel
+        # exceeds max_fuel, so the snapshot must still carry the engine's verdict.
+        engine = _stranded()
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(fuel=76, max_fuel=300),
+        )
+        self.assertIsNotNone(engine.get_status_snapshot()["rescue"])
+        # Just above the band (25.67%, the gauge rounds to 26) no verdict is paid for.
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(fuel=77, max_fuel=300),
+        )
+        self.assertIsNone(engine.get_status_snapshot()["rescue"])
+
 
 class TestScoopFirst(unittest.TestCase):
     def test_a_stranded_ship_orbiting_a_scoopable_body_is_told_to_scoop(self) -> None:

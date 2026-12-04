@@ -98,30 +98,6 @@
     },
     {
       "agent": "reforge",
-      "description": "Reforge stage 8: run-4 stage 8: window 465, 30 commit(s), 5 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
-      "files_affected": [],
-      "operator_task": "wave72-connection-banner",
-      "phase": "reforge stage 8",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-4",
-      "timestamp": 1796344437.30507,
-      "timestamp_str": "2026-12-04 03:33:57"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 8: stage 8 host review reviewed; run active; coverage 96/96",
-      "files_affected": [],
-      "operator_task": "wave72-connection-banner",
-      "phase": "reforge stage 8",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-4",
-      "timestamp": 1796345127.71214,
-      "timestamp_str": "2026-12-04 03:45:27"
-    },
-    {
-      "agent": "reforge",
       "description": "Reforge stage 9: run-4 stage 9: window 495, 30 commit(s), 32 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
       "files_affected": [],
       "operator_task": "wave72-connection-banner",
@@ -287,6 +263,30 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796351046.71603,
       "timestamp_str": "2026-12-04 05:24:06"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 16: run-4 stage 16: window 705, 30 commit(s), 37 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 16",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796351071.74237,
+      "timestamp_str": "2026-12-04 05:24:31"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 16: stage 16 host review reviewed; run active; coverage 202/202",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 16",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796351722.42361,
+      "timestamp_str": "2026-12-04 05:35:22"
     }
   ],
   "version": 1
