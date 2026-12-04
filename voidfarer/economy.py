@@ -435,7 +435,8 @@ def calculate_dynamic_market_quote(
         sell_price = max(1, int(sell_price * 1.06))
 
     # 5b. Faction Allied standing margin scaling (Milestone 5)
-    # Allied status (standing >= 50) grants favorable trade margins (+5% to +10%)
+    # Allied status (standing >= 50) grants favorable trade margins (+1.5% to +8%:
+    # 1.5% at standing 50, capped at 8% from standing ~93)
     if faction_standing >= 50:
         ally_margin = min(0.08, (faction_standing - 40) * 0.0015)
         buy_price = max(2, int(buy_price * (1.0 - ally_margin)))
