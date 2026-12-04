@@ -6500,7 +6500,12 @@ class SimulationEngine:
                 detail = f"patches the hull (+{new_hull - ship.hull} integrity)"
             elif role == "medic":
                 heal = 6 + 2 * skill
-                damaged = [escort for escort in local if escort.hull < escort.max_hull]
+                # Healing mends living hulls only: a hull-0 escort is destroyed,
+                # and no gambit revives it mid-battle.
+                damaged = [
+                    escort for escort in local
+                    if 0 < escort.hull < escort.max_hull
+                ]
                 if not damaged:
                     return False, "The local escort wing is undamaged; hold the gambit."
                 updated = tuple(

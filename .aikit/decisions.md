@@ -5115,3 +5115,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-21 review found the jump-arrival customs trigger (the only play path that creates the blocking active_customs encounter, seeded from the galaxy seed) was never exercised by tests - the customs suites cover only pure helpers and seed the encounter by hand - and the economy comment promised "+5% to +10%" allied margins while `min(0.08, (faction_standing - 40) * 0.0015)` yields 1.5% to 8%.
 - **Decision**: Add JumpCustomsTriggerTest: a contraband run through a high-security jump with the customs roll forced below any scan chance must produce the blocking active_customs encounter. Correct the comment to "+1.5% to +8%" (standing 50 maps to 1.5%, the 8% cap binds from standing ~93).
 - **Consequences**: The only play path that creates the blocking customs encounter is now exercised end-to-end; the comment matches the arithmetic, so future readers tuning the formula are not misled by the comment.
+
+### ADR-601: No gambit revives a destroyed escort, and the crew-capacity doc matches the Logistics slot
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-22 review found the medic gambit healed any escort with hull < max_hull, including hull-0 destroyed escorts, flipping them back to "escorting" - a free mid-battle revival the lead-captain filter (hull > 0) explicitly avoids - and docs/COCKPIT.md still said each outpost hosts up to three specialists although the Logistics specialization raises the capacity to four via outpost_crew_capacity.
+- **Decision**: The medic's damaged list requires 0 < hull < max_hull, so destroyed escorts stay dead, and the doc says four specialists (three by default, four with Logistics).
+- **Consequences**: A failing-first pin builds a destroyed escort next to a damaged one and requires hull 0 and status "destroyed" to survive the gambit; the full suite and both pinned mechanics campaigns stay green.

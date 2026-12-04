@@ -141,6 +141,25 @@ class CaptainGambitTest(unittest.TestCase):
         self.assertFalse(restored.captain_gambit_used)
         self.assertEqual(restored.captain_evasion_bonus, 0.0)
 
+    def test_medic_gambit_does_not_revive_a_destroyed_escort(self):
+        engine = self._engine("medic")
+        destroyed = replace(
+            build_fleet_ship("corvette", "sol", 1),
+            hull=0,
+            shield=0,
+            status="destroyed",
+        )
+        ship = engine.state.ship
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(fleet_ships=ship.fleet_ships + (destroyed,)),
+            active_combat=engine.state.active_combat,
+        )
+        ok, message = engine.captain_gambit()
+        self.assertTrue(ok, message)
+        by_id = {escort.id: escort for escort in engine.state.ship.fleet_ships}
+        self.assertEqual(by_id[destroyed.id].hull, 0)
+        self.assertEqual(by_id[destroyed.id].status, "destroyed")
+
 
 if __name__ == "__main__":
     unittest.main()
