@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `806`
+- **Total Classes**: `807`
 - **Total Top-Level Functions**: `712`
-- **Total Class Methods**: `4109`
-- **Total Source Lines**: `86258`
+- **Total Class Methods**: `4112`
+- **Total Source Lines**: `86298`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -87,7 +87,7 @@
 ### [`tests/test_agent_play.py`](tests/test_agent_play.py)
 > *The headless AI captain must be able to reach and exercise the game without a human.*
 
-**Size**: `3510` lines
+**Size**: `3540` lines
 
 **Classes:**
 - `class AgentApiCatalogTest`
@@ -484,6 +484,7 @@
   - Method `.test_the_probe_is_capped()`
   - Method `.test_a_claimed_derelict_is_not_probed_again()`
   - Method `.test_a_detected_site_is_claimed_even_after_a_salvage()`
+  - Method `.test_a_detected_site_is_claimed_cautiously()`
   - Method `.test_a_detected_site_is_left_alone_once_the_milestone_is_banked()`
   - Method `.test_a_low_tank_orbits_a_scoopable_body()`
   - Method `.test_a_healthy_tank_does_not_scoop()`
@@ -503,6 +504,9 @@
   - Method `.test_an_active_war_is_supported_immediately()`
   - Method `.test_a_supported_war_is_not_supported_twice()`
   - Method `.test_a_finished_war_is_ignored()`
+- `class MedalStopCountsWholeRosterTest` - *The decorated-crew stop counts medals the roster holds, not only deployable rows (ADR-447).*
+  - Method `._captain(crew, outposts)`
+  - Method `.test_a_stationed_medal_holder_counts_toward_the_stop()`
 - `class AiPlayToolArgsTest`
   - Method `.test_rejects_non_positive_steps()`
 - `class HuntFuelRefuelBoundTest` - *The hunt's live scoop tap honours the refuel bound its docstring promises (ADR-452).*
@@ -7262,7 +7266,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4537` lines
+**Size**: `4547` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*
