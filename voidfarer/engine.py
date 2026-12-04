@@ -627,10 +627,11 @@ class SimulationEngine:
             updates["depots"] = generate_depots(self.state.systems)
         if legacy_save and not self.state.messages:
             updates["messages"] = generate_welcome_messages(self.state.time.tick)
-        if self.state.messages and not any(m.tree_id for m in self.state.messages):
+        backfilled = updates.get("messages", self.state.messages)
+        if backfilled and not any(m.tree_id for m in backfilled):
             root = tree_root_message("precursor_signal", self.state.time.tick)
             if root:
-                updates["messages"] = tuple(updates.get("messages", self.state.messages)) + (root,)
+                updates["messages"] = tuple(backfilled) + (root,)
         if not self.state.faction_leaders:
             updates["faction_leaders"] = generate_faction_leaders(self.state.galaxy_seed)
         if legacy_save and not self.state.ship.crew:

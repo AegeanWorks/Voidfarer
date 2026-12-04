@@ -1663,3 +1663,7 @@ The stage-five window (375 commits, 119 hunks) surfaced two agent_play defects. 
 ### One-hundred-and-eightieth pass - reforge stage six one vent rule
 
 The stage-six window (405 commits, 123 hunks) surfaced one improvement: the vent gate lived inline in two snapshot builders while the engine owned the real rule. can_vent_now in reactor.py now owns the gate (named heat floor and cooldown constants), both snapshots derive from it, and the existing vent pins prove the flag still matches the engine action (ADR-587). Full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-first pass - reforge stage seven backfilled inbox root
+
+The stage-seven window (435 commits, 88 hunks) surfaced one migration defect: the precursor tree-root guard ran before the welcome backfill it was meant to cover, so a legacy save with an empty inbox was migrated only halfway. The guard now reads the inbox the stage will publish and a failing-first pin covers the empty-inbox legacy path (ADR-588). Full suite and both mechanics pins green.

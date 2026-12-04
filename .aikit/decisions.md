@@ -5024,3 +5024,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-6 review found the status snapshot and the detailed reactor report each restated the vent gate inline (heat above the floor plus the five-tick recharge), duplicating the rule vent_reactor owns; an inline copy that drifted from the engine would have the agent posting purges the engine refuses, the per-step refusal flood ADR-425 was written to fix.
 - **Decision**: Add can_vent_now to voidfarer/reactor.py alongside named VENT_HEAT_FLOOR and VENT_COOLDOWN_TICKS constants, have vent_reactor read the same constants, and derive can_vent in both snapshot builders from the predicate.
 - **Consequences**: The existing vent-cooldown pins (snapshot exposes can_vent, a fresh vent suppresses the purge, a recharged loop posts it, a real vent reports the cooldown) pass unchanged, proving the derived flag matches the engine action; the full suite and both mechanics pins stay green.
+
+### ADR-588: The tree-root backfill covers the backfilled inbox
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-7 review found the precursor tree-root guard read self.state.messages before the pending welcome-message backfill was applied, so a legacy save whose inbox was empty received the welcome messages but never the tree root, silently completing the legacy migration only in part; the append's own updates.get fallback showed the backfilled inbox was meant to be covered.
+- **Decision**: Read the guard against updates.get("messages", self.state.messages) so the root appends onto whatever inbox the stage will actually publish, and pin the empty-inbox legacy path with a failing-first test.
+- **Consequences**: A legacy empty-inbox save now boots with the welcome backfill and the precursor root together; the modern empty-inbox pin (inbox stays empty) passes unchanged because the welcome backfill stays legacy-only, and the full suite and both mechanics pins are green.

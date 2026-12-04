@@ -115,6 +115,18 @@ class EmptyCollectionsStayEmptyTest(unittest.TestCase):
         reloaded = SimulationEngine(state=legacy)
         self.assertTrue(any(message.tree_id for message in reloaded.state.messages))
 
+    def test_a_legacy_save_with_an_empty_inbox_gets_welcome_and_tree_root(self):
+        engine = SimulationEngine(seed=5)
+        payload = engine.state.to_dict()
+        payload["rng_state"] = None
+        payload["messages"] = []
+        legacy = type(engine.state).from_dict(payload)
+        reloaded = SimulationEngine(state=legacy)
+        self.assertTrue(len(reloaded.state.messages) > 1,
+                        "the welcome backfill must land before the root is appended")
+        self.assertTrue(any(message.tree_id for message in reloaded.state.messages),
+                        "the precursor tree root must cover the backfilled inbox too")
+
 
 class LoadPreservesLiveStateTest(unittest.TestCase):
     def test_loading_keeps_the_live_trade_link_volumes(self):
