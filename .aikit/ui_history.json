@@ -5486,5 +5486,35 @@
     "surface": "cockpit",
     "surface_digest": "9c54390d739e4337fcf598771096b4ccd270e117c045530c8ef5adff33ef524f",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "d14193907d7c579f2dbcf84edcabd9058b89ce2d",
+    "baseline_digest": "bc2f726aa2068040d2dd1a3a9ac5f797fe2d13d9bfb92df7967434306ee5df67",
+    "changed_paths": [],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+    "final_snapshot_entries": 1476,
+    "finished_at": 1796364170.61176,
+    "mode": "visual",
+    "no_change_reason": "ADR-604: style.css changes are deletion-only (ten unreachable #perksOverlay rules removed after a whole-tree grep proved the overlay element no longer exists); ui_inventory snapshot unchanged",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796364170.61176,
+      "reviewer": "kilo:goal",
+      "snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+      "snapshot_entries": 1476,
+      "surface": "cockpit",
+      "surface_digest": "bc2f726aa2068040d2dd1a3a9ac5f797fe2d13d9bfb92df7967434306ee5df67",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796364109.00027,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "bc2f726aa2068040d2dd1a3a9ac5f797fe2d13d9bfb92df7967434306ee5df67",
+    "visual_change": true
   }
 ]
