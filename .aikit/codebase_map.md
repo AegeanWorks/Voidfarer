@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `816`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4145`
-- **Total Source Lines**: `86773`
+- **Total Class Methods**: `4146`
+- **Total Source Lines**: `86797`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -953,7 +953,7 @@
 ### [`tests/test_captain_gambit.py`](tests/test_captain_gambit.py)
 > *Captain's Gambit: once-per-battle role actions scaled by captain skill.*
 
-**Size**: `146` lines
+**Size**: `165` lines
 
 **Classes:**
 - `class CaptainGambitTest`
@@ -969,6 +969,7 @@
   - Method `.test_gambit_state_survives_combat_action()`
   - Method `.test_gambit_requires_a_local_captain()`
   - Method `.test_gambit_fields_round_trip_and_legacy_defaults()`
+  - Method `.test_medic_gambit_does_not_revive_a_destroyed_escort()`
 
 ---
 
@@ -7806,7 +7807,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `12007` lines
+**Size**: `12012` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
