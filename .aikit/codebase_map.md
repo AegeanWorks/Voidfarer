@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `807`
+- **Total Classes**: `808`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4113`
-- **Total Source Lines**: `86322`
+- **Total Class Methods**: `4117`
+- **Total Source Lines**: `86374`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -87,7 +87,7 @@
 ### [`tests/test_agent_play.py`](tests/test_agent_play.py)
 > *The headless AI captain must be able to reach and exercise the game without a human.*
 
-**Size**: `3540` lines
+**Size**: `3583` lines
 
 **Classes:**
 - `class AgentApiCatalogTest`
@@ -296,6 +296,7 @@
   - Method `.test_a_short_tank_refuels_before_the_cordon_run()`
   - Method `.test_a_cordon_with_no_adjacent_quotes_repositions_out()`
   - Method `.test_the_run_is_capped()`
+  - Method `.test_an_empty_tank_does_not_burn_the_cap_on_an_unquoted_lane()`
   - Method `.test_a_resolved_interdiction_ends_the_run()`
   - Method `.test_a_lost_lot_ends_the_run()`
   - Method `.test_the_lookout_picks_the_risk_cordon_before_a_generic_jump()`
@@ -518,6 +519,10 @@
   - Method `._list_quotes()`
   - Method `.test_a_jammed_hold_sells_from_a_list_snapshot()`
   - Method `.test_a_jammed_hold_sells_from_a_map_snapshot()`
+- `class ReconstructStoryGateTest` - *The rebuild policy waits for the finished story like every sibling (ADR-395).*
+  - Method `._captain(completed, orbited)`
+  - Method `.test_a_devastated_world_is_rebuilt_after_the_campaign()`
+  - Method `.test_nothing_is_rebuilt_inside_the_gate()`
 
 ---
 
@@ -5231,7 +5236,7 @@
 ### [`tests/test_relief_reconstruction.py`](tests/test_relief_reconstruction.py)
 > *Rebuilds prefer relief supplies, then fall back to credits (ADR-425).*
 
-**Size**: `103` lines
+**Size**: `104` lines
 
 **Classes:**
 - `class ReliefReconstructionTest`
@@ -7267,7 +7272,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4547` lines
+**Size**: `4555` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*
