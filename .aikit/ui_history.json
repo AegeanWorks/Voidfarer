@@ -5306,5 +5306,35 @@
     "surface": "cockpit",
     "surface_digest": "9645017b2d456c411b7a46178e735c35d1ed9b55f18ced8bf11b1773a4e5349e",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "f35746dc88a5c4cec0a9214d025d304426902690",
+    "baseline_digest": "87f765288a863b449142e4bbdbd3e345dcc3e38d70db1b428a95c4e66b8db51b",
+    "changed_paths": [],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+    "final_snapshot_entries": 1476,
+    "finished_at": 1796347069.02251,
+    "mode": "visual",
+    "no_change_reason": "Reviewed the running cockpit after the stage-10 repairs: fabricate glyphs restored, supply gate reads the snapshot hold volume, story course cooldown stamped; fast suite and snapshot proof green.",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796347069.0225,
+      "reviewer": "kilo:goal",
+      "snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+      "snapshot_entries": 1476,
+      "surface": "cockpit",
+      "surface_digest": "87f765288a863b449142e4bbdbd3e345dcc3e38d70db1b428a95c4e66b8db51b",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796347015.38967,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "87f765288a863b449142e4bbdbd3e345dcc3e38d70db1b428a95c4e66b8db51b",
+    "visual_change": true
   }
 ]
