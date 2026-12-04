@@ -891,6 +891,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"Why: --dpr {args.dpr:g} is outside the Windows scaling range this tool emulates.")
         print("Fix: pass --dpr 1, 1.25, 1.5 or 2 (100% to 200% scaling).")
         return 2
+    if args.mastery is not None and args.mastery < 1:
+        print(f"Why: --mastery {args.mastery} is below the level any real save can hold.")
+        print("Fix: pass --mastery 1 or higher (3 opens EMPIRE, CAPTAINS and DEPOT).")
+        return 2
     browser = Path(args.browser) if args.browser else find_browser()
     if browser is None or not browser.is_file():
         print("Why: no Edge or Chrome executable was found for the headless visual audit.")

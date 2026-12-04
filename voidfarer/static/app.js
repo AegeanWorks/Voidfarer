@@ -11690,14 +11690,15 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         }
     }
 
-    // One deliberate click refits every worn drone; never automatic, since a refit spends 300 cr and levels it up (ADR-331).
+    // One deliberate click refits every worn drone; never automatic, since a refit spends credits and levels it up (ADR-331).
     renderRefitDamaged(drones) {
         const button = document.getElementById("btnRefitDamaged");
         if (!button) return;
         const worn = drones.filter(d => Number(d.integrity || 0) <= 40);
+        const refitCost = Number(this.state?.ship?.drone_refit_cost ?? 300);
         button.hidden = worn.length < 2;
-        button.textContent = `REFIT DAMAGED DRONES (${worn.length} · ${worn.length * 300} CR)`;
-        button.title = "Refit every drone at 40% integrity or below, worst first, until credits run out. Each refit costs 300 cr and also levels the drone up.";
+        button.textContent = `REFIT DAMAGED DRONES (${worn.length} · ${worn.length * refitCost} CR)`;
+        button.title = `Refit every drone at 40% integrity or below, worst first, until credits run out. Each refit costs ${refitCost} cr and also levels the drone up.`;
         if (!button.dataset.bound) {
             button.dataset.bound = "true";
             button.addEventListener("click", () => this.postAction("/api/fleet/action", { action: "refit_damaged" }, null));

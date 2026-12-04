@@ -346,6 +346,12 @@ class TestEngine(unittest.TestCase):
         self.assertNotIn("vanguard_scout", available_ids)
         self.assertIn("orion_hauler", available_ids)
 
+    def test_the_ship_snapshot_publishes_the_drone_refit_cost(self):
+        snapshot = self.engine.get_status_snapshot()
+        self.assertEqual(snapshot["ship"]["drone_refit_cost"],
+                         self.engine.DRONE_REFIT_COST,
+                         "the cockpit label reads the engine's own refit price")
+
     def test_starter_chassis_cannot_be_repurchased(self):
         self.engine.orbit("sol_body_1")
         self.engine.state = self.engine._clone_state(ship=self.engine._clone_ship(credits=100000))

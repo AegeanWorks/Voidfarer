@@ -56,6 +56,18 @@ class AuditStateTest(unittest.TestCase):
         self.assertEqual(engine.cloned, {})
 
 
+class AuditMasteryArgTest(unittest.TestCase):
+    def test_a_mastery_below_one_is_refused_before_any_capture(self):
+        from tools import ui_audit
+        code = ui_audit.main(["--mastery", "0"])
+        self.assertEqual(code, 2, "no real save holds mastery 0; the audit must refuse it")
+
+    def test_a_negative_mastery_is_refused_the_same_way(self):
+        from tools import ui_audit
+        code = ui_audit.main(["--mastery", "-2"])
+        self.assertEqual(code, 2)
+
+
 class AuditHelpersTest(unittest.TestCase):
 
     def test_wide_viewports_get_only_window_chrome(self):

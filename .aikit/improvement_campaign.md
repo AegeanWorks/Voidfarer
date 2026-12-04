@@ -1683,3 +1683,7 @@ The stage-ten window (525 commits, 102 hunks) surfaced three defects. The fabric
 ### One-hundred-and-eighty-fifth pass - reforge stage eleven hold arithmetic
 
 The stage-eleven window (555 commits, 111 hunks) surfaced three low gaps around the hold. The shipmod install step now applies its capacity-safe preference only when the hold is actually tight, so a roomy hold takes the cheapest affordable mod as ADR-352 wrote it; a credits-only drone collect no longer writes a phantom zero-count titanium entry into the hold; and a mixed haul banks its credits from a full hold because credits need no volume (ADR-350, ADR-592). Four failing-first pins; full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-sixth pass - reforge stage twelve audit bounds and refit price
+
+The stage-twelve window (585 commits, 97 hunks) surfaced two improvements. The headless audit now refuses a --mastery below one at the argument gate instead of seeding a level no save can hold, and the drone refit price is named once on the engine, published in the ship snapshot and read by the cockpit's refit button, so the label can never quietly disagree with what the engine charges (ADR-331, ADR-593). Four new pins; full suite and both mechanics pins green.

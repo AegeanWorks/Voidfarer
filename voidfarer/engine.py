@@ -9227,6 +9227,9 @@ class SimulationEngine:
             ship_snapshot["cargo_used_volume"] = used_volume
             ship_snapshot["cargo_free_volume"] = max(
                 0, self.state.ship.cargo_capacity - used_volume)
+            # Publish the refit price so the cockpit label can never drift from the
+            # engine's arithmetic (ADR-331).
+            ship_snapshot["drone_refit_cost"] = self.DRONE_REFIT_COST
             snapshot = {
                 "ship": ship_snapshot,
                 "current_system": cur_sys.to_dict(),
@@ -10595,7 +10598,7 @@ class SimulationEngine:
             drone = next((d for d in self.state.ship.fleet_drones if d.id == drone_id), None)
             if not drone:
                 return False, f"Unknown fleet unit '{drone_id}'."
-            cost = 300
+            cost = self.DRONE_REFIT_COST
             if self.state.ship.credits < cost:
                 return False, f"Insufficient credits: {cost} cr required for refit."
             updated = replace(
@@ -10609,6 +10612,7 @@ class SimulationEngine:
             self.state = self._clone_state(ship=new_ship)
             return True, f"Refit {drone.name} to level {updated.level} (efficiency {updated.efficiency:.2f})."
 
+    DRONE_REFIT_COST = 300
     REFIT_WORN_INTEGRITY = 40
 
     def refit_damaged_drones(self) -> tuple[bool, str]:

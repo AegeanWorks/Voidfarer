@@ -814,6 +814,11 @@ class TestRefitDamagedButton(unittest.TestCase):
         self.assertIn('"/api/fleet/action", { action: "refit_damaged" }', block)
         self.assertIn("this.renderRefitDamaged(drones);", self.js)
 
+    def test_the_refit_price_comes_from_the_snapshot(self):
+        block = self.js.split("    renderRefitDamaged(drones) {", 1)[1].split("    async copyGalaxySeed() {", 1)[0]
+        self.assertIn("drone_refit_cost", block,
+                      "the label and tooltip read the engine's published refit price")
+
     def test_it_gets_the_same_full_width_treatment_and_stays_hidden_when_flagged(self):
         self.assertIn("#btnRefitDamaged { width: 100%; margin: 6px 0; }", self.css)
         self.assertIn("#btnRefitDamaged[hidden] { display: none; }", self.css)
