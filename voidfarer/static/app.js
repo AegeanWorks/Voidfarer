@@ -8188,6 +8188,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             this.targetType.textContent = `TARGET: ${String(captain.archetype || "unknown").toUpperCase()} HULL`;
             this.targetName.textContent = captain.name;
             this.targetDist.textContent = `${String(captain.system_id).toUpperCase()} // TRUST ${captain.trust} // STANDING ${captain.standing}`;
+            this.targetDist.title = "";
             this.targetDesc.textContent = captain.description || "An independent hull running its own agenda.";
             this.setTargetSummary([
                 ["HULL", `${captain.hull}/${captain.max_hull}`],
@@ -8242,6 +8243,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             this.targetType.textContent = "TARGET: OPEN SPACE";
             this.targetName.textContent = `VECTOR ${p.au.toFixed(2)} AU`;
             this.targetDist.textContent = `${distAu.toFixed(2)} AU TRANSIT`;
+            this.targetDist.title = "";
             this.targetDesc.textContent = "Empty void: no body, no orbit. Hold station here to cut a lane, lie low, or wait out a patrol.";
             this.setTargetSummary([
                 ["VECTOR", `${p.au.toFixed(2)} AU`],
@@ -8304,6 +8306,7 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             this.targetName.textContent = s.name;
             const dist = Math.hypot(s.x - curSys.x, s.y - curSys.y);
             this.targetDist.textContent = `${dist.toFixed(1)} LY`;
+            this.targetDist.title = "";
             this.targetDesc.textContent = `Faction: ${factionName} // Security: ${(s.security * 100).toFixed(0)}% // Linked: ${isConn ? 'YES' : 'NO'}`;
             this.setTargetSummary([
                 ["CLASS", `${s.spectral_type}-type`],

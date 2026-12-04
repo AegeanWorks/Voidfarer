@@ -832,6 +832,28 @@ class TestRefitDamagedButton(unittest.TestCase):
                          "the old selector matches nothing in the rendered table")
 
 
+class TestTargetCardTooltip(unittest.TestCase):
+    """The distance line's tooltip must follow the selected target (ADR-598)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = APP_JS.read_text(encoding="utf-8")
+
+    def test_every_target_distance_branch_owns_its_tooltip(self):
+        # Only the body branch sets the orbit-radius tooltip; the captain, transit
+        # and system branches must clear it or the stale tooltip survives.
+        lines = self.js.splitlines()
+        sites = [i for i, line in enumerate(lines) if "this.targetDist.textContent =" in line]
+        self.assertEqual(len(sites), 4)
+        for i in sites:
+            window = chr(10).join(lines[i:i + 2])
+            self.assertIn(
+                "this.targetDist.title =",
+                window,
+                f"line {i + 1} changes the distance text without setting or clearing its tooltip",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -3721,3 +3743,4 @@ class TestCombatDecoyControl(unittest.TestCase):
     def test_the_low_fuel_flee_names_the_decoy_alternative(self):
         block = self.js.split("if (this.btnCombatFlee) {", 1)[1].split("if (this.btnCombatGambit)", 1)[0]
         self.assertIn("deploy an ECM decoy", block)
+
