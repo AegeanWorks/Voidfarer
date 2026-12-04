@@ -241,6 +241,7 @@ from voidfarer.mapmods import (
 )
 from voidfarer.reactor import (
     REACTOR_MODES,
+    can_vent_now,
     get_reactor_mode,
     reactor_cooling_rate,
     reactor_heat_capacity,
@@ -3003,9 +3004,7 @@ class SimulationEngine:
                 "map_heat_mult": float(map_effects["heat_mult"]),
                 "map_cooling_bonus": float(map_effects["cooling_bonus"]),
                 "last_vent_tick": reactor.last_vent_tick,
-                "can_vent": reactor.heat > 5.0 and (
-                    reactor.last_vent_tick < 0 or self.state.time.tick - reactor.last_vent_tick >= 5
-                ),
+                "can_vent": can_vent_now(reactor, self.state.time.tick),
             }
 
     def install_ship_mod(self, mod_id: str) -> tuple[bool, str]:
@@ -9276,11 +9275,7 @@ class SimulationEngine:
                     # posted every step and the cooling loop refuses most of them
                     # (ADR-425).
                     "last_vent_tick": int(self.state.ship.reactor.last_vent_tick),
-                    "can_vent": self.state.ship.reactor.heat > 5.0
-                    and (
-                        self.state.ship.reactor.last_vent_tick < 0
-                        or self.state.time.tick - self.state.ship.reactor.last_vent_tick >= 5
-                    ),
+                    "can_vent": can_vent_now(self.state.ship.reactor, self.state.time.tick),
                     "efficiency": round(reactor_output_efficiency(self.state.ship.reactor, float(equipment_snapshot.get("reactor_output", 0.0))), 3),
                     "cooling": round(reactor_cooling_rate(self.state.ship.reactor, equipment_snapshot, float(self._map_effects(cur_sys)["cooling_bonus"])), 2),
                     "modes": {mid: dict(profile) for mid, profile in REACTOR_MODES.items()},

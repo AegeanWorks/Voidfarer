@@ -5017,3 +5017,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-5 review found that _salvage_action's default-strategy claim sat earlier in the action chain than the wreck sweep's cautious claim under identical gates, so every detected hulk was boarded at full danger and ADR-439's cautious half-danger promise was dead code; and the decorated-crew stop counted medals only over currently deployable rows, so a medal holder commanding an escort, staffing an outpost or injured kept the rotation launching expeditions for medals the roster already held.
 - **Decision**: Board every claimed derelict with the cautious strategy (the claim itself stays immediate per ADR-396/439, so no ordering changes and the campaign shape is untouched), and measure the decorated-crew stop over the full crew roster's medals while the candidate rows stay deployable-only.
 - **Consequences**: Three salvage pins re-pinned to the cautious payload and named in this ADR; a new pin proves a stationed medal holder banks the stop. The 308 agent-play tests, the full 268-module suite and both pinned mechanics campaigns are green.
+
+### ADR-587: One predicate owns the vent gate
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-6 review found the status snapshot and the detailed reactor report each restated the vent gate inline (heat above the floor plus the five-tick recharge), duplicating the rule vent_reactor owns; an inline copy that drifted from the engine would have the agent posting purges the engine refuses, the per-step refusal flood ADR-425 was written to fix.
+- **Decision**: Add can_vent_now to voidfarer/reactor.py alongside named VENT_HEAT_FLOOR and VENT_COOLDOWN_TICKS constants, have vent_reactor read the same constants, and derive can_vent in both snapshot builders from the predicate.
+- **Consequences**: The existing vent-cooldown pins (snapshot exposes can_vent, a fresh vent suppresses the purge, a recharged loop posts it, a real vent reports the cooldown) pass unchanged, proving the derived flag matches the engine action; the full suite and both mechanics pins stay green.

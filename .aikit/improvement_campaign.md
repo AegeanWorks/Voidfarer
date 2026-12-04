@@ -1659,3 +1659,7 @@ The stage-four window (345 commits, 101 hunks) surfaced two agent_play defects. 
 ### One-hundred-and-seventy-ninth pass - reforge stage five cautious boarding and roster medals
 
 The stage-five window (375 commits, 119 hunks) surfaced two agent_play defects. The salvage claim now boards cautiously, so ADR-439's half-danger promise is kept everywhere instead of shadowed to dead code by the earlier default claim (ADR-586), and the decorated-crew stop counts the whole roster's medals, so the rotation stops as soon as the milestone is genuinely banked. Three pins re-pinned, one new pin, full suite and both mechanics pins green.
+
+### One-hundred-and-eightieth pass - reforge stage six one vent rule
+
+The stage-six window (405 commits, 123 hunks) surfaced one improvement: the vent gate lived inline in two snapshot builders while the engine owned the real rule. can_vent_now in reactor.py now owns the gate (named heat floor and cooldown constants), both snapshots derive from it, and the existing vent pins prove the flag still matches the engine action (ADR-587). Full suite and both mechanics pins green.

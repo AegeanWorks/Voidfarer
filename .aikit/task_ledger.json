@@ -22,47 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          ""
-        ]
-      },
-      "description": "Task 'wave70-boot-recovery-warning' completed successfully.",
-      "head": "d260194d3872586d41c6d95ec4f741bc58746717",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "wave70-boot-recovery-warning",
-      "timestamp": 1796312722.32235,
-      "timestamp_str": "2026-12-03 18:45:22"
-    },
-    {
-      "agent": "kilo:goal",
-      "description": "[1/2] Plan: add --version to the CLI and stop the identity row from ellipsizing the ship class",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "Release checks and installs can be verified from the CLI, and the identity row shows the full class names",
-        "mitigation": "Failing-first version pins plus an identity-truncation pin, full suite and all six gates",
-        "risks": "contract: one argparse flag and shorter fixed padding; dependency: none; concurrency: none; state: no engine or save change",
-        "why": "Measuring startup found --version exits 2 as an unrecognized argument despite a defined version, and the new box helper ellipsized Corvette Scout because of fixed padding"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "ef5fac6b6995a0f0cd3e369ce41df10cce8a4a52d5e9ab0ae81d788b00015ba9",
-      "status": "in_progress",
-      "task_id": "wave71-version-flag",
-      "timestamp": 1796315512.60743,
-      "timestamp_str": "2026-12-03 19:31:52",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "description": "[2/2] --version prints voidfarer 0.2.0 and exits 0, help lists it, and the identity row keeps the full ship class; five failing-first pins",
       "files_affected": [],
       "phase": "phase 3",
@@ -320,6 +279,30 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796342839.34112,
       "timestamp_str": "2026-12-04 03:07:19"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 6: run-4 stage 6: window 405, 30 commit(s), 26 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 6",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796342942.34721,
+      "timestamp_str": "2026-12-04 03:09:02"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 6: stage 6 host review reviewed; run active; coverage 123/123",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 6",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796343539.81639,
+      "timestamp_str": "2026-12-04 03:18:59"
     }
   ],
   "version": 1

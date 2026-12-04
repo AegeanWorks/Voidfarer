@@ -142,12 +142,28 @@ def simulate_reactor_tick(
     return updated, report
 
 
-def vent_reactor(reactor: ReactorState, current_tick: int, cooldown_ticks: int = 5) -> tuple[bool, ReactorState, str]:
+VENT_HEAT_FLOOR = 5.0
+VENT_COOLDOWN_TICKS = 5
+
+
+def can_vent_now(reactor: ReactorState, current_tick: int, cooldown_ticks: int = VENT_COOLDOWN_TICKS) -> bool:
+    """Whether an emergency coolant purge would be accepted right now (ADR-425).
+
+    One predicate owns the vent gate so the engine action and every snapshot
+    surface read the same rule instead of restating it inline.
+    """
+    remaining = cooldown_ticks - (current_tick - reactor.last_vent_tick)
+    if reactor.last_vent_tick >= 0 and remaining > 0:
+        return False
+    return reactor.heat > VENT_HEAT_FLOOR
+
+
+def vent_reactor(reactor: ReactorState, current_tick: int, cooldown_ticks: int = VENT_COOLDOWN_TICKS) -> tuple[bool, ReactorState, str]:
     """Emergency coolant purge: dump heat anywhere, at a small integrity cost."""
     remaining = cooldown_ticks - (current_tick - reactor.last_vent_tick)
     if reactor.last_vent_tick >= 0 and remaining > 0:
         return False, reactor, f"Coolant purge recharging: ready in {remaining} tick(s)."
-    if reactor.heat <= 5.0:
+    if reactor.heat <= VENT_HEAT_FLOOR:
         return False, reactor, "Reactor thermal load is already within safe limits."
     new_heat = max(2.0, reactor.heat - 45.0)
     updated = replace(
