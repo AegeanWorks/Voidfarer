@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `808`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4117`
-- **Total Source Lines**: `86374`
+- **Total Class Methods**: `4118`
+- **Total Source Lines**: `86382`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -87,7 +87,7 @@
 ### [`tests/test_agent_play.py`](tests/test_agent_play.py)
 > *The headless AI captain must be able to reach and exercise the game without a human.*
 
-**Size**: `3583` lines
+**Size**: `3593` lines
 
 **Classes:**
 - `class AgentApiCatalogTest`
@@ -242,6 +242,7 @@
   - Method `.test_a_fuel_less_fight_uses_a_held_decoy()`
   - Method `.test_the_decoy_finishes_an_escape_after_the_burn_is_spent()`
   - Method `.test_the_decoy_waits_while_fuel_can_still_escape()`
+  - Method `.test_the_decoy_waits_in_the_mid_band_while_the_burn_is_unspent()`
   - Method `.test_a_hot_but_safe_reactor_uses_point_defense()`
   - Method `.test_a_threatened_hull_attempts_a_bridge_strike()`
 - `class CombatGambitPolicyTest` - *The captain recalls an armed escort and spends its once-per-battle gambit (ADR-397).*
@@ -7272,7 +7273,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4555` lines
+**Size**: `4553` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*
