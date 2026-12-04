@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `810`
+- **Total Classes**: `811`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4126`
-- **Total Source Lines**: `86463`
+- **Total Class Methods**: `4130`
+- **Total Source Lines**: `86494`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -1273,7 +1273,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3710` lines
+**Size**: `3715` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1410,6 +1410,7 @@
   - Method `.setUpClass()`
   - Method `.test_button_is_hidden_by_default_above_the_drone_roster()`
   - Method `.test_it_appears_only_for_two_or_more_worn_drones_and_posts_the_fleet_action()`
+  - Method `.test_the_refit_price_comes_from_the_snapshot()`
   - Method `.test_it_gets_the_same_full_width_treatment_and_stays_hidden_when_flagged()`
 - `class TestCockpitRuntimeContracts` - *Static regression checks for runtime wiring that the DOM structure cannot exercise.*
   - Method `.setUpClass()`
@@ -2847,7 +2848,7 @@
 ### [`tests/test_engine.py`](tests/test_engine.py)
 > *Unit tests for simulation engine state transitions, flight, upgrades, fleet, and combat.*
 
-**Size**: `526` lines
+**Size**: `532` lines
 
 **Classes:**
 - `class DestroyedRepairTest`
@@ -2868,6 +2869,7 @@
   - Method `.test_tick_decays_combat_ability_cooldown()`
   - Method `.test_trade_respects_cargo_volume_not_just_units()`
   - Method `.test_available_chassis_excludes_current_ship()`
+  - Method `.test_the_ship_snapshot_publishes_the_drone_refit_cost()`
   - Method `.test_starter_chassis_cannot_be_repurchased()`
   - Method `.test_sell_upgrade_removes_module_name_from_manifest()`
   - Method `.test_buy_item_requires_station_and_consumable()`
@@ -6558,7 +6560,7 @@
 ### [`tests/test_ui_audit.py`](tests/test_ui_audit.py)
 > *The headless cockpit audit has deterministic viewport, parsing and wrapper helpers.*
 
-**Size**: `128` lines
+**Size**: `140` lines
 
 **Classes:**
 - `class _RecordingEngine`
@@ -6571,6 +6573,9 @@
   - Method `.test_post_tutorial_uses_the_engine_skip_action()`
   - Method `.test_mastery_seed_raises_the_level_and_keeps_progress()`
   - Method `.test_mastery_seed_is_a_no_op_at_the_same_level()`
+- `class AuditMasteryArgTest`
+  - Method `.test_a_mastery_below_one_is_refused_before_any_capture()`
+  - Method `.test_a_negative_mastery_is_refused_the_same_way()`
 - `class AuditHelpersTest`
   - Method `.test_wide_viewports_get_only_window_chrome()`
   - Method `.test_laptop_keeps_an_exact_iframe()`
@@ -7196,7 +7201,7 @@
 ### [`tools/ui_audit.py`](tools/ui_audit.py)
 > *Capture VoidFarer cockpit screenshots and a measurable UI audit with headless Edge or Chrome.*
 
-**Size**: `958` lines
+**Size**: `962` lines
 
 **Functions:**
 - `def find_browser()` - *Locate an installed Edge or Chrome executable without a third-party dependency.*
@@ -7781,7 +7786,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11991` lines
+**Size**: `11995` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
