@@ -1655,3 +1655,7 @@ The stage-three window (315 commits, 116 hunks) surfaced two low defects saying 
 ### One-hundred-and-seventy-eighth pass - reforge stage four hunt bound and quote shapes
 
 The stage-four window (345 commits, 101 hunks) surfaced two agent_play defects. The hunt's live scoop tap now shares the orbit path's HUNT_REFUEL_LIMIT bound, so a refused tap cannot spam scoop forever (ADR-452's documented promise), and the quantum freight lane normalizes map-shaped market_quotes before the buy filter and the jam sale read them, so a map snapshot no longer stalls the lane with a sellable hold (ADR-455's dual-shape lesson, ADR-585). Four failing-first pins cover both fixes; the full suite and both mechanics pins are green.
+
+### One-hundred-and-seventy-ninth pass - reforge stage five cautious boarding and roster medals
+
+The stage-five window (375 commits, 119 hunks) surfaced two agent_play defects. The salvage claim now boards cautiously, so ADR-439's half-danger promise is kept everywhere instead of shadowed to dead code by the earlier default claim (ADR-586), and the decorated-crew stop counts the whole roster's medals, so the rotation stops as soon as the milestone is genuinely banked. Three pins re-pinned, one new pin, full suite and both mechanics pins green.

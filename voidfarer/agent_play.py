@@ -2611,7 +2611,15 @@ class AiCaptain:
             if str(member["id"]) in stationed or str(member["id"]) in deployed:
                 continue
             rows.append(member)
-        medals = [str(medal) for member in rows for medal in member.get("medals") or []]
+        # The decorated-crew stop measures medals the roster holds, not medals the
+        # deployable rows hold: a holder commanding an escort, staffing an outpost
+        # or sitting out injured already banked the milestone (ADR-447).
+        medals = [
+            str(medal)
+            for member in self.state.get("crew") or []
+            if isinstance(member, dict)
+            for medal in member.get("medals") or []
+        ]
         rows.sort(key=lambda member: (
             self.DEEP_EXPLORER_MEDAL in [str(m) for m in member.get("medals") or []],
             len(member.get("medals") or []),
@@ -2941,7 +2949,9 @@ class AiCaptain:
         # (ADR-439).
         salvage = int((self.state.get("stats") or {}).get("salvage") or 0)
         if self.state.get("salvage_site") and salvage < self.WRECK_TARGET:
-            return "/api/salvage", {}, "salvage"
+            # Cautious boarding is the recorded hull-risk promise (ADR-439): the
+            # default claim here shadowed it, so every hulk boarded with full danger.
+            return "/api/salvage", {"strategy": "cautious"}, "salvage"
         if "/api/salvage" in self.succeeded:
             return None
         if self.salvage_probes >= self.SALVAGE_PROBE_LIMIT:

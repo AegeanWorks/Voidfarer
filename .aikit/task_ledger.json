@@ -22,41 +22,6 @@
   "checkpoints": [
     {
       "agent": "kilo:goal",
-      "description": "[2/2] _save_recovery_notice prints the quarantine plus Why/Fix at boot, distinguishing a backup restore from a fresh-commander start; four failing-first pins",
-      "files_affected": [],
-      "phase": "phase 3",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "wave70-boot-recovery-warning",
-      "timestamp": 1796312721.06741,
-      "timestamp_str": "2026-12-03 18:45:21",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
-      "checklists": "passed",
-      "description": "Verified: 266-module suite green, corrupt saves warn and healthy or first-run saves stay silent, 6/6 gates green",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "wave70-boot-recovery-warning",
-      "timestamp": 1796312721.79507,
-      "timestamp_str": "2026-12-03 18:45:21",
-      "workspaces": [
-        {
-          "name": "voidfarer",
-          "path": "projects/voidfarer"
-        }
-      ]
-    },
-    {
-      "agent": "kilo:goal",
       "delivery": {
         "forced": false,
         "roots": [
@@ -331,6 +296,30 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796341453.77669,
       "timestamp_str": "2026-12-04 02:44:13"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 5: run-4 stage 5: window 375, 30 commit(s), 18 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 5",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796342184.04241,
+      "timestamp_str": "2026-12-04 02:56:24"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 5: stage 5 host review reviewed; run active; coverage 119/119",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 5",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796342839.34112,
+      "timestamp_str": "2026-12-04 03:07:19"
     }
   ],
   "version": 1

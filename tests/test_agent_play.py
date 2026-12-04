@@ -3282,7 +3282,13 @@ class SalvageScoopProspectingTest(unittest.TestCase):
             salvage_site={"body_id": "kepler_ice", "name": "Freighter Wreck"})
         captain.succeeded.add("/api/salvage")
         self.assertEqual(captain._salvage_action(),
-                         ("/api/salvage", {}, "salvage"))
+                         ("/api/salvage", {"strategy": "cautious"}, "salvage"))
+
+    def test_a_detected_site_is_claimed_cautiously(self):
+        captain = self._captain(
+            orbiting_body={"id": "kepler_ice", "body_type": "ice_world"},
+            salvage_site={"body_id": "kepler_ice", "name": "Freighter Wreck"})
+        self.assertEqual(captain._salvage_action()[1], {"strategy": "cautious"})
 
     def test_a_detected_site_is_left_alone_once_the_milestone_is_banked(self):
         captain = self._captain(
@@ -3317,7 +3323,7 @@ class SalvageScoopProspectingTest(unittest.TestCase):
             orbiting_body={"id": "kepler_ice", "body_type": "ice_world"},
             salvage_site={"body_id": "kepler_ice", "name": "Freighter Wreck"})
         self.assertEqual(captain._salvage_action(),
-                         ("/api/salvage", {}, "salvage"))
+                         ("/api/salvage", {"strategy": "cautious"}, "salvage"))
 
     def test_the_last_probe_is_still_claimed_at_the_limit(self):
         captain = self._captain(
@@ -3434,6 +3440,30 @@ class WarSupportStateTest(unittest.TestCase):
             {"id": "w1", "active": False, "defender_id": "coalition"},
         ])
         self.assertNotEqual(captain._choose(3)[0], "/api/war/support")
+
+
+class MedalStopCountsWholeRosterTest(unittest.TestCase):
+    """The decorated-crew stop counts medals the roster holds, not only deployable rows (ADR-447)."""
+
+    def _captain(self, crew, outposts=None):
+        captain = AiCaptain(ApiClient(port=1), seed=42)
+        captain.state = {
+            "crew": crew,
+            "outposts": outposts or [],
+            "away_report": {"active": []},
+            "ship": {},
+        }
+        return captain
+
+    def test_a_stationed_medal_holder_counts_toward_the_stop(self):
+        crew = [
+            {"id": "c1", "status": "active", "medals": ["field_team"]},
+            {"id": "c2", "status": "active", "medals": ["field_team", "deep_explorer"]},
+        ]
+        captain = self._captain(crew, outposts=[{"assigned_crew": ["c2"]}])
+        rows, medals = captain._medal_candidates()
+        self.assertEqual(medals, 3, "medals held at an outpost still bank the milestone")
+        self.assertEqual([str(r["id"]) for r in rows], ["c1"])
 
 
 class AiPlayToolArgsTest(unittest.TestCase):
