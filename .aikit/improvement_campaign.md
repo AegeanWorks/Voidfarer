@@ -1671,3 +1671,7 @@ The stage-seven window (435 commits, 88 hunks) surfaced one migration defect: th
 ### One-hundred-and-eighty-second pass - reforge stage eight gate and fuel floor
 
 The stage-eight window (465 commits, 96 hunks) surfaced two agent_play defects. The world-rebuild policy now carries the completed-story gate every sibling policy has, so no mid-gate devastated world can detour the pinned benchmark route (ADR-395, ADR-589), and the contraband ferry refuses an unquoted-lane jump on an empty tank instead of burning its sixteen-jump cap on refusals. Two failing-first pins and two fixtures updated; full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-third pass - reforge stage nine decoy precondition
+
+The stage-nine window (495 commits, 165 hunks) surfaced one defect: the station decoy fired at 41-50 percent hull with ample fuel and an unspent evasive burn, spending the one-shot guaranteed escape early. The branch now requires the documented precondition (no fuel for an escape or the burn already spent) and a failing-first pin holds the mid band off the consumable (ADR-590). Full suite and both mechanics pins green.

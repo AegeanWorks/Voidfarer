@@ -1165,6 +1165,16 @@ class CombatPolicyTest(unittest.TestCase):
         empty = self._captain(ship={"hull": 25, "fuel": 2})
         self.assertNotEqual(empty._choose(7)[0], "/api/inventory/use")
 
+    def test_the_decoy_waits_in_the_mid_band_while_the_burn_is_unspent(self):
+        captain = self._captain(ship={
+            "hull": 45, "max_hull": 100, "fuel": 10,
+            "cargo": {"decoy_countermeasure": 1},
+        })
+        action = captain._choose(7)
+        self.assertNotEqual(action[0], "/api/inventory/use",
+                            "a one-shot decoy is not spent while an escape remains")
+        self.assertNotEqual(action[1].get("item_id"), "decoy_countermeasure")
+
     def test_a_hot_but_safe_reactor_uses_point_defense(self):
         captain = self._captain(ship={"reactor": {
             "heat": 70.0, "max_heat": 100.0, "heat_pct": 70.0, "last_vent_tick": -999,

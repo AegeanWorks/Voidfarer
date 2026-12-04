@@ -1104,9 +1104,10 @@ class AiCaptain:
             return pick("flee")
         if hull * 5 <= max_hull * 2 and fuel >= 3 and "evasive_burn" not in used:
             return pick("evasive_burn")
-        if hull * 2 <= max_hull and "decoy" not in used:
+        if hull * 2 <= max_hull and (fuel < 3 or "evasive_burn" in used) and "decoy" not in used:
             # Once the burn is spent (or fuel cannot buy one at all), the station decoy is
-            # the only guaranteed way out of a losing fight (ADR-371, ADR-373).
+            # the only guaranteed way out of a losing fight (ADR-371, ADR-373). The
+            # precondition keeps the one-shot decoy for a genuinely escape-less fight.
             if int((ship.get("cargo") or {}).get(self.SUPPLY_DECOY_ID) or 0) > 0:
                 used.add("decoy")
                 return "/api/inventory/use", {"item_id": self.SUPPLY_DECOY_ID}, "combat_item"

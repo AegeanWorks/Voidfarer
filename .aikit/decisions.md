@@ -5038,3 +5038,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-8 review found _reconstruct_action was the only state-driven policy without the completed-story gate, so a devastated inhabited world inside the 180-step gate would detour the benchmark route and break the byte-identical campaign promise (ADR-395); and the contraband ferry's fuel guard fired only on lanes with a published cost, so an unquoted lane at an empty tank posted a refused jump that still burned the sixteen-jump cap while _fallback_jump kept the some-fuel floor for exactly that case.
 - **Decision**: Gate _reconstruct_action on story_status.completed like its siblings, and refuse the cordon jump when the tank is empty (fuel <= 0) before the cost check, so the cap is spent on real jumps; docked-and-credited captains refuel first as before.
 - **Consequences**: Failing-first pins cover the mid-gate refusal and the unquoted-lane empty tank; the ReconstructWarRecoveryTest and ReliefReconstructionTest fixtures gained the completed story they always implicitly assumed. The 311 agent-play tests, the full 268-module suite and both pinned mechanics campaigns are green.
+
+### ADR-590: The station decoy keeps its escape-less precondition
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-9 review found the decoy branch dropped the fuel gate without the burn-spent condition its own comment and ADR-373/README document, so the one-shot guaranteed escape was consumed at 41-50 percent hull while fuel was ample and the evasive burn unspent, leaving nothing for a later genuinely escape-less fight.
+- **Decision**: Spend the decoy only when the documented precondition holds - the tank cannot buy an escape (fuel below the burn cost) or the evasive burn is already spent for this encounter - pinned failing-first with a mid-band ample-fuel fight.
+- **Consequences**: The existing fuel-less and burn-spent decoy pins pass unchanged; the new pin proves the mid band keeps the consumable. The 312 agent-play tests, the full 268-module suite and both pinned mechanics campaigns are green.
