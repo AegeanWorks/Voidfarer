@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `816`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4146`
-- **Total Source Lines**: `86797`
+- **Total Class Methods**: `4147`
+- **Total Source Lines**: `86815`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -6416,12 +6416,13 @@
 ### [`tests/test_trade_automation.py`](tests/test_trade_automation.py)
 > *Docked trade automation: configure thresholds, buy low, sell high, persist.*
 
-**Size**: `107` lines
+**Size**: `119` lines
 
 **Classes:**
 - `class TradeAutomationTest`
   - Method `.setUp()`
   - Method `.test_configuration_requires_a_dock_and_valid_thresholds()`
+  - Method `.test_docked_reflects_a_dockable_station_not_any_orbit()`
   - Method `.test_buy_low_executes_on_tick_and_respects_cooldown()`
   - Method `.test_sell_high_executes_and_records_realized_credits()`
   - Method `.test_disabled_automation_does_not_trade()`
@@ -7807,7 +7808,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `12012` lines
+**Size**: `12018` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
