@@ -933,7 +933,8 @@ class GalaxyGenerator:
                 scan_discovery=f"{spectral}-class stellar primary emitting radiant plasma.",
                 gravity=28.0,
                 atmosphere=SCIENTIFIC_ATMO_MAP["star"],
-                temperature_c=STELLAR_TEMP_MAP.get(spectral, 5778),
+                # STELLAR_TEMP_MAP is in Kelvin; every body's temperature_c is Celsius.
+                temperature_c=STELLAR_TEMP_MAP.get(spectral, 5778) - 273,
                 resources=("helium",),
                 habitability=0.0,
             )

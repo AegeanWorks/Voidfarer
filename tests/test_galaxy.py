@@ -98,6 +98,26 @@ class TestGalaxy(unittest.TestCase):
         self.assertAlmostEqual(travel.distance_au, dist1, places=1)
 
 
+class TestStellarTemperature(unittest.TestCase):
+    """A star's stored temperature is Celsius like every other body's (ADR-605)."""
+
+    def test_stored_stellar_temperature_is_celsius_not_kelvin(self):
+        from voidfarer.galaxy import STELLAR_TEMP_MAP
+        engine = SimulationEngine(seed=1337)
+        stars = [
+            body
+            for system in engine.state.systems.values()
+            for body in system.bodies
+            if body.body_type == "star"
+        ]
+        self.assertTrue(stars)
+        for star in stars:
+            self.assertIn(
+                star.temperature_c + 273, set(STELLAR_TEMP_MAP.values()),
+                "a star's temperature_c must be a STELLAR_TEMP_MAP Kelvin value converted to Celsius",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
 

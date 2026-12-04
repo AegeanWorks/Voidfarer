@@ -1731,3 +1731,7 @@ The stage-twenty-one window (855 commits, 588 hunks) surfaced two findings: a le
 ### One-hundred-and-ninety-seventh pass - reforge stage twenty-seven overlay CSS retirement
 
 The stage-twenty-seven window (1035 commits, 577 hunks) surfaced one finding: ten #perksOverlay-scoped rules survived the overlay's own deletion and only misled future cockpit work. They are removed, proven unreferenced by a whole-tree grep; the customs jump trigger keeps its end-to-end pin (ADR-604). Full suite and both mechanics pins green.
+
+### One-hundred-and-ninety-eighth pass - reforge stage twenty-eight stellar units
+
+The stage-twenty-eight window (1065 commits, 936 hunks) surfaced one defect: stars stored Kelvin values in the Celsius field, so the inspector overstated a G-class primary by 273 degrees. The generator now converts to Celsius at the storage point, pinned galaxy-wide against the map's values (ADR-605). Full suite and both mechanics pins green.

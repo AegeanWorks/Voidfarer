@@ -5143,3 +5143,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-27 review found the Stellaris reskin added ten #perksOverlay-scoped rules while a later commit in the same window deleted the #perksOverlay element from index.html entirely (a layout test even asserts the overlay must never return); the perk branches render into #skillsPerksBranches inside the skills panel, so all ten rules style nothing. The jump-arrival customs trigger also still had no end-to-end test.
 - **Decision**: Delete the ten unreachable #perksOverlay rules (verified by a whole-tree grep) and keep JumpCustomsTriggerTest driving the blocking customs encounter through a real jump.
 - **Consequences**: The stylesheet no longer advertises an overlay that must never return; failing-first pins cover both; full suite and both pinned mechanics campaigns stay green.
+
+### ADR-605: A star's stored temperature is Celsius like every other body's
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-28 review found stars store STELLAR_TEMP_MAP values (Sun = 5778) - Kelvin - directly in the Celsius field, so the target inspector renders a G-class primary as "5778 C", about 273 degrees too high; no test pinned the unit.
+- **Decision**: Convert at the storage point (STELLAR_TEMP_MAP value minus 273) and keep the map in Kelvin under its scientific name.
+- **Consequences**: The cockpit shows "5505 C" for Sol; the save snapshot and habitability math are unchanged (stellar temperatures sit far outside the [-90, 115] band either way); a galaxy-wide pin requires every star's stored value plus 273 to land exactly on a STELLAR_TEMP_MAP entry; full suite and both pinned mechanics campaigns stay green.
