@@ -249,6 +249,44 @@ class TestStoryAndTutorial(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(guidance["status"], "skipped")
 
+    def test_the_scan_guide_autopilots_to_the_nearest_unscanned_body(self):
+        """step_scan autopilots to the nearest unscanned body, not the first row (ADR-293)."""
+        from dataclasses import replace
+
+        engine = SimulationEngine(seed=42)
+        ok, msg, guidance = engine.guide_tutorial()
+        self.assertTrue(ok, msg)
+        ok, msg = engine.orbit(guidance["target_body_id"])
+        self.assertTrue(ok, msg)
+        ok, msg, guidance = engine.guide_tutorial()
+        self.assertEqual(guidance["step_id"], "step_scan")
+
+        sys_id = engine.state.ship.current_system_id
+        system = engine.state.systems[sys_id]
+        # The ship moves to a late body; unscanned bodies stay both inner (the row
+        # the old first-row pick would take) and adjacent to the ship (the nearest).
+        late = system.bodies[-2]
+        ok, msg = engine.orbit(late.id)
+        self.assertTrue(ok, msg)
+        # The body under the ship is surveyed; unscanned bodies stay both inner (the
+        # row the old first-row pick would take) and adjacent beyond the ship.
+        unscanned = {system.bodies[3].id, system.bodies[-1].id}
+        # Fresh bodies start unscanned; mark everything except `unscanned` as surveyed.
+        new_bodies = tuple(
+            replace(b, scan_completed=True)
+            if b.id not in unscanned and b.body_type != "star" else b
+            for b in system.bodies
+        )
+        engine.state = engine._clone_state(systems={
+            **engine.state.systems, sys_id: replace(system, bodies=new_bodies)})
+
+        ok, msg, guidance = engine.guide_tutorial()
+        self.assertTrue(ok, msg)
+        self.assertEqual(guidance["step_id"], "step_scan")
+        self.assertEqual(
+            guidance["target_body_id"], system.bodies[-1].id,
+            "the nearest unscanned body is adjacent to the ship, not the innermost row")
+
     def test_tutorial_skip_and_reset(self):
         self.assertTrue(self.engine.state.ship.tutorial.is_active)
 

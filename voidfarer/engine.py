@@ -9028,7 +9028,16 @@ class SimulationEngine:
             if step.id == "step_scan":
                 target = docked if (docked is not None and not docked.scan_completed) else None
                 if target is None:
-                    target = next((b for b in cur_sys.bodies if not b.scan_completed), cur_sys.bodies[0])
+                    # Autopilot orbits the NEAREST unscanned body (ADR-293): bodies are
+                    # listed by orbit radius, so distance is the index gap from the body
+                    # the ship is already orbiting, not the first unscanned row.
+                    current_idx = next(
+                        (i for i, b in enumerate(cur_sys.bodies)
+                         if b.id == self.state.ship.orbiting_body_id),
+                        0,
+                    )
+                    unscanned = [i for i, b in enumerate(cur_sys.bodies) if not b.scan_completed]
+                    target = cur_sys.bodies[min(unscanned, key=lambda i: abs(i - current_idx))] if unscanned else cur_sys.bodies[0]
                     if not target.scan_completed:
                         _autopilot_orbit(target)
                 prefix = f"Autopilot orbited {target.name}. " if auto_orbited else ""

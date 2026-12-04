@@ -4006,7 +4006,12 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
             this.panelReactor?.querySelector('[data-mode="economy"]')?.focus();
         } else if (step.id === "step_trade") {
             this.switchRightTab("market");
-            this.marketTableBody?.querySelector(".btn-market-buy:not([disabled])")?.focus();
+            // The guidance names the commodity the engine quotes; focus that row's
+            // BUY control, falling back to the first affordable one (ADR-293).
+            const guidedBtn = step.commodity_id
+                ? this.marketTableBody?.querySelector(`button[data-comm="${step.commodity_id}"][data-action="buy"]:not([disabled])`)
+                : null;
+            (guidedBtn || this.marketTableBody?.querySelector('button[data-action="buy"]:not([disabled])'))?.focus();
         } else if (step.id === "step_drone") {
             this.switchRightTab("fleet");
             if (this.commissionDetails?.hidden) {

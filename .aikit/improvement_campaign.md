@@ -1691,3 +1691,7 @@ The stage-twelve window (585 commits, 97 hunks) surfaced two improvements. The h
 ### One-hundred-and-eighty-seventh pass - reforge stage thirteen seed reset pin
 
 The stage-thirteen window (615 commits, 79 hunks) surfaced one vacuous assertion: the seed-reset test's captured galaxy names fed only assertIsNotNone, so a reset that relabelled the seed without rebuilding would still pass. The reviewer's name-difference fix was itself wrong - system names are the seed-independent static frame - so the pin now asserts the seed-driven layer (per-system modifiers) actually changes across a reset (ADR-594). Full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-eighth pass - reforge stage fourteen guidance aim
+
+The stage-fourteen window (645 commits, 156 hunks) surfaced two guidance defects. The academy's scan step now autopilots to the nearest unscanned body by orbit-order distance, honouring ADR-293's wording instead of the first row, and the trade step focuses the guided commodity's own BUY button - the old selector matched nothing in the rendered market table at all (ADR-295 era markup, ADR-595). Two failing-first pins; full suite and both mechanics pins green.

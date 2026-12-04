@@ -824,6 +824,14 @@ class TestRefitDamagedButton(unittest.TestCase):
         self.assertIn("#btnRefitDamaged[hidden] { display: none; }", self.css)
 
 
+    def test_the_trade_guide_focuses_the_guided_commodity(self):
+        block = self.js.split('step.id === "step_trade"', 1)[1].split("step_drone", 1)[0]
+        self.assertIn("data-comm", block,
+                      "focus must land on the guided commodity's own BUY control")
+        self.assertNotIn(".btn-market-buy", block,
+                         "the old selector matches nothing in the rendered table")
+
+
 if __name__ == "__main__":
     unittest.main()
 
