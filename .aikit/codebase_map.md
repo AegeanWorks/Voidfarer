@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `813`
+- **Total Classes**: `815`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4141`
-- **Total Source Lines**: `86708`
+- **Total Class Methods**: `4144`
+- **Total Source Lines**: `86752`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -3257,7 +3257,7 @@
 ### [`tests/test_fleet_patrol.py`](tests/test_fleet_patrol.py)
 > *Fleet assignment: only local escorts fight, while remote patrols cut piracy.*
 
-**Size**: `173` lines
+**Size**: `205` lines
 
 **Classes:**
 - `class FleetAssignmentTest`
@@ -3270,6 +3270,9 @@
   - Method `.test_patrol_sweep_is_deterministic_and_trains_quiet_tours()`
   - Method `.test_patrol_contact_pays_a_bounty_and_marks_the_log()`
   - Method `.test_remote_patrol_gains_experience_on_the_sweep_tick()`
+- `class NearMissVolleyTest` - *The near-miss surge must not suppress the escort wing's volley (ADR-599).*
+  - Method `._engine_in_near_miss_window()`
+  - Method `.test_escort_volley_fires_while_the_enemy_hangs_by_a_thread()`
 
 **Functions:**
 - `def _escort(ship_id, system_id, hull, shield)`
@@ -4794,7 +4797,7 @@
 ### [`tests/test_pirate_fight.py`](tests/test_pirate_fight.py)
 > *The captain fights pirates while the hull is healthy, up to the milestone (ADR-441).*
 
-**Size**: `58` lines
+**Size**: `68` lines
 
 **Classes:**
 - `class PirateFightPolicyTest`
@@ -4804,6 +4807,8 @@
   - Method `.test_the_milestone_ends_the_fights()`
   - Method `.test_the_threshold_is_half_the_hull()`
   - Method `.test_no_pirate_resolves_nothing()`
+- `class PirateActionHintTest` - *The unknown-action hint must list every valid action, including flee (ADR-599).*
+  - Method `.test_the_unknown_action_hint_names_flee()`
 
 **Functions:**
 - `def _captain(hull, max_hull, completed, fought)`
@@ -7799,7 +7804,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `12005` lines
+**Size**: `12007` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
