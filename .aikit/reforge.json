@@ -2653,6 +2653,7 @@
         "interaction": "",
         "introduced": true,
         "line": 2986,
+        "manually_fixed": true,
         "message": "The wreck sweep's cautious boarding can never fire in the wired chain: _salvage_action sits earlier in the action order and claims any detected site with the default payload under identical gates (story completed, salvage_site present, salvage below WRECK_TARGET), so every detected hulk is boarded with the default strategy and the cautious half-danger boarding the ADR-439 entry documents is dead c",
         "patch_new": "",
         "patch_old": "",
@@ -42104,6 +42105,7 @@
               "interaction": "",
               "introduced": true,
               "line": 2986,
+              "manually_fixed": true,
               "message": "The wreck sweep's cautious boarding can never fire in the wired chain: _salvage_action sits earlier in the action order and claims any detected site with the default payload under identical gates (story completed, salvage_site present, salvage below WRECK_TARGET), so every detected hulk is boarded with the default strategy and the cautious half-danger boarding the ADR-439 entry documents is dead c",
               "patch_new": "",
               "patch_old": "",
@@ -45436,6 +45438,7 @@
             "interaction": "",
             "introduced": true,
             "line": 2986,
+            "manually_fixed": true,
             "message": "The wreck sweep's cautious boarding can never fire in the wired chain: _salvage_action sits earlier in the action order and claims any detected site with the default payload under identical gates (story completed, salvage_site present, salvage below WRECK_TARGET), so every detected hulk is boarded with the default strategy and the cautious half-danger boarding the ADR-439 entry documents is dead c",
             "patch_new": "",
             "patch_old": "",
@@ -46497,7 +46500,7 @@
       "step": 30,
       "stop": 1100,
       "total_commits": null,
-      "updated": "2026-12-04 03:07:18",
+      "updated": "2026-12-04 03:07:38",
       "window": 375
     }
   ],
