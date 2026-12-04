@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `816`
+- **Total Classes**: `817`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4147`
-- **Total Source Lines**: `86815`
+- **Total Class Methods**: `4148`
+- **Total Source Lines**: `86840`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -3993,7 +3993,7 @@
 ### [`tests/test_load_preserves_live_state.py`](tests/test_load_preserves_live_state.py)
 > *Loading a save must not rewrite live universe state (ADR-406).*
 
-**Size**: `169` lines
+**Size**: `187` lines
 
 **Classes:**
 - `class LegacyWorldMigrationTest` - *Only a genuinely pre-demographics world is backfilled on load (ADR-407).*
@@ -4013,6 +4013,8 @@
   - Method `.test_a_legacy_save_without_trade_links_still_gets_them()`
   - Method `.test_a_rebuilt_engine_matches_the_saved_state()`
   - Method `.test_the_computed_links_still_replace_an_empty_route_table()`
+- `class LegacyOutpostCapacityMigrationTest` - *A legacy save's outpost housing must scale with its level (ADR-600).*
+  - Method `.test_a_legacy_multi_level_outpost_backfills_the_level_scaled_ceiling()`
 
 **Functions:**
 - `def _drive(engine, actions)` - *A deterministic hop-and-scan tour that lets the tick advance trade links.*
@@ -8457,7 +8459,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2604` lines
+**Size**: `2611` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*
