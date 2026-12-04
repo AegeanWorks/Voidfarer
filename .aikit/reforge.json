@@ -4106,7 +4106,7 @@
     },
     "delivery": {
       "commit": "",
-      "empty": true,
+      "empty": false,
       "push_error": null,
       "pushed": false,
       "short": "",
@@ -4127,7 +4127,7 @@
         "patch_new": "if mastery is not None and mastery >= 1 and mastery != engine.state.ship.mastery.level:",
         "patch_old": "if mastery is not None and mastery != engine.state.ship.mastery.level:",
         "path": "tools/ui_audit.py",
-        "repaired": false,
+        "repaired": true,
         "reproducible": false,
         "severity": "low",
         "source": "review",
@@ -4724,7 +4724,16 @@
       "4dabfb36e9d943f574f9c8ee75bae4a5dfce6556",
       "60746d64078b24fc02cfbc8b770124a032f475dd"
     ],
-    "repairs": [],
+    "repairs": [
+      {
+        "applied": true,
+        "code": "review-mastery-seed-missing-lower-bound",
+        "line": 730,
+        "path": "tools/ui_audit.py",
+        "summary": "applied review suggestion: seed_audit_state accepts --mastery 0 or a negative value and silently replaces t",
+        "test_name": ""
+      }
+    ],
     "review": {
       "attestations": [
         {
@@ -72631,7 +72640,7 @@
           },
           "delivery": {
             "commit": "",
-            "empty": true,
+            "empty": false,
             "push_error": null,
             "pushed": false,
             "short": "",
@@ -72652,7 +72661,7 @@
               "patch_new": "if mastery is not None and mastery >= 1 and mastery != engine.state.ship.mastery.level:",
               "patch_old": "if mastery is not None and mastery != engine.state.ship.mastery.level:",
               "path": "tools/ui_audit.py",
-              "repaired": false,
+              "repaired": true,
               "reproducible": false,
               "severity": "low",
               "source": "review",
@@ -73249,7 +73258,16 @@
             "4dabfb36e9d943f574f9c8ee75bae4a5dfce6556",
             "60746d64078b24fc02cfbc8b770124a032f475dd"
           ],
-          "repairs": [],
+          "repairs": [
+            {
+              "applied": true,
+              "code": "review-mastery-seed-missing-lower-bound",
+              "line": 730,
+              "path": "tools/ui_audit.py",
+              "summary": "applied review suggestion: seed_audit_state accepts --mastery 0 or a negative value and silently replaces t",
+              "test_name": ""
+            }
+          ],
           "review": {
             "attestations": [
               {
@@ -77324,7 +77342,7 @@
         },
         "delivery": {
           "commit": "",
-          "empty": true,
+          "empty": false,
           "push_error": null,
           "pushed": false,
           "short": "",
@@ -77345,7 +77363,7 @@
             "patch_new": "if mastery is not None and mastery >= 1 and mastery != engine.state.ship.mastery.level:",
             "patch_old": "if mastery is not None and mastery != engine.state.ship.mastery.level:",
             "path": "tools/ui_audit.py",
-            "repaired": false,
+            "repaired": true,
             "reproducible": false,
             "severity": "low",
             "source": "review",
@@ -77942,7 +77960,16 @@
           "4dabfb36e9d943f574f9c8ee75bae4a5dfce6556",
           "60746d64078b24fc02cfbc8b770124a032f475dd"
         ],
-        "repairs": [],
+        "repairs": [
+          {
+            "applied": true,
+            "code": "review-mastery-seed-missing-lower-bound",
+            "line": 730,
+            "path": "tools/ui_audit.py",
+            "summary": "applied review suggestion: seed_audit_state accepts --mastery 0 or a negative value and silently replaces t",
+            "test_name": ""
+          }
+        ],
         "review": {
           "attestations": [
             {
@@ -78503,7 +78530,7 @@
       "step": 30,
       "stop": 1100,
       "total_commits": null,
-      "updated": "2026-12-04 04:42:35",
+      "updated": "2026-12-04 04:47:35",
       "window": 585
     }
   ],

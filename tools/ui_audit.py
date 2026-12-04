@@ -727,7 +727,7 @@ def seed_audit_state(engine: Any, post_tutorial: bool,
     """
     if post_tutorial:
         engine.skip_tutorial()
-    if mastery is not None and mastery != engine.state.ship.mastery.level:
+    if mastery is not None and mastery >= 1 and mastery != engine.state.ship.mastery.level:
         engine.state = engine._clone_state(
             ship=engine._clone_ship(
                 mastery=replace(engine.state.ship.mastery, level=int(mastery))))
