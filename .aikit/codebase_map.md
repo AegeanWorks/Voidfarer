@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `808`
+- **Total Classes**: `810`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4119`
-- **Total Source Lines**: `86403`
+- **Total Class Methods**: `4126`
+- **Total Source Lines**: `86463`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -87,7 +87,7 @@
 ### [`tests/test_agent_play.py`](tests/test_agent_play.py)
 > *The headless AI captain must be able to reach and exercise the game without a human.*
 
-**Size**: `3608` lines
+**Size**: `3661` lines
 
 **Classes:**
 - `class AgentApiCatalogTest`
@@ -525,6 +525,15 @@
   - Method `._captain(completed, orbited)`
   - Method `.test_a_devastated_world_is_rebuilt_after_the_campaign()`
   - Method `.test_nothing_is_rebuilt_inside_the_gate()`
+- `class DroneCollectMixedHaulTest` - *Credits bank from a mixed haul even when the hold cannot take the cargo (ADR-350).*
+  - Method `._captain(drones, free)`
+  - Method `._drone(cargo, credits)`
+  - Method `.test_a_mixed_haul_banks_credits_from_a_full_hold()`
+  - Method `.test_a_cargo_haul_with_no_credits_still_waits_for_volume()`
+- `class RoomyHoldTakesCheapestModTest` - *The capacity-safe shipmod preference applies only to a tight hold (ADR-352).*
+  - Method `._captain(used, capacity)`
+  - Method `.test_a_roomy_hold_takes_the_cheapest_affordable_mod()`
+  - Method `.test_a_tight_hold_still_prefers_the_capacity_safe_mod()`
 
 ---
 
@@ -7274,7 +7283,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4559` lines
+**Size**: `4565` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*
@@ -7772,7 +7781,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11990` lines
+**Size**: `11991` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
