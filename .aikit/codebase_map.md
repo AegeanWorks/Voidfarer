@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `815`
+- **Total Classes**: `816`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4144`
-- **Total Source Lines**: `86752`
+- **Total Class Methods**: `4145`
+- **Total Source Lines**: `86773`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -2399,13 +2399,15 @@
 ### [`tests/test_customs_seed_identity.py`](tests/test_customs_seed_identity.py)
 > *Customs encounters must be deterministic per save seed, not alias seed 0 to 42.*
 
-**Size**: `29` lines
+**Size**: `49` lines
 
 **Classes:**
 - `class CustomsSeedIdentityTest`
   - Method `._fingerprint(seed)`
   - Method `.test_seed_zero_is_not_aliased_to_seed_42()`
   - Method `.test_seed_zero_is_stable()`
+- `class JumpCustomsTriggerTest` - *A contraband run through a high-security jump can actually trigger the*
+  - Method `.test_jump_with_contraband_triggers_the_customs_encounter()`
 
 ---
 
@@ -7740,7 +7742,7 @@
 ### [`voidfarer/economy.py`](voidfarer/economy.py)
 > *Dynamic Global Economy, supply/demand simulation, economic events, and galactic trade network.*
 
-**Size**: `521` lines
+**Size**: `522` lines
 
 **Functions:**
 - `def generate_initial_economy(systems, rng)` - *Construct baseline economy state with localized stockpiles and initial macroeconomic conditions.*

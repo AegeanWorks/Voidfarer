@@ -1,6 +1,7 @@
 """Customs encounters must be deterministic per save seed, not alias seed 0 to 42."""
 
 import unittest
+from unittest.mock import patch
 
 from voidfarer.smuggling import generate_customs_encounter
 from voidfarer.engine import SimulationEngine
@@ -36,7 +37,9 @@ class JumpCustomsTriggerTest(unittest.TestCase):
             ship=engine._clone_ship(cargo={"xenoliths": 5}, fuel=60),
         )
         # Force the customs roll below any scan chance.
-        engine._stable_unit = staticmethod(lambda *parts: 0.0)
+        patcher = patch.object(SimulationEngine, "_stable_unit", staticmethod(lambda *parts: 0.0))
+        patcher.start()
+        self.addCleanup(patcher.stop)
         ok, reason = engine.jump("alpha_centauri")  # security 0.9
         self.assertTrue(ok, reason)
         self.assertIsNotNone(engine.state.active_customs)
