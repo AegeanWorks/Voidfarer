@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `807`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4112`
-- **Total Source Lines**: `86309`
+- **Total Class Methods**: `4113`
+- **Total Source Lines**: `86322`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -3957,7 +3957,7 @@
 ### [`tests/test_load_preserves_live_state.py`](tests/test_load_preserves_live_state.py)
 > *Loading a save must not rewrite live universe state (ADR-406).*
 
-**Size**: `157` lines
+**Size**: `169` lines
 
 **Classes:**
 - `class LegacyWorldMigrationTest` - *Only a genuinely pre-demographics world is backfilled on load (ADR-407).*
@@ -3971,6 +3971,7 @@
   - Method `.test_an_empty_inbox_stays_empty()`
   - Method `.test_a_legacy_save_still_receives_the_starter_crew()`
   - Method `.test_a_legacy_save_with_messages_still_gets_a_tree_root()`
+  - Method `.test_a_legacy_save_with_an_empty_inbox_gets_welcome_and_tree_root()`
 - `class LoadPreservesLiveStateTest`
   - Method `.test_loading_keeps_the_live_trade_link_volumes()`
   - Method `.test_a_legacy_save_without_trade_links_still_gets_them()`
@@ -7764,7 +7765,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11989` lines
+**Size**: `11990` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
