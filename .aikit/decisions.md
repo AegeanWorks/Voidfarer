@@ -5136,3 +5136,10 @@ epair_hull at a station reduces wear by 0.2 per HP repaired.
 - **Context**: The reforge stage-26 review found Outpost.from_dict backfilled a missing legacy population_capacity from the outpost type alone (6000/30000), ignoring the level-scaled ceiling of outpost_population_capacity that upgrade_outpost uses; since the backfill always stores a positive value, outpost_capacity_for's level-aware fallback was unreachable for loaded saves, so a legacy level-3 colony loaded with a first-level housing ceiling and grow_outpost_population truncated its population to it. The jump-arrival customs trigger - the only play path creating the blocking customs encounter - also had no end-to-end test.
 - **Decision**: from_dict backfills via outpost_population_capacity(type, level) (the catalog now lives in models, beside the dataclass), and JumpCustomsTriggerTest drives a contraband load through a high-security jump with the roll forced below any scan chance.
 - **Consequences**: Legacy multi-level outposts load with their true housing ceiling; the allied-margin comment now states the real +1.5% to +8% range its formula yields; failing-first pins cover both; full suite and both pinned mechanics campaigns stay green.
+
+### ADR-604: The perks overlay CSS dies with the overlay
+- **Date**: 2026-12-04
+- **Status**: Accepted
+- **Context**: The reforge stage-27 review found the Stellaris reskin added ten #perksOverlay-scoped rules while a later commit in the same window deleted the #perksOverlay element from index.html entirely (a layout test even asserts the overlay must never return); the perk branches render into #skillsPerksBranches inside the skills panel, so all ten rules style nothing. The jump-arrival customs trigger also still had no end-to-end test.
+- **Decision**: Delete the ten unreachable #perksOverlay rules (verified by a whole-tree grep) and keep JumpCustomsTriggerTest driving the blocking customs encounter through a real jump.
+- **Consequences**: The stylesheet no longer advertises an overlay that must never return; failing-first pins cover both; full suite and both pinned mechanics campaigns stay green.

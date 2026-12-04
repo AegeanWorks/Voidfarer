@@ -1727,3 +1727,7 @@ The stage-twenty-three window (915 commits, 414 hunks) surfaced one defect: the 
 ### One-hundred-and-ninety-sixth pass - reforge stage twenty-six legacy outpost housing
 
 The stage-twenty-one window (855 commits, 588 hunks) surfaced two findings: a legacy multi-level outpost loaded with a first-level housing ceiling because the backfill ignored its level (now backfilled from the level-aware catalog, ADR-600), and the jump-arrival customs trigger - the only play path creating the blocking customs encounter - had no test driving it (JumpCustomsTriggerTest now covers it). Full suite and both mechanics pins green.
+
+### One-hundred-and-ninety-seventh pass - reforge stage twenty-seven overlay CSS retirement
+
+The stage-twenty-seven window (1035 commits, 577 hunks) surfaced one finding: ten #perksOverlay-scoped rules survived the overlay's own deletion and only misled future cockpit work. They are removed, proven unreferenced by a whole-tree grep; the customs jump trigger keeps its end-to-end pin (ADR-604). Full suite and both mechanics pins green.

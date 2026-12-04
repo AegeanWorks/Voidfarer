@@ -98,30 +98,6 @@
     },
     {
       "agent": "reforge",
-      "description": "Reforge stage 19: run-4 stage 19: window 795, 30 commit(s), 22 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
-      "files_affected": [],
-      "operator_task": "wave72-connection-banner",
-      "phase": "reforge stage 19",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-4",
-      "timestamp": 1796355040.97726,
-      "timestamp_str": "2026-12-04 06:30:40"
-    },
-    {
-      "agent": "reforge",
-      "description": "Reforge stage 19: stage 19 host review reviewed; run active; coverage 310/310",
-      "files_affected": [],
-      "operator_task": "wave72-connection-banner",
-      "phase": "reforge stage 19",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-4",
-      "timestamp": 1796355723.75204,
-      "timestamp_str": "2026-12-04 06:42:03"
-    },
-    {
-      "agent": "reforge",
       "description": "Reforge stage 20: run-4 stage 20: window 825, 30 commit(s), 58 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit, 2 binary not analysed",
       "files_affected": [
         "assets/screenshots/2026-11-03-cockpit.png",
@@ -297,6 +273,30 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796362896.45209,
       "timestamp_str": "2026-12-04 08:41:36"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 27: run-4 stage 27: window 1035, 30 commit(s), 46 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 27",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796363082.50833,
+      "timestamp_str": "2026-12-04 08:44:42"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 27: stage 27 host review reviewed; run active; coverage 577/577",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 27",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796363860.86966,
+      "timestamp_str": "2026-12-04 08:57:40"
     }
   ],
   "version": 1
