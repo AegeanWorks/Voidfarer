@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `811`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4130`
-- **Total Source Lines**: `86496`
+- **Total Class Methods**: `4132`
+- **Total Source Lines**: `86551`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -1273,7 +1273,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3715` lines
+**Size**: `3723` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1412,6 +1412,7 @@
   - Method `.test_it_appears_only_for_two_or_more_worn_drones_and_posts_the_fleet_action()`
   - Method `.test_the_refit_price_comes_from_the_snapshot()`
   - Method `.test_it_gets_the_same_full_width_treatment_and_stays_hidden_when_flagged()`
+  - Method `.test_the_trade_guide_focuses_the_guided_commodity()`
 - `class TestCockpitRuntimeContracts` - *Static regression checks for runtime wiring that the DOM structure cannot exercise.*
   - Method `.setUpClass()`
   - Method `.test_pointer_coordinates_are_scaled_to_canvas_space()`
@@ -6072,7 +6073,7 @@
 ### [`tests/test_story.py`](tests/test_story.py)
 > *Unit and integration tests for Cadet Flight Academy and The Precursor Cipher story campaign.*
 
-**Size**: `1145` lines
+**Size**: `1183` lines
 
 **Classes:**
 - `class TestStoryAndTutorial`
@@ -6084,6 +6085,7 @@
   - Method `.test_tutorial_hints_name_live_cockpit_controls()`
   - Method `.test_reactor_mode_preset_advances_power_milestone()`
   - Method `.test_tutorial_guide_autopilot_and_progression()` - *guide_tutorial() points to the active step and auto-docks at stations when needed.*
+  - Method `.test_the_scan_guide_autopilots_to_the_nearest_unscanned_body()` - *step_scan autopilots to the nearest unscanned body, not the first row (ADR-293).*
   - Method `.test_tutorial_skip_and_reset()`
   - Method `.test_story_initialization_and_first_chapter()`
   - Method `.test_story_arrival_transmissions()`
@@ -7786,7 +7788,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11995` lines
+**Size**: `12004` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
