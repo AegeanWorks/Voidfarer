@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `817`
+- **Total Classes**: `818`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4148`
-- **Total Source Lines**: `86839`
+- **Total Class Methods**: `4149`
+- **Total Source Lines**: `86860`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -3715,7 +3715,7 @@
 ### [`tests/test_galaxy.py`](tests/test_galaxy.py)
 > *Unit tests for procedural galaxy generation, hyperlane mesh, and market quotes.*
 
-**Size**: `103` lines
+**Size**: `123` lines
 
 **Classes:**
 - `class TestZeroTickPopulationNoop`
@@ -3727,6 +3727,8 @@
   - Method `.test_random_anomaly_generation()`
   - Method `.test_population_mechanics_and_colony_tiers()`
   - Method `.test_orbit_and_sublight_distance_parity()`
+- `class TestStellarTemperature` - *A star's stored temperature is Celsius like every other body's (ADR-605).*
+  - Method `.test_stored_stellar_temperature_is_celsius_not_kelvin()`
 
 ---
 
@@ -8312,7 +8314,7 @@
 ### [`voidfarer/galaxy.py`](voidfarer/galaxy.py)
 > *Procedural galaxy generator, celestial orbital mechanics, and market economy.*
 
-**Size**: `1392` lines
+**Size**: `1393` lines
 
 **Classes:**
 - `class GalaxyGenerator` - *Generates deterministic star systems, celestial bodies, and hyperlane corridors.*
