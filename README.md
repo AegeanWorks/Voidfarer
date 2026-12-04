@@ -1,5 +1,7 @@
 # VoidFarer
 
+> **[ARCHIVED 2026-12-04]** Feature-complete; no further development. The repository is read-only; issues and pull requests are closed.
+
 <!-- aegean:media:start -->
 <p align="center"><img src="assets/social-preview.png" alt="Voidfarer social preview" width="100%"></p>
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-AGL--1.1-7048e8" alt="License"></a> <a href="https://github.com/AegeanWorks/AIKit"><img src="https://img.shields.io/badge/AIKit-integrated-6f42c1" alt="AIKit Integrated"></a></p>
@@ -717,8 +719,6 @@ Free for personal play under the Aegean Game License 1.1 (AGL-1.1); see [LICENSE
 
 *commit `95cf80c` · 2026-11-03 · viewport 1920x1080 · scripted `ui_browser` menu + cockpit; absolute-path caption fixed*
 <!-- aegean:screenshots:end -->
-The project declares that contract in `.aikit/project.json` as `mechanics.core` and
-`mechanics.test`, so `aikit check voidfarer` runs the 180-step captain as a
-gate and fails when a mechanic becomes unreachable, when a family or success in
-`tools/mechanics_baseline.json` regresses, or when refusals exceed the baseline budget
-(ADR-462).
+The contract lives in `.aikit/project.json` (`mechanics.core`/`mechanics.test`):
+`aikit check voidfarer` runs the 180-step captain and fails on unreachable mechanics,
+baseline regressions, or excess refusals (ADR-462).
