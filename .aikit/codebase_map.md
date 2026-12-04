@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `811`
+- **Total Classes**: `812`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4133`
-- **Total Source Lines**: `86573`
+- **Total Class Methods**: `4139`
+- **Total Source Lines**: `86685`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -1123,7 +1123,7 @@
 ### [`tests/test_cli.py`](tests/test_cli.py)
 > *Unit tests for command-line arguments and subcommands.*
 
-**Size**: `836` lines
+**Size**: `896` lines
 
 **Classes:**
 - `class _IsolatedCliTestCase` - *Base for CLI tests: redirect default storage away from the player's live save.*
@@ -1226,6 +1226,13 @@
 - `class TestCLIReplGuardHatches` - *Every command the blocking-encounter guard lets through must actually run (ADR-364).*
   - Method `._pending_repl(lines)`
   - Method `.test_the_blocked_guard_hatches_all_run()`
+- `class TestCLIReportFormatting` - *Report sections must format their fields, not dump raw dict reprs (ADR-597).*
+  - Method `._repl(lines)`
+  - Method `.test_logistics_automation_formats_the_broker_state()`
+  - Method `.test_progress_commander_formats_the_character()`
+  - Method `.test_progress_pilot_formats_the_mastery()`
+  - Method `.test_empire_megastructure_formats_the_restoration_state()`
+  - Method `.test_empire_megastructure_formats_a_restorable_body()`
 
 ---
 
@@ -7520,7 +7527,7 @@
 ### [`voidfarer/cli.py`](voidfarer/cli.py)
 > *Command-line interface and interactive terminal REPL for VoidFarer.*
 
-**Size**: `5247` lines
+**Size**: `5299` lines
 
 **Functions:**
 - `def _get_engine(storage_dir)` - *Initialize or restore simulation engine from disk.*
