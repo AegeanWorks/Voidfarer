@@ -1,6 +1,6 @@
 # VoidFarer
 
-> **[ARCHIVED 2026-12-04]** Feature-complete; no further development. The repository is read-only; issues and pull requests are closed.
+> **[ARCHIVED 2026-12-04]** No further development. The repository is read-only; issues and pull requests are closed.
 
 <!-- aegean:media:start -->
 <p align="center"><img src="assets/social-preview.png" alt="Voidfarer social preview" width="100%"></p>
