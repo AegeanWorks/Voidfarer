@@ -1437,6 +1437,12 @@ class ResearchState:
         )
 
 
+def outpost_population_capacity(outpost_type: str, level: int) -> int:
+    """Housing ceiling for an installation: colony domes hold far more than a mining rig."""
+    base = 30_000 if outpost_type == "colony" else 6_000
+    return base * max(1, int(level))
+
+
 @dataclass(frozen=True)
 class Outpost:
     """Player-owned planetary or orbital installation that produces value each tick."""
@@ -1464,8 +1470,7 @@ class Outpost:
     def from_dict(cls, data: dict[str, Any]) -> Outpost:
         # A legacy save without a stored housing ceiling backfills from the
         # catalog at the outpost's own level, so a multi-level installation does
-        # not load with a first-level ceiling (import here: outposts imports us).
-        from voidfarer.outposts import outpost_population_capacity
+        # not load with a first-level ceiling.
         level = max(1, int(data.get("level", 1)))
         return cls(
             id=str(data["id"]),

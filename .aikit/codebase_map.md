@@ -10,7 +10,7 @@
 - **Total Classes**: `817`
 - **Total Top-Level Functions**: `713`
 - **Total Class Methods**: `4148`
-- **Total Source Lines**: `86840`
+- **Total Source Lines**: `86839`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -8459,7 +8459,7 @@
 ### [`voidfarer/models.py`](voidfarer/models.py)
 > *Domain state models and frozen data transfer objects for VoidFarer.*
 
-**Size**: `2611` lines
+**Size**: `2616` lines
 
 **Classes:**
 - `class Moon` - *Natural satellite orbiting a planet.*
@@ -8652,6 +8652,7 @@
   - Method `.from_dict(data)`
 
 **Functions:**
+- `def outpost_population_capacity(outpost_type, level)` - *Housing ceiling for an installation: colony domes hold far more than a mining rig.*
 - `def _parse_rng_state(raw)` - *Rebuild a ``random.Random.getstate()`` tuple from stored JSON (ADR-405).*
 
 ---
@@ -8693,7 +8694,7 @@
 ### [`voidfarer/outposts.py`](voidfarer/outposts.py)
 > *Outpost construction and production catalogs.*
 
-**Size**: `329` lines
+**Size**: `323` lines
 
 **Classes:**
 - `class OutpostType`
@@ -8704,7 +8705,6 @@
 - `def outpost_supply_multiplier(outpost, outposts)` - *Linked outposts gain 5%; a hub gains 8% per attached outpost (max 2).*
 - `def get_outpost_type(outpost_type)`
 - `def can_build_on(body, outpost_type)`
-- `def outpost_population_capacity(outpost_type, level)` - *Housing ceiling for an installation: colony domes hold far more than a mining rig.*
 - `def outpost_capacity_for(outpost)` - *Stored housing ceiling, falling back to the catalog for older saves.*
 - `def grow_outpost_population(outpost, num_ticks)` - *Logistic settlement growth toward the housing ceiling, never past it.*
 - `def build_outpost(outpost_type, system_id, body, current_tick, existing_count)`

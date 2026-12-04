@@ -1724,6 +1724,6 @@ The stage-twenty-two window (885 commits, 314 hunks) surfaced two findings: the 
 
 The stage-twenty-three window (915 commits, 414 hunks) surfaced one defect: the autotrade status report claimed "Docked: yes" at any orbiting body, though the broker itself refuses to trade without a dockable station. The report now applies the broker's own dock gate, pinned by a failing-first test that orbits a bare ringed giant (ADR-602). Full suite and both mechanics pins green.
 
-### One-hundred-and-ninety-third pass - reforge stage twenty-one legacy housing and customs wiring
+### One-hundred-and-ninety-sixth pass - reforge stage twenty-six legacy outpost housing
 
 The stage-twenty-one window (855 commits, 588 hunks) surfaced two findings: a legacy multi-level outpost loaded with a first-level housing ceiling because the backfill ignored its level (now backfilled from the level-aware catalog, ADR-600), and the jump-arrival customs trigger - the only play path creating the blocking customs encounter - had no test driving it (JumpCustomsTriggerTest now covers it). Full suite and both mechanics pins green.

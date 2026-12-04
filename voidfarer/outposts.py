@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from voidfarer.models import CelestialBody, Outpost
+from voidfarer.models import CelestialBody, Outpost, outpost_population_capacity
 
 OUTPOST_YIELD_MULTIPLIER_CAP = 1.60
 
@@ -180,12 +180,6 @@ def can_build_on(body: CelestialBody, outpost_type: OutpostType) -> bool:
     if not outpost_type.allowed_bodies:
         return body.body_type != "star"
     return body.body_type in outpost_type.allowed_bodies
-
-
-def outpost_population_capacity(outpost_type: str, level: int) -> int:
-    """Housing ceiling for an installation: colony domes hold far more than a mining rig."""
-    base = 30_000 if outpost_type == "colony" else 6_000
-    return base * max(1, int(level))
 
 
 def outpost_capacity_for(outpost: Outpost) -> int:
