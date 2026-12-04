@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
 - **Total Classes**: `807`
-- **Total Top-Level Functions**: `712`
+- **Total Top-Level Functions**: `713`
 - **Total Class Methods**: `4112`
-- **Total Source Lines**: `86298`
+- **Total Source Lines**: `86309`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -7764,7 +7764,7 @@
 ### [`voidfarer/engine.py`](voidfarer/engine.py)
 > *Deterministic state machine and simulation engine for VoidFarer.*
 
-**Size**: `11994` lines
+**Size**: `11989` lines
 
 **Classes:**
 - `class SimulationEngine` - *Coordinates space flight, star navigation, fleet drones, upgrades, and tactical combat.*
@@ -8705,7 +8705,7 @@
 ### [`voidfarer/reactor.py`](voidfarer/reactor.py)
 > *Reactor core simulation: operating modes, thermal load, cooling, and derating.*
 
-**Size**: `159` lines
+**Size**: `175` lines
 
 **Functions:**
 - `def get_reactor_mode(mode)`
@@ -8714,6 +8714,7 @@
 - `def reactor_cooling_rate(reactor, equipment_bonuses, map_cooling_bonus)`
 - `def reactor_heat_capacity(reactor, equipment_bonuses)`
 - `def simulate_reactor_tick(reactor, total_allocation, num_ticks, equipment_bonuses, map_effects, hull_hazard, output_bonus)` - *Advance reactor heat and integrity for the given number of ticks.*
+- `def can_vent_now(reactor, current_tick, cooldown_ticks)` - *Whether an emergency coolant purge would be accepted right now (ADR-425).*
 - `def vent_reactor(reactor, current_tick, cooldown_ticks)` - *Emergency coolant purge: dump heat anywhere, at a small integrity cost.*
 
 ---
