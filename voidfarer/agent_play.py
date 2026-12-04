@@ -2038,9 +2038,6 @@ class AiCaptain:
         """
         if "/api/reconstruct" in self.attempted:
             return None
-        # Every sibling state-driven policy gates on the finished story; without it a
-        # devastated world inside the 180-step gate would detour the benchmark route
-        # and break the byte-identical campaign promise (ADR-395).
         if not (self.state.get("story_status") or {}).get("completed"):
             return None
         system = self.state.get("current_system") or {}

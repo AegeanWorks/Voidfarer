@@ -3266,7 +3266,7 @@
     },
     "delivery": {
       "commit": "",
-      "empty": true,
+      "empty": false,
       "push_error": null,
       "pushed": false,
       "short": "",
@@ -3287,7 +3287,7 @@
         "patch_new": "        if \"/api/reconstruct\" in self.attempted:\n            return None\n        if not (self.state.get(\"story_status\") or {}).get(\"completed\"):\n            return None",
         "patch_old": "        if \"/api/reconstruct\" in self.attempted:\n            return None",
         "path": "voidfarer/agent_play.py",
-        "repaired": false,
+        "repaired": true,
         "reproducible": false,
         "severity": "low",
         "source": "review",
@@ -3764,7 +3764,16 @@
       "ea1850e18e05569a7fb1f34d59632c7b64b4398c",
       "a5e1eed2a676870719d72b25fdb33ed55c7db72b"
     ],
-    "repairs": [],
+    "repairs": [
+      {
+        "applied": true,
+        "code": "review-reconstruct-missing-story-gate",
+        "line": 2036,
+        "path": "voidfarer/agent_play.py",
+        "summary": "applied review suggestion: The post-campaign rebuild policy never checks that the story is completed, unlik",
+        "test_name": ""
+      }
+    ],
     "review": {
       "attestations": [
         {
@@ -53719,7 +53728,7 @@
           },
           "delivery": {
             "commit": "",
-            "empty": true,
+            "empty": false,
             "push_error": null,
             "pushed": false,
             "short": "",
@@ -53740,7 +53749,7 @@
               "patch_new": "        if \"/api/reconstruct\" in self.attempted:\n            return None\n        if not (self.state.get(\"story_status\") or {}).get(\"completed\"):\n            return None",
               "patch_old": "        if \"/api/reconstruct\" in self.attempted:\n            return None",
               "path": "voidfarer/agent_play.py",
-              "repaired": false,
+              "repaired": true,
               "reproducible": false,
               "severity": "low",
               "source": "review",
@@ -54217,7 +54226,16 @@
             "ea1850e18e05569a7fb1f34d59632c7b64b4398c",
             "a5e1eed2a676870719d72b25fdb33ed55c7db72b"
           ],
-          "repairs": [],
+          "repairs": [
+            {
+              "applied": true,
+              "code": "review-reconstruct-missing-story-gate",
+              "line": 2036,
+              "path": "voidfarer/agent_play.py",
+              "summary": "applied review suggestion: The post-campaign rebuild policy never checks that the story is completed, unlik",
+              "test_name": ""
+            }
+          ],
           "review": {
             "attestations": [
               {
@@ -57553,7 +57571,7 @@
         },
         "delivery": {
           "commit": "",
-          "empty": true,
+          "empty": false,
           "push_error": null,
           "pushed": false,
           "short": "",
@@ -57574,7 +57592,7 @@
             "patch_new": "        if \"/api/reconstruct\" in self.attempted:\n            return None\n        if not (self.state.get(\"story_status\") or {}).get(\"completed\"):\n            return None",
             "patch_old": "        if \"/api/reconstruct\" in self.attempted:\n            return None",
             "path": "voidfarer/agent_play.py",
-            "repaired": false,
+            "repaired": true,
             "reproducible": false,
             "severity": "low",
             "source": "review",
@@ -58051,7 +58069,16 @@
           "ea1850e18e05569a7fb1f34d59632c7b64b4398c",
           "a5e1eed2a676870719d72b25fdb33ed55c7db72b"
         ],
-        "repairs": [],
+        "repairs": [
+          {
+            "applied": true,
+            "code": "review-reconstruct-missing-story-gate",
+            "line": 2036,
+            "path": "voidfarer/agent_play.py",
+            "summary": "applied review suggestion: The post-campaign rebuild policy never checks that the story is completed, unlik",
+            "test_name": ""
+          }
+        ],
         "review": {
           "attestations": [
             {
@@ -58593,7 +58620,7 @@
       "step": 30,
       "stop": 1100,
       "total_commits": null,
-      "updated": "2026-12-04 03:45:27",
+      "updated": "2026-12-04 03:48:49",
       "window": 465
     }
   ],
