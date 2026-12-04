@@ -1699,3 +1699,7 @@ The stage-fourteen window (645 commits, 156 hunks) surfaced two guidance defects
 ### One-hundred-and-eighty-ninth pass - reforge stage sixteen rescue gate and input names
 
 The stage-sixteen window (705 commits, 202 hunks) surfaced two defects. The snapshot's rescue gate now matches the cockpit gauge's rounded low state (below 25.5% instead of exactly 25%), so a ship the gauge calls stranded can actually see the CALL RESCUE chip (ADR-596); and the never-failing input-name scan was replaced with a real one that immediately caught an unnamed save-slot input. Two failing-first proofs (the gate pin and a mutation check); full suite and both mechanics pins green.
+
+### One-hundred-and-ninetieth pass - reforge stage eighteen readable reports and dead CSS
+
+The stage-eighteen window (765 commits, 256 hunks) surfaced six findings: three CLI sections (logistics automation, progress commander/pilot, empire megastructure) that dumped raw dict reprs where every sibling formats, and three dead stylesheet blocks (pirate/customs alert cards, ship-catalog header, skill cards) left behind by later markup rewrites. All three sections now format in the house style and all dead rules are gone, each removal proven by a whole-tree grep. Five failing-first pins; full suite and both mechanics pins green (ADR-597).

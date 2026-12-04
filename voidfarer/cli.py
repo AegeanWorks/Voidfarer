@@ -877,8 +877,23 @@ def cmd_logistics(engine: SimulationEngine, storage: StorageManager, parts: list
                 )
             return 0
         print(f"\n{BOLD}{CYAN}=== AUTOMATION ==={RESET}")
-        print(f"  Trade: {report['automation']['trade']}")
-        print(f"  Quantum: {report['automation']['quantum']}")
+        trade = report["automation"]["trade"]
+        quantum = report["automation"]["quantum"]
+        if trade["enabled"]:
+            print(
+                f"  Trade: {trade['commodity_id'] or 'any commodity'} x{trade['quantity']} "
+                f"buy <{trade['buy_below']} sell >{trade['sell_above']} "
+                f"({trade['trades']} trades, {trade['realized_credits']} cr realized)"
+            )
+        else:
+            print("  Trade: off")
+        if quantum["enabled"]:
+            print(
+                f"  Quantum: min net {quantum['min_net']} cr "
+                f"({quantum['orders']} orders, last net {quantum['last_net']} cr)"
+            )
+        else:
+            print("  Quantum: off")
         return 0
 
     if action not in LOGISTICS_ACTIONS:
@@ -962,12 +977,27 @@ def cmd_progress(engine: SimulationEngine, storage: StorageManager, parts: list[
             )
             return 0
         if action == "commander":
+            commander = report["commander"]
             print(f"\n{BOLD}{CYAN}=== COMMANDER ==={RESET}")
-            print(f"  {report['commander']}")
+            print(f"  {commander['name']}, age {commander['age']} ({commander['background']})")
+            print(
+                f"  Level {commander['level']}  XP {commander['xp']}/{commander['next_level_xp']}"
+                f"  Skill points {commander['skill_points']}"
+            )
+            skills = "  ".join(
+                f"{sid} {level}" for sid, level in sorted(commander["skills"].items())
+            )
+            print(f"  Skills: {skills}")
+            abilities = ", ".join(commander["abilities"]) or "none"
+            print(f"  Abilities: {abilities}")
             return 0
         if action == "pilot":
+            pilot = report["pilot"]
             print(f"\n{BOLD}{CYAN}=== PILOT MASTERY ==={RESET}")
-            print(f"  {report['pilot']}")
+            print(f"  Level {pilot['level']}  XP {pilot['xp']}/{pilot['next_level_xp']}")
+            print(f"  Talent points {pilot['talent_points']}")
+            specializations = ", ".join(pilot["specializations"]) or "none"
+            print(f"  Specializations: {specializations}")
             return 0
         if action == "skills":
             print(f"\n{BOLD}{CYAN}=== SKILLS ==={RESET}")
@@ -1079,8 +1109,30 @@ def cmd_empire(engine: SimulationEngine, storage: StorageManager, parts: list[st
             print(f"{DIM}Build: empire outpost_build <type> <body_id>{RESET}")
             return 0
         if action == "megastructure":
+            mega = report["megastructure"]
+            progress = mega.get("progress") or {}
             print(f"\n{BOLD}{CYAN}=== MEGASTRUCTURE ==={RESET}")
-            print(f"  {report['megastructure']}")
+            if progress:
+                done = (
+                    f"{DIM} — every megastructure restored{RESET}"
+                    if progress.get("all_restored") else ""
+                )
+                print(
+                    f"  Restored {progress.get('restored', 0)}/"
+                    f"{progress.get('available', 0)} across the galaxy{done}"
+                )
+            if mega.get("restorable"):
+                state_txt = "complete" if mega.get("complete") else (
+                    "ready" if mega.get("can_restore") else "orbit closer or bring more credits"
+                )
+                print(
+                    f"  {mega['body_name']} ({mega['body_type']}): {mega['label']} — "
+                    f"cost {mega['cost']} cr [{state_txt}]"
+                )
+            elif mega.get("body_name"):
+                print(f"  {mega['body_name']}: nothing restorable here.")
+            else:
+                print("  Not orbiting a body.")
             return 0
         if action == "diplomacy":
             print(f"\n{BOLD}{CYAN}=== DIPLOMACY ==={RESET}")

@@ -831,6 +831,66 @@ class TestCLIReplGuardHatches(_IsolatedCliTestCase):
         self.assertIn("Available subcommands", out)
 
 
+class TestCLIReportFormatting(_IsolatedCliTestCase):
+    """Report sections must format their fields, not dump raw dict reprs (ADR-597)."""
+
+    def _repl(self, lines):
+        from voidfarer.cli import cmd_repl
+        engine = SimulationEngine(seed=42)
+        engine.pause_time()
+        storage = StorageManager(Path(self._tmp.name) / ".voidfarer")
+        storage.save(engine.state)
+        with patch("builtins.input", side_effect=list(lines) + ["exit"]):
+            with patch("sys.stdout", new_callable=io.StringIO) as mock_out:
+                self.assertEqual(cmd_repl(engine, storage), 0)
+        return mock_out.getvalue()
+
+    def test_logistics_automation_formats_the_broker_state(self):
+        out = self._repl(["logistics automation"])
+        self.assertIn("=== AUTOMATION ===", out)
+        self.assertIn("Trade: off", out)
+        self.assertIn("Quantum: off", out)
+        self.assertNotIn("{'enabled'", out)
+
+    def test_progress_commander_formats_the_character(self):
+        out = self._repl(["progress commander"])
+        self.assertIn("=== COMMANDER ===", out)
+        self.assertIn("Astraea", out)
+        self.assertIn("Level 1", out)
+        self.assertIn("Skills:", out)
+        self.assertNotIn("{'name'", out)
+
+    def test_progress_pilot_formats_the_mastery(self):
+        out = self._repl(["progress pilot"])
+        self.assertIn("=== PILOT MASTERY ===", out)
+        self.assertIn("Level 1", out)
+        self.assertIn("Talent points", out)
+        self.assertIn("Specializations:", out)
+        self.assertNotIn("{'level'", out)
+
+    def test_empire_megastructure_formats_the_restoration_state(self):
+        out = self._repl(["empire megastructure"])
+        self.assertIn("=== MEGASTRUCTURE ===", out)
+        self.assertIn("nothing restorable here", out)
+        self.assertNotIn("{'restorable'", out)
+
+    def test_empire_megastructure_formats_a_restorable_body(self):
+        engine = SimulationEngine(seed=42)
+        engine.pause_time()
+        engine.orbit("sol_dyson_sphere")
+        storage = StorageManager(Path(self._tmp.name) / ".voidfarer")
+        storage.save(engine.state)
+        from voidfarer.cli import cmd_repl
+        with patch("builtins.input", side_effect=["empire megastructure", "exit"]):
+            with patch("sys.stdout", new_callable=io.StringIO) as mock_out:
+                self.assertEqual(cmd_repl(engine, storage), 0)
+        out = mock_out.getvalue()
+        self.assertIn("Restored 0/8 across the galaxy", out)
+        self.assertIn("Helios Dyson Swarm", out)
+        self.assertIn("cost 12000 cr", out)
+        self.assertNotIn("{'restorable'", out)
+
+
 if __name__ == "__main__":
     unittest.main()
 

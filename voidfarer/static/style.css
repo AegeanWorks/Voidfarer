@@ -4497,22 +4497,6 @@ html[data-density="comfortable"] .panel-right .flight-log-stream {
     margin-bottom: 16px;
 }
 
-.skill-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: all 0.2s ease;
-}
-
-.skill-card:hover {
-    border-color: var(--neon-purple);
-    background: var(--bg-card-hover);
-}
-
 .skill-header {
     display: flex;
     justify-content: space-between;
@@ -6866,7 +6850,6 @@ body.cockpit-theme .nav-panel > .panel-header {
 .skills-desc { font-size: 12.5px; color: var(--console-text); line-height: 1.4; }
 #commanderEpithet { margin: 0 0 12px; padding: 6px 10px; border-left: 2px solid var(--console-gold); background: rgba(201, 163, 90, 0.07); color: var(--console-gold-bright); letter-spacing: 0.06em; }
 .skills-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px; }
-.skill-card { padding: 12px; border-radius: 3px; border-left: 2px solid rgba(169, 139, 189, 0.4); }
 .skill-name { font-size: 14px; color: var(--console-ivory); }
 .skill-icon { font-size: 16px; }
 .skill-level { font-size: 12px; color: var(--console-gold-bright); }
@@ -8772,20 +8755,6 @@ body.cockpit-theme .panel-center {
 .ship-stat-item { padding: 8px; }
 .ship-stat-label { font-size: 12px; }
 .ship-stat-value { font-size: 16px; }
-.ship-catalog-header {
-    flex: 1 1 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 6px 2px 4px;
-    border-bottom: 1px solid rgba(201, 163, 90, 0.2);
-    color: var(--console-gold);
-    font-family: var(--console-ui);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-}
-.ship-catalog-header small { color: var(--console-muted); font-size: 12px; letter-spacing: 0.05em; }
 .ship-modules-grid {
     flex: 1 1 100%;
     display: flex;
@@ -8866,7 +8835,6 @@ body.cockpit-theme .panel-center {
     align-items: start;
 }
 .ship-panel > .panel-header,
-.ship-catalog-header,
 .ship-modules-grid { width: 100%; min-width: 0; }
 .ship-visual,
 .ship-stats-panel { width: 100%; min-width: 0; flex: none; }
@@ -9310,26 +9278,6 @@ body.cockpit-theme .panel-center {
 
 /* Crew tab title must stay whole when the terminal narrows; it wraps instead of ellipsizing. */
 #tabContentCrew .panel-title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
-
-/* Pirate toll card: brassy red intercept state, shares the anomaly alert shell. */
-.pirate-alert-card { border-color: rgba(214, 96, 77, 0.55); box-shadow: 0 0 24px rgba(214, 96, 77, 0.16); }
-.pirate-alert-card .alert-icon { color: #d6604d; }
-.pirate-toll-line { margin: 2px 0 8px; padding: 5px 7px; border: 1px solid rgba(214, 96, 77, 0.28); background: rgba(214, 96, 77, 0.06); color: #f0c9a0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; }
-.pirate-choices { display: flex; flex-direction: column; gap: 5px; }
-.pirate-choices .anomaly-choice-btn { text-align: left; }
-
-/* Customs security interdiction card: high-visibility warning amber/gold alert */
-.customs-alert-card { border-color: rgba(226, 192, 120, 0.6); box-shadow: 0 0 24px rgba(226, 192, 120, 0.2); }
-.customs-alert-card .alert-icon { color: var(--console-gold); }
-.customs-manifest-line { margin: 2px 0 8px; padding: 5px 7px; border: 1px solid rgba(226, 192, 120, 0.35); background: rgba(226, 192, 120, 0.08); color: var(--console-gold); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; }
-.customs-choices { display: flex; flex-direction: column; gap: 5px; }
-.customs-choices .anomaly-choice-btn { text-align: left; }
-.btn-customs-bribe { border-color: rgba(143, 191, 159, 0.5) !important; color: var(--console-green) !important; }
-.btn-customs-bribe:hover { background: rgba(143, 191, 159, 0.15) !important; }
-.btn-customs-jettison { border-color: rgba(201, 107, 90, 0.5) !important; color: var(--console-red) !important; }
-.btn-customs-jettison:hover { background: rgba(201, 107, 90, 0.15) !important; }
-.btn-customs-confiscate { border-color: rgba(127, 183, 201, 0.5) !important; color: var(--console-cyan) !important; }
-.btn-customs-flee { border-color: rgba(226, 192, 120, 0.5) !important; color: var(--console-gold) !important; }
 
 
 /* Blocking decision modal: high-contrast command interrupt over the cockpit. */
