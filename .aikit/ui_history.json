@@ -5366,5 +5366,35 @@
     "surface": "cockpit",
     "surface_digest": "e330953895e42b528c46181b04ef0562a734b2a541a4bada8320925f1b9fca37",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "6742988ce943444c3aa4665b9a2fb6911584a913",
+    "baseline_digest": "c8ec824188f3c37527690b46abcfde6cf22165510e7c459b36aa81965ad4bf1e",
+    "changed_paths": [],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+    "final_snapshot_entries": 1476,
+    "finished_at": 1796350503.59581,
+    "mode": "visual",
+    "no_change_reason": "ADR-595 guide fixes: engine.py step_scan nearest-body pick verified by test_story pin; app.js trade-guide selector verified by test_cockpit_layout pin; ui_inventory snapshot unchanged",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796350503.59581,
+      "reviewer": "kilo:goal",
+      "snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+      "snapshot_entries": 1476,
+      "surface": "cockpit",
+      "surface_digest": "c8ec824188f3c37527690b46abcfde6cf22165510e7c459b36aa81965ad4bf1e",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796350449.46199,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "c8ec824188f3c37527690b46abcfde6cf22165510e7c459b36aa81965ad4bf1e",
+    "visual_change": true
   }
 ]
