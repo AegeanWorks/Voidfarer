@@ -25,5 +25,22 @@ class CustomsSeedIdentityTest(unittest.TestCase):
         self.assertEqual(self._fingerprint(0), self._fingerprint(0))
 
 
+class JumpCustomsTriggerTest(unittest.TestCase):
+    """A contraband run through a high-security jump can actually trigger the
+    blocking customs encounter - the only play path that creates it (ADR-600)."""
+
+    def test_jump_with_contraband_triggers_the_customs_encounter(self):
+        engine = SimulationEngine(seed=42)
+        engine.pause_time()
+        engine.state = engine._clone_state(
+            ship=engine._clone_ship(cargo={"xenoliths": 5}, fuel=60),
+        )
+        # Force the customs roll below any scan chance.
+        engine._stable_unit = staticmethod(lambda *parts: 0.0)
+        ok, reason = engine.jump("alpha_centauri")  # security 0.9
+        self.assertTrue(ok, reason)
+        self.assertIsNotNone(engine.state.active_customs)
+
+
 if __name__ == "__main__":
     unittest.main()

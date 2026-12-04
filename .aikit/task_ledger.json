@@ -98,18 +98,6 @@
     },
     {
       "agent": "reforge",
-      "description": "Reforge stage 13: run-4 stage 13: window 615, 30 commit(s), 14 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
-      "files_affected": [],
-      "operator_task": "wave72-connection-banner",
-      "phase": "reforge stage 13",
-      "phase_num": 3,
-      "status": "in_progress",
-      "task_id": "reforge:run-4",
-      "timestamp": 1796348977.35481,
-      "timestamp_str": "2026-12-04 04:49:37"
-    },
-    {
-      "agent": "reforge",
       "description": "Reforge stage 13: stage 13 host review reviewed; run active; coverage 79/79",
       "files_affected": [],
       "operator_task": "wave72-connection-banner",
@@ -290,6 +278,18 @@
       "task_id": "reforge:run-4",
       "timestamp": 1796357083.27608,
       "timestamp_str": "2026-12-04 07:04:43"
+    },
+    {
+      "agent": "reforge",
+      "description": "Reforge stage 21: run-4 stage 21: window 855, 30 commit(s), 60 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty — nothing to commit",
+      "files_affected": [],
+      "operator_task": "wave72-connection-banner",
+      "phase": "reforge stage 21",
+      "phase_num": 3,
+      "status": "in_progress",
+      "task_id": "reforge:run-4",
+      "timestamp": 1796357207.72842,
+      "timestamp_str": "2026-12-04 07:06:47"
     }
   ],
   "version": 1
