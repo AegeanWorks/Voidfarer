@@ -1675,3 +1675,7 @@ The stage-eight window (465 commits, 96 hunks) surfaced two agent_play defects. 
 ### One-hundred-and-eighty-third pass - reforge stage nine decoy precondition
 
 The stage-nine window (495 commits, 165 hunks) surfaced one defect: the station decoy fired at 41-50 percent hull with ample fuel and an unspent evasive burn, spending the one-shot guaranteed escape early. The branch now requires the documented precondition (no fuel for an escape or the burn already spent) and a failing-first pin holds the mid band off the consumable (ADR-590). Full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-fourth pass - reforge stage ten glyphs, hold volume, course cooldown
+
+The stage-ten window (525 commits, 102 hunks) surfaced three defects. The fabrication buttons got their gear, lightning and star glyphs back after a rewrite mojibaked them into question marks, the supply BUY gate now reads the snapshot's engine-computed free hold volume so ore in the hold no longer promises a buy the server refuses (ADR-357), and an interrupted story course finally waits the ADR-360 thirty-step cooldown instead of being re-posted every step (ADR-591). Three failing-first-style pins; full suite and both mechanics pins green.

@@ -1308,6 +1308,12 @@ class AiCaptain:
         """Schedule a fast retry, then a slow one, then drop a gate that never opens."""
         attempts = self.refusal_attempts.get(signature, 0) + 1
         self.refusal_attempts[signature] = attempts
+        if signature[0] == "/api/navigate":
+            # An interrupted course matches no retryable word and the navigate
+            # signature keys on the path alone, so without a stamp the story target
+            # would be re-posted every step; the ADR-360 cooldown counts from the
+            # attempt, and a later success overwrites the stamp.
+            self.repeat_last[signature] = self.total_steps
         if not self._refusal_may_pass(message):
             self.retry_at.pop(signature, None)
         elif attempts < self.REFUSAL_RETRY_LIMIT:

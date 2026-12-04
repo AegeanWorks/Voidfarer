@@ -452,6 +452,21 @@ class RefusalRetryTest(unittest.TestCase):
         captain.refusal_attempts.pop(signature, None)
         self.assertNotIn(signature, captain.refusal_attempts)
 
+    def test_an_interrupted_story_course_waits_the_cooldown(self):
+        captain = self._captain({
+            "story_status": {"completed": True, "target_system_id": "alpha_centauri"},
+        })
+        signature = ("/api/navigate", "")
+        captain.total_steps = 50
+        captain._note_refusal(signature, "Route interrupted before reaching Alpha Centauri.")
+        self.assertTrue(
+            captain._tour_action_attempted("/api/navigate", {"system_id": "alpha_centauri"}),
+            "an interrupted course retries after the cooldown, not every step")
+        captain.total_steps = 50 + captain.STORY_TRAVEL_RETRY_STEPS - 1
+        self.assertTrue(captain._tour_action_attempted("/api/navigate", {"system_id": "alpha_centauri"}))
+        captain.total_steps = 50 + captain.STORY_TRAVEL_RETRY_STEPS
+        self.assertFalse(captain._tour_action_attempted("/api/navigate", {"system_id": "alpha_centauri"}))
+
 
 class EscortTierTourTest(unittest.TestCase):
     """Once an escort is purchased, its role, training, captain and repair are tour steps."""

@@ -4041,7 +4041,11 @@ if (this.tabBtnMessages) this.tabBtnMessages.addEventListener("click", () => thi
         const usedVolume = (this.state.inventory_manifest || []).reduce(
             (sum, row) => sum + Number(row.total_volume || 0), 0
         );
-        const freeVolume = Math.max(0, Number(ship.cargo_capacity || 0) - usedVolume);
+        // The snapshot publishes the engine's free volume (commodity cargo shares the
+        // hold with the supplies; ADR-357), so trust it when present and only fall
+        // back to the manifest arithmetic for older snapshots.
+        const freeVolume = Math.max(0, Number(ship.cargo_free_volume
+            ?? (Number(ship.cargo_capacity || 0) - usedVolume)));
         const docked = Boolean((this.state.drydock || {}).docked);
         const combat = Boolean(this.state.active_combat);
 
