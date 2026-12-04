@@ -9,8 +9,8 @@
 - **Total Python Modules**: `340`
 - **Total Classes**: `808`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4118`
-- **Total Source Lines**: `86382`
+- **Total Class Methods**: `4119`
+- **Total Source Lines**: `86403`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -87,7 +87,7 @@
 ### [`tests/test_agent_play.py`](tests/test_agent_play.py)
 > *The headless AI captain must be able to reach and exercise the game without a human.*
 
-**Size**: `3593` lines
+**Size**: `3608` lines
 
 **Classes:**
 - `class AgentApiCatalogTest`
@@ -150,6 +150,7 @@
   - Method `.test_a_never_opening_gate_is_still_bounded()`
   - Method `.test_a_hard_refusal_never_schedules_a_retry()`
   - Method `.test_a_success_clears_the_retry_budget()`
+  - Method `.test_an_interrupted_story_course_waits_the_cooldown()`
 - `class EscortTierTourTest` - *Once an escort is purchased, its role, training, captain and repair are tour steps.*
   - Method `._captain(*, docked, **state)`
   - Method `._ship(**fields)`
@@ -7273,7 +7274,7 @@
 ### [`voidfarer/agent_play.py`](voidfarer/agent_play.py)
 > *Headless AI captain: plays the game through the same HTTP API the cockpit uses.*
 
-**Size**: `4553` lines
+**Size**: `4559` lines
 
 **Classes:**
 - `class ApiClient` - *Minimal JSON HTTP client for the cockpit server.*
