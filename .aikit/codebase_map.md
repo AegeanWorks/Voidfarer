@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `340`
-- **Total Classes**: `812`
+- **Total Classes**: `813`
 - **Total Top-Level Functions**: `713`
-- **Total Class Methods**: `4139`
-- **Total Source Lines**: `86685`
+- **Total Class Methods**: `4141`
+- **Total Source Lines**: `86708`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`340` module(s))
@@ -1280,7 +1280,7 @@
 ### [`tests/test_cockpit_layout.py`](tests/test_cockpit_layout.py)
 > *Layout regression tests for the holographic web cockpit (index.html / style.css / app.js).*
 
-**Size**: `3723` lines
+**Size**: `3746` lines
 
 **Classes:**
 - `class _DomNode` - *Minimal element tree node built from html.parser events.*
@@ -1420,6 +1420,9 @@
   - Method `.test_the_refit_price_comes_from_the_snapshot()`
   - Method `.test_it_gets_the_same_full_width_treatment_and_stays_hidden_when_flagged()`
   - Method `.test_the_trade_guide_focuses_the_guided_commodity()`
+- `class TestTargetCardTooltip` - *The distance line's tooltip must follow the selected target (ADR-598).*
+  - Method `.setUpClass()`
+  - Method `.test_every_target_distance_branch_owns_its_tooltip()`
 - `class TestCockpitRuntimeContracts` - *Static regression checks for runtime wiring that the DOM structure cannot exercise.*
   - Method `.setUpClass()`
   - Method `.test_pointer_coordinates_are_scaled_to_canvas_space()`
