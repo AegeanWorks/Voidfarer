@@ -5396,5 +5396,35 @@
     "surface": "cockpit",
     "surface_digest": "c8ec824188f3c37527690b46abcfde6cf22165510e7c459b36aa81965ad4bf1e",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "e44c27aa86d1507b3d2668d1559297065cdcd063",
+    "baseline_digest": "b4f3335201b914b425a559a299b58d1cce645047453a2a077809054f275dce0e",
+    "changed_paths": [],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+    "final_snapshot_entries": 1476,
+    "finished_at": 1796351906.58391,
+    "mode": "visual",
+    "no_change_reason": "ADR-596: engine.py rescue gate widened to the gauge's rounded low state (pinned in test_distress_call); index.html saveSlotInput gains aria-label (verified by strengthened test_input_names); ui_inventory snapshot unchanged",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796351906.5839,
+      "reviewer": "kilo:goal",
+      "snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+      "snapshot_entries": 1476,
+      "surface": "cockpit",
+      "surface_digest": "b4f3335201b914b425a559a299b58d1cce645047453a2a077809054f275dce0e",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796351822.60478,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "b4f3335201b914b425a559a299b58d1cce645047453a2a077809054f275dce0e",
+    "visual_change": true
   }
 ]
