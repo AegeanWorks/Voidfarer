@@ -5426,5 +5426,35 @@
     "surface": "cockpit",
     "surface_digest": "b4f3335201b914b425a559a299b58d1cce645047453a2a077809054f275dce0e",
     "visual_change": true
+  },
+  {
+    "allowed_removals": [],
+    "allowed_tests": [],
+    "baseline_commit": "fec38d1942e018d7636b32a33aef5041fe54ed49",
+    "baseline_digest": "9937e02f2daf05a5ad4a44c3afe66d8e5a3d7b29d484ee465c26f9b0d35309ed",
+    "changed_paths": [],
+    "contract_hash": "4b14d4c3c11d3e352f6bd11dc6cad4bd98cdd2a8ec54af2c89f6209212b89ed3",
+    "final_snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+    "final_snapshot_entries": 1476,
+    "finished_at": 1796354701.18872,
+    "mode": "visual",
+    "no_change_reason": "ADR-597: style.css changes are deletion-only (dead pirate/customs card, ship-catalog-header and skill-card rules removed after whole-tree grep proved no markup references them); cli.py section formatting has no UI surface; ui_inventory snapshot unchanged",
+    "no_visual_reason": "",
+    "review": {
+      "reviewed_at": 1796354701.18871,
+      "reviewer": "kilo:goal",
+      "snapshot_digest": "e093af68ca0767d27e7950dea0c81c8c050c3b2234a18885a681ea7e910d317d",
+      "snapshot_entries": 1476,
+      "surface": "cockpit",
+      "surface_digest": "9937e02f2daf05a5ad4a44c3afe66d8e5a3d7b29d484ee465c26f9b0d35309ed",
+      "visual": true
+    },
+    "reviewer": "kilo:goal",
+    "schema": 1,
+    "started_at": 1796354555.45715,
+    "strikes": 0,
+    "surface": "cockpit",
+    "surface_digest": "9937e02f2daf05a5ad4a44c3afe66d8e5a3d7b29d484ee465c26f9b0d35309ed",
+    "visual_change": true
   }
 ]
