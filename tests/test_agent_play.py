@@ -3604,5 +3604,58 @@ class ReconstructStoryGateTest(unittest.TestCase):
                           "a mid-gate detour would break the byte-identical campaign")
 
 
+class DroneCollectMixedHaulTest(unittest.TestCase):
+    """Credits bank from a mixed haul even when the hold cannot take the cargo (ADR-350)."""
+
+    def _captain(self, drones, free=0):
+        captain = AiCaptain(ApiClient(port=1), seed=42)
+        captain.state = {
+            "ship": {"hull": 100, "credits": 0,
+                     "fleet_drones": drones,
+                     "cargo": {}, "cargo_capacity": 40,
+                     "cargo_free_volume": free},
+        }
+        return captain
+
+    def _drone(self, cargo=0, credits=0):
+        return {"id": "d1", "drone_type": "mining", "cargo_accumulated": cargo,
+                "credits_accumulated": credits}
+
+    def test_a_mixed_haul_banks_credits_from_a_full_hold(self):
+        action = self._captain([self._drone(cargo=3, credits=50)], free=0)._tour_drone_collect()
+        self.assertEqual(action[2], "drone_collect",
+                         "the credits waiting on the drone must not strand")
+
+    def test_a_cargo_haul_with_no_credits_still_waits_for_volume(self):
+        self.assertIsNone(self._captain([self._drone(cargo=3)], free=1)._tour_drone_collect())
+
+
+class RoomyHoldTakesCheapestModTest(unittest.TestCase):
+    """The capacity-safe shipmod preference applies only to a tight hold (ADR-352)."""
+
+    def _captain(self, used, capacity=40):
+        captain = AiCaptain(ApiClient(port=1), seed=42)
+        captain.state = {
+            "orbiting_body": {"station_dockable": True},
+            "ship": {"credits": 5000, "cargo_capacity": capacity, "cargo_used_volume": used},
+            "ship_mods": {
+                "installed": {},
+                "catalog": [
+                    {"id": "shed", "slot": "thermal", "cost": 900,
+                     "effects": {"cargo_capacity": -15}},
+                    {"id": "neutral", "slot": "ops", "cost": 1300, "effects": {}},
+                ],
+            },
+        }
+        return captain
+
+    def test_a_roomy_hold_takes_the_cheapest_affordable_mod(self):
+        self.assertEqual(self._captain(used=0)._tour_shipmods()[1]["mod_id"], "shed",
+                         "a roomy hold has no reason to skip the cheaper shedding mod")
+
+    def test_a_tight_hold_still_prefers_the_capacity_safe_mod(self):
+        self.assertEqual(self._captain(used=38)._tour_shipmods()[1]["mod_id"], "neutral")
+
+
 if __name__ == "__main__":
     unittest.main()

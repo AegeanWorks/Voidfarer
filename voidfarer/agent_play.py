@@ -4087,10 +4087,13 @@ class AiCaptain:
                    or int(d.get("credits_accumulated") or 0) > 0 for d in drones):
             return None
         free_volume = ship.get("cargo_free_volume")
-        credits_only = all(int(d.get("cargo_accumulated") or 0) <= 0 for d in drones)
+        # Credits always transfer because they need no volume (ADR-350), so a tight
+        # hold only skips the collect when no drone is waiting to bank credits; a
+        # mixed haul banks the credits and leaves its cargo for the next pass.
+        credits_waiting = any(int(d.get("credits_accumulated") or 0) > 0 for d in drones)
         if (free_volume is not None
                 and int(free_volume) < self.TITANIUM_VOLUME
-                and not credits_only):
+                and not credits_waiting):
             return None
         return "/api/drone/collect", {}, "drone_collect"
 
@@ -4450,9 +4453,12 @@ class AiCaptain:
             return None
         credits = int((self.state.get("ship") or {}).get("credits") or 0)
         used = int((self.state.get("ship") or {}).get("cargo_used_volume") or 0)
-        # A full hold makes every capacity-shedding mod impossible, so fit the cheaper
-        # capacity-neutral or capacity-raising mods first and only then try the rest
+        capacity = int((self.state.get("ship") or {}).get("cargo_capacity") or 0)
+        # A tight hold (under a quarter free) makes every capacity-shedding mod
+        # impossible, so fit the cheaper capacity-neutral or capacity-raising mods
+        # first only then; a roomy hold takes the cheapest affordable mod outright
         # (ADR-352); the engine stays the final authority on overflow.
+        tight = capacity > 0 and (capacity - used) * 4 < capacity
         candidates = [
             mod for mod in sorted(catalog, key=lambda item: int(item.get("cost") or 0))
             if not str(installed.get(mod["slot"]) or "")
@@ -4460,7 +4466,7 @@ class AiCaptain:
         ]
         roomy = [mod for mod in candidates
                  if int((mod.get("effects") or {}).get("cargo_capacity") or 0) >= 0]
-        for mod in roomy or candidates:
+        for mod in (roomy if tight else candidates) or candidates:
             return "/api/shipmods/install", {"mod_id": mod["id"]}, "shipmods"
         return None
 

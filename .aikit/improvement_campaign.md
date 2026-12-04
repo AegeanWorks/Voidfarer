@@ -1679,3 +1679,7 @@ The stage-nine window (495 commits, 165 hunks) surfaced one defect: the station 
 ### One-hundred-and-eighty-fourth pass - reforge stage ten glyphs, hold volume, course cooldown
 
 The stage-ten window (525 commits, 102 hunks) surfaced three defects. The fabrication buttons got their gear, lightning and star glyphs back after a rewrite mojibaked them into question marks, the supply BUY gate now reads the snapshot's engine-computed free hold volume so ore in the hold no longer promises a buy the server refuses (ADR-357), and an interrupted story course finally waits the ADR-360 thirty-step cooldown instead of being re-posted every step (ADR-591). Three failing-first-style pins; full suite and both mechanics pins green.
+
+### One-hundred-and-eighty-fifth pass - reforge stage eleven hold arithmetic
+
+The stage-eleven window (555 commits, 111 hunks) surfaced three low gaps around the hold. The shipmod install step now applies its capacity-safe preference only when the hold is actually tight, so a roomy hold takes the cheapest affordable mod as ADR-352 wrote it; a credits-only drone collect no longer writes a phantom zero-count titanium entry into the hold; and a mixed haul banks its credits from a full hold because credits need no volume (ADR-350, ADR-592). Four failing-first pins; full suite and both mechanics pins green.

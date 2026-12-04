@@ -6393,7 +6393,8 @@ class SimulationEngine:
                     credits_accumulated=0,
                 ))
 
-            cargo["titanium"] = cargo.get("titanium", 0) + collected
+            if collected:
+                cargo["titanium"] = cargo.get("titanium", 0) + collected
             new_credits = self.state.ship.credits + total_credits
 
             stats = dict(self.state.stats)
