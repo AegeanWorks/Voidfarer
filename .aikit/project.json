@@ -31,12 +31,13 @@
   "schema": 1,
   "test_command": "python tools/fast_tests.py",
   "topics": [
+    "aegean-game-license",
+    "aegeanworks",
     "aikit",
     "aikit-integrated",
-    "source-available",
-    "aegean-game-license",
-    "drm-free",
+    "archived",
     "commercial-license",
+    "drm-free",
     "fleet-management",
     "game",
     "html5-canvas",
@@ -45,12 +46,11 @@
     "python",
     "sci-fi",
     "simulation",
+    "source-available",
     "space-game",
     "space-simulation",
     "terminal-game",
-    "zero-dependency",
-    "aegeanworks",
-    "sci-fi-game"
+    "zero-dependency"
   ],
   "topics_choice": [
     "aegeanworks",
