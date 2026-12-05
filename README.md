@@ -1,6 +1,6 @@
 # VoidFarer
 
-> **[ARCHIVED 2026-12-04]** No further development. The repository is read-only; issues and pull requests are closed.
+> **Archived**: No further development (archived 2026-12-04). This project is read-only; its GitHub repository is archived.
 
 <!-- aegean:media:start -->
 <p align="center"><img src="assets/social-preview.png" alt="Voidfarer social preview" width="100%"></p>
