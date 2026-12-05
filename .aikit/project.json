@@ -1,4 +1,10 @@
 {
+  "archive_description": "[ARCHIVED] No further development. Zero-dependency space flight and exploration simulator: autonomous deep-space fleet, procedural galaxy, Windows cockpit. Free personal play under AGL-1.1; commercial use under ACL-1.0.",
+  "archive_origin": "projects/Voidfarer",
+  "archive_reason": "No further development",
+  "archive_repo": "AegeanWorks/Voidfarer",
+  "archived": true,
+  "archived_at": "2026-12-05",
   "created": "2026-10-18",
   "gates": {},
   "has_ui": true,

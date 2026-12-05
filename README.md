@@ -8,6 +8,8 @@
 
 > **Autonomous Deep-Space Fleet, Procedural Galaxy & Windows Cockpit Simulator.**
 
+> **Archived**: No further development (archived 2026-12-05). This project is read-only; its GitHub repository is archived.
+
 VoidFarer is a zero-dependency, local space flight and exploration simulation. Explore systems, route reactor power, board derelicts, scoop fuel, command drones, fit upgrades, fight AI and trade, from an ANSI REPL or Windows cockpit.
 
 ---
