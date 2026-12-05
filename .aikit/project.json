@@ -1,23 +1,29 @@
 {
-  "archived": true,
-  "archived_at": "2026-12-04",
-  "archive_reason": "No further development",
-  "archive_repo": "AegeanWorks/Voidfarer",
-  "archive_description": "[ARCHIVED] No further development. Zero-dependency space flight and exploration simulator: autonomous deep-space fleet, procedural galaxy, Windows cockpit. Free personal play under AGL-1.1; commercial use under ACL-1.0.",
-  "archive_origin": "projects/Voidfarer",
-  "schema": 1,
-  "name": "voidfarer",
-  "test_command": "python tools/fast_tests.py",
-  "gates": {},
-  "ui_required": true,
   "created": "2026-10-18",
+  "gates": {},
   "has_ui": true,
-  "ui_kind": "web",
-  "ui_evidence": [
-    "voidfarer/static/index.html"
+  "license_topics": [
+    "source-available",
+    "aegean-game-license",
+    "drm-free",
+    "commercial-license"
   ],
-  "ui_checked_at": "2026-11-17",
-  "ui_source": "detected",
+  "mechanics": {
+    "core": [
+      "voidfarer/engine.py",
+      "voidfarer/agent_api.py",
+      "voidfarer/agent_play.py",
+      "voidfarer/server.py",
+      "tools/ai_play.py",
+      "tools/chaos_fuzz.py",
+      "tools/mechanics_gate.py"
+    ],
+    "test": "python tools/mechanics_gate.py"
+  },
+  "mechanics_required": true,
+  "name": "voidfarer",
+  "schema": 1,
+  "test_command": "python tools/fast_tests.py",
   "topics": [
     "aikit",
     "aikit-integrated",
@@ -40,8 +46,6 @@
     "aegeanworks",
     "sci-fi-game"
   ],
-  "topics_source": "ai:kilo:2026-10-27",
-  "topics_reviewed_at": "2026-10-28",
   "topics_choice": [
     "aegeanworks",
     "software",
@@ -49,23 +53,13 @@
     "user-interface",
     "sci-fi-game"
   ],
-  "license_topics": [
-    "source-available",
-    "aegean-game-license",
-    "drm-free",
-    "commercial-license"
+  "topics_reviewed_at": "2026-10-28",
+  "topics_source": "ai:kilo:2026-10-27",
+  "ui_checked_at": "2026-11-17",
+  "ui_evidence": [
+    "voidfarer/static/index.html"
   ],
-  "mechanics_required": true,
-  "mechanics": {
-    "core": [
-      "voidfarer/engine.py",
-      "voidfarer/agent_api.py",
-      "voidfarer/agent_play.py",
-      "voidfarer/server.py",
-      "tools/ai_play.py",
-      "tools/chaos_fuzz.py",
-      "tools/mechanics_gate.py"
-    ],
-    "test": "python tools/mechanics_gate.py"
-  }
+  "ui_kind": "web",
+  "ui_required": true,
+  "ui_source": "detected"
 }

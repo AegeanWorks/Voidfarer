@@ -1,7 +1,5 @@
 # VoidFarer
 
-> **Archived**: No further development (archived 2026-12-04). This project is read-only; its GitHub repository is archived.
-
 <!-- aegean:media:start -->
 <p align="center"><img src="assets/social-preview.png" alt="Voidfarer social preview" width="100%"></p>
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-AGL--1.1-7048e8" alt="License"></a> <a href="https://github.com/AegeanWorks/AIKit"><img src="https://img.shields.io/badge/AIKit-integrated-6f42c1" alt="AIKit Integrated"></a></p>
